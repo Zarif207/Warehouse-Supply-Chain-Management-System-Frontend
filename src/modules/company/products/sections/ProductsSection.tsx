@@ -1,8 +1,12 @@
 "use client";
 
-import { Plus, Search } from "lucide-react";
+import { Plus, Search, SearchX } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { toast } from "sonner";
+import { EmptyState } from "@/components/EmptyState";
+import { InfiniteScrollFooter } from "@/components/InfiniteScrollFooter";
+import { useVisibleCount } from "@/hooks/useVisibleCount";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
@@ -33,6 +37,7 @@ export function ProductsSection(props: TProductsSectionProps) {
   const status = searchParams.get("status") ?? "active";
   const stock = searchParams.get("stock") ?? "all";
   const visible = filterProducts(products, { query, status, stock });
+  const { count, showMore } = useVisibleCount(searchParams.toString());
 
   const editedProduct = formTarget !== null && formTarget !== "add" ? formTarget : null;
   const otherCodes = products
@@ -57,6 +62,9 @@ export function ProductsSection(props: TProductsSectionProps) {
       };
       setProducts((current) => [created, ...current]);
     }
+    toast.success(editedProduct ? "Product updated" : "Product added", {
+      description: values.name,
+    });
     setFormTarget(null);
   };
 
@@ -117,21 +125,33 @@ export function ProductsSection(props: TProductsSectionProps) {
 
       <div className="rounded-md border border-hairline bg-canvas">
         {visible.length === 0 ? (
-          <div className="flex flex-col items-center gap-3 px-6 py-16 text-center">
-            <p className="text-title-md">No products match your filters</p>
-            <Button variant="secondary" size="sm" onClick={clearUrlParams}>
-              Clear filters
-            </Button>
-          </div>
+          <EmptyState
+            icon={SearchX}
+            title="No products match your filters"
+            description="Try a different search or clear the filters."
+            action={
+              <Button variant="secondary" size="sm" onClick={clearUrlParams}>
+                Clear filters
+              </Button>
+            }
+          />
         ) : (
           <ProductsTable
-            products={visible}
+            products={visible.slice(0, count)}
             canChangeStatus={canChangeStatus}
             onEdit={setFormTarget}
             onMakeInactive={setPendingInactive}
-            onMakeActive={(product) => setStatus(product, "active")}
+            onMakeActive={(product) => {
+              setStatus(product, "active");
+              toast.success("Product is active again", { description: product.name });
+            }}
           />
         )}
+        <InfiniteScrollFooter
+          shown={Math.min(count, visible.length)}
+          total={visible.length}
+          onLoadMore={showMore}
+        />
       </div>
 
       <ProductFormDialog
@@ -146,6 +166,7 @@ export function ProductsSection(props: TProductsSectionProps) {
         onCancel={() => setPendingInactive(null)}
         onConfirm={(product) => {
           setStatus(product, "inactive");
+          toast.success("Product is now inactive", { description: product.name });
           setPendingInactive(null);
         }}
       />

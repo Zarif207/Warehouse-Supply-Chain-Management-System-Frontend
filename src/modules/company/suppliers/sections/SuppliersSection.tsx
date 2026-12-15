@@ -1,8 +1,12 @@
 "use client";
 
-import { Plus, Search } from "lucide-react";
+import { Plus, Search, SearchX } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { toast } from "sonner";
+import { EmptyState } from "@/components/EmptyState";
+import { InfiniteScrollFooter } from "@/components/InfiniteScrollFooter";
+import { useVisibleCount } from "@/hooks/useVisibleCount";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
@@ -30,6 +34,7 @@ export function SuppliersSection(props: TSuppliersSectionProps) {
   const access = searchParams.get("access") ?? "all";
   const owing = searchParams.get("owing") ?? "all";
   const visible = filterSuppliers(suppliers, { query, access, owing });
+  const { count, showMore } = useVisibleCount(searchParams.toString());
   const edited = formTarget !== null && formTarget !== "add" ? formTarget : null;
 
   const handleSave = (values: TSupplierFormValues) => {
@@ -41,6 +46,7 @@ export function SuppliersSection(props: TSuppliersSectionProps) {
       const created: TSupplier = { ...values, id: `s-${Date.now()}`, openOrders: 0, payable: 0 };
       setSuppliers((current) => [created, ...current]);
     }
+    toast.success(edited ? "Supplier updated" : "Supplier added", { description: values.name });
     setFormTarget(null);
   };
 
@@ -97,15 +103,28 @@ export function SuppliersSection(props: TSuppliersSectionProps) {
 
       <div className="rounded-md border border-hairline bg-canvas">
         {visible.length === 0 ? (
-          <div className="flex flex-col items-center gap-3 px-6 py-16 text-center">
-            <p className="text-title-md">No suppliers match your filters</p>
-            <Button variant="secondary" size="sm" onClick={clearUrlParams}>
-              Clear filters
-            </Button>
-          </div>
+          <EmptyState
+            icon={SearchX}
+            title="No suppliers match your filters"
+            description="Try a different search or clear the filters."
+            action={
+              <Button variant="secondary" size="sm" onClick={clearUrlParams}>
+                Clear filters
+              </Button>
+            }
+          />
         ) : (
-          <SuppliersTable suppliers={visible} canEdit={canEdit} onEdit={setFormTarget} />
+          <SuppliersTable
+            suppliers={visible.slice(0, count)}
+            canEdit={canEdit}
+            onEdit={setFormTarget}
+          />
         )}
+        <InfiniteScrollFooter
+          shown={Math.min(count, visible.length)}
+          total={visible.length}
+          onLoadMore={showMore}
+        />
       </div>
 
       <SupplierFormDialog

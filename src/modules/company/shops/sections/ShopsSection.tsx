@@ -1,8 +1,12 @@
 "use client";
 
-import { Plus, Search } from "lucide-react";
+import { Plus, Search, SearchX } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { toast } from "sonner";
+import { EmptyState } from "@/components/EmptyState";
+import { InfiniteScrollFooter } from "@/components/InfiniteScrollFooter";
+import { useVisibleCount } from "@/hooks/useVisibleCount";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
@@ -32,6 +36,7 @@ export function ShopsSection(props: TShopsSectionProps) {
   const query = searchParams.get("q") ?? "";
   const dues = searchParams.get("dues") ?? "all";
   const visible = filterShops(shops, { query, dues });
+  const { count, showMore } = useVisibleCount(searchParams.toString());
   const edited = formTarget !== null && formTarget !== "add" ? formTarget : null;
   const otherPhones = shops.filter((shop) => shop.id !== edited?.id).map((shop) => shop.phone);
 
@@ -51,6 +56,7 @@ export function ShopsSection(props: TShopsSectionProps) {
       };
       setShops((current) => [created, ...current]);
     }
+    toast.success(edited ? "Shop updated" : "Shop added", { description: values.name });
     setFormTarget(null);
   };
 
@@ -97,15 +103,24 @@ export function ShopsSection(props: TShopsSectionProps) {
 
       <div className="rounded-md border border-hairline bg-canvas">
         {visible.length === 0 ? (
-          <div className="flex flex-col items-center gap-3 px-6 py-16 text-center">
-            <p className="text-title-md">No shops match your filters</p>
-            <Button variant="secondary" size="sm" onClick={clearUrlParams}>
-              Clear filters
-            </Button>
-          </div>
+          <EmptyState
+            icon={SearchX}
+            title="No shops match your filters"
+            description="Try a different search or clear the filters."
+            action={
+              <Button variant="secondary" size="sm" onClick={clearUrlParams}>
+                Clear filters
+              </Button>
+            }
+          />
         ) : (
-          <ShopsTable shops={visible} canEdit={canEdit} onEdit={setFormTarget} />
+          <ShopsTable shops={visible.slice(0, count)} canEdit={canEdit} onEdit={setFormTarget} />
         )}
+        <InfiniteScrollFooter
+          shown={Math.min(count, visible.length)}
+          total={visible.length}
+          onLoadMore={showMore}
+        />
       </div>
 
       <ShopFormDialog
