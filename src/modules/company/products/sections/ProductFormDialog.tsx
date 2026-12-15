@@ -1,4 +1,6 @@
 import { type FormEvent, useState } from "react";
+import { TextField } from "@/components/TextField";
+import { isNumberAtLeast, isWholeNumberAtLeast } from "@/lib/validation";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -9,8 +11,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { FieldError } from "@/components/ui/field-error";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { TProduct, TProductFormValues } from "../products.types";
 
@@ -93,6 +93,7 @@ function ProductForm(props: TProductFormProps) {
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
       <TextField
+        idPrefix="product"
         label="Product name"
         name="name"
         value={draft.name}
@@ -100,6 +101,7 @@ function ProductForm(props: TProductFormProps) {
         onChange={setField}
       />
       <TextField
+        idPrefix="product"
         label="Code or barcode (optional)"
         name="code"
         value={draft.code}
@@ -109,6 +111,7 @@ function ProductForm(props: TProductFormProps) {
       />
       <div className="grid gap-4 sm:grid-cols-2">
         <TextField
+          idPrefix="product"
           label="Buying price (BDT)"
           name="buyingPrice"
           type="number"
@@ -117,6 +120,7 @@ function ProductForm(props: TProductFormProps) {
           onChange={setField}
         />
         <TextField
+          idPrefix="product"
           label="Selling price (BDT)"
           name="sellingPrice"
           type="number"
@@ -125,6 +129,7 @@ function ProductForm(props: TProductFormProps) {
           onChange={setField}
         />
         <TextField
+          idPrefix="product"
           label="Pieces in one carton"
           name="piecesPerCarton"
           type="number"
@@ -133,6 +138,7 @@ function ProductForm(props: TProductFormProps) {
           onChange={setField}
         />
         <TextField
+          idPrefix="product"
           label="Reorder point (pieces)"
           name="reorderPoint"
           type="number"
@@ -164,43 +170,6 @@ function ProductForm(props: TProductFormProps) {
         <Button type="submit">{product ? "Save changes" : "Add product"}</Button>
       </DialogFooter>
     </form>
-  );
-}
-
-type TTextFieldProps = {
-  label: string;
-  name: keyof TDraft;
-  value: string;
-  error?: string;
-  hint?: string;
-  type?: "text" | "number";
-  onChange: (field: keyof TDraft, value: string) => void;
-};
-
-function TextField(props: TTextFieldProps) {
-  const { label, name, value, error, hint, type = "text", onChange } = props;
-  const id = `product-${name}`;
-  const describedBy = error ? `${id}-error` : hint ? `${id}-hint` : undefined;
-
-  return (
-    <div className="flex flex-col gap-1">
-      <Label htmlFor={id}>{label}</Label>
-      <Input
-        id={id}
-        type={type}
-        inputMode={type === "number" ? "decimal" : undefined}
-        value={value}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy}
-        onChange={(event) => onChange(name, event.target.value)}
-      />
-      {hint && !error && (
-        <span id={`${id}-hint`} className="text-body-sm text-muted">
-          {hint}
-        </span>
-      )}
-      <FieldError id={`${id}-error`}>{error}</FieldError>
-    </div>
   );
 }
 
@@ -242,13 +211,4 @@ function validate(draft: TDraft, existingCodes: string[]) {
   if (!isWholeNumberAtLeast(draft.reorderPoint, 0))
     errors.reorderPoint = "Enter a whole number of 0 or more.";
   return errors;
-}
-
-function isNumberAtLeast(raw: string, min: number) {
-  const value = Number(raw);
-  return raw.trim() !== "" && Number.isFinite(value) && value >= min;
-}
-
-function isWholeNumberAtLeast(raw: string, min: number) {
-  return isNumberAtLeast(raw, min) && Number.isInteger(Number(raw));
 }

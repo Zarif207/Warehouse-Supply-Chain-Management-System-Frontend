@@ -21,3 +21,5 @@
 - 2026-12-15 | scope:design | Use shared `StatCard` for every KPI card; link it only when its target route exists | why: one card look, no dead links
 - 2026-12-15 | scope:domain | Only the owner sees "Make inactive" and "Make active" on products; an inactive product with stock shows a warning dialog first | why: PRD roles table and "Inactive products" section
 - 2026-12-15 | scope:api | Share URL filter writes through `src/lib/urlFilters.ts` and number formatting through `src/lib/formatNumber.ts` | why: companies and products lists use the same helpers
+- 2026-12-15 | scope:domain | Shops: owner, manager and an SR can add a shop; only owner and manager edit it or set credit limit and payment days (default 15); phone must be unique per company | why: PRD roles table, "Shop payments and dues" section
+- 2026-12-15 | scope:jsx | Use shared `TextField` (`src/components/TextField.tsx`) and `src/lib/validation.ts` for dialog forms | why: products, suppliers and shops forms share one field shape
