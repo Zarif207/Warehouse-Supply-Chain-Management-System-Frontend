@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { Suspense } from "react";
 import { Logo } from "@/components/Logo";
-import { WorkspaceNav, WorkspaceNavSkeleton } from "./WorkspaceNav";
+import { SidebarNavSkeleton } from "@/components/navigation/SidebarNavSkeleton";
+import { WorkspaceNav } from "./WorkspaceNav";
 import { WorkspaceTopbar } from "./WorkspaceTopbar";
 import { placeholderSession } from "./workspace-session";
 
@@ -20,7 +21,7 @@ export function WorkspaceShell(props: TWorkspaceShellProps) {
           <Logo />
         </div>
         <div className="flex-1 overflow-y-auto px-3 pb-6">
-          <Suspense fallback={<WorkspaceNavSkeleton />}>
+          <Suspense fallback={<SidebarNavSkeleton />}>
             <WorkspaceNav role={role} permissions={permissions} />
           </Suspense>
         </div>

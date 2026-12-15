@@ -1,7 +1,7 @@
 "use client";
 
 import { Menu } from "lucide-react";
-import { Suspense, useState } from "react";
+import { type MouseEvent, type ReactNode, useState } from "react";
 import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,17 +11,22 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import type { TStaffPermission, TWorkspaceRole } from "./workspace-nav";
-import { WorkspaceNav, WorkspaceNavSkeleton } from "./WorkspaceNav";
 
 type TMobileNavSheetProps = {
-  role: TWorkspaceRole;
-  permissions: TStaffPermission[];
+  title: string;
+  children: ReactNode;
 };
 
 export function MobileNavSheet(props: TMobileNavSheetProps) {
-  const { role, permissions } = props;
+  const { title, children } = props;
   const [open, setOpen] = useState(false);
+
+  // Close the sheet after the user follows any link inside it.
+  const closeOnLinkClick = (event: MouseEvent<HTMLDivElement>) => {
+    if (event.target instanceof Element && event.target.closest("a")) {
+      setOpen(false);
+    }
+  };
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -34,12 +39,10 @@ export function MobileNavSheet(props: TMobileNavSheetProps) {
         <div className="flex h-16 shrink-0 items-center px-6">
           <Logo />
         </div>
-        <SheetTitle className="sr-only">Workspace menu</SheetTitle>
-        <SheetDescription>Navigate between workspace pages</SheetDescription>
-        <div className="px-3 pb-6">
-          <Suspense fallback={<WorkspaceNavSkeleton />}>
-            <WorkspaceNav role={role} permissions={permissions} onNavigate={() => setOpen(false)} />
-          </Suspense>
+        <SheetTitle className="sr-only">{title}</SheetTitle>
+        <SheetDescription>Navigate between pages</SheetDescription>
+        <div className="px-3 pb-6" onClick={closeOnLinkClick}>
+          {children}
         </div>
       </SheetContent>
     </Sheet>

@@ -15,3 +15,4 @@
 - 2026-12-15 | scope:tooling | Add clsx, tailwind-merge, class-variance-authority, radix (slot, dialog, label) and lucide-react for the shared UI in src/components/ui | why: shadcn pattern chosen by the team needs these helpers
 - 2026-12-15 | scope:navigation | Build the workspace menu from `workspace-nav.ts` (role and staff-permission visibility per the PRD table) and link only to routes that exist; add a menu row in the same change as a new route | why: one menu source, no dead links
 - 2026-12-15 | scope:tenancy | Keep role, permissions and company list in one placeholder session file until login exists, and never infer the active company from the URL slug | why: the shell needs a role now but access must come from the session
+- 2026-12-15 | scope:navigation | Share one `SidebarNav` and `MobileNavSheet` between the workspace and platform shells; each shell keeps its own nav config and lists only routes that exist | why: one sidebar behavior, no dead links
