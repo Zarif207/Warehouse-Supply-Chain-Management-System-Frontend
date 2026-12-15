@@ -1,5 +1,6 @@
 import { ChevronRight } from "lucide-react";
 import { Link } from "@/components/navigation/Link";
+import { StatCard } from "@/components/StatCard";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatCount } from "../format";
 import type { TDashboardTask, TUpNextItem } from "../dashboard.types";
@@ -18,15 +19,12 @@ export function StaffTasksSection(props: TStaffTasksSectionProps) {
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {tasks.map((task) => (
           <li key={task.id}>
-            <Link
+            <StatCard
+              label={task.label}
+              value={formatCount(task.count)}
+              hint={task.hint}
               href={`${base}/${task.segment}`}
-              prefetch={false}
-              className="flex h-full flex-col gap-2 rounded-md border border-hairline bg-canvas p-6 transition-shadow hover:shadow-float"
-            >
-              <span className="text-caption text-muted">{task.label}</span>
-              <span className="text-display-md">{formatCount(task.count)}</span>
-              <span className="text-body-sm text-muted">{task.hint}</span>
-            </Link>
+            />
           </li>
         ))}
       </ul>

@@ -17,3 +17,5 @@
 - 2026-12-15 | scope:tenancy | Keep role, permissions and company list in one placeholder session file until login exists, and never infer the active company from the URL slug | why: the shell needs a role now but access must come from the session
 - 2026-12-15 | scope:navigation | Share one `SidebarNav` and `MobileNavSheet` between the workspace and platform shells; each shell keeps its own nav config and lists only routes that exist | why: one sidebar behavior, no dead links
 - 2026-12-15 | scope:api | Feed the dashboard from `dashboard.demo.ts` until the backend contract exists, then swap it for a module service and hook; never use demo data in production | why: UI work started before any backend contract
+- 2026-12-15 | scope:api | Keep list filters and search in the URL with `useSearchParams` read and native `history.replaceState` write, inside a Suspense boundary | why: shareable view state per api.md, no server round trip for client-side lists
+- 2026-12-15 | scope:design | Use shared `StatCard` for every KPI card; link it only when its target route exists | why: one card look, no dead links
