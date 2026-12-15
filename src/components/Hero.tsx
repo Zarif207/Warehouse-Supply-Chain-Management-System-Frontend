@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/components/navigation/Link";
 import { Button } from "@/components/ui/button";
 import { RackView } from "./RackView";
 

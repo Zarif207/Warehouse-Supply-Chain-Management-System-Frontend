@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { WorkspaceShell } from "@/modules/company/workspace-shell/WorkspaceShell";
 
 type CompanyWorkspaceLayoutProps = {
   children: ReactNode;
@@ -6,5 +7,5 @@ type CompanyWorkspaceLayoutProps = {
 
 export default function CompanyWorkspaceLayout(props: CompanyWorkspaceLayoutProps) {
   const { children } = props;
-  return children;
+  return <WorkspaceShell>{children}</WorkspaceShell>;
 }

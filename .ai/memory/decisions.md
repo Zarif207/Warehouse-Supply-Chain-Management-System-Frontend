@@ -13,3 +13,5 @@
 - 2026-12-15 | scope:tooling | Keep Next Cache Components and Partial Prefetching enabled and follow their app-shell caching model | why: both flags are active in `next.config.ts` and match installed Next 16 documentation
 - 2026-12-15 | scope:design | Use Inter via next/font as the Airbnb Cereal VF substitute; add missing tokens in globals.css, never inline | why: Cereal is licensed and the design system names Inter as the substitute
 - 2026-12-15 | scope:tooling | Add clsx, tailwind-merge, class-variance-authority, radix (slot, dialog, label) and lucide-react for the shared UI in src/components/ui | why: shadcn pattern chosen by the team needs these helpers
+- 2026-12-15 | scope:navigation | Build the workspace menu from `workspace-nav.ts` (role and staff-permission visibility per the PRD table) and link only to routes that exist; add a menu row in the same change as a new route | why: one menu source, no dead links
+- 2026-12-15 | scope:tenancy | Keep role, permissions and company list in one placeholder session file until login exists, and never infer the active company from the URL slug | why: the shell needs a role now but access must come from the session

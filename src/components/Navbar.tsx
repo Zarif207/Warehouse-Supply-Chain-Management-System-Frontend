@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/components/navigation/Link";
 import { useState } from "react";
 import { Logo } from "./Logo";
 
