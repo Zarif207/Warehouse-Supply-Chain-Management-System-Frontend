@@ -11,3 +11,5 @@
 - 2026-12-15 | scope:domain | Keep both names StockFlow and Mojud until the team picks one; do not rename code or docs | why: the product name is not final
 - 2026-12-15 | scope:routing | Build PRD screens from the planned routes in `.ai/rules/routing.md`; the supplier portal lives under `/portal` | why: one URL map for repo and PRD
 - 2026-12-15 | scope:tooling | Keep Next Cache Components and Partial Prefetching enabled and follow their app-shell caching model | why: both flags are active in `next.config.ts` and match installed Next 16 documentation
+- 2026-12-15 | scope:design | Use Inter via next/font as the Airbnb Cereal VF substitute; add missing tokens in globals.css, never inline | why: Cereal is licensed and the design system names Inter as the substitute
+- 2026-12-15 | scope:tooling | Add clsx, tailwind-merge, class-variance-authority, radix (slot, dialog, label) and lucide-react for the shared UI in src/components/ui | why: shadcn pattern chosen by the team needs these helpers
