@@ -11,7 +11,9 @@ Supplier → Purchase Order → Goods Receiving → Quality Inspection → Putaw
          → Inventory → Sales Order → Stock Reservation → Picking → Packing → Dispatch
 ```
 
-Transfers, stock adjustments, alerts and reports support that workflow. The MVP roles are Platform Admin, Company Owner, Warehouse Manager and Warehouse Staff. Suppliers and customers are business records in the MVP, not login roles. The fuller role and workflow brief lives in `.ai/domain.md`.
+Transfers, stock adjustments, alerts and reports support that workflow. The MVP roles are Platform Admin, Company Owner, Warehouse Manager, Warehouse Staff and Supplier. A sales representative (SR) is a staff member with the "Take sales orders" permission, not a separate role. Suppliers log in to their own portal; customers (shops) are business records and never log in. The fuller role and workflow brief lives in `.ai/domain.md`.
+
+The business requirements live in `docs/PRD.md`: roles and permissions, stock rules, order statuses, and each feature's steps, rules and examples. `docs/brief.md` gives the earlier background; where the two differ, the PRD wins. The product name is not final, so StockFlow and Mojud both appear for now. PRD screens that have no page yet are listed under "Planned routes from the PRD" in `.ai/rules/routing.md`. Points still waiting for a team decision are under "Open conflicts" in `.ai/domain.md`.
 
 The frontend is a Next.js App Router application using TypeScript, React and Tailwind. The Express backend is a separate project. The frontend renders pages and forms, gathers user input, calls backend services, and presents results. The backend remains responsible for authentication, authorization and business rules. A company name in a URL does not grant access to that company.
 
@@ -29,6 +31,10 @@ CLAUDE.md                         one-line pointer to AGENTS.md
   memory/                          shared corrections and decisions
   reference/                       reusable UI and navigation copies
   skills/vercel-react-best-practices/ performance guidance, read on demand
+docs/
+  brief.md                         original project brief (background)
+  PRD.md                           product requirements, the source of business rules
+  team-onboarding/                 this guide
 scripts/ai-check.mjs               dependency-free AI setup check
 src/
   app/                             route files, layouts and global CSS
@@ -137,7 +143,7 @@ route page
 
 ## 6. Starting a feature
 
-1. Read `AGENTS.md` first. It routes you to only the rules relevant to the task. Read `.ai/domain.md` when the feature involves a workflow, role or module.
+1. Read `AGENTS.md` first. It routes you to only the rules relevant to the task. Read `.ai/domain.md` when the feature involves a workflow, role or module, and read your feature's section in `docs/PRD.md` for its exact rules and "Done when" checks.
 2. Search existing team memory before coding. For example: `rg "scope:routing" .ai/memory` or use the relevant area such as `scope:api`, `scope:jsx` or `scope:tenancy`.
 3. Find the route in `src/app/` and its matching business-domain directory in `src/modules/`. Check `.ai/rules/routing.md` and `.ai/rules/folder-structure.md` before adding paths.
 4. Inspect nearby code and reuse only what fits. The current `src/components/` files are starter examples. For reusable UI copies, start at `.ai/reference/reusable-components/reusable-components/README.md`; copy and adapt a component only when the feature needs it.

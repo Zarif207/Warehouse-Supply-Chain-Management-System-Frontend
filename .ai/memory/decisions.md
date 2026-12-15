@@ -5,4 +5,9 @@
 - 2026-12-15 | scope:backend | Keep frontend and backend as separate repos; receive backend contracts through `backend-sync.md` | why: this repo does not own backend rules
 - 2026-12-15 | scope:tooling | Use TanStack Query, ofetch, zod, the existing GenericForm pattern, shadcn UI and Tailwind 4 when their dependencies are added | why: these are the selected project patterns
 - 2026-12-15 | scope:tenancy | Read active company and role from session, include both in query keys, and clear query cache on logout or company switch | why: prevent cross-tenant or cross-role data reuse
+- 2026-12-15 | scope:domain | Take business rules from `docs/PRD.md`, use `docs/brief.md` only as background, and ask the team about the open conflicts in `.ai/domain.md` | why: the PRD is the newest requirement document
+- 2026-12-15 | scope:api | Keep TanStack Query for server data even though the brief names RTK Query | why: team decision after the PRD sync
+- 2026-12-15 | scope:domain | Treat Supplier as an MVP login role and SR as a staff permission, not a role | why: the PRD puts both in the first version
+- 2026-12-15 | scope:domain | Keep both names StockFlow and Mojud until the team picks one; do not rename code or docs | why: the product name is not final
+- 2026-12-15 | scope:routing | Build PRD screens from the planned routes in `.ai/rules/routing.md`; the supplier portal lives under `/portal` | why: one URL map for repo and PRD
 - 2026-12-15 | scope:tooling | Keep Next Cache Components and Partial Prefetching enabled and follow their app-shell caching model | why: both flags are active in `next.config.ts` and match installed Next 16 documentation
