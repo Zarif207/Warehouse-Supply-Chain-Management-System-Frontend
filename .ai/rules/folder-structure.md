@@ -19,6 +19,7 @@ src/
     shared/
 ```
 
+- Planned PRD routes (see `routing.md`) get modules by the same domain names when their feature starts, for example `company/batches`, `company/returns`, `company/invoices`, `company/payments`, and a top-level `supplier-portal/` beside `company/` for the `(portal)` routes.
 - `app/` handles routing and route layouts. Every `page.tsx` is a thin route placeholder; feature UI and behavior belong in `modules/`. Route groups and dynamic slugs do not change module ownership.
 - Organize modules by business domain, never by user role. `companySlug` identifies a workspace path, not authorization.
 - Add module internals only when a feature needs them. Then use `<Page>HomeLayout.tsx`, `sections/`, `services/`, and `provider/` to keep related code together. Keep small related components vertically grouped in one file; split only for reuse or distinct complexity.
