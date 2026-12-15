@@ -1,5 +1,5 @@
 import { StatCard } from "@/components/StatCard";
-import { formatBdt, formatCount } from "../format";
+import { formatBdt, formatCount } from "@/lib/formatNumber";
 import type { TDashboardStat } from "../dashboard.types";
 
 type TStatCardsProps = {

@@ -7,7 +7,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { formatBdt, formatCount } from "../format";
+import { formatBdt, formatCount } from "@/lib/formatNumber";
 import type { TWarehouseRow } from "../dashboard.types";
 
 type TWarehouseComparisonSectionProps = {

@@ -15,6 +15,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { formatDate } from "@/lib/formatDate";
+import { clearUrlParams, setUrlParam } from "@/lib/urlFilters";
 import { CompanyStatusBadge } from "../CompanyStatusBadge";
 import { planLabels } from "../company-labels";
 import type { TCompany, TCompanyPlan, TCompanyStatus } from "../companies.types";
@@ -57,14 +58,14 @@ export function CompaniesSection(props: TCompaniesSectionProps) {
             placeholder="Search by company or owner"
             defaultValue={query}
             className="pl-10"
-            onChange={(event) => updateParam("q", event.target.value)}
+            onChange={(event) => setUrlParam("q", event.target.value)}
           />
         </div>
         <div className="sm:w-48">
           <Select
             aria-label="Filter by status"
             value={status}
-            onChange={(event) => updateParam("status", event.target.value)}
+            onChange={(event) => setUrlParam("status", event.target.value, "all")}
           >
             <option value="all">All statuses</option>
             <option value="active">Active</option>
@@ -76,7 +77,7 @@ export function CompaniesSection(props: TCompaniesSectionProps) {
           <Select
             aria-label="Filter by plan"
             value={plan}
-            onChange={(event) => updateParam("plan", event.target.value)}
+            onChange={(event) => setUrlParam("plan", event.target.value, "all")}
           >
             <option value="all">All plans</option>
             <option value="trial">Free trial</option>
@@ -90,7 +91,7 @@ export function CompaniesSection(props: TCompaniesSectionProps) {
         {visible.length === 0 ? (
           <div className="flex flex-col items-center gap-3 px-6 py-16 text-center">
             <p className="text-title-md">No companies match your filters</p>
-            <Button variant="secondary" size="sm" onClick={clearFilters}>
+            <Button variant="secondary" size="sm" onClick={clearUrlParams}>
               Clear filters
             </Button>
           </div>
@@ -189,20 +190,4 @@ function filterCompanies(companies: TCompany[], filters: TFilters) {
       value.toLowerCase().includes(needle),
     );
   });
-}
-
-// Keep the filters in the URL so the view can be shared. Native history calls sync with useSearchParams.
-function updateParam(key: string, value: string) {
-  const params = new URLSearchParams(window.location.search);
-  if (value && value !== "all") {
-    params.set(key, value);
-  } else {
-    params.delete(key);
-  }
-  const search = params.toString();
-  window.history.replaceState(null, "", search ? `?${search}` : window.location.pathname);
-}
-
-function clearFilters() {
-  window.history.replaceState(null, "", window.location.pathname);
 }

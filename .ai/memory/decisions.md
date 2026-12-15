@@ -19,3 +19,5 @@
 - 2026-12-15 | scope:api | Feed the dashboard from `dashboard.demo.ts` until the backend contract exists, then swap it for a module service and hook; never use demo data in production | why: UI work started before any backend contract
 - 2026-12-15 | scope:api | Keep list filters and search in the URL with `useSearchParams` read and native `history.replaceState` write, inside a Suspense boundary | why: shareable view state per api.md, no server round trip for client-side lists
 - 2026-12-15 | scope:design | Use shared `StatCard` for every KPI card; link it only when its target route exists | why: one card look, no dead links
+- 2026-12-15 | scope:domain | Only the owner sees "Make inactive" and "Make active" on products; an inactive product with stock shows a warning dialog first | why: PRD roles table and "Inactive products" section
+- 2026-12-15 | scope:api | Share URL filter writes through `src/lib/urlFilters.ts` and number formatting through `src/lib/formatNumber.ts` | why: companies and products lists use the same helpers

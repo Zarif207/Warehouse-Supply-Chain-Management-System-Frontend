@@ -2,7 +2,7 @@ import { ChevronRight } from "lucide-react";
 import { Link } from "@/components/navigation/Link";
 import { StatCard } from "@/components/StatCard";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { formatCount } from "../format";
+import { formatCount } from "@/lib/formatNumber";
 import type { TDashboardTask, TUpNextItem } from "../dashboard.types";
 
 type TStaffTasksSectionProps = {
