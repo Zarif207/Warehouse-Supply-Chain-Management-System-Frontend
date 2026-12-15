@@ -1,6 +1,6 @@
 <!-- stockflow-ai:start -->
 # StockFlow frontend
-StockFlow is a multi-tenant warehouse and supply-chain app built with Next.js App Router, TypeScript and Tailwind; its Express backend is a separate repo. MVP roles: Platform Admin, Company Owner, Warehouse Manager and Warehouse Staff. Core modules: Company/Users/Permissions; Warehouse & Storage Locations; Product Catalog; Suppliers & Customers; Inventory Engine & Stock Movement Ledger; Purchase Orders; Receiving, Quality Check & Putaway; Sales Orders & Stock Reservation; Picking, Packing & Dispatch; Warehouse Transfers; Stock Counts, Adjustments & Audit. Business context: `.ai/domain.md` (read when the task names a workflow step, role or module).
+StockFlow is a multi-tenant warehouse and supply-chain app built with Next.js App Router, TypeScript and Tailwind; its Express backend is a separate repo. MVP roles: Platform Admin, Company Owner, Warehouse Manager, Warehouse Staff (an SR is staff with a sales permission) and Supplier. Core modules: Company/Users/Permissions; Warehouse & Storage Locations; Product Catalog; Suppliers & Customers; Inventory Engine & Stock Movement Ledger; Purchase Orders; Receiving, Quality Check & Putaway; Sales Orders & Stock Reservation; Picking, Packing & Dispatch; Warehouse Transfers; Stock Counts, Adjustments & Audit. Business context: `.ai/domain.md` (read when the task names a workflow step, role or module); it lists settled and open differences with the requirements.
 
 ## Session rules
 - Do not scan the repo or read whole folders. Use this router, read only what the task needs, and search with `rg`.
@@ -21,6 +21,8 @@ StockFlow is a multi-tenant warehouse and supply-chain app built with Next.js Ap
 | Links, prefetch and loading | `.ai/rules/navigation.md` |
 | SSG, ISR, SSR and streaming | `.ai/rules/rendering-strategy.md` |
 | Tenant, role and cache isolation | `.ai/rules/multi-tenancy.md` |
+| Feature behavior, permissions, statuses and business rules | only the needed section of `docs/PRD.md` (list headings with `rg "^#" docs/PRD.md`) |
+| Project background, scope reasons and stack plan | `docs/brief.md`; the PRD wins where they differ |
 | Any React/Next performance decision | `.ai/skills/vercel-react-best-practices/SKILL.md`, then only touched rules |
 | Code work, environment and quality gates | `.ai/rules/working-agreement.md` |
 | All rule locations | `.ai/rules/INDEX.md` |
