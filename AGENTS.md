@@ -21,7 +21,8 @@ StockFlow is a multi-tenant warehouse and supply-chain app built with Next.js Ap
 | Links, prefetch and loading | `.ai/rules/navigation.md` |
 | SSG, ISR, SSR and streaming | `.ai/rules/rendering-strategy.md` |
 | Tenant, role and cache isolation | `.ai/rules/multi-tenancy.md` |
-| Feature behavior, permissions, statuses and business rules | only the needed section of `docs/PRD.md` (list headings with `rg "^#" docs/PRD.md`) |
+| Feature behavior, permissions, statuses and business rules | only the needed section of `docs/PRD.md` (list headings with `rg "^#" docs/PRD.md`), then the matching module file in `docs/business-rules/` for rule IDs, the permission matrix and acceptance criteria |
+| Open business decisions and document conflicts | `docs/business-rules/99-open-decisions.md` |
 | Project background, scope reasons and stack plan | `docs/brief.md`; the PRD wins where they differ |
 | Any React/Next performance decision | `.ai/skills/vercel-react-best-practices/SKILL.md`, then only touched rules |
 | Code work, environment and quality gates | `.ai/rules/working-agreement.md` |

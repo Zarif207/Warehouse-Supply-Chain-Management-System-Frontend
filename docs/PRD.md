@@ -4,6 +4,8 @@ Mojud helps distribution companies buy, store, sell and deliver goods with corre
 
 **Status:** This is version 1.0. If a rule needs to change, update this document first, so that everyone works from the same rules.
 
+**Business rules:** [`docs/business-rules/`](business-rules/README.md) turns this document into numbered rules (`BR-…`), a permission matrix, status workflows, edge cases and Given–When–Then acceptance criteria for each module. It does not change any rule here. Questions this document does not answer yet, and conflicts with the brief and the proposal, are listed in [`docs/business-rules/99-open-decisions.md`](business-rules/99-open-decisions.md). When the team decides one, update this document and the matching rule together.
+
 **Words used in this document**
 
 | Word | Meaning |

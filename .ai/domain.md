@@ -2,6 +2,7 @@
 
 ## Requirement sources
 - `docs/PRD.md` (version 1.0) holds the business rules: roles and permissions, stock rules, order statuses, and each feature's steps, rules, examples and "Done when" checks. Read only the section the task needs; list its headings with `rg "^#" docs/PRD.md`.
+- `docs/business-rules/` (draft, 2026-12-15) makes the PRD exact per module: rule IDs (`BR-SO-021`), permission matrix, status workflows, edge cases and acceptance criteria. Rules tagged `[Derived]` or `DEC-nn` still need team confirmation; open questions are in `docs/business-rules/99-open-decisions.md`. The PRD wins over this folder.
 - `docs/brief.md` is the earlier background: problem, goals, stack plan, risks and demo story. Where it differs from the PRD, the PRD wins.
 - This file is a short orientation summary. If it disagrees with the PRD, follow the PRD, unless the point is listed under Open conflicts; then ask the team and report it.
 
