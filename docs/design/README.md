@@ -44,6 +44,10 @@ Mapped as Tailwind theme tokens in `src/app/globals.css`. Where a row has two va
 | border-strong | `#C1C1C1` | secondary button border |
 | surface-soft | `#F7F7F7` / `#F2F2F2` | soft backgrounds |
 | error-strong on error-soft | `#C50000` on `#F7D4D6` | errors and blocked states |
+| success | `#067647` on `#ECFDF3` | done, paid, in stock (`.chip ok`) |
+| warning | `#B54708` on `#FFF4E5` | waiting, partly done, low stock (`.chip warn`) |
+| info | `#1E40AF` on `#EFF6FF` | information (`.chip info`) |
+| neutral | body on surface-strong | no judgement (`.chip neu`) |
 | luxe | `#460479` | AI assistant accent only |
 | radius | 8px / 14px / full | `rounded-sm` buttons and inputs, `rounded-md` cards, `rounded-full` pills |
 

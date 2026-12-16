@@ -8,6 +8,7 @@ StockFlow is a multi-tenant warehouse and supply-chain app built with Next.js Ap
 - This Next.js version differs from training: read the relevant guide in `node_modules/next/dist/docs/` before using a Next API.
 - Before code, search relevant memory: `rg "scope:<area>" .ai/memory` (jsx, hooks, api, errors, folders, routing, design, navigation, tenancy, domain, backend, tooling).
 - Do not commit, push, merge or open PRs unless the user asks for it in that message; leave changes uncommitted for review.
+- Name branches "<topic>/from-<name>" (e.g. "sharedUI/from-zarif").
 
 ## Router
 | Task | Read |

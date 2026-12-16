@@ -14,3 +14,5 @@
 - 2026-12-16 | scope:design | Build screens from docs/design artboards; PRD wins for behaviour, design-system rules win for tokens | why: one approved design for the whole team
 - 2026-12-16 | scope:design | Use Figtree via `next/font` as the only sans font, not Archivo or Inter | why: the team chose it and the approved design uses it
 - 2026-12-16 | scope:tooling | Commit, push, merge or open PRs only when the user asks for it in that message | why: the user reviews changes before they are committed
+- 2026-12-16 | scope:tooling | Depend on shadcn (`components.json`, `clsx`, `tailwind-merge`): add one component at a time to `src/components/ui/`, import `cn` from `@/lib/cn` and restyle it with our tokens | why: only Skeleton is needed now and one `cn` must know our text tokens
+- 2026-12-16 | scope:folders | Keep shared UI in `src/modules/shared/` (`loading`, `feedback`, `layout`, `status`), base primitives in `src/components/ui/` and formatters in `src/lib/format.ts`; reuse them before building new ones | why: every screen looks the same and nothing is built twice
