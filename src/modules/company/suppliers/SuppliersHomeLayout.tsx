@@ -12,7 +12,7 @@ export function SuppliersHomeLayout() {
     <div className="flex flex-col gap-8">
       <PageHeader
         title="Suppliers"
-        description="The businesses you buy from, and how much you owe each one."
+        description={`${demoSuppliers.length} suppliers · you owe only for good pieces received, minus debit notes and payments`}
       />
       <Suspense fallback={<SuppliersSkeleton />}>
         <SuppliersSection initialSuppliers={demoSuppliers} canEdit={role !== "staff"} />

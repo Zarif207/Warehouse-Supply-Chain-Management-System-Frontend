@@ -8,7 +8,7 @@ export const demoWarehouseOptions: TWarehouseOption[] = [
   { id: "w-sylhet", name: "Sylhet Warehouse" },
 ];
 
-export const demoEmployees: TEmployee[] = [
+const baseEmployees: Omit<TEmployee, "lastActive">[] = [
   {
     id: "e-001",
     name: "Imran Hossain",
@@ -150,3 +150,11 @@ export const demoEmployees: TEmployee[] = [
     uncollectedCash: 0,
   },
 ];
+
+const lastActive = ["Now", "12 min ago", "4 min ago", "Today", "Yesterday", "2 days ago"];
+
+// Demo only: people who have not joined or are inactive have no recent activity.
+export const demoEmployees: TEmployee[] = baseEmployees.map((employee, index) => ({
+  ...employee,
+  lastActive: employee.status === "active" ? lastActive[index % lastActive.length] : "—",
+}));

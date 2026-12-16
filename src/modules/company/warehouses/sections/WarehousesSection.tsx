@@ -7,26 +7,31 @@ import { Link } from "@/components/navigation/Link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { formatCount } from "@/lib/formatNumber";
-import { countRacks, countShelves, countUsedShelves } from "../warehouse-structure";
+import { formatBdt, formatCount } from "@/lib/formatNumber";
+import { countShelves, countUsedShelves } from "../warehouse-structure";
 import type { TWarehouse, TWarehouseFormValues } from "../warehouses.types";
 import { WarehouseFormDialog } from "./WarehouseFormDialog";
 
 type TWarehousesSectionProps = {
   initialWarehouses: TWarehouse[];
   base: string;
+  planName: string;
+  warehousesLimit: number;
 };
 
 export function WarehousesSection(props: TWarehousesSectionProps) {
-  const { initialWarehouses, base } = props;
+  const { initialWarehouses, base, planName, warehousesLimit } = props;
   const [warehouses, setWarehouses] = useState(initialWarehouses);
   const [isAdding, setIsAdding] = useState(false);
+  const remaining = Math.max(0, warehousesLimit - warehouses.length);
 
   const handleSave = (values: TWarehouseFormValues) => {
     const created: TWarehouse = {
       ...values,
       id: `w-${Date.now()}`,
       managers: [],
+      stockValue: 0,
+      staffOnShift: 0,
       zones: [],
       hasDetails: false,
     };
@@ -37,11 +42,8 @@ export function WarehousesSection(props: TWarehousesSectionProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-body-sm text-muted" aria-live="polite">
-          {warehouses.length} warehouses
-        </p>
-        <Button onClick={() => setIsAdding(true)}>
+      <div className="flex justify-end">
+        <Button onClick={() => setIsAdding(true)} disabled={remaining === 0}>
           <Plus aria-hidden="true" />
           Add warehouse
         </Button>
@@ -53,6 +55,21 @@ export function WarehousesSection(props: TWarehousesSectionProps) {
             <WarehouseCard warehouse={warehouse} base={base} />
           </li>
         ))}
+        <li>
+          <button
+            type="button"
+            onClick={() => setIsAdding(true)}
+            disabled={remaining === 0}
+            className="flex h-full min-h-40 w-full flex-col items-center justify-center gap-1 rounded-md border border-dashed border-border-strong p-6 text-center hover:bg-surface-soft disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            <span className="text-title-md">+ Add a warehouse</span>
+            <span className="text-body-sm text-muted">
+              {remaining === 0
+                ? `The ${planName} plan allows ${warehousesLimit} warehouses`
+                : `${remaining} more on the ${planName} plan`}
+            </span>
+          </button>
+        </li>
       </ul>
 
       <WarehouseFormDialog
@@ -75,6 +92,7 @@ function WarehouseCard(props: TWarehouseCardProps) {
   const shelves = countShelves(warehouse.zones);
   const used = countUsedShelves(warehouse.zones);
   const needsAttention = shelves.expiring + shelves.blocked;
+  const share = shelves.total === 0 ? 0 : Math.round((used / shelves.total) * 100);
 
   return (
     <Card className="h-full">
@@ -102,9 +120,25 @@ function WarehouseCard(props: TWarehouseCardProps) {
               : "No manager assigned yet"}
           </span>
         </div>
+        <div className="flex flex-col gap-2">
+          <p className="flex items-baseline justify-between">
+            <span className="text-caption text-muted">Space used</span>
+            <span className="text-title-sm">{share}%</span>
+          </p>
+          <div
+            role="progressbar"
+            aria-label={`Space used in ${warehouse.name}`}
+            aria-valuenow={share}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            className="h-2 rounded-full bg-surface-strong"
+          >
+            <div className="h-full rounded-full bg-ink" style={{ width: `${share}%` }} />
+          </div>
+        </div>
         <dl className="grid grid-cols-3 gap-2 text-center">
-          <Figure label="Zones" value={formatCount(warehouse.zones.length)} />
-          <Figure label="Racks" value={formatCount(countRacks(warehouse.zones))} />
+          <Figure label="Stock value" value={formatBdt(warehouse.stockValue)} />
+          <Figure label="Staff on shift" value={formatCount(warehouse.staffOnShift)} />
           <Figure label="Shelves" value={formatCount(shelves.total)} />
         </dl>
         <div className="flex flex-wrap items-center gap-2">
@@ -127,7 +161,7 @@ function Figure(props: { label: string; value: string }) {
   const { label, value } = props;
   return (
     <div className="rounded-sm bg-surface-soft p-3">
-      <dd className="text-title-md">{value}</dd>
+      <dd className="text-title-sm">{value}</dd>
       <dt className="text-caption text-muted">{label}</dt>
     </div>
   );

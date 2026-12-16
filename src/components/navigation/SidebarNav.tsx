@@ -21,15 +21,16 @@ type TSidebarNavProps = {
   ariaLabel: string;
 };
 
+// The active page is a dark pill, as in docs/design Sidebar.
 export function SidebarNav(props: TSidebarNavProps) {
   const { groups, ariaLabel } = props;
   const pathname = usePathname();
 
   return (
-    <nav aria-label={ariaLabel} className="flex flex-col gap-6">
+    <nav aria-label={ariaLabel} className="flex flex-col gap-5">
       {groups.map((group) => (
-        <div key={group.label} className="flex flex-col gap-1">
-          <p className="px-3 pb-1 text-caption-sm text-muted">{group.label}</p>
+        <div key={group.label} className="flex flex-col gap-0.5">
+          <p className="px-3 pb-1.5 text-caption-sm text-muted-soft">{group.label}</p>
           <ul className="flex flex-col gap-0.5">
             {group.items.map((item) => {
               const active = isActive(pathname, item.href);
@@ -41,10 +42,8 @@ export function SidebarNav(props: TSidebarNavProps) {
                     prefetch={false}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "flex items-center gap-3 rounded-sm px-3 py-2.5 text-body-sm",
-                      active
-                        ? "bg-surface-strong text-ink"
-                        : "text-muted hover:bg-surface-soft hover:text-ink",
+                      "flex min-h-10 items-center gap-3 rounded-sm px-3 text-body-sm font-medium",
+                      active ? "bg-ink text-canvas" : "text-body hover:bg-surface-soft",
                     )}
                   >
                     <Icon className="size-5 shrink-0" aria-hidden="true" />

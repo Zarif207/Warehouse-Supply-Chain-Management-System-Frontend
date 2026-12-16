@@ -20,6 +20,8 @@ export type TEmployee = TAccess & {
   status: TEmployeeStatus;
   // ISO date. An invitation works for 7 days. Null once the person has joined.
   invitationExpiresAt: string | null;
+  // Short text such as "Now" or "12 min ago".
+  lastActive: string;
   openTasks: number;
   // BDT collected from shops and not yet handed in.
   uncollectedCash: number;

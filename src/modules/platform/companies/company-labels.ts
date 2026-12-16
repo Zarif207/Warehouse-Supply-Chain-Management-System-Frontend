@@ -11,3 +11,10 @@ export const statusLabels: Record<TCompanyStatus, string> = {
   suspended: "Suspended",
   ended: "Ended",
 };
+
+// Monthly price in BDT. The free trial costs nothing. Payments run in test mode for now.
+export const planMonthly: Record<TCompanyPlan, number> = {
+  trial: 0,
+  starter: 500,
+  business: 1500,
+};

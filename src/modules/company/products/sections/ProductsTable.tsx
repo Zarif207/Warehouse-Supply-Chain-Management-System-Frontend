@@ -15,9 +15,15 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { formatBdt, formatCount } from "@/lib/formatNumber";
-import { getStockLevel } from "../product-stock";
+import { formatCount } from "@/lib/formatNumber";
+import { getStockLevel, type TStockLevel } from "../product-stock";
 import type { TProduct } from "../products.types";
+
+const stockLabels: Record<TStockLevel, string> = {
+  ok: "In stock",
+  low: "Low stock",
+  out: "Out of stock",
+};
 
 type TProductsTableProps = {
   products: TProduct[];
@@ -35,11 +41,9 @@ export function ProductsTable(props: TProductsTableProps) {
       <TableHeader>
         <TableRow>
           <TableHead>Product</TableHead>
-          <TableHead>Batches</TableHead>
-          <TableHead className="text-right">Per carton</TableHead>
-          <TableHead className="text-right">Buying price</TableHead>
-          <TableHead className="text-right">Selling price</TableHead>
           <TableHead className="text-right">On hand</TableHead>
+          <TableHead className="text-right">Reserved</TableHead>
+          <TableHead className="text-right">Available</TableHead>
           <TableHead>Status</TableHead>
           <TableHead>
             <span className="sr-only">Actions</span>
@@ -76,31 +80,22 @@ function ProductRow(props: TProductRowProps) {
       <TableCell>
         <div className="flex flex-col">
           <span className="text-title-sm">{product.name}</span>
-          <span className="text-body-sm text-muted">{product.code}</span>
+          <span className="text-body-sm text-muted">
+            {product.code} · carton of {formatCount(product.piecesPerCarton)}
+          </span>
         </div>
       </TableCell>
-      <TableCell className="text-muted">
-        {product.tracksBatches ? "Tracked" : "Not tracked"}
-      </TableCell>
+      <TableCell className="text-right tabular-nums">{formatCount(product.onHand)}</TableCell>
+      <TableCell className="text-right tabular-nums">{formatCount(product.reserved)}</TableCell>
       <TableCell className="text-right tabular-nums">
-        {formatCount(product.piecesPerCarton)}
-      </TableCell>
-      <TableCell className="text-right tabular-nums whitespace-nowrap">
-        {formatBdt(product.buyingPrice)}
-      </TableCell>
-      <TableCell className="text-right tabular-nums whitespace-nowrap">
-        {formatBdt(product.sellingPrice)}
-      </TableCell>
-      <TableCell className="text-right">
-        <div className="flex items-center justify-end gap-2">
-          {level !== "ok" && (
-            <Badge variant="error">{level === "out" ? "Out of stock" : "Low stock"}</Badge>
-          )}
-          <span className="tabular-nums">{formatCount(product.onHand)}</span>
-        </div>
+        {formatCount(product.onHand - product.reserved)}
       </TableCell>
       <TableCell>
-        <Badge variant={isActive ? "neutral" : "outline"}>{isActive ? "Active" : "Inactive"}</Badge>
+        {!isActive ? (
+          <Badge variant="outline">Inactive</Badge>
+        ) : (
+          <Badge variant={level === "ok" ? "neutral" : "error"}>{stockLabels[level]}</Badge>
+        )}
       </TableCell>
       <TableCell className="text-right">
         <DropdownMenu>

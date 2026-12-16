@@ -43,7 +43,15 @@ export function SuppliersSection(props: TSuppliersSectionProps) {
         current.map((item) => (item.id === edited.id ? { ...item, ...values } : item)),
       );
     } else {
-      const created: TSupplier = { ...values, id: `s-${Date.now()}`, openOrders: 0, payable: 0 };
+      const created: TSupplier = {
+        ...values,
+        id: `s-${Date.now()}`,
+        openOrders: 0,
+        supplies: "",
+        owed: 0,
+        paid: 0,
+        payable: 0,
+      };
       setSuppliers((current) => [created, ...current]);
     }
     toast.success(edited ? "Supplier updated" : "Supplier added", { description: values.name });

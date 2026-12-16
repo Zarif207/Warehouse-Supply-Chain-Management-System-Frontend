@@ -1,13 +1,5 @@
 import type { TCompany } from "../companies/companies.types";
-
-export type THealthStatus = "operational" | "degraded";
-
-export type THealthCheck = {
-  id: string;
-  name: string;
-  status: THealthStatus;
-  detail: string;
-};
+import type { THealthCheck } from "../system-health/system-health.types";
 
 export type TPlatformDashboard = {
   companies: {

@@ -1,12 +1,12 @@
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import type { THealthCheck } from "../platform-dashboard.types";
+import type { THealthCheck } from "./system-health.types";
 
-type TSystemHealthSectionProps = {
+type TSystemHealthCardProps = {
   checks: THealthCheck[];
 };
 
-export function SystemHealthSection(props: TSystemHealthSectionProps) {
+export function SystemHealthCard(props: TSystemHealthCardProps) {
   const { checks } = props;
 
   return (

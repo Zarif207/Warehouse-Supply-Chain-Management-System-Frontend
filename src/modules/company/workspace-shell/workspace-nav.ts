@@ -1,5 +1,4 @@
 import {
-  AlertTriangle,
   ArrowLeftRight,
   BarChart3,
   Boxes,
@@ -10,8 +9,6 @@ import {
   type LucideIcon,
   Package,
   PackageCheck,
-  PackageOpen,
-  Send,
   Settings,
   ShoppingCart,
   Sparkles,
@@ -43,33 +40,21 @@ export type TWorkspaceNavGroup = {
 const ALL: TWorkspaceRole[] = ["owner", "manager", "staff"];
 const MANAGEMENT: TWorkspaceRole[] = ["owner", "manager"];
 
-// Visibility follows the PRD "Roles and permissions" table. This only shapes the menu;
-// the backend authorizes every request.
+// Groups and labels follow docs/design Sidebar. Visibility follows the PRD "Roles and permissions"
+// table. This only shapes the menu; the backend authorizes every request. Design items whose page
+// does not exist yet (Reorder planner, Returns, Warehouse map, Batches, Stock movements, Activity)
+// join when their feature is built.
 export const workspaceNav: TWorkspaceNavGroup[] = [
   {
     label: "Overview",
     items: [
       { label: "Dashboard", segment: "dashboard", icon: LayoutDashboard, roles: ALL },
       { label: "My tasks", segment: "my-tasks", icon: ListChecks, roles: ["manager", "staff"] },
-      { label: "Alerts", segment: "alerts", icon: AlertTriangle, roles: MANAGEMENT },
+      { label: "AI assistant", segment: "ai-assistant", icon: Sparkles, roles: MANAGEMENT },
     ],
   },
   {
-    label: "Catalog and partners",
-    items: [
-      { label: "Products", segment: "products", icon: Package, roles: MANAGEMENT },
-      { label: "Suppliers", segment: "suppliers", icon: Truck, roles: MANAGEMENT },
-      {
-        label: "Shops",
-        segment: "customers",
-        icon: Store,
-        roles: ["owner", "manager", "staff"],
-        staffPermission: "take-sales-orders",
-      },
-    ],
-  },
-  {
-    label: "Buying and receiving",
+    label: "Buying",
     items: [
       {
         label: "Purchase orders",
@@ -78,10 +63,11 @@ export const workspaceNav: TWorkspaceNavGroup[] = [
         roles: MANAGEMENT,
       },
       { label: "Receiving", segment: "receiving", icon: PackageCheck, roles: ALL },
+      { label: "Suppliers", segment: "suppliers", icon: Truck, roles: MANAGEMENT },
     ],
   },
   {
-    label: "Selling and delivery",
+    label: "Selling",
     items: [
       {
         label: "Sales orders",
@@ -90,29 +76,29 @@ export const workspaceNav: TWorkspaceNavGroup[] = [
         roles: ["owner", "manager", "staff"],
         staffPermission: "take-sales-orders",
       },
-      { label: "Picking", segment: "picking", icon: ClipboardCheck, roles: ALL },
-      { label: "Packing", segment: "packing", icon: PackageOpen, roles: ALL },
-      { label: "Dispatch", segment: "dispatch", icon: Send, roles: ALL },
+      { label: "Pick, pack & deliver", segment: "picking", icon: ClipboardCheck, roles: ALL },
+      {
+        label: "Shops & dues",
+        segment: "customers",
+        icon: Store,
+        roles: ["owner", "manager", "staff"],
+        staffPermission: "take-sales-orders",
+      },
     ],
   },
   {
     label: "Stock",
     items: [
+      { label: "Products", segment: "products", icon: Package, roles: MANAGEMENT },
       { label: "Inventory", segment: "inventory", icon: Boxes, roles: ALL },
       { label: "Transfers", segment: "transfers", icon: ArrowLeftRight, roles: ALL },
       { label: "Stock counts", segment: "stock-adjustments", icon: ClipboardCheck, roles: ALL },
     ],
   },
   {
-    label: "Insights",
+    label: "Company",
     items: [
       { label: "Reports", segment: "reports", icon: BarChart3, roles: MANAGEMENT },
-      { label: "AI assistant", segment: "ai-assistant", icon: Sparkles, roles: MANAGEMENT },
-    ],
-  },
-  {
-    label: "Administration",
-    items: [
       { label: "Warehouses", segment: "warehouses", icon: Warehouse, roles: ["owner"] },
       { label: "Employees", segment: "employees", icon: Users, roles: ["owner"] },
       { label: "Settings", segment: "settings", icon: Settings, roles: ["owner"] },

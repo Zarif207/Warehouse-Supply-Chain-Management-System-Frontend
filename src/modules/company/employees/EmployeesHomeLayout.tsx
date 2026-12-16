@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
 import { demoEmployees, demoWarehouseOptions } from "./employees.demo";
+import { RolePermissionsSection } from "./sections/RolePermissionsSection";
 import { EmployeesSection } from "./sections/EmployeesSection";
 
 type TEmployeesHomeLayoutProps = {
@@ -15,10 +16,7 @@ export function EmployeesHomeLayout(props: TEmployeesHomeLayoutProps) {
 
   return (
     <div className="flex flex-col gap-8">
-      <PageHeader
-        title="Employees"
-        description="Invite your team and choose what each person can do and where."
-      />
+      <PageHeader title="Employees" description={describeUsers()} />
       <Suspense fallback={<EmployeesSkeleton />}>
         <EmployeesContent params={params} />
       </Suspense>
@@ -36,7 +34,17 @@ async function EmployeesContent(props: TEmployeesHomeLayoutProps) {
     return <AccessDenied backHref={`/workspace/${companySlug}/dashboard`} />;
   }
 
-  return <EmployeesSection initialEmployees={demoEmployees} warehouses={demoWarehouseOptions} />;
+  return (
+    <>
+      <EmployeesSection initialEmployees={demoEmployees} warehouses={demoWarehouseOptions} />
+      <RolePermissionsSection />
+    </>
+  );
+}
+
+function describeUsers() {
+  const used = demoEmployees.filter((employee) => employee.status !== "inactive").length;
+  return `${used} of ${placeholderSession.planUsage.usersLimit} users · suppliers don't count`;
 }
 
 function EmployeesSkeleton() {

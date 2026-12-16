@@ -2,7 +2,7 @@ import type { TSupplier } from "./suppliers.types";
 
 // DEMO DATA: no backend contract exists for suppliers yet. Replace with a module service and hook
 // (see .ai/rules/api.md). Never use it in production.
-export const demoSuppliers: TSupplier[] = [
+const baseSuppliers: Omit<TSupplier, "supplies" | "owed" | "paid">[] = [
   {
     id: "s-001",
     name: "Fresh Foods Ltd",
@@ -81,3 +81,25 @@ export const demoSuppliers: TSupplier[] = [
     payable: 128000,
   },
 ];
+
+const supplies: Record<string, string> = {
+  "s-001": "Fresh produce, dairy",
+  "s-002": "Biscuits, snacks",
+  "s-003": "Bottled water",
+  "s-004": "Bolts, tools, fittings",
+  "s-005": "Chairs, shelves",
+  "s-006": "Bulbs, cables",
+  "s-007": "Rice, flour, sugar",
+};
+
+// Demo only: half of what is due was paid already.
+export const demoSuppliers: TSupplier[] = baseSuppliers.map((supplier) => {
+  const paid =
+    supplier.id === "s-005" || supplier.payable === 0 ? 46250 : Math.round(supplier.payable / 2);
+  return {
+    ...supplier,
+    supplies: supplies[supplier.id] ?? "",
+    paid,
+    owed: supplier.payable + paid,
+  };
+});

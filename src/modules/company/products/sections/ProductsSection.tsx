@@ -58,6 +58,7 @@ export function ProductsSection(props: TProductsSectionProps) {
         code,
         id: `p-${Date.now()}`,
         onHand: 0,
+        reserved: 0,
         status: "active",
       };
       setProducts((current) => [created, ...current]);

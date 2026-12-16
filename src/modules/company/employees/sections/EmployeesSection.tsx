@@ -56,6 +56,7 @@ export function EmployeesSection(props: TEmployeesSectionProps) {
       id: `e-${Date.now()}`,
       status: "invited",
       invitationExpiresAt: expires,
+      lastActive: "—",
       openTasks: 0,
       uncollectedCash: 0,
     };

@@ -16,6 +16,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { formatDate } from "@/lib/formatDate";
+import { getInitials } from "@/modules/company/workspace-shell/workspace-session";
 import { describeRole } from "../employee-access";
 import type { TEmployee, TWarehouseOption } from "../employees.types";
 
@@ -36,9 +37,10 @@ export function EmployeesTable(props: TEmployeesTableProps) {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Employee</TableHead>
+          <TableHead>Person</TableHead>
           <TableHead>Role</TableHead>
           <TableHead>Warehouses</TableHead>
+          <TableHead>Last active</TableHead>
           <TableHead>Status</TableHead>
           <TableHead>
             <span className="sr-only">Actions</span>
@@ -73,13 +75,22 @@ function EmployeeRow(props: TEmployeeRowProps) {
   return (
     <TableRow>
       <TableCell>
-        <div className="flex flex-col">
-          <span className="text-title-sm">{employee.name}</span>
-          <span className="text-body-sm text-muted">{employee.email}</span>
+        <div className="flex items-center gap-3">
+          <span
+            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-strong text-caption-sm"
+            aria-hidden="true"
+          >
+            {getInitials(employee.name)}
+          </span>
+          <div className="flex flex-col">
+            <span className="text-title-sm">{employee.name}</span>
+            <span className="text-body-sm text-muted">{employee.email}</span>
+          </div>
         </div>
       </TableCell>
       <TableCell>{describeRole(employee)}</TableCell>
       <TableCell className="text-muted">{warehouseNames}</TableCell>
+      <TableCell className="whitespace-nowrap text-muted">{employee.lastActive}</TableCell>
       <TableCell>
         <StatusCell employee={employee} />
       </TableCell>

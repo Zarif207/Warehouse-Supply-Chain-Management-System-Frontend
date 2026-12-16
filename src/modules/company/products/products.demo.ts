@@ -2,7 +2,7 @@ import type { TProduct } from "./products.types";
 
 // DEMO DATA: no backend contract exists for products yet. Replace this with a module service and
 // hook (see .ai/rules/api.md) when the contract is confirmed. Never use it in production.
-export const demoProducts: TProduct[] = [
+const baseProducts: Omit<TProduct, "reserved">[] = [
   {
     id: "p-001",
     name: "Mango juice 250 ml",
@@ -148,3 +148,12 @@ export const demoProducts: TProduct[] = [
     status: "active",
   },
 ];
+
+// Demo only: about one tenth of the stock is promised to open orders.
+export const demoProducts: TProduct[] = baseProducts.map((product) => ({
+  ...product,
+  reserved: Math.round(product.onHand * 0.1),
+}));
+
+// Damaged or returned pieces waiting for a manager, across all products.
+export const demoQuarantine = 18;

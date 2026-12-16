@@ -8,7 +8,13 @@ export type TSupplier = {
   // A supplier who logs in answers purchase orders in the portal. Others are called by phone.
   usesPortal: boolean;
   openOrders: number;
-  // BDT the company still has to pay this supplier.
+  // What the supplier sells, shown under the name.
+  supplies: string;
+  // BDT for good pieces received, minus debit notes.
+  owed: number;
+  // BDT already paid to this supplier.
+  paid: number;
+  // BDT the company still has to pay this supplier (owed minus paid).
   payable: number;
 };
 

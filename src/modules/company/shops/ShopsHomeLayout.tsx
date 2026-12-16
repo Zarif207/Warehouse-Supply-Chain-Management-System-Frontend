@@ -3,6 +3,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
 import { ShopsSection } from "./sections/ShopsSection";
+import { ShopsSummary } from "./sections/ShopsSummary";
 import { demoShops } from "./shops.demo";
 
 export function ShopsHomeLayout() {
@@ -13,9 +14,10 @@ export function ShopsHomeLayout() {
   return (
     <div className="flex flex-col gap-8">
       <PageHeader
-        title="Shops"
-        description="The shops you sell to, with their credit limit and what each one owes."
+        title="Shops and dues"
+        description="Money that shops still have to pay. Orders can be delivered and still unpaid."
       />
+      <ShopsSummary shops={demoShops} />
       <Suspense fallback={<ShopsSkeleton />}>
         <ShopsSection initialShops={demoShops} canAdd={canAdd} canEdit={isManagement} />
       </Suspense>

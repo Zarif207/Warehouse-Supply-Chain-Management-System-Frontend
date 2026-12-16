@@ -26,6 +26,9 @@ export type TWarehouse = {
   city: string;
   address: string;
   managers: string[];
+  // BDT value of the good stock held here.
+  stockValue: number;
+  staffOnShift: number;
   zones: TZone[];
   // A warehouse added on screen has no saved record yet, so it has no details page.
   hasDetails: boolean;

@@ -2,8 +2,9 @@ import { Suspense } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
-import { demoProducts } from "./products.demo";
+import { demoProducts, demoQuarantine } from "./products.demo";
 import { ProductsSection } from "./sections/ProductsSection";
+import { ProductsSummary } from "./sections/ProductsSummary";
 
 export function ProductsHomeLayout() {
   const { role } = placeholderSession;
@@ -12,7 +13,12 @@ export function ProductsHomeLayout() {
     <div className="flex flex-col gap-8">
       <PageHeader
         title="Products"
-        description="Everything you buy and sell, with prices, stock and batch settings."
+        description={`${demoProducts.length} products in your warehouses`}
+      />
+      <ProductsSummary
+        onHand={demoProducts.reduce((sum, product) => sum + product.onHand, 0)}
+        reserved={demoProducts.reduce((sum, product) => sum + product.reserved, 0)}
+        quarantine={demoQuarantine}
       />
       <Suspense fallback={<ProductsSkeleton />}>
         <ProductsSection initialProducts={demoProducts} canChangeStatus={role === "owner"} />
