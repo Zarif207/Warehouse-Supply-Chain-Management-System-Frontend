@@ -17,7 +17,8 @@ import {
 import { formatDate } from "@/lib/formatDate";
 import { clearUrlParams, setUrlParam } from "@/lib/urlFilters";
 import { CompanyStatusBadge } from "../CompanyStatusBadge";
-import { planLabels } from "../company-labels";
+import { formatBdt } from "@/lib/formatNumber";
+import { planLabels, planMonthly } from "../company-labels";
 import type { TCompany, TCompanyPlan, TCompanyStatus } from "../companies.types";
 import { StatusChangeDialog } from "./StatusChangeDialog";
 
@@ -45,7 +46,7 @@ export function CompaniesSection(props: TCompaniesSectionProps) {
   };
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex min-w-0 flex-col gap-4">
       <div className="flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
           <Search
@@ -101,10 +102,10 @@ export function CompaniesSection(props: TCompaniesSectionProps) {
               <TableRow>
                 <TableHead>Company</TableHead>
                 <TableHead>Plan</TableHead>
-                <TableHead>Status</TableHead>
                 <TableHead className="text-right">Warehouses</TableHead>
                 <TableHead className="text-right">Users</TableHead>
-                <TableHead>Joined</TableHead>
+                <TableHead className="text-right">Monthly</TableHead>
+                <TableHead>Status</TableHead>
                 <TableHead>
                   <span className="sr-only">Actions</span>
                 </TableHead>
@@ -142,7 +143,9 @@ function CompanyRow(props: TCompanyRowProps) {
       <TableCell>
         <div className="flex flex-col">
           <span className="text-title-sm">{company.name}</span>
-          <span className="text-body-sm text-muted">{company.ownerEmail}</span>
+          <span className="text-body-sm text-muted">
+            {company.ownerEmail} · since {formatMonth(company.joinedOn)}
+          </span>
         </div>
       </TableCell>
       <TableCell>
@@ -153,16 +156,18 @@ function CompanyRow(props: TCompanyRowProps) {
           )}
         </div>
       </TableCell>
+      <TableCell className="text-right tabular-nums whitespace-nowrap">
+        {company.warehousesUsed} / {company.warehousesLimit}
+      </TableCell>
+      <TableCell className="text-right tabular-nums whitespace-nowrap">
+        {company.usersUsed} / {company.usersLimit}
+      </TableCell>
+      <TableCell className="text-right tabular-nums whitespace-nowrap">
+        {formatBdt(planMonthly[company.plan])}
+      </TableCell>
       <TableCell>
         <CompanyStatusBadge status={company.status} />
       </TableCell>
-      <TableCell className="text-right tabular-nums">
-        {company.warehousesUsed} / {company.warehousesLimit}
-      </TableCell>
-      <TableCell className="text-right tabular-nums">
-        {company.usersUsed} / {company.usersLimit}
-      </TableCell>
-      <TableCell className="whitespace-nowrap text-muted">{formatDate(company.joinedOn)}</TableCell>
       <TableCell className="text-right">
         <Button variant="secondary" size="sm" onClick={() => onChangeStatus(company)}>
           {isSuspended ? "Activate" : "Suspend"}
@@ -177,6 +182,16 @@ type TFilters = {
   status: string;
   plan: string;
 };
+
+const monthFormat = new Intl.DateTimeFormat("en-GB", {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+function formatMonth(isoDate: string) {
+  return monthFormat.format(new Date(isoDate));
+}
 
 function filterCompanies(companies: TCompany[], filters: TFilters) {
   const { query, status, plan } = filters;

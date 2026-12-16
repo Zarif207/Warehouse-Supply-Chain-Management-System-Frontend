@@ -2,7 +2,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { getDemoPlatformDashboard } from "./platform-dashboard.demo";
 import { PlatformStatCards } from "./sections/PlatformStatCards";
 import { RecentCompaniesSection } from "./sections/RecentCompaniesSection";
-import { SystemHealthSection } from "./sections/SystemHealthSection";
+import { SystemHealthCard } from "../system-health/SystemHealthCard";
 
 export function PlatformDashboardHomeLayout() {
   const data = getDemoPlatformDashboard();
@@ -16,7 +16,7 @@ export function PlatformDashboardHomeLayout() {
       <PlatformStatCards data={data} />
       <div className="grid gap-8 xl:grid-cols-2">
         <RecentCompaniesSection companies={data.recentCompanies} />
-        <SystemHealthSection checks={data.health} />
+        <SystemHealthCard checks={data.health} />
       </div>
     </div>
   );

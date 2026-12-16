@@ -2,18 +2,32 @@ import { Suspense } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { demoCompanies } from "./companies.demo";
+import { demoHealth } from "../system-health/system-health.demo";
+import { SystemHealthCard } from "../system-health/SystemHealthCard";
 import { CompaniesSection } from "./sections/CompaniesSection";
+import { CompaniesSummary } from "./sections/CompaniesSummary";
+import { PlanBreakdownCard } from "./sections/PlanBreakdownCard";
+
+// Demo only: problem reports have no feature yet.
+const demoOpenProblemReports = 3;
 
 export function CompaniesHomeLayout() {
   return (
     <div className="flex flex-col gap-8">
       <PageHeader
         title="Companies"
-        description="Every company on StockFlow. You can suspend or activate a workspace, but you never see its stock or orders."
+        description="Every company on StockFlow. You manage plans and limits; you never see or change their stock or orders."
       />
-      <Suspense fallback={<CompaniesSkeleton />}>
-        <CompaniesSection initialCompanies={demoCompanies} />
-      </Suspense>
+      <CompaniesSummary companies={demoCompanies} openProblemReports={demoOpenProblemReports} />
+      <div className="grid gap-6 xl:grid-cols-[2fr_1fr]">
+        <Suspense fallback={<CompaniesSkeleton />}>
+          <CompaniesSection initialCompanies={demoCompanies} />
+        </Suspense>
+        <div className="flex flex-col gap-6">
+          <PlanBreakdownCard companies={demoCompanies} />
+          <SystemHealthCard checks={demoHealth} />
+        </div>
+      </div>
     </div>
   );
 }

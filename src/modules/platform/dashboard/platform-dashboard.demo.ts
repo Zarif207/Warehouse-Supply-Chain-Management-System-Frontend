@@ -1,5 +1,6 @@
 import { demoCompanies } from "../companies/companies.demo";
-import type { THealthCheck, TPlatformDashboard } from "./platform-dashboard.types";
+import { demoHealth } from "../system-health/system-health.demo";
+import type { TPlatformDashboard } from "./platform-dashboard.types";
 
 // DEMO DATA: no backend contract exists for the platform dashboard yet. Company counts come from the
 // demo company list so both pages agree. Replace this with a module service and hook
@@ -20,21 +21,9 @@ export function getDemoPlatformDashboard(): TPlatformDashboard {
       trial: countBy((company) => company.plan === "trial"),
     },
     openProblemReports: 3,
-    health,
+    health: demoHealth,
     recentCompanies: [...demoCompanies]
       .sort((a, b) => b.joinedOn.localeCompare(a.joinedOn))
       .slice(0, 5),
   };
 }
-
-const health: THealthCheck[] = [
-  { id: "api", name: "API", status: "operational", detail: "Responding in 120 ms" },
-  { id: "database", name: "Database", status: "operational", detail: "All connections healthy" },
-  { id: "email", name: "Email service", status: "degraded", detail: "Some emails are delayed" },
-  {
-    id: "ai",
-    name: "AI service",
-    status: "operational",
-    detail: "38 of about 50 daily requests used",
-  },
-];
