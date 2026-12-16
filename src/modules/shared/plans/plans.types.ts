@@ -5,4 +5,8 @@ export type TPublicPlan = {
   price: number;
   warehouses: number;
   users: number;
+  blurb: string;
+  highlights: string[];
+  // The plan most teams pick; the card gets a badge and a strong border.
+  popular: boolean;
 };

@@ -1,29 +1,24 @@
 import { PublicFrame } from "@/components/PublicFrame";
 import { PlanCards } from "@/modules/shared/plans/PlanCards";
 import { demoPublicPlans, trialDays } from "@/modules/shared/plans/plans.demo";
+import { CompareSection } from "./sections/CompareSection";
+import { PlanFinderSection } from "./sections/PlanFinderSection";
 import { PricingFaqSection } from "./sections/PricingFaqSection";
+import { PricingHeroSection } from "./sections/PricingHeroSection";
 
 export function PricingHomeLayout() {
   return (
     <PublicFrame>
-      <section
-        aria-labelledby="pricing-title"
-        className="mx-auto w-full max-w-6xl px-4 pt-16 pb-20 sm:px-6"
-      >
-        <div className="flex max-w-2xl flex-col gap-3">
-          <h1 id="pricing-title" className="text-display-xl">
-            Pricing
-          </h1>
-          <p className="text-body-md text-muted">
-            Start with a {trialDays}-day free trial. Both plans include every feature; they differ
-            in the number of warehouses and users.
-          </p>
-        </div>
-        <div className="mt-12">
-          <PlanCards plans={demoPublicPlans} trialDays={trialDays} ctaHref="/register-company" />
-        </div>
+      <PricingHeroSection trialDays={trialDays} />
+      <section aria-label="Plans" className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
+        <PlanCards plans={demoPublicPlans} ctaHref="/register-company" />
       </section>
-      <PricingFaqSection trialDays={trialDays} />
+      <PlanFinderSection plans={demoPublicPlans} />
+      <CompareSection plans={demoPublicPlans} />
+      <PricingFaqSection />
+      <p className="border-t border-hairline px-4 py-6 text-center text-body-sm text-muted">
+        Prices include VAT. Payments run in test mode.
+      </p>
     </PublicFrame>
   );
 }

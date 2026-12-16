@@ -34,3 +34,5 @@
 - 2026-12-16 | scope:design | Use Figtree via `next/font` as the only sans font, not Archivo or Inter | why: the team chose it and the approved design uses it
 - 2026-12-16 | scope:tooling | Commit, push, merge or open PRs only when the user asks for it in that message | why: the user reviews changes before they are committed
 - 2026-12-16 | scope:design | When merging, the team theme wins: Figtree stays, the luxe colour token is kept, extra tokens (text scale, radius xs/lg/xl, shadow-float) stay because shared UI needs them | why: user decided Zarif's theme wins on conflict; his token colours match ours
+- 2026-12-16 | scope:design | Landing and pricing follow docs/design Home and Pricing: dark nav and hero, sections in artboard order, plan cards with "Most teams pick this"; 3D scenes, video, mega menu, language switcher and search are left out until built | why: README says the design wins for layout, section order and copy; blobs and 3D do not work outside the canvas
+- 2026-12-16 | scope:domain | Fetch and read docs/design before building any public or workspace screen | why: landing and pricing were first built without it and had to be redone

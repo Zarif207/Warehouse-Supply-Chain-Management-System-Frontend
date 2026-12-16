@@ -1,21 +1,27 @@
-import { Hero } from "@/components/Hero";
 import { PublicFrame } from "@/components/PublicFrame";
-import { trialDays } from "@/modules/shared/plans/plans.demo";
-import { FeaturesSection } from "./sections/FeaturesSection";
-import { FinalCtaSection } from "./sections/FinalCtaSection";
-import { HowItWorksSection } from "./sections/HowItWorksSection";
+import { demoPublicPlans, trialDays } from "@/modules/shared/plans/plans.demo";
+import { ChecklistSection } from "./sections/ChecklistSection";
+import { DashboardPreviewSection } from "./sections/DashboardPreviewSection";
+import { HeroSection } from "./sections/HeroSection";
+import { PhoneSection } from "./sections/PhoneSection";
+import { PlatformSection } from "./sections/PlatformSection";
 import { PricingTeaserSection } from "./sections/PricingTeaserSection";
-import { RolesSection } from "./sections/RolesSection";
+import { RulesSection } from "./sections/RulesSection";
+import { UseCasesSection } from "./sections/UseCasesSection";
+import { WorkflowSection } from "./sections/WorkflowSection";
 
 export function LandingHomeLayout() {
   return (
     <PublicFrame>
-      <Hero trialDays={trialDays} />
-      <FeaturesSection />
-      <HowItWorksSection />
-      <RolesSection />
-      <PricingTeaserSection />
-      <FinalCtaSection trialDays={trialDays} />
+      <HeroSection trialDays={trialDays} />
+      <DashboardPreviewSection />
+      <WorkflowSection />
+      <UseCasesSection />
+      <RulesSection />
+      <ChecklistSection />
+      <PhoneSection />
+      <PlatformSection />
+      <PricingTeaserSection plans={demoPublicPlans} trialDays={trialDays} />
     </PublicFrame>
   );
 }
