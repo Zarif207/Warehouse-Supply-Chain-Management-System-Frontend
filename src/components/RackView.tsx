@@ -81,7 +81,7 @@ export function RackView() {
           </div>
         </dl>
         <p className="mt-3 border-t border-hairline-soft pt-3 text-sm">
-          Purchase order sent to Ridgeway Supply
+          Reorder suggested from Ridgeway Supply
         </p>
       </figcaption>
     </figure>
