@@ -7,6 +7,7 @@ StockFlow is a multi-tenant warehouse and supply-chain app built with Next.js Ap
 - Read `.ai/skills/vercel-react-best-practices/SKILL.md` and only touched rules for React/Next performance work. Never load its compiled `AGENTS.md` or the `.ai/reference` tree unless a copy is needed.
 - This Next.js version differs from training: read the relevant guide in `node_modules/next/dist/docs/` before using a Next API.
 - Before code, search relevant memory: `rg "scope:<area>" .ai/memory` (jsx, hooks, api, errors, folders, routing, design, navigation, tenancy, domain, backend, tooling).
+- Do not commit, push, merge or open PRs unless the user asks for it in that message; leave changes uncommitted for review.
 
 ## Router
 | Task | Read |
@@ -17,6 +18,7 @@ StockFlow is a multi-tenant warehouse and supply-chain app built with Next.js Ap
 | Errors, forms, validation and images | `.ai/rules/error-handling.md` |
 | File placement and module structure | `.ai/rules/folder-structure.md` |
 | Routes, groups, guards and URL map | `.ai/rules/routing.md` |
+| Screen layout, sections, labels and copy | `docs/design/README.md`, then only the matching artboard in `docs/design/artboards/` |
 | Styling, design system and reusable UI | `.ai/rules/design-system.md` and `.ai/PROJECT-CHOICES.md` |
 | Links, prefetch and loading | `.ai/rules/navigation.md` |
 | SSG, ISR, SSR and streaming | `.ai/rules/rendering-strategy.md` |

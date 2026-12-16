@@ -51,8 +51,8 @@ The current `src/` files are:
 
 ```text
 src/app/
-  layout.tsx                       root HTML/body, metadata and Archivo font
-  globals.css                      Tailwind import and current starter tokens
+  layout.tsx                       root HTML/body, metadata and Figtree font
+  globals.css                      Tailwind import and design tokens
   (public)/                        Home, pricing, login, register-company
   (platform)/platform/             dashboard, companies and plans
   (company)/workspace/[companySlug]/
@@ -162,7 +162,7 @@ route page
 | Caching | TanStack Query for browser data; do not share tenant data across keys or full route prefetches | TanStack Query is not in `package.json`; no query hooks exist |
 | Errors | Keep failures local to their section, preserve backend messages, separate empty from error UI | No route/section error-boundary files yet; starter `api.ts` currently creates a generic `Error` |
 | Loading | Use route `loading.tsx` and data-area loading UI when feature behavior needs them | No `loading.tsx` files yet |
-| Design system | Team choice: Airbnb, brand `#ff385c`; map tokens once into Tailwind and avoid arbitrary colors/sizes | Theme is not built. Current `globals.css` uses starter `concrete`, `navy`, `steel` and `floor` tokens; this is not yet the Airbnb theme |
+| Design system | Team choice: Airbnb, brand `#ff385c`; map tokens once into Tailwind and avoid arbitrary colors/sizes | Theme tokens are built in `src/app/globals.css`; the font is Figtree |
 
 There is one configuration detail to notice: `next.config.ts` currently enables `cacheComponents` and `partialPrefetching`, while `.ai/rules/rendering-strategy.md` describes adopting Cache Components as a separate migration. Confirm the intended current caching model with the team before relying on either behavior for a feature; this guide does not resolve that mismatch.
 

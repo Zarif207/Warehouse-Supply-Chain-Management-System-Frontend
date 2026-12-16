@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StockFlow suppliers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.pg{min-height:100vh;background:#F7F7F7;font-family:Figtree,system-ui,sans-serif;color:#222222;display:flex;flex-wrap:wrap;align-items:stretch}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.wrap{padding:28px 32px 48px;display:flex;flex-direction:column;gap:20px;max-width:1280px;width:100%;box-sizing:border-box}
+.h1{margin:0;font:600 28px/1.15 Figtree,sans-serif;letter-spacing:-0.01em}
+.h2{margin:0;font:600 17px/1.3 Figtree,sans-serif}
+.mut{color:#6A6A6A;font-size:14px;margin:0}
+.card{background:#FFFFFF;border:1px solid #DDDDDD;border-radius:14px}
+.btn{min-height:44px;padding:0 16px;border:1px solid #C1C1C1;border-radius:8px;background:#FFFFFF;font:600 14px Figtree,sans-serif;color:#3F3F3F;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box}
+.bp{background:#FF385C;border-color:#FF385C;color:#FFFFFF}
+.bai{background:#460479;border-color:#460479;color:#FFFFFF}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
+.ok{color:#067647;background:#ECFDF3}.warn{color:#B54708;background:#FFF4E5}.bad{color:#C50000;background:#F7D4D6}.info{color:#1E40AF;background:#EFF6FF}.ai{color:#460479;background:#F7F7F7}.neu{color:#3F3F3F;background:#F2F2F2}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th{text-align:left;font-weight:500;color:#6A6A6A;font-size:13px;padding:11px 16px;border-bottom:1px solid #DDDDDD;background:#F7F7F7}
+.t td{padding:13px 16px;border-bottom:1px solid #EBEBEB;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+.in{min-height:44px;padding:0 12px;border:1px solid #C1C1C1;border-radius:8px;font:15px Figtree,sans-serif;color:#222222;background:#FFFFFF;width:100%;box-sizing:border-box}
+.lbl{font-size:13px;font-weight:500;color:#3F3F3F;display:flex;flex-direction:column;gap:6px}
+a{color:#E00B41;text-decoration:none}a:hover{color:#222222}
+</style>
+</helmet>
+<div class="pg">
+<div style="flex: 1 1 248px; display: flex"><dc-import name="Sidebar" active="suppliers" hint-size="248px,1000px"></dc-import></div>
+<div class="main">
+<dc-import name="Topbar" hint-size="100%,68px"></dc-import>
+<main class="wrap">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px"><div><h1 class="h1">Suppliers</h1><p class="mut" style="margin-top: 6px">12 suppliers · you owe only for good pieces received, minus debit notes and payments</p></div><div style="display: flex; gap: 10px"><button type="button" class="btn">Invite to supplier portal</button><button type="button" class="btn bp">+ Add supplier</button></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<section class="card" style="flex: 1 1 420px; min-width: 0; overflow: clip">
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 440px">
+<thead><tr><th scope="col" style="width: 40%">Supplier</th><th scope="col" style="width: 20%; text-align: right">Owed</th><th scope="col" style="width: 20%; text-align: right">Paid</th><th scope="col" style="width: 20%; text-align: right">Due</th></tr></thead>
+<tbody>
+<tr><td style="background: #F7F7F7; box-shadow: inset 3px 0 0 #FF385C"><span style="display: block; font-weight: 600">Golden Grain Mills</span><span style="font-size: 12px; color: #6A6A6A">Rice, flour, sugar</span></td><td style="text-align: right; background: #F7F7F7">৳2,59,750</td><td style="text-align: right; background: #F7F7F7">৳2,00,000</td><td style="text-align: right; background: #F7F7F7"><span class="chip warn">৳59,750</span></td></tr>
+<tr><td><span style="display: block; font-weight: 600">Sunline Beverages</span><span style="font-size: 12px; color: #6A6A6A">Juices, drinks</span></td><td style="text-align: right;">৳1,24,000</td><td style="text-align: right;">৳64,480</td><td style="text-align: right;"><span class="chip warn">৳59,520</span></td></tr>
+<tr><td><span style="display: block; font-weight: 600">Riverbank Dairy</span><span style="font-size: 12px; color: #6A6A6A">Milk powder, yogurt</span></td><td style="text-align: right;">৳57,120</td><td style="text-align: right;">৳0</td><td style="text-align: right;"><span class="chip warn">৳57,120</span></td></tr>
+<tr><td><span style="display: block; font-weight: 600">Delta Packaging</span><span style="font-size: 12px; color: #6A6A6A">Jars, boxes, straws</span></td><td style="text-align: right;">৳46,250</td><td style="text-align: right;">৳46,250</td><td style="text-align: right;"><span class="chip ok">Paid</span></td></tr>
+<tr><td><span style="display: block; font-weight: 600">Green Field Agro</span><span style="font-size: 12px; color: #6A6A6A">Tea, spices</span></td><td style="text-align: right;">৳96,800</td><td style="text-align: right;">৳96,800</td><td style="text-align: right;"><span class="chip ok">Paid</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="card" style="flex: 2 1 520px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: flex-start">
+<div style="display: flex; gap: 14px; align-items: center"><span style="width: 52px; height: 52px; border-radius: 14px; background: #F2F2F2; color: #222222; font: 600 18px Figtree, sans-serif; display: flex; align-items: center; justify-content: center">GG</span><div><h2 style="margin: 0; font: 600 22px Figtree, sans-serif">Golden Grain Mills</h2><p class="mut" style="margin-top: 4px">Narayanganj · delivers in 7 days · portal access on</p></div></div>
+<div style="display: flex; gap: 8px"><button type="button" class="btn">Record payment</button><a href="PurchaseOrder.dc.html" class="btn bp">New PO</a></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px">
+<div style="background: #F7F7F7; border-radius: 14px; padding: 14px"><span style="display: block; font-size: 12px; color: #6A6A6A">Good pieces × price</span><span style="font: 600 24px Figtree, sans-serif">৳2,64,000</span></div>
+<div style="background: #F7F7F7; border-radius: 14px; padding: 14px"><span style="display: block; font-size: 12px; color: #6A6A6A">Debit notes</span><span style="font: 600 24px Figtree, sans-serif">−৳4,250</span></div>
+<div style="background: #F7F7F7; border-radius: 14px; padding: 14px"><span style="display: block; font-size: 12px; color: #6A6A6A">Paid</span><span style="font: 600 24px Figtree, sans-serif">−৳2,00,000</span></div>
+<div style="background: #222222; border-radius: 14px; padding: 14px"><span style="display: block; font-size: 12px; color: #DDDDDD">Due now</span><span style="font: 600 24px Figtree, sans-serif; color: #FFFFFF">৳59,750</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600">Deliveries</h3>
+<div style="overflow-x: auto; border: 1px solid #DDDDDD; border-radius: 14px">
+<table class="t" style="width: 100%; min-width: 420px">
+<thead><tr><th scope="col">Delivery</th><th scope="col">Date</th><th scope="col" style="text-align: right">Good</th><th scope="col" style="text-align: right">Damaged</th><th scope="col" style="text-align: right">Missing</th></tr></thead>
+<tbody>
+<tr><td style="font-weight: 600">GRN-219</td><td>11 Dec</td><td style="text-align: right">400</td><td style="text-align: right">0</td><td style="text-align: right">0</td></tr>
+<tr><td style="font-weight: 600">GRN-212</td><td>28 Nov</td><td style="text-align: right">380</td><td style="text-align: right">12</td><td style="text-align: right">8</td></tr>
+<tr><td style="font-weight: 600">GRN-205</td><td>14 Nov</td><td style="text-align: right">200</td><td style="text-align: right">0</td><td style="text-align: right">0</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; background: #F7F7F7; border-radius: 14px; padding: 14px 16px; flex-wrap: wrap"><span class="chip neu">DN-014</span><span style="flex: 1 1 260px; font-size: 14px">Debit note · 5 bags of Atta 2kg from GRN-212 found damaged after receiving · ৳4,250</span><span class="chip ok">Seen by supplier</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; font-size: 14px; padding-top: 4px; border-top: 1px solid #EBEBEB">
+<div style="padding-top: 14px"><span style="display: block; font-size: 12px; color: #6A6A6A">Contact</span><span style="font-weight: 600">Kamal Hossain</span><span style="display: block; color: #6A6A6A">01819-555-230</span></div>
+<div style="padding-top: 14px"><span style="display: block; font-size: 12px; color: #6A6A6A">Delivery days</span><span style="font-weight: 600">7 days · used by the reorder planner</span></div>
+<div style="padding-top: 14px"><span style="display: block; font-size: 12px; color: #6A6A6A">Supplies</span><span style="font-weight: 600">Rice 5kg, Sugar 1kg, Atta 2kg</span></div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

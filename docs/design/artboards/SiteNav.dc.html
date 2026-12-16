@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StockFlow site header</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}
+@keyframes mmIn{from{opacity:0;transform:translateY(-8px)}}
+.mm{animation:mmIn .22s ease-out both}
+.mi{transition:background .15s}.mi:hover{background:#F7F7F7}
+.go span{transition:transform .2s}.go:hover span{transform:translateX(3px)}
+#site-search::placeholder{color:#929292}
+@media (prefers-reduced-motion:reduce){.mm{animation:none}}</style>
+</helmet>
+<header style="width: 100%; box-sizing: border-box; background: #FFFFFF; font-family: Figtree, system-ui, sans-serif; box-shadow: 0 1px 3px rgba(34,34,34,.04)">
+<div style="background: #F7F7F7; border-bottom: 1px solid #E7E3DD; font: 400 13.5px Figtree, sans-serif; color: #3F3F3F">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 32px; box-sizing: border-box; min-height: 44px; display: flex; flex-wrap: nowrap; align-items: center; gap: 14px">
+<span style="font-weight: 600; color: #6A6A6A; white-space: nowrap">Features</span>
+<nav aria-label="StockFlow apps" style="flex: 0 1 auto; min-width: 0; overflow: clip; display: flex; gap: 2px; white-space: nowrap">
+<a href="Home.dc.html" aria-current="page" style="min-height: 30px; padding: 0 12px; border-radius: 99px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(34,34,34,.1); display: flex; align-items: center; gap: 7px; color: #222222; font-weight: 600; text-decoration: none"><span style="width: 6px; height: 6px; border-radius: 99px; background: #FF385C"></span>Inventory</a>
+<a href="Features.dc.html" style="min-height: 30px; padding: 0 12px; border-radius: 99px; display: flex; align-items: center; color: #3F3F3F; text-decoration: none">Purchasing</a><a href="Features.dc.html" style="min-height: 30px; padding: 0 12px; border-radius: 99px; display: flex; align-items: center; color: #3F3F3F; text-decoration: none">Receiving</a><a href="Pricing.dc.html" style="min-height: 30px; padding: 0 12px; border-radius: 99px; display: flex; align-items: center; color: #3F3F3F; text-decoration: none">Sales</a><a href="Solutions.dc.html" style="min-height: 30px; padding: 0 12px; border-radius: 99px; display: flex; align-items: center; color: #3F3F3F; text-decoration: none">Delivery</a><a href="Features.dc.html" style="min-height: 30px; padding: 0 12px; border-radius: 99px; display: flex; align-items: center; gap: 5px; color: #3F3F3F; text-decoration: none">All features<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a>
+</nav>
+<span style="flex: 1"></span>
+<div style="flex: none; display: flex; align-items: center; gap: 6px">
+<label for="site-search" title="Search" style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border-radius: 99px; background: {{searchBg}}; border: 1px solid {{searchLine}}; width: {{searchW}}; box-sizing: border-box; overflow: clip; cursor: text; transition: width .25s ease, border-color .2s, background .2s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3F3F3F" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input id="site-search" aria-label="Search StockFlow" placeholder="Search StockFlow" onFocus="{{openSearch}}" onBlur="{{closeSearch}}" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: #222222; font: 13.5px Figtree, sans-serif"></label>
+<span aria-hidden="true" style="width: 1px; height: 18px; background: #D6D1C9"></span>
+<div style="position: relative">
+<button type="button" onClick="{{toggleLang}}" aria-expanded="{{langOpen}}" aria-label="Language: {{lang}}" style="min-height: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: #3F3F3F; font: 500 13.5px Figtree, sans-serif; display: flex; align-items: center; gap: 7px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3F3F3F" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"></path></svg>{{lang}}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{langOpen}}" hint-placeholder-val="{{ false }}"><div class="mm" role="menu" style="position: absolute; right: -40px; top: 46px; z-index: 60; width: 600px; background: #FFFFFF; border: 1px solid #ECECEC; border-radius: 14px; box-shadow: 0 24px 60px rgba(34,34,34,.16); padding: 18px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 10px 12px; border-bottom: 1px solid #F1EFEC; margin-bottom: 10px"><span style="font: 700 15px Figtree, sans-serif; color: #222222">Choose your language</span><span style="font-size: 13px; color: #6A6A6A">Now: {{lang}}</span></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px">
+<sc-for list="{{langs}}" as="g" hint-placeholder-count="8"><button type="button" role="menuitem" class="mi" onClick="{{g.pick}}" style="min-height: 50px; padding: 8px 12px; border: 0; border-radius: 10px; background: transparent; display: flex; align-items: center; gap: 14px; text-align: left; font: 400 16px Figtree, sans-serif; color: #222222; cursor: pointer">
+<sc-if value="{{g.flag}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex: none; width: 30px; height: 20px; border-radius: 3px; background: {{g.bg}}; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); display: flex; align-items: center; justify-content: center; color: #FFDA00; font-size: 12px; line-height: 1">{{g.star}}</span></sc-if>
+<sc-if value="{{g.globe}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; width: 30px; display: flex; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3F3F3F" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"></path></svg></span></sc-if>
+<span style="white-space: nowrap">{{g.label}}</span></button></sc-for>
+</div>
+</div></sc-if>
+</div>
+<span aria-hidden="true" style="width: 1px; height: 18px; background: #D6D1C9"></span>
+<a href="Contact.dc.html" style="min-height: 36px; padding: 0 6px; display: flex; align-items: center; gap: 7px; color: #3F3F3F; text-decoration: none; white-space: nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FF385C" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"></path></svg>Talk to sales</a>
+</div>
+</div>
+</div>
+<div style="background: #FFFFFF; border-bottom: 1px solid #EBEBEB">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 32px; box-sizing: border-box; min-height: 76px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<a href="Home.dc.html" aria-label="StockFlow Inventory home" style="display: flex; align-items: center; gap: 11px; text-decoration: none"><span style="width: 38px; height: 38px; border-radius: 11px; background: #FF385C; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(255,56,92,.28)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" aria-hidden="true"><path d="M16.5 5H10a3.5 3.5 0 0 0 0 7h4a3.5 3.5 0 0 1 0 7H6" stroke-width="2.6" stroke-linecap="round"></path><path d="M8.7 16.3L6 19l2.7 2.7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><rect x="17.3" y="2.7" width="4.6" height="4.6" rx="1.2" fill="#FFFFFF" stroke="none"></rect></svg></span><span style="font:700 23px Figtree, sans-serif; color: #222222; letter-spacing: -0.03em">stock<span style="color: #FF385C">flow</span></span><span style="font: 600 12px Figtree, sans-serif; color: #E00B41; background: #F7F7F7; border: 1px solid #FFD1DA; padding: 3px 9px; border-radius: 99px">Inventory</span></a>
+<nav aria-label="Website" style="flex: 1 1 auto; display: flex; flex-wrap: wrap; justify-content: center; align-self: stretch">
+<sc-for list="{{links}}" as="l" hint-placeholder-count="6">
+<sc-if value="{{l.menu}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{l.toggle}}" aria-expanded="{{l.open}}" style="position: relative; min-height: 76px; padding: 0 13px; display: flex; align-items: center; gap: 6px; border: 0; background: transparent; font: 600 15.5px Figtree, sans-serif; cursor: pointer; color: {{l.fg}}">{{l.label}}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="transform: rotate({{l.rot}}); transition: transform .2s"><path d="M6 9l6 6 6-6"></path></svg><span aria-hidden="true" style="position: absolute; left: 50%; bottom: 14px; width: 6px; height: 6px; margin-left: -3px; border-radius: 99px; background: {{l.bar}}"></span></button>
+</sc-if>
+<sc-if value="{{l.plain}}" hint-placeholder-val="{{ true }}">
+<a href="{{l.href}}" style="position: relative; min-height: 76px; padding: 0 13px; display: flex; align-items: center; font: 600 15.5px Figtree, sans-serif; text-decoration: none; color: {{l.fg}}">{{l.label}}<span aria-hidden="true" style="position: absolute; left: 50%; bottom: 14px; width: 6px; height: 6px; margin-left: -3px; border-radius: 99px; background: {{l.bar}}"></span></a>
+</sc-if>
+</sc-for>
+</nav>
+<div style="display: flex; gap: 6px; align-items: center">
+<a href="Login.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; font: 600 15px Figtree, sans-serif; color: #222222; text-decoration: none">Sign in</a>
+<a href="Onboarding.dc.html" class="go" style="min-height: 46px; padding: 0 8px 0 20px; display: flex; align-items: center; gap: 12px; border-radius: 99px; background: #222222; color: #FFFFFF; font: 600 15px Figtree, sans-serif; text-decoration: none">Start free trial<span style="width: 32px; height: 32px; border-radius: 99px; background: #FF385C; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+</div>
+</div>
+</div>
+<sc-if value="{{showMenu}}" hint-placeholder-val="{{ false }}">
+<div class="mm" style="border-top: 1px solid #DDDDDD; background: #FFFFFF; box-shadow: 0 24px 48px rgba(34,34,34,.10)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 28px 32px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 28px">
+<div style="flex: 3 1 700px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px">
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 600; color: #6A6A6A; padding: 0 10px 8px">{{c.head}}</span>
+<sc-for list="{{c.items}}" as="it" hint-placeholder-count="4">
+<a class="mi" href="{{it.href}}" style="display: flex; gap: 12px; align-items: flex-start; padding: 10px; border-radius: 10px; text-decoration: none; color: #222222">
+<span style="flex: none; width: 36px; height: 36px; border-radius: 9px; background: {{c.tint}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c.ink}}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.d}}"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{it.t}}</span><span style="font-size: 13px; color: #6A6A6A; line-height: 1.4">{{it.x}}</span></span>
+</a>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; background: #222222; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px; color: #FFD1DA">
+<span style="font-size: 12px; font-weight: 600; color: #FBBF24">Live every Tuesday</span>
+<span style="font-size: 18px; font-weight: 700; color: #FFFFFF; line-height: 1.3">{{promoTitle}}</span>
+<span style="font-size: 14px; line-height: 1.5; color: #C1C1C1">{{promoText}}</span>
+<a href="Contact.dc.html" style="margin-top: auto; align-self: flex-start; min-height: 42px; padding: 0 16px; border-radius: 8px; background: #FBBF24; color: #1C1300; font-size: 14px; font-weight: 600; display: flex; align-items: center; text-decoration: none">{{promoCta}}</a>
+</div>
+</div>
+</div>
+</sc-if>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","default":"home","options":["home","features","solutions","pricing","contact"]},"menu":{"editor":"enum","default":"none","options":["none","features","solutions","resources"]},"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":120}}'>
+class Component extends DCLogic {
+renderVals() {
+const a = this.props.active ?? 'home';
+const open = this.state && this.state.open !== undefined ? this.state.open : (this.props.menu ?? 'none');
+const I = {
+box: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9', bin: 'M3 21V9l9-5 9 5v12M7 21v-7h10v7M7 17h10', clock: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2', scan: 'M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3M7 8v8M10 8v8M13 8v8M17 8v8',
+po: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6', dock: 'M3 13h4l2 3h6l2-3h4M5 13l2-8h10l2 8v7H5z', sup: 'M3 21V10l6 3v-3l6 3V5h6v16zM3 21h18', bell: 'M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4',
+lock: 'M5 11h14v10H5zM8 11V7a4 4 0 018 0v4', pick: 'M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h11', move: 'M4 8h14l-3-3M20 16H6l3 3', ret: 'M9 14L4 9l5-5M4 9h11a5 5 0 010 10h-3',
+chart: 'M4 20V10M10 20V4M16 20v-7M21 20H3', ledger: 'M5 4h14v16H5zM9 8h6M9 12h6M9 16h4', ai: 'M12 3v4M12 17v4M3 12h4M17 12h4M12 8l1.6 2.4L16 12l-2.4 1.6L12 16l-1.6-2.4L8 12l2.4-1.6z', multi: 'M3 21V11l5-3 5 3v10M13 21V8l4-3 4 3v13',
+book: 'M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 5v16', play: 'M5 4l14 8-14 8z', code: 'M8 8l-5 4 5 4M16 8l5 4-5 4M14 4l-4 16', chat: 'M4 5h16v11H8l-4 4z', drop: 'M12 3l7 7-7 11-7-11z', pill: 'M10 4h4v16h-4zM6 10h12', cart: 'M5 6h16l-2 8H7L5 3H2', chip: 'M7 7h10v10H7zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4'
+};
+const it = (t, x, d, href) => ({ t, x, d, href: href || 'Features.dc.html' });
+const M = {
+features: { promoTitle: 'See a delivery go from dock to doorstep in 20 minutes', promoText: 'A live walkthrough with your own products, every Tuesday at 4:00 pm.', promoCta: 'Save a seat', cols: [
+{ head: 'Stock', tint: '#F7F7F7', ink: '#E00B41', items: [it('Products and cartons', 'Codes, barcodes, pieces per carton', I.box), it('Warehouse map', 'Zones, racks and shelves in colour', I.bin), it('Batches, expiry and recall', 'First expiry ships first', I.clock), it('Barcode scanning', 'Any phone camera, works offline', I.scan)] },
+{ head: 'Buying', tint: '#F7F7F7', ink: '#E00B41', items: [it('Purchase orders', 'Owner approval, manager limits', I.po), it('Receiving and quality', 'Good, damaged and missing', I.dock), it('Supplier portal', 'Suppliers accept and give dates', I.sup), it('Reorder planner', 'Suggests, never orders by itself', I.bell)] },
+{ head: 'Selling', tint: '#F7F7F7', ink: '#E00B41', items: [it('Sales orders', 'Stock reserved on confirm', I.lock), it('Pick, pack and deliver', 'Shelf order, 6-digit delivery code', I.pick), it('Transfers', 'Track stock on the road', I.move), it('Returns', 'Quarantine first, manager decides', I.ret)] },
+{ head: 'Money and insight', tint: '#F7F7F7', ink: '#E00B41', items: [it('Shop payments and dues', 'Baki, credit limits, overdue', I.chart), it('Stock movements', 'Every change, permanent', I.ledger), it('AI assistant', 'Plain answers, never changes data', I.ai), it('Dashboard and alerts', 'Each role sees its own', I.multi)] }
+] },
+solutions: { promoTitle: 'Not sure which setup fits your warehouse?', promoText: 'Tell us what you store and we will map your shelves and flows with you.', promoCta: 'Talk to us', cols: [
+{ head: 'By business', tint: '#F7F7F7', ink: '#E00B41', items: [it('FMCG distributors', 'Fast movers, short shelf life', I.drop, 'Solutions.dc.html'), it('Food and drink wholesale', 'Batch recall in seconds', I.clock, 'Solutions.dc.html'), it('E-commerce sellers', 'Many small orders, no overselling', I.cart, 'Solutions.dc.html'), it('Household goods', 'Cartons in, pieces out', I.box, 'Solutions.dc.html')] },
+{ head: 'By size', tint: '#F7F7F7', ink: '#E00B41', items: [it('One warehouse', 'Starter plan, replace the spreadsheet', I.bin, 'Solutions.dc.html'), it('Two to five sites', 'Business plan, transfers between them', I.multi, 'Solutions.dc.html'), it('Starting fresh', 'Demo data and opening stock', I.play, 'Solutions.dc.html')] }
+] },
+resources: { promoTitle: 'New here? Start with the 2-minute overview', promoText: 'See the whole flow before you sign up.', promoCta: 'Book a demo', cols: [
+{ head: 'Learn', tint: '#F7F7F7', ink: '#E00B41', items: [it('Help center', 'Short answers for every screen', I.book, '#help'), it('Live walkthroughs', 'Every Tuesday, free', I.play, 'Contact.dc.html'), it('Blog', 'Warehouse tips and news', I.chat, '#blog')] },
+{ head: 'Get help', tint: '#F7F7F7', ink: '#E00B41', items: [it('Report a problem', 'From the Help button on any page', I.bell, '#help'), it('Contact sales', 'Pricing and demos', I.chat, 'Contact.dc.html'), it('System status', 'Uptime and incidents', I.bell, '#status')] }
+] }
+};
+const L = [['features', 'Features', 'Features.dc.html', true], ['solutions', 'Solutions', 'Solutions.dc.html', true], ['pricing', 'Pricing', 'Pricing.dc.html', false], ['customers', 'Customers', 'Solutions.dc.html', false], ['demo', 'Demo login', 'Login.dc.html', false], ['resources', 'Resources', 'Contact.dc.html', true]];
+const cur = M[open];
+const st = this.state || {};
+const lang = st.lang || 'English';
+const FL = {
+'English': { globe: true },
+'Deutsch': { bg: 'linear-gradient(#000000 0 33.3%, #DD0000 33.3% 66.6%, #FFCE00 66.6%)' },
+'Nederlands': { bg: 'linear-gradient(#AE1C28 0 33.3%, #FFFFFF 33.3% 66.6%, #21468B 66.6%)' },
+'Français': { bg: 'linear-gradient(90deg, #002395 0 33.3%, #FFFFFF 33.3% 66.6%, #ED2939 66.6%)' },
+'Español (Latinoamérica)': { globe: true },
+'Português (Brasil)': { bg: 'radial-gradient(circle at 50% 50%, #002776 0 4px, transparent 4.5px), radial-gradient(ellipse 13px 8px at 50% 50%, #FEDF00 0 97%, transparent 100%), #009C3B' },
+'Tiếng Việt': { bg: '#DA251D', star: '★' },
+'ภาษาไทย': { bg: 'linear-gradient(#A51931 0 16.6%, #F4F5F8 16.6% 33.3%, #2D2A4A 33.3% 66.6%, #F4F5F8 66.6% 83.3%, #A51931 83.3%)' },
+'Bahasa Indonesia': { bg: 'linear-gradient(#CE1126 0 50%, #FFFFFF 50%)' }
+};
+const LG = Object.keys(FL);
+return {
+links: L.map(([k, label, href, menu]) => { const on = k === a || k === open; return { label, href, menu, plain: !menu, open: k === open, rot: k === open ? '180deg' : '0deg', fg: on ? '#FF385C' : '#222222', bar: on ? '#FF385C' : 'transparent', toggle: () => this.setState({ open: open === k ? 'none' : k, langOpen: false }) }; }),
+lang, langOpen: !!st.langOpen, toggleLang: () => this.setState({ langOpen: !st.langOpen }),
+langs: LG.filter((l) => l !== lang).map((l) => ({ label: l, globe: !!FL[l].globe, flag: !FL[l].globe, bg: FL[l].bg || 'none', star: FL[l].star || '', pick: () => this.setState({ lang: l, langOpen: false }) })),
+searchW: st.search ? '220px' : '34px', searchLine: st.search ? '#D6D1C9' : 'transparent', searchBg: st.search ? '#FFFFFF' : 'transparent', openSearch: () => this.setState({ search: true }), closeSearch: () => this.setState({ search: false }),
+showMenu: !!cur, cols: cur ? cur.cols : [], promoTitle: cur ? cur.promoTitle : '', promoText: cur ? cur.promoText : '', promoCta: cur ? cur.promoCta : ''
+};
+}
+}
+</script>
+</body>
+</html>

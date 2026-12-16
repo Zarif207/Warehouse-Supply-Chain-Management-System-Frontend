@@ -11,3 +11,6 @@
 - 2026-12-15 | scope:domain | Keep both names StockFlow and Mojud until the team picks one; do not rename code or docs | why: the product name is not final
 - 2026-12-15 | scope:routing | Build PRD screens from the planned routes in `.ai/rules/routing.md`; the supplier portal lives under `/portal` | why: one URL map for repo and PRD
 - 2026-12-15 | scope:tooling | Keep Next Cache Components and Partial Prefetching enabled and follow their app-shell caching model | why: both flags are active in `next.config.ts` and match installed Next 16 documentation
+- 2026-12-16 | scope:design | Build screens from docs/design artboards; PRD wins for behaviour, design-system rules win for tokens | why: one approved design for the whole team
+- 2026-12-16 | scope:design | Use Figtree via `next/font` as the only sans font, not Archivo or Inter | why: the team chose it and the approved design uses it
+- 2026-12-16 | scope:tooling | Commit, push, merge or open PRs only when the user asks for it in that message | why: the user reviews changes before they are committed

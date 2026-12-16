@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StockFlow activity</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.pg{min-height:100vh;background:#F7F7F7;font-family:Figtree,system-ui,sans-serif;color:#222222;display:flex;flex-wrap:wrap;align-items:stretch}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.wrap{padding:28px 32px 48px;display:flex;flex-direction:column;gap:20px;max-width:1280px;width:100%;box-sizing:border-box}
+.h1{margin:0;font:600 28px/1.15 Figtree,sans-serif;letter-spacing:-0.01em}
+.h2{margin:0;font:600 17px/1.3 Figtree,sans-serif}
+.mut{color:#6A6A6A;font-size:14px;margin:0}
+.card{background:#FFFFFF;border:1px solid #DDDDDD;border-radius:14px}
+.btn{min-height:44px;padding:0 16px;border:1px solid #C1C1C1;border-radius:8px;background:#FFFFFF;font:600 14px Figtree,sans-serif;color:#3F3F3F;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box}
+.bp{background:#FF385C;border-color:#FF385C;color:#FFFFFF}
+.bai{background:#460479;border-color:#460479;color:#FFFFFF}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
+.ok{color:#067647;background:#ECFDF3}.warn{color:#B54708;background:#FFF4E5}.bad{color:#C50000;background:#F7D4D6}.info{color:#1E40AF;background:#EFF6FF}.ai{color:#460479;background:#F7F7F7}.neu{color:#3F3F3F;background:#F2F2F2}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th{text-align:left;font-weight:500;color:#6A6A6A;font-size:13px;padding:11px 16px;border-bottom:1px solid #DDDDDD;background:#F7F7F7}
+.t td{padding:13px 16px;border-bottom:1px solid #EBEBEB;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+.in{min-height:44px;padding:0 12px;border:1px solid #C1C1C1;border-radius:8px;font:15px Figtree,sans-serif;color:#222222;background:#FFFFFF;width:100%;box-sizing:border-box}
+.lbl{font-size:13px;font-weight:500;color:#3F3F3F;display:flex;flex-direction:column;gap:6px}
+a{color:#E00B41;text-decoration:none}a:hover{color:#222222}
+</style>
+</helmet>
+<div class="pg">
+<div style="flex: 1 1 248px; display: flex"><dc-import name="Sidebar" active="activity" hint-size="248px,1000px"></dc-import></div>
+<div class="main">
+<dc-import name="Topbar" hint-size="100%,68px"></dc-import>
+<main class="wrap">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px"><div><h1 class="h1">Activity</h1><p class="mut" style="margin-top: 6px">Who changed what, and when. The owner sees the whole company; managers see their own warehouses. Nothing here can be edited or deleted.</p></div><div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" class="btn">Download CSV</button></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end">
+<label class="lbl" for="af" style="flex: 2 1 260px">Search<input id="af" class="in" placeholder="Order, batch, product or person"></label>
+<label class="lbl" for="aw" style="flex: 1 1 180px">Warehouse<select id="aw" class="in"><option>All warehouses</option><option>Dhaka Central</option><option>Chattogram Port</option></select></label>
+<label class="lbl" for="ap" style="flex: 1 1 180px">Person<select id="ap" class="in"><option>Everyone</option><option>Nusrat Akter</option><option>Karim</option><option>Habib</option></select></label>
+<label class="lbl" for="ad" style="flex: 1 1 160px">Day<select id="ad" class="in"><option>Today · 15 Dec</option><option>Yesterday</option><option>Last 7 days</option></select></label>
+</div>
+<section class="card" style="overflow: clip">
+<table class="t" style="width: 100%"><thead><tr><th scope="col" style="width: 9%">Time</th><th scope="col" style="width: 20%">Who</th><th scope="col" style="width: 53%">What changed</th><th scope="col" style="width: 18%">Warehouse</th></tr></thead><tbody>
+<tr><td style="color: #6A6A6A">11:12</td><td><strong>Nusrat Akter</strong><span style="display: block; font-size: 12px; color: #6A6A6A">Manager</span></td><td><span class="chip bad">Blocked batch MJ-2411</span><span style="display: block; font-size: 13px; color: #3F3F3F; margin-top: 4px">Reason: supplier reports a faulty seal · 10 cases moved from SO-5531 to MJ-2412</span></td><td>Dhaka Central</td></tr>
+<tr><td style="color: #6A6A6A">11:04</td><td><strong>Nusrat Akter</strong><span style="display: block; font-size: 12px; color: #6A6A6A">Manager</span></td><td><span class="chip neu">Recorded a payment</span><span style="display: block; font-size: 13px; color: #3F3F3F; margin-top: 4px">Agrabad Superstore · ৳5,000 · bKash</span></td><td>Dhaka Central</td></tr>
+<tr><td style="color: #6A6A6A">10:51</td><td><strong>Habib</strong><span style="display: block; font-size: 12px; color: #6A6A6A">Staff</span></td><td><span class="chip warn">Delivery code rejected (2 of 5)</span><span style="display: block; font-size: 13px; color: #3F3F3F; margin-top: 4px">SO-5528 · Daily Bazar</span></td><td>Dhaka Central</td></tr>
+<tr><td style="color: #6A6A6A">10:42</td><td><strong>Rafi H.</strong><span style="display: block; font-size: 12px; color: #6A6A6A">Staff</span></td><td><span class="chip ok">Received goods</span><span style="display: block; font-size: 13px; color: #3F3F3F; margin-top: 4px">PO-1038 · 96 good, 4 damaged to quarantine</span></td><td>Dhaka Central</td></tr>
+<tr><td style="color: #6A6A6A">10:30</td><td><strong>Nusrat Akter</strong><span style="display: block; font-size: 12px; color: #6A6A6A">Manager</span></td><td><span class="chip ok">Approved PO-1046 · ৳40,000</span><span style="display: block; font-size: 13px; color: #3F3F3F; margin-top: 4px">Within her ৳50,000 limit · owner notified</span></td><td>Dhaka Central</td></tr>
+<tr><td style="color: #6A6A6A">10:05</td><td><strong>Arif K.</strong><span style="display: block; font-size: 12px; color: #6A6A6A">Staff</span></td><td><span class="chip neu">Finished count CNT-062</span><span style="display: block; font-size: 13px; color: #3F3F3F; margin-top: 4px">Shelf A-3-12 · 1 difference · waiting for approval</span></td><td>Dhaka Central</td></tr>
+<tr><td style="color: #6A6A6A">09:40</td><td><strong>Tanvir Rahman</strong><span style="display: block; font-size: 12px; color: #6A6A6A">Owner</span></td><td><span class="chip warn">Made an employee inactive</span><span style="display: block; font-size: 13px; color: #3F3F3F; margin-top: 4px">Jamal (staff) · 2 open tasks returned to Nusrat · ৳0 not handed in</span></td><td>All</td></tr>
+<tr><td style="color: #6A6A6A">09:20</td><td><strong>Nusrat Akter</strong><span style="display: block; font-size: 12px; color: #6A6A6A">Manager</span></td><td><span class="chip ok">Confirmed SO-5531</span><span style="display: block; font-size: 13px; color: #3F3F3F; margin-top: 4px">City Mart, Banani · 110 pieces reserved</span></td><td>Dhaka Central</td></tr>
+<tr><td style="color: #6A6A6A">09:05</td><td><strong>Karim</strong><span style="display: block; font-size: 12px; color: #6A6A6A">Staff · SR</span></td><td><span class="chip neu">Entered SO-5531</span><span style="display: block; font-size: 13px; color: #3F3F3F; margin-top: 4px">City Mart, Banani · Pending</span></td><td>Dhaka Central</td></tr>
+<tr><td style="color: #6A6A6A">08:58</td><td><strong>Tanvir Rahman</strong><span style="display: block; font-size: 12px; color: #6A6A6A">Owner</span></td><td><span class="chip neu">Changed a permission</span><span style="display: block; font-size: 13px; color: #3F3F3F; margin-top: 4px">Karim can now add shops</span></td><td>All</td></tr>
+</tbody></table>
+<div style="padding: 12px 16px; border-top: 1px solid #DDDDDD; display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: #6A6A6A; flex-wrap: wrap"><span>Showing 10 of 146 today · Bangladesh time</span><a href="Ledger.dc.html">Stock changes only → Stock movements</a></div>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
