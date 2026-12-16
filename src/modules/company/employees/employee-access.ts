@@ -1,3 +1,4 @@
+import { formatBdt } from "@/lib/formatNumber";
 import { isNumberAtLeast } from "@/lib/validation";
 import type { TAccess, TEmployee, TEmployeeRole } from "./employees.types";
 
@@ -47,6 +48,9 @@ export function validateAccess(draft: TAccessDraft) {
 }
 
 export function describeRole(employee: TEmployee) {
-  if (employee.role === "staff" && employee.takeSalesOrders) return "Staff, sales rep (SR)";
-  return roleLabels[employee.role];
+  if (employee.role === "staff" && employee.takeSalesOrders) return "Staff · SR, adds shops";
+  if (employee.role === "manager" && employee.approvePurchaseOrders) {
+    return `Manager · approves POs up to ${formatBdt(employee.approvalLimit)}`;
+  }
+  return employee.role === "manager" ? "Manager" : "Staff";
 }

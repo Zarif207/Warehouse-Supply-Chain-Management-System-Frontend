@@ -3,6 +3,7 @@ import { AccessDenied } from "@/components/AccessDenied";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
+import { countShelves, countUsedShelves } from "./warehouse-structure";
 import { WarehousesSection } from "./sections/WarehousesSection";
 import { demoWarehouses } from "./warehouses.demo";
 
@@ -15,10 +16,7 @@ export function WarehousesHomeLayout(props: TWarehousesHomeLayoutProps) {
 
   return (
     <div className="flex flex-col gap-8">
-      <PageHeader
-        title="Warehouses"
-        description="Every warehouse of your company, with its zones, racks and shelves."
-      />
+      <PageHeader title="Warehouses" description={describeTotals()} />
       <Suspense fallback={<WarehousesSkeleton />}>
         <WarehousesContent params={params} />
       </Suspense>
@@ -29,6 +27,7 @@ export function WarehousesHomeLayout(props: TWarehousesHomeLayoutProps) {
 async function WarehousesContent(props: TWarehousesHomeLayoutProps) {
   const { params } = props;
   const { companySlug } = await params;
+  const { planUsage } = placeholderSession;
   const base = `/workspace/${companySlug}`;
 
   // Only the owner creates and manages warehouses (PRD roles table). The backend enforces this too.
@@ -36,7 +35,22 @@ async function WarehousesContent(props: TWarehousesHomeLayoutProps) {
     return <AccessDenied backHref={`${base}/dashboard`} />;
   }
 
-  return <WarehousesSection initialWarehouses={demoWarehouses} base={base} />;
+  return (
+    <WarehousesSection
+      initialWarehouses={demoWarehouses}
+      base={base}
+      planName={planUsage.planName}
+      warehousesLimit={planUsage.warehousesLimit}
+    />
+  );
+}
+
+function describeTotals() {
+  const zones = demoWarehouses.flatMap((warehouse) => warehouse.zones);
+  const total = countShelves(zones).total;
+  const used = countUsedShelves(zones);
+  const share = total === 0 ? 0 : Math.round((used / total) * 100);
+  return `${demoWarehouses.length} warehouses · ${total} shelves · ${share}% of shelves in use`;
 }
 
 function WarehousesSkeleton() {

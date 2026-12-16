@@ -15,7 +15,7 @@ function rack(code: string, states: TShelfState[]): TRack {
   };
 }
 
-export const demoWarehouses: TWarehouse[] = [
+const baseWarehouses: Omit<TWarehouse, "stockValue" | "staffOnShift">[] = [
   {
     id: "w-dhaka",
     name: "Dhaka Main Warehouse",
@@ -96,6 +96,17 @@ export const demoWarehouses: TWarehouse[] = [
     ],
   },
 ];
+
+const figures: Record<string, { stockValue: number; staffOnShift: number }> = {
+  "w-dhaka": { stockValue: 3120000, staffOnShift: 6 },
+  "w-ctg": { stockValue: 1740000, staffOnShift: 3 },
+  "w-sylhet": { stockValue: 620000, staffOnShift: 2 },
+};
+
+export const demoWarehouses: TWarehouse[] = baseWarehouses.map((warehouse) => ({
+  ...warehouse,
+  ...(figures[warehouse.id] ?? { stockValue: 0, staffOnShift: 0 }),
+}));
 
 export function getDemoWarehouse(id: string) {
   return demoWarehouses.find((warehouse) => warehouse.id === id);
