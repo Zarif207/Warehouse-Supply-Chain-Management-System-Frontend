@@ -16,16 +16,16 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="border-b border-navy/10 bg-concrete">
+    <header className="border-b border-hairline bg-canvas">
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link href="/" aria-label="StockFlow home" className="rounded-sm">
           <Logo />
         </Link>
 
-        <ul className="hidden items-center gap-7 text-[15px] text-steel md:flex">
+        <ul className="hidden items-center gap-7 text-sm text-body md:flex">
           {links.map((link) => (
             <li key={link.label}>
-              <a href={link.href} className="rounded-sm transition-colors hover:text-navy">
+              <a href={link.href} className="rounded-sm transition-colors hover:text-ink">
                 {link.label}
               </a>
             </li>
@@ -33,12 +33,12 @@ export function Navbar() {
         </ul>
 
         <div className="hidden items-center gap-5 md:flex">
-          <a href="#" className="rounded-sm text-[15px] font-medium hover:underline">
+          <a href="#" className="rounded-sm text-sm font-medium hover:underline">
             Sign in
           </a>
           <a
             href="#"
-            className="rounded-md bg-navy px-4 py-2 text-[15px] font-semibold text-white hover:bg-navy/90"
+            className="rounded-sm bg-primary px-4 py-2 text-sm font-semibold text-on-primary hover:bg-primary-active"
           >
             Start free trial
           </a>
@@ -46,7 +46,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="-mr-2 rounded-md p-2 md:hidden"
+          className="-mr-2 rounded-sm p-2 md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -67,21 +67,27 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-navy/10 px-4 pb-5 md:hidden">
+        <div id="mobile-menu" className="border-t border-hairline px-4 pb-5 md:hidden">
           <ul className="flex flex-col py-2">
             {links.map((link) => (
               <li key={link.label}>
-                <a href={link.href} className="block py-3 text-base text-steel hover:text-navy">
+                <a href={link.href} className="block py-3 text-base text-body hover:text-ink">
                   {link.label}
                 </a>
               </li>
             ))}
           </ul>
           <div className="flex flex-col gap-3">
-            <a href="#" className="rounded-md border border-navy/20 py-2.5 text-center font-medium">
+            <a
+              href="#"
+              className="rounded-sm border border-border-strong py-2.5 text-center font-medium"
+            >
               Sign in
             </a>
-            <a href="#" className="rounded-md bg-navy py-2.5 text-center font-semibold text-white">
+            <a
+              href="#"
+              className="rounded-sm bg-primary py-2.5 text-center font-semibold text-on-primary hover:bg-primary-active"
+            >
               Start free trial
             </a>
           </div>
