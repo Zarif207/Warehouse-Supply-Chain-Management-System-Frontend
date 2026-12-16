@@ -16,7 +16,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { formatBdt } from "@/lib/formatNumber";
-import { isOverLimit } from "../shop-credit";
+import { getOverdueDays, isOverdue, isOverLimit } from "../shop-credit";
 import type { TShop } from "../shops.types";
 
 type TShopsTableProps = {
@@ -33,11 +33,11 @@ export function ShopsTable(props: TShopsTableProps) {
       <TableHeader>
         <TableRow>
           <TableHead>Shop</TableHead>
-          <TableHead>Contact</TableHead>
+          <TableHead>SR</TableHead>
+          <TableHead className="text-right">Due</TableHead>
           <TableHead className="text-right">Credit limit</TableHead>
-          <TableHead className="text-right">Payment days</TableHead>
-          <TableHead className="text-right">Due (baki)</TableHead>
-          <TableHead className="text-right">Balance</TableHead>
+          <TableHead className="text-right">Oldest unpaid</TableHead>
+          <TableHead>Status</TableHead>
           <TableHead>
             <span className="sr-only">Actions</span>
           </TableHead>
@@ -49,27 +49,23 @@ export function ShopsTable(props: TShopsTableProps) {
             <TableCell>
               <div className="flex flex-col">
                 <span className="text-title-sm">{shop.name}</span>
-                <span className="text-body-sm text-muted">{shop.area}</span>
+                <span className="text-body-sm text-muted">
+                  {shop.area} · {shop.phone}
+                </span>
               </div>
             </TableCell>
-            <TableCell>
-              <div className="flex flex-col">
-                <span>{shop.contactPerson}</span>
-                <span className="text-body-sm text-muted">{shop.phone}</span>
-              </div>
+            <TableCell>{shop.salesRep}</TableCell>
+            <TableCell className="text-right tabular-nums whitespace-nowrap">
+              {formatBdt(shop.due)}
             </TableCell>
             <TableCell className="text-right tabular-nums whitespace-nowrap">
               {formatBdt(shop.creditLimit)}
             </TableCell>
-            <TableCell className="text-right tabular-nums">{shop.paymentDays}</TableCell>
-            <TableCell className="text-right">
-              <div className="flex items-center justify-end gap-2">
-                {isOverLimit(shop) && <Badge variant="error">Over limit</Badge>}
-                <span className="tabular-nums whitespace-nowrap">{formatBdt(shop.due)}</span>
-              </div>
+            <TableCell className="text-right tabular-nums">
+              {shop.oldestUnpaidDays === null ? "—" : `${shop.oldestUnpaidDays} days ago`}
             </TableCell>
-            <TableCell className="text-right tabular-nums whitespace-nowrap">
-              {formatBdt(shop.balance)}
+            <TableCell>
+              <ShopStatus shop={shop} />
             </TableCell>
             <TableCell className="text-right">
               {canEdit && (
@@ -90,4 +86,14 @@ export function ShopsTable(props: TShopsTableProps) {
       </TableBody>
     </Table>
   );
+}
+
+function ShopStatus(props: { shop: TShop }) {
+  const { shop } = props;
+
+  if (isOverLimit(shop)) return <Badge variant="error">Over limit</Badge>;
+  if (isOverdue(shop)) return <Badge variant="error">Overdue · {getOverdueDays(shop)} days</Badge>;
+  if (shop.due > 0) return <Badge variant="outline">Unpaid</Badge>;
+  if (shop.balance > 0) return <Badge variant="neutral">Balance {formatBdt(shop.balance)}</Badge>;
+  return <Badge variant="neutral">Paid</Badge>;
 }

@@ -14,7 +14,9 @@ export type TProduct = {
   tracksBatches: boolean;
   // Good pieces across the warehouses the user can see.
   onHand: number;
+  // Good pieces promised to open sales orders.
+  reserved: number;
   status: TProductStatus;
 };
 
-export type TProductFormValues = Omit<TProduct, "id" | "onHand" | "status">;
+export type TProductFormValues = Omit<TProduct, "id" | "onHand" | "reserved" | "status">;

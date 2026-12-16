@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { clearUrlParams, setUrlParam } from "@/lib/urlFilters";
-import { isOverLimit } from "../shop-credit";
+import { isOverdue, isOverLimit } from "../shop-credit";
 import { defaultPaymentDays, type TShop, type TShopFormValues } from "../shops.types";
 import { ShopFormDialog } from "./ShopFormDialog";
 import { ShopsTable } from "./ShopsTable";
@@ -53,6 +53,8 @@ export function ShopsSection(props: TShopsSectionProps) {
         id: `c-${Date.now()}`,
         due: 0,
         balance: 0,
+        salesRep: "Not assigned",
+        oldestUnpaidDays: null,
       };
       setShops((current) => [created, ...current]);
     }
@@ -83,10 +85,13 @@ export function ShopsSection(props: TShopsSectionProps) {
             value={dues}
             onChange={(event) => setUrlParam("dues", event.target.value, "all")}
           >
-            <option value="all">All shops</option>
-            <option value="due">Has due</option>
-            <option value="over">Over credit limit</option>
-            <option value="clear">No due</option>
+            <option value="all">All shops · {shops.length}</option>
+            <option value="overdue">Overdue · {shops.filter(isOverdue).length}</option>
+            <option value="due">Unpaid · {shops.filter((shop) => shop.due > 0).length}</option>
+            <option value="over">Over credit limit · {shops.filter(isOverLimit).length}</option>
+            <option value="balance">
+              Has balance · {shops.filter((shop) => shop.balance > 0).length}
+            </option>
           </Select>
         </div>
         {canAdd && (
@@ -144,7 +149,8 @@ function filterShops(shops: TShop[], filters: TFilters) {
   return shops.filter((shop) => {
     if (dues === "due" && shop.due === 0) return false;
     if (dues === "over" && !isOverLimit(shop)) return false;
-    if (dues === "clear" && shop.due > 0) return false;
+    if (dues === "overdue" && !isOverdue(shop)) return false;
+    if (dues === "balance" && shop.balance === 0) return false;
     if (!needle) return true;
     return [shop.name, shop.area, shop.phone, shop.contactPerson].some((value) =>
       value.toLowerCase().includes(needle),

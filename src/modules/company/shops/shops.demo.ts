@@ -2,7 +2,7 @@ import type { TShop } from "./shops.types";
 
 // DEMO DATA: no backend contract exists for shops yet. Replace with a module service and hook
 // (see .ai/rules/api.md). Never use it in production.
-export const demoShops: TShop[] = [
+const baseShops: Omit<TShop, "salesRep" | "oldestUnpaidDays">[] = [
   {
     id: "c-001",
     name: "Karim Store",
@@ -100,3 +100,12 @@ export const demoShops: TShop[] = [
     balance: 0,
   },
 ];
+
+const reps = ["Karim (SR)", "Rumana (SR)", "Phone orders"];
+
+// Demo only: a shop with a due has had it for a number of days that depends on its position.
+export const demoShops: TShop[] = baseShops.map((shop, index) => ({
+  ...shop,
+  salesRep: reps[index % reps.length],
+  oldestUnpaidDays: shop.due > 0 ? 5 + ((index * 7) % 30) : null,
+}));

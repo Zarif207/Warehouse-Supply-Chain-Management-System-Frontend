@@ -13,6 +13,10 @@ export type TShop = {
   due: number;
   // BDT the shop has paid in advance or extra.
   balance: number;
+  // The sales rep who looks after this shop.
+  salesRep: string;
+  // Days since the oldest unpaid bill, or null when nothing is unpaid.
+  oldestUnpaidDays: number | null;
 };
 
 export type TShopFormValues = Pick<

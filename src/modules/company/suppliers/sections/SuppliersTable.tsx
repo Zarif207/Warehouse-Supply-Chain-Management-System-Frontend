@@ -15,7 +15,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { formatBdt, formatCount } from "@/lib/formatNumber";
+import { formatBdt } from "@/lib/formatNumber";
 import type { TSupplier } from "../suppliers.types";
 
 type TSuppliersTableProps = {
@@ -32,10 +32,9 @@ export function SuppliersTable(props: TSuppliersTableProps) {
       <TableHeader>
         <TableRow>
           <TableHead>Supplier</TableHead>
-          <TableHead>Contact</TableHead>
-          <TableHead>Orders</TableHead>
-          <TableHead className="text-right">Open orders</TableHead>
-          <TableHead className="text-right">We owe</TableHead>
+          <TableHead className="text-right">Owed</TableHead>
+          <TableHead className="text-right">Paid</TableHead>
+          <TableHead className="text-right">Due</TableHead>
           <TableHead>
             <span className="sr-only">Actions</span>
           </TableHead>
@@ -47,25 +46,26 @@ export function SuppliersTable(props: TSuppliersTableProps) {
             <TableCell>
               <div className="flex flex-col">
                 <span className="text-title-sm">{supplier.name}</span>
-                <span className="text-body-sm text-muted">{supplier.address || "No address"}</span>
+                <span className="text-body-sm text-muted">
+                  {supplier.supplies || "No products listed"}
+                  {supplier.usesPortal ? " · portal access on" : ""}
+                </span>
               </div>
-            </TableCell>
-            <TableCell>
-              <div className="flex flex-col">
-                <span>{supplier.contactPerson}</span>
-                <span className="text-body-sm text-muted">{supplier.phone}</span>
-              </div>
-            </TableCell>
-            <TableCell>
-              <Badge variant={supplier.usesPortal ? "neutral" : "outline"}>
-                {supplier.usesPortal ? "Portal" : "By phone"}
-              </Badge>
-            </TableCell>
-            <TableCell className="text-right tabular-nums">
-              {formatCount(supplier.openOrders)}
             </TableCell>
             <TableCell className="text-right tabular-nums whitespace-nowrap">
-              {formatBdt(supplier.payable)}
+              {formatBdt(supplier.owed)}
+            </TableCell>
+            <TableCell className="text-right tabular-nums whitespace-nowrap">
+              {formatBdt(supplier.paid)}
+            </TableCell>
+            <TableCell className="text-right">
+              {supplier.payable === 0 ? (
+                <Badge variant="neutral">Paid</Badge>
+              ) : (
+                <span className="tabular-nums whitespace-nowrap text-error-strong">
+                  {formatBdt(supplier.payable)}
+                </span>
+              )}
             </TableCell>
             <TableCell className="text-right">
               {canEdit && (
