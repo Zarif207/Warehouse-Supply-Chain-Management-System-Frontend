@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
+import { Link } from "@/components/navigation/Link";
 import { Logo } from "./Logo";
 
 const links = [
