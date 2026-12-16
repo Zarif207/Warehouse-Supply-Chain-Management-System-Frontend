@@ -52,10 +52,13 @@ src/app/
 
 ## Planned routes from the PRD
 
-These screens are in `docs/PRD.md` but have no page yet. The route file is the URL inside its group, ending in `page.tsx`: `/track/...` and the password and invitation pages go in `(public)`, `/platform/...` in `(platform)`, `/workspace/...` in `(company)`, and `/portal/...` in the new `(portal)` group. Create a route only when its feature starts, then move its row into the URL ownership table above. Agreed with the team on 2026-12-15.
+These screens are in `docs/PRD.md` but have no page yet. The route file is the URL inside its group, ending in `page.tsx`: `/track/...`, the marketing pages and the password and invitation pages go in `(public)`, `/platform/...` in `(platform)`, `/workspace/...` in `(company)`, and `/portal/...` in the new `(portal)` group. Create a route only when its feature starts, then move its row into the URL ownership table above. Agreed with the team on 2026-12-15; routes for the approved design (`docs/design/README.md`) were added on 2026-12-16.
 
 | URL | PRD section |
 |---|---|
+| `/features` | None: public marketing page from the design |
+| `/solutions` | None: public marketing page from the design |
+| `/contact` | None: public marketing page from the design |
 | `/track/[trackingCode]` | 5. Picking, packing and delivery (shows one order, never the delivery code) |
 | `/invitations/[token]` | Registration and free trial (employees and suppliers join by invitation) |
 | `/forgot-password` | Emails (password reset) |
@@ -66,7 +69,12 @@ These screens are in `docs/PRD.md` but have no page yet. The route file is the U
 | `/workspace/[companySlug]/opening-balances` | Opening stock and opening dues |
 | `/workspace/[companySlug]/suppliers/[supplierId]` | 2. Receiving (amount owed, payments, debit notes) |
 | `/workspace/[companySlug]/customers/[customerId]` | 4. Shop payments and dues (due, credit limit, history) |
+| `/workspace/[companySlug]/purchase-orders/[purchaseOrderId]` | 1. Purchase orders and supplier portal (approval, status, cancel or close) |
+| `/workspace/[companySlug]/products/new` | Screens to design in Figma (products; no feature section of its own) |
+| `/workspace/[companySlug]/products/[productId]` | Screens to design in Figma (products); Inactive products; 8. Barcode scanning by phone (product page) |
+| `/workspace/[companySlug]/inventory/movements` | Stock rules for every feature (permanent record of every stock change) |
 | `/workspace/[companySlug]/sales-orders/new` | 4. Sales orders (SR and manager entry, phone first) |
+| `/workspace/[companySlug]/sales-orders/[salesOrderId]` | 4. Sales orders and stock reservation (confirm, reserve, status) |
 | `/workspace/[companySlug]/payments` | 4. Shop payments and dues (record payments, confirm handed-in money) |
 | `/workspace/[companySlug]/returns` | 5. When a shop sends goods back |
 | `/workspace/[companySlug]/invoices` | 5. Invoice |
@@ -93,7 +101,7 @@ These screens are in `docs/PRD.md` but have no page yet. The route file is the U
 
 ## Route rules
 
-Route groups do not add URL segments. Role names never appear in URLs. The company slug selects a workspace path but does not authorize access; see `multi-tenancy.md`. Keep one route owner per URL across groups and nested routes; check the URL map before adding a route. The root page belongs inside `(public)`; do not keep a competing `src/app/page.tsx`. Each route page is a thin plain-text placeholder, except Login which renders its module home layout. The company workspace layout renders `WorkspaceShell` (sidebar, topbar, company switcher) from `src/modules/company/workspace-shell/`; the platform layout renders `PlatformShell` from `src/modules/platform/platform-shell/`; the public layout only renders children and no route has a guard yet. Both shells share `SidebarNav`, `SidebarNavSkeleton` and `MobileNavSheet` from `src/components/navigation/`. The shell reads a temporary placeholder session (`workspace-session.ts`) until authentication exists.
+Route groups do not add URL segments. Role names never appear in URLs. The company slug selects a workspace path but does not authorize access; see `multi-tenancy.md`. Keep one route owner per URL across groups and nested routes; check the URL map before adding a route. The root page belongs inside `(public)`; do not keep a competing `src/app/page.tsx`. Each route page is a thin plain-text placeholder, except Login which renders its module home layout. Layouts only render children; this skeleton intentionally has no guards, navigation or dashboard UI.
 
 ## Authentication and route access
 

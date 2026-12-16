@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StockFlow transfers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.pg{min-height:100vh;background:#F7F7F7;font-family:Figtree,system-ui,sans-serif;color:#222222;display:flex;flex-wrap:wrap;align-items:stretch}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.wrap{padding:28px 32px 48px;display:flex;flex-direction:column;gap:20px;max-width:1280px;width:100%;box-sizing:border-box}
+.h1{margin:0;font:600 28px/1.15 Figtree,sans-serif;letter-spacing:-0.01em}
+.h2{margin:0;font:600 17px/1.3 Figtree,sans-serif}
+.mut{color:#6A6A6A;font-size:14px;margin:0}
+.card{background:#FFFFFF;border:1px solid #DDDDDD;border-radius:14px}
+.btn{min-height:44px;padding:0 16px;border:1px solid #C1C1C1;border-radius:8px;background:#FFFFFF;font:600 14px Figtree,sans-serif;color:#3F3F3F;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box}
+.bp{background:#FF385C;border-color:#FF385C;color:#FFFFFF}
+.bai{background:#460479;border-color:#460479;color:#FFFFFF}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
+.ok{color:#067647;background:#ECFDF3}.warn{color:#B54708;background:#FFF4E5}.bad{color:#C50000;background:#F7D4D6}.info{color:#1E40AF;background:#EFF6FF}.ai{color:#460479;background:#F7F7F7}.neu{color:#3F3F3F;background:#F2F2F2}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th{text-align:left;font-weight:500;color:#6A6A6A;font-size:13px;padding:11px 16px;border-bottom:1px solid #DDDDDD;background:#F7F7F7}
+.t td{padding:13px 16px;border-bottom:1px solid #EBEBEB;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+.in{min-height:44px;padding:0 12px;border:1px solid #C1C1C1;border-radius:8px;font:15px Figtree,sans-serif;color:#222222;background:#FFFFFF;width:100%;box-sizing:border-box}
+.lbl{font-size:13px;font-weight:500;color:#3F3F3F;display:flex;flex-direction:column;gap:6px}
+a{color:#E00B41;text-decoration:none}a:hover{color:#222222}
+</style>
+</helmet>
+<div class="pg">
+<div style="flex: 1 1 248px; display: flex"><dc-import name="Sidebar" active="transfers" hint-size="248px,1000px"></dc-import></div>
+<div class="main">
+<dc-import name="Topbar" hint-size="100%,68px"></dc-import>
+<main class="wrap">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px"><div><h1 class="h1">Transfers</h1><p class="mut" style="margin-top: 6px">Move stock between warehouses. Units in transit belong to neither warehouse until they're received.</p></div><button type="button" class="btn bp">+ New transfer</button></div>
+<section class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; font: 600 20px Figtree, sans-serif">TR-117 · Green tea 100 bags</h2><span class="chip bad">Received with a difference</span></div><span class="mut">Created and sent by Arif K. · received by Shila P.</span></div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: center">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center"><svg width="64" height="52" viewBox="0 0 64 52" aria-hidden="true"><path d="M4 20L32 4l28 16v30H4z" fill="#F7F7F7" stroke="#FF385C" stroke-width="2" stroke-linejoin="round"></path><rect x="22" y="28" width="20" height="22" fill="#FFFFFF" stroke="#FF385C" stroke-width="2"></rect></svg><span style="font-size: 15px; font-weight: 600">Dhaka Central</span><span style="font-size: 13px; color: #6A6A6A">20 sent · 12 Dec 17:30</span></div>
+<div style="position: relative; height: 60px; display: flex; align-items: center"><div style="width: 100%; height: 4px; border-radius: 99px; background: #FF385C"></div><span style="position: absolute; right: 6%; top: 6px; background: #FFFFFF; padding: 0 6px"><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><rect x="2" y="4" width="26" height="18" rx="2" fill="#222222"></rect><path d="M28 10h8l6 6v6H28z" fill="#222222"></path><circle cx="10" cy="25" r="4" fill="#FFFFFF" stroke="#222222" stroke-width="2"></circle><circle cx="34" cy="25" r="4" fill="#FFFFFF" stroke="#222222" stroke-width="2"></circle></svg></span><span style="position: absolute; left: 50%; transform: translateX(-50%); top: -6px; font-size: 12px; color: #6A6A6A; background: #FFFFFF; padding: 0 6px">Truck CT-44 · 252 km</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center"><svg width="64" height="52" viewBox="0 0 64 52" aria-hidden="true"><path d="M4 20L32 4l28 16v30H4z" fill="#ECFDF3" stroke="#067647" stroke-width="2" stroke-linejoin="round"></path><rect x="22" y="28" width="20" height="22" fill="#FFFFFF" stroke="#067647" stroke-width="2"></rect></svg><span style="font-size: 15px; font-weight: 600">Chattogram Port</span><span style="font-size: 13px; color: #6A6A6A">19 received · 13 Dec 09:15</span></div>
+</div>
+<ol aria-label="Transfer progress" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<li style="display: flex; flex-direction: column; gap: 6px"><span style="height: 6px; border-radius: 99px; background: #FF385C"></span><span style="font-size: 14px; font-weight: 600">Draft</span></li>
+<li style="display: flex; flex-direction: column; gap: 6px"><span style="height: 6px; border-radius: 99px; background: #FF385C"></span><span style="font-size: 14px; font-weight: 600">In transit</span></li>
+<li style="display: flex; flex-direction: column; gap: 6px"><span style="height: 6px; border-radius: 99px; background: #FF385C"></span><span style="font-size: 14px; font-weight: 600">Received with a difference</span></li>
+</ol>
+<div style="display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 12px; background: #F7D4D6; border: 1px solid #F7D4D6; flex-wrap: wrap"><span style="flex: 1 1 300px; font-size: 14px; color: #7A271A"><strong>20 left, 19 arrived.</strong> The missing box (৳410) stays in the difference report. Both managers can see it and the owner was notified.</span><button type="button" class="btn">Open difference report</button></div>
+</section>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<section class="card" style="flex: 999 1 560px; min-width: 0; overflow: clip">
+<div style="padding: 18px 20px"><h2 class="h2">All transfers</h2></div>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 640px">
+<thead><tr><th scope="col" style="width: 12%">Transfer</th><th scope="col" style="width: 26%">Route</th><th scope="col" style="width: 22%">Items</th><th scope="col" style="width: 16%; text-align: right">Sent · received</th><th scope="col" style="width: 24%">Status</th></tr></thead>
+<tbody>
+<tr><td style="font-weight: 600">TR-119</td><td>Dhaka → Chattogram</td><td>Biscuits 200g</td><td style="text-align: right">100 · —</td><td><span class="chip neu">Draft · suggested</span></td></tr>
+<tr><td style="font-weight: 600">TR-118</td><td>Dhaka → Chattogram</td><td>Green tea 100 bags</td><td style="text-align: right">20 · —</td><td><span class="chip neu">Draft</span></td></tr>
+<tr><td style="font-weight: 600">TR-117</td><td>Dhaka → Chattogram</td><td>Green tea 100 bags</td><td style="text-align: right">20 · 19</td><td><span class="chip bad">Received with a difference</span></td></tr>
+<tr><td style="font-weight: 600">TR-116</td><td>Chattogram → Dhaka</td><td>Mango juice 1L</td><td style="text-align: right">30 · —</td><td><span class="chip info">In transit</span></td></tr>
+<tr><td style="font-weight: 600">TR-115</td><td>Dhaka → Chattogram</td><td>Sugar 1kg, Atta 2kg</td><td style="text-align: right">120 · 120</td><td><span class="chip ok">Received</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<aside class="card" style="flex: 1 1 300px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 12px; background: #FFFFFF; border-color: #E2D9FF">
+<span class="chip neu" style="align-self: flex-start">Transfer suggestion</span>
+<h2 class="h2">Move 100 packets of biscuits to Chattogram</h2>
+<p class="mut">This batch expires in 20 days. Dhaka sells 5 a day, so about 100 will expire on the shelf. Chattogram sells 15 a day and has none.</p>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #6A6A6A">Pieces saved from expiry</span><span style="font-weight: 600; color: #067647">about 100</span></div>
+<div style="display: flex; gap: 8px"><button type="button" class="btn bp" style="flex: 1">Create draft transfer</button><button type="button" class="btn" style="flex: 1">Dismiss</button></div>
+</aside>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1050}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

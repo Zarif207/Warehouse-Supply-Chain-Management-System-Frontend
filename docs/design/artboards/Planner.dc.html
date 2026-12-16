@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StockFlow reorder planner</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.pg{min-height:100vh;background:#F7F7F7;font-family:Figtree,system-ui,sans-serif;color:#222222;display:flex;flex-wrap:wrap;align-items:stretch}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.wrap{padding:28px 32px 48px;display:flex;flex-direction:column;gap:20px;max-width:1280px;width:100%;box-sizing:border-box}
+.h1{margin:0;font:600 28px/1.15 Figtree,sans-serif;letter-spacing:-0.01em}
+.h2{margin:0;font:600 17px/1.3 Figtree,sans-serif}
+.mut{color:#6A6A6A;font-size:14px;margin:0}
+.card{background:#FFFFFF;border:1px solid #DDDDDD;border-radius:14px}
+.btn{min-height:44px;padding:0 16px;border:1px solid #C1C1C1;border-radius:8px;background:#FFFFFF;font:600 14px Figtree,sans-serif;color:#3F3F3F;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box}
+.bp{background:#FF385C;border-color:#FF385C;color:#FFFFFF}
+.bai{background:#460479;border-color:#460479;color:#FFFFFF}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
+.ok{color:#067647;background:#ECFDF3}.warn{color:#B54708;background:#FFF4E5}.bad{color:#C50000;background:#F7D4D6}.info{color:#1E40AF;background:#EFF6FF}.ai{color:#460479;background:#F7F7F7}.neu{color:#3F3F3F;background:#F2F2F2}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th{text-align:left;font-weight:500;color:#6A6A6A;font-size:13px;padding:11px 16px;border-bottom:1px solid #DDDDDD;background:#F7F7F7}
+.t td{padding:13px 16px;border-bottom:1px solid #EBEBEB;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+.in{min-height:44px;padding:0 12px;border:1px solid #C1C1C1;border-radius:8px;font:15px Figtree,sans-serif;color:#222222;background:#FFFFFF;width:100%;box-sizing:border-box}
+.lbl{font-size:13px;font-weight:500;color:#3F3F3F;display:flex;flex-direction:column;gap:6px}
+a{color:#E00B41;text-decoration:none}a:hover{color:#222222}
+</style>
+</helmet>
+<div class="pg">
+<div style="flex: 1 1 248px; display: flex"><dc-import name="Sidebar" active="planner" hint-size="248px,1000px"></dc-import></div>
+<div class="main">
+<dc-import name="Topbar" hint-size="100%,68px"></dc-import>
+<main class="wrap">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px"><div><h1 class="h1">Reorder planner</h1><p class="mut" style="margin-top: 6px">Worked out from the last 30 days of sales in each warehouse. It suggests; it never orders by itself.</p></div><div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" class="btn">All warehouses ▾</button></div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px"><div class="card" style="padding: 16px 18px"><span style="display: block; font-size: 13px; color: #6A6A6A">Order now</span><span style="font: 600 26px Figtree, sans-serif; color: #C50000">2</span></div><div class="card" style="padding: 16px 18px"><span style="display: block; font-size: 13px; color: #6A6A6A">Enough stock</span><span style="font: 600 26px Figtree, sans-serif">214</span></div><div class="card" style="padding: 16px 18px"><span style="display: block; font-size: 13px; color: #6A6A6A">Not enough data</span><span style="font: 600 26px Figtree, sans-serif">3</span></div><div class="card" style="padding: 16px 18px"><span style="display: block; font-size: 13px; color: #6A6A6A">Already ordered</span><span style="font: 600 26px Figtree, sans-serif">1 PO · 1,200 pieces</span></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<section class="card" style="flex: 2 1 600px; min-width: 0; overflow: clip">
+<table class="t" style="width: 100%"><thead><tr><th scope="col" style="width: 27%">Product · warehouse</th><th scope="col" style="width: 12%; text-align: right">Available</th><th scope="col" style="width: 14%; text-align: right">Sells</th><th scope="col" style="width: 11%; text-align: right">Days left</th><th scope="col" style="width: 13%">Order when</th><th scope="col" style="width: 11%; text-align: right">Suggest</th><th scope="col" style="width: 12%">Status</th></tr></thead><tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5"><tr onClick="{{r.pick}}" style="cursor: pointer"><td style="background: {{r.bg}}; box-shadow: {{r.bar}}"><strong>{{r.p}}</strong><span style="display: block; font-size: 12px; color: #6A6A6A">{{r.w}}</span></td><td style="background: {{r.bg}}; text-align: right">{{r.a}}</td><td style="background: {{r.bg}}; text-align: right">{{r.sales}}</td><td style="background: {{r.bg}}; text-align: right">{{r.days}}</td><td style="background: {{r.bg}}">{{r.limit}}</td><td style="background: {{r.bg}}; text-align: right; font-weight: 600">{{r.qty}}</td><td style="background: {{r.bg}}"><span class="chip {{r.kind}}">{{r.status}}</span></td></tr></sc-for>
+</tbody></table>
+<p class="mut" style="padding: 12px 16px; border-top: 1px solid #EBEBEB; font-size: 13px">Quantities are in pieces. Order when days left ≤ the supplier's delivery days + 7 safety days.</p>
+</section>
+<aside class="card" style="flex: 1 1 320px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 class="h2">{{cur.p}}</h2>
+<p class="mut">{{cur.w}} · {{cur.sup}} delivers in {{cur.d}} days</p>
+<sc-if value="{{nodata}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px">This product has less than 7 days of sales, so there is not enough data to suggest an order yet.</p></sc-if>
+<sc-if value="{{noNeed}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px">Stock lasts {{cur.days}} days, which is more than the {{cur.d}} delivery days + 7 safety days. No order needed yet.</p></sc-if>
+<sc-if value="{{need}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; background: #F7F7F7; border-radius: 10px; padding: 14px">
+<span>Days left: {{cur.a}} ÷ {{cur.s}} = <strong>{{cur.days}}</strong></span>
+<span>{{l1}}</span><span>+ {{l2}}</span><span>{{l3}}</span><span>{{l4}}</span>
+<span style="border-top: 1px solid #DDDDDD; padding-top: 6px">= {{raw}} pieces</span>
+<strong>{{cartons}}</strong>
+</div>
+<label class="lbl" for="rq">Quantity for the draft order<input id="rq" class="in" value="{{cur.q}}"></label>
+<button type="button" class="btn bp">Create draft purchase order</button>
+<p class="mut" style="font-size: 13px">The draft still goes through approval like any other purchase order.</p>
+</sc-if>
+</aside>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1050}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { sel: 0 }; }
+renderVals() {
+const R = [
+ { p: 'Chocolate biscuits 100g', w: 'Dhaka Central', a: 80, s: 10, d: 5, o: 0, c: 24, days: '8', sup: 'Golden Grain Foods', q: '288' },
+ { p: 'Mango juice 1L', w: 'Dhaka Central', a: 744, s: 96, d: 10, o: 1200, c: 12, days: '7.8', sup: 'Sunline Beverages', q: '1,896' },
+ { p: 'Soybean oil 5L', w: 'Dhaka Central', a: 140, s: 12, d: 3, o: 0, c: 4, days: '11.7', sup: 'Meghna Oils', q: '' },
+ { p: 'Rice 5kg', w: 'Chattogram Port', a: 410, s: 22, d: 4, o: 0, c: 1, days: '18.6', sup: 'Golden Grain Foods', q: '' },
+ { p: 'Lemon soda 500ml', w: 'Dhaka Central', a: 96, s: 0, d: 10, o: 0, c: 24, days: '—', sup: 'Sunline Beverages', q: '', nodata: true }
+];
+const rows = R.map((r, i) => {
+ const limit = r.d + 7; const need = !r.nodata && r.a / r.s <= limit;
+ const on = i === this.state.sel;
+ return { ...r, limit: r.nodata ? '—' : '≤ ' + limit + ' days', sales: r.nodata ? '4 days of sales' : r.s + ' a day',
+  status: r.nodata ? 'Not enough data' : need ? 'Order now' : 'Enough stock', kind: r.nodata ? 'neu' : need ? 'bad' : 'ok',
+  qty: need ? r.q : '—', pick: () => this.setState({ sel: i }), bg: on ? '#F7F7F7' : '#FFFFFF', bar: on ? 'inset 3px 0 0 #FF385C' : 'none' };
+});
+const r = R[this.state.sel]; const need = !r.nodata && r.a / r.s <= r.d + 7;
+const raw = r.nodata ? 0 : 30 * r.s + r.d * r.s - r.a - r.o;
+return { rows, cur: r, need, noNeed: !need && !r.nodata, nodata: !!r.nodata,
+ l1: (30 * r.s).toLocaleString('en-IN') + ' (30 days of sales)', l2: (r.d * r.s).toLocaleString('en-IN') + ' (sales during ' + r.d + ' delivery days)',
+ l3: '−' + r.a.toLocaleString('en-IN') + ' available', l4: '−' + r.o.toLocaleString('en-IN') + ' already ordered',
+ raw: raw.toLocaleString('en-IN'), cartons: 'Rounded up to full cartons of ' + r.c + ': ' + r.q + ' pieces' };
+}
+}
+</script>
+</body>
+</html>

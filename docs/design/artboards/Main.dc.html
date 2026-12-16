@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StockFlow dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#6A6A6A;text-decoration:none}a:hover{color:#222222}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th{text-align:left;font-weight:500;color:#6A6A6A;font-size:13px;padding:10px 16px;border-bottom:1px solid #DDDDDD;background:#F7F7F7}
+.t td{padding:12px 16px;border-bottom:1px solid #EBEBEB;color:#222222}
+.t tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F7F7F7; font-family: Figtree, system-ui, sans-serif; color: #222222; display: flex; flex-wrap: wrap; align-items: stretch">
+
+<div style="flex: 1 1 248px; display: flex"><dc-import name="Sidebar" active="dashboard" hint-size="248px,1000px"></dc-import></div>
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="Topbar" hint-size="100%,68px"></dc-import>
+
+<main style="padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 24px; max-width: 1240px; width: 100%; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div>
+<h1 style="margin: 0; font-family: Figtree, sans-serif; font-size: 30px; font-weight: 600; line-height: 1.15">Good morning, Nusrat</h1>
+<p style="margin: 6px 0 0; color: #6A6A6A; font-size: 15px">Sunday, 13 December · 3 approvals and 2 planner suggestions need you</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="SalesOrders.dc.html" style="min-height: 44px; padding: 0 16px; border: 1px solid #C1C1C1; border-radius: 8px; background: #FFFFFF; font: 600 14px Figtree, sans-serif; color: #3F3F3F; display: inline-flex; align-items: center; text-decoration: none; box-sizing: border-box">New sales order</a>
+<a href="PurchaseOrder.dc.html" style="min-height: 44px; padding: 0 16px; border-radius: 8px; background: #FF385C; font: 600 14px Figtree, sans-serif; color: #FFFFFF; display: inline-flex; align-items: center; text-decoration: none">+ New purchase order</a>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #6A6A6A; font-weight: 500">Stock value</span>
+<span style="font-family: Figtree, sans-serif; font-size: 30px; font-weight: 600">৳48.6 lakh</span>
+<span style="font-size: 13px; color: #067647">▲ 3.2% vs last week</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #6A6A6A; font-weight: 500">Available to sell</span>
+<span style="font-family: Figtree, sans-serif; font-size: 30px; font-weight: 600">12,480</span>
+<span style="font-size: 13px; color: #6A6A6A">13,215 on hand · 735 reserved</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #6A6A6A; font-weight: 500">Orders to ship today</span>
+<span style="font-family: Figtree, sans-serif; font-size: 30px; font-weight: 600">38</span>
+<span style="font-size: 13px; color: #C50000">6 overdue</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #6A6A6A; font-weight: 500">Low stock items</span>
+<span style="font-family: Figtree, sans-serif; font-size: 30px; font-weight: 600">7</span>
+<span style="font-size: 13px; color: #B54708">2 run out this week</span>
+</div>
+</div>
+
+<section aria-labelledby="ai-h" style="background: #F7F7F7; border: 1px solid #EBEBEB; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<h2 id="ai-h" style="margin: 0; font-family: Figtree, sans-serif; font-size: 18px; font-weight: 600; color: #460479; display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#460479" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M12 8l1.5 2.5L16 12l-2.5 1.5L12 16l-1.5-2.5L8 12l2.5-1.5z"></path></svg>Suggestions</h2>
+<span style="font-size: 13px; color: #460479">Worked out from your sales. You decide.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 600; color: #C50000">Stockout risk</span>
+<span style="font-size: 15px; font-weight: 600">Mango juice 1L runs out on day 8</span>
+<span style="font-size: 13px; color: #6A6A6A">Sunline Beverages needs 10 days to deliver. The reorder planner suggests ordering now.</span>
+<a href="Planner.dc.html" style="align-self: flex-start; min-height: 40px; margin-top: 4px; padding: 0 14px; border: 0; border-radius: 8px; background: #460479; color: #FFFFFF; font: 600 13px Figtree, sans-serif; display: inline-flex; align-items: center; text-decoration: none">Review draft PO</a>
+</div>
+<div style="background: #FFFFFF; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 600; color: #460479">Transfer suggestion</span>
+<span style="font-size: 15px; font-weight: 600">Move 100 packets of biscuits to Chattogram</span>
+<span style="font-size: 13px; color: #6A6A6A">They expire in 20 days and Dhaka sells only 5 a day. Chattogram sells 15 a day.</span>
+<button type="button" style="align-self: flex-start; min-height: 40px; margin-top: 4px; padding: 0 14px; border: 1px solid #DDDDDD; border-radius: 8px; background: #FFFFFF; color: #460479; font: 600 13px Figtree, sans-serif">Create transfer</button>
+</div>
+<div style="background: #FFFFFF; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 600; color: #6A6A6A">Expiring soon</span>
+<span style="font-size: 15px; font-weight: 600">71 bottles of mango juice expire on 20 Dec</span>
+<span style="font-size: 13px; color: #6A6A6A">Batch MJ-2408 on shelf A-3-10. It expires first, so it ships first.</span>
+<a href="Batch.dc.html" style="align-self: flex-start; min-height: 40px; margin-top: 4px; padding: 0 14px; border: 1px solid #DDDDDD; border-radius: 8px; background: #FFFFFF; color: #460479; font: 600 13px Figtree, sans-serif; display: inline-flex; align-items: center; text-decoration: none">Open batch</a>
+</div>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<section aria-labelledby="mv-h" style="flex: 2 1 460px; min-width: 0; background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px">
+<h2 id="mv-h" style="margin: 0; font-family: Figtree, sans-serif; font-size: 17px; font-weight: 600">Stock in vs out, last 14 days</h2>
+<span style="display: flex; gap: 14px; font-size: 13px; color: #6A6A6A"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #FF385C"></span>Received</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #FFD1DA"></span>Shipped</span></span>
+</div>
+<div style="height: 180px; display: flex; align-items: flex-end; gap: 6px; border-bottom: 1px solid #DDDDDD">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="14">
+<div style="flex: 1 1 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 2px">
+<div style="width: 40%; height: {{d.inH}}; background: #FF385C; border-radius: 3px 3px 0 0"></div>
+<div style="width: 40%; height: {{d.outH}}; background: #FFD1DA; border-radius: 3px 3px 0 0"></div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #6A6A6A; margin-top: -8px"><span>30 Nov</span><span>6 Dec</span><span>13 Dec</span></div>
+</section>
+
+<section aria-labelledby="ap-h" style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 id="ap-h" style="margin: 0; font-family: Figtree, sans-serif; font-size: 17px; font-weight: 600">Waiting for your approval</h2>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-bottom: 1px solid #EBEBEB">
+<span style="font-size: 12px; color: #6A6A6A">Purchase order · PO-1042</span>
+<span style="font-size: 14px; font-weight: 600">Sunline Beverages · 100 cases · ৳62,000</span>
+<div style="display: flex; gap: 8px; margin-top: 6px"><button type="button" style="min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: #FF385C; color: #FFFFFF; font: 600 13px Figtree, sans-serif">Approve</button><button type="button" style="min-height: 44px; padding: 0 12px; border: 1px solid #C1C1C1; border-radius: 8px; background: #FFFFFF; color: #3F3F3F; font: 600 13px Figtree, sans-serif">Review</button></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-bottom: 1px solid #EBEBEB">
+<span style="font-size: 12px; color: #6A6A6A">Count correction · Shelf A-3-12</span>
+<span style="font-size: 14px; font-weight: 600">Mango juice 1L: 1 less · Reason: damaged</span>
+<div style="display: flex; gap: 8px; margin-top: 6px"><button type="button" style="min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: #FF385C; color: #FFFFFF; font: 600 13px Figtree, sans-serif">Approve</button><button type="button" style="min-height: 44px; padding: 0 12px; border: 1px solid #C1C1C1; border-radius: 8px; background: #FFFFFF; color: #3F3F3F; font: 600 13px Figtree, sans-serif">Reject</button></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0 0">
+<span style="font-size: 12px; color: #6A6A6A">Sales order · SO-5541 · over credit limit</span>
+<span style="font-size: 14px; font-weight: 600">Agrabad Superstore · ৳50,100 · due would pass ৳60,000</span>
+<div style="display: flex; gap: 8px; margin-top: 6px"><button type="button" style="min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: #FF385C; color: #FFFFFF; font: 600 13px Figtree, sans-serif">Confirm with a reason</button><button type="button" style="min-height: 44px; padding: 0 12px; border: 1px solid #C1C1C1; border-radius: 8px; background: #FFFFFF; color: #3F3F3F; font: 600 13px Figtree, sans-serif">Review</button></div>
+</div>
+</section>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<section aria-labelledby="cap-h" style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<h2 id="cap-h" style="margin: 0; font-family: Figtree, sans-serif; font-size: 17px; font-weight: 600">Warehouse space used</h2>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 500">Dhaka Central</span><span>78%</span></div><div style="height: 10px; background: #EBEBEB; border-radius: 99px"><div style="width: 78%; height: 10px; background: #FF385C; border-radius: 99px"></div></div><span style="font-size: 12px; color: #6A6A6A">412 of 528 shelves in use</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 500">Chattogram Port</span><span>54%</span></div><div style="height: 10px; background: #EBEBEB; border-radius: 99px"><div style="width: 54%; height: 10px; background: #FF385C; border-radius: 99px"></div></div><span style="font-size: 12px; color: #6A6A6A">194 of 360 shelves in use</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 500">Quarantine (damaged)</span><span>18 units</span></div><div style="height: 10px; background: #EBEBEB; border-radius: 99px"><div style="width: 12%; height: 10px; background: #FF385C; border-radius: 99px"></div></div><span style="font-size: 12px; color: #6A6A6A">Waiting for a manager to decide</span></div>
+</section>
+
+<section aria-labelledby="lg-h" style="flex: 2 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 12px; display: flex; flex-direction: column">
+<div style="padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<h2 id="lg-h" style="margin: 0; font-family: Figtree, sans-serif; font-size: 17px; font-weight: 600">Latest stock movements</h2>
+<a href="#ledger" style="font-size: 14px; font-weight: 600; color: #E00B41">View ledger</a>
+</div>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 620px">
+<thead><tr><th scope="col" style="width: 14%">Time</th><th scope="col" style="width: 16%">Type</th><th scope="col" style="width: 26%">Product</th><th scope="col" style="width: 14%">Shelf</th><th scope="col" style="width: 12%; text-align: right">Change</th><th scope="col" style="width: 18%">By</th></tr></thead>
+<tbody>
+<tr><td style="color: #6A6A6A">10:42</td><td><span style="font-size: 12px; font-weight: 600; color: #E00B41; background: #F7F7F7; padding: 3px 8px; border-radius: 99px">Received</span></td><td>Mango juice 1L</td><td>A-3-12</td><td style="text-align: right; font-weight: 600; color: #067647">+96</td><td>Rafi H.</td></tr>
+<tr><td style="color: #6A6A6A">10:40</td><td><span style="font-size: 12px; font-weight: 600; color: #C50000; background: #F7D4D6; padding: 3px 8px; border-radius: 99px">Quarantine</span></td><td>Mango juice 1L</td><td>Q-01</td><td style="text-align: right; font-weight: 600; color: #6A6A6A">+4</td><td>Rafi H.</td></tr>
+<tr><td style="color: #6A6A6A">09:58</td><td><span style="font-size: 12px; font-weight: 600; color: #3F3F3F; background: #F2F2F2; padding: 3px 8px; border-radius: 99px">Out for delivery</span></td><td>Rice 5kg</td><td>B-2-31</td><td style="text-align: right; font-weight: 600; color: #C50000">−60</td><td>Mitu S.</td></tr>
+<tr><td style="color: #6A6A6A">09:15</td><td><span style="font-size: 12px; font-weight: 600; color: #460479; background: #F7F7F7; padding: 3px 8px; border-radius: 99px">Transfer in</span></td><td>Green tea 100 bags</td><td>A-1-04</td><td style="text-align: right; font-weight: 600; color: #067647">+19</td><td>Arif K.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<p style="margin: 0; font-size: 12px; color: #6A6A6A">Sample data for the design mockup.</p>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+renderVals() {
+const inn = [40, 72, 30, 88, 55, 20, 64, 92, 45, 70, 38, 84, 60, 96];
+const out = [55, 48, 62, 50, 66, 42, 58, 60, 70, 52, 64, 58, 72, 66];
+return { days: inn.map((v, i) => ({ inH: v + '%', outH: out[i] + '%' })) };
+}
+}
+</script>
+</body>
+</html>

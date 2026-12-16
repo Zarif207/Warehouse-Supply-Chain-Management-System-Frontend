@@ -11,7 +11,6 @@
 - 2026-12-15 | scope:domain | Keep both names StockFlow and Mojud until the team picks one; do not rename code or docs | why: the product name is not final
 - 2026-12-15 | scope:routing | Build PRD screens from the planned routes in `.ai/rules/routing.md`; the supplier portal lives under `/portal` | why: one URL map for repo and PRD
 - 2026-12-15 | scope:tooling | Keep Next Cache Components and Partial Prefetching enabled and follow their app-shell caching model | why: both flags are active in `next.config.ts` and match installed Next 16 documentation
-- 2026-12-15 | scope:design | Use Inter via next/font as the Airbnb Cereal VF substitute; add missing tokens in globals.css, never inline | why: Cereal is licensed and the design system names Inter as the substitute
 - 2026-12-15 | scope:tooling | Add clsx, tailwind-merge, class-variance-authority, radix (slot, dialog, label) and lucide-react for the shared UI in src/components/ui | why: shadcn pattern chosen by the team needs these helpers
 - 2026-12-15 | scope:navigation | Build the workspace menu from `workspace-nav.ts` (role and staff-permission visibility per the PRD table) and link only to routes that exist; add a menu row in the same change as a new route | why: one menu source, no dead links
 - 2026-12-15 | scope:tenancy | Keep role, permissions and company list in one placeholder session file until login exists, and never infer the active company from the URL slug | why: the shell needs a role now but access must come from the session
@@ -31,3 +30,7 @@
 - 2026-12-15 | scope:routing | Employee details and access live in one dialog on `/employees`; no `/employees/[id]` route is added | why: the PRD URL map in routing.md has no such route
 - 2026-12-16 | scope:domain | Public copy follows the PRD: 30-day trial (not 14), plans Starter BDT 500 and Business BDT 1,500, the reorder planner only suggests and never orders by itself, no "no card needed" claim | why: docs/PRD.md "Subscription plans", "Reorder planner", "Registration and free trial"
 - 2026-12-16 | scope:folders | Plan data and `PlanCards` live in `modules/shared/plans` because the landing page, the pricing page and the owner's settings all show the same plans; public pages share `PublicFrame` (navbar and footer) | why: PRD says the landing page and settings show the same plans; no sibling-module imports
+- 2026-12-16 | scope:design | Build screens from docs/design artboards; PRD wins for behaviour, design-system rules win for tokens | why: one approved design for the whole team
+- 2026-12-16 | scope:design | Use Figtree via `next/font` as the only sans font, not Archivo or Inter | why: the team chose it and the approved design uses it
+- 2026-12-16 | scope:tooling | Commit, push, merge or open PRs only when the user asks for it in that message | why: the user reviews changes before they are committed
+- 2026-12-16 | scope:design | When merging, the team theme wins: Figtree stays, the luxe colour token is kept, extra tokens (text scale, radius xs/lg/xl, shadow-float) stay because shared UI needs them | why: user decided Zarif's theme wins on conflict; his token colours match ours

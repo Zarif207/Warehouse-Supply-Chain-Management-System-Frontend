@@ -30,6 +30,9 @@
   --color-hairline-soft: #ebebeb;
   --color-border-strong: #c1c1c1;
 
+  /* AI assistant accent only */
+  --color-luxe: #460479;
+
   /* Error (fixed Vercel values, see .ai/rules/error-handling.md) */
   --color-error: #ee0000;
   --color-error-soft: #f7d4d6;
@@ -46,8 +49,8 @@
   --shadow-float:
     rgba(0, 0, 0, 0.02) 0 0 0 1px, rgba(0, 0, 0, 0.04) 0 2px 6px 0, rgba(0, 0, 0, 0.1) 0 4px 8px 0;
 
-  /* Font: Inter substitutes Airbnb Cereal VF (see design system, "Note on Font Substitutes") */
-  --font-sans: var(--font-inter), -apple-system, system-ui, Roboto, "Helvetica Neue", sans-serif;
+  /* Font: Figtree, set on <html> by next/font in the root layout */
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
 
   /* Typography scale */
   --text-display-xl: 28px;
