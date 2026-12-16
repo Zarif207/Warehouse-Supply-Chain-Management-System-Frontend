@@ -19,7 +19,7 @@ body{margin:0}
 .mut{color:#6A6A6A;font-size:14px;margin:0}
 .card{background:#FFFFFF;border:1px solid #DDDDDD;border-radius:14px}
 .btn{min-height:44px;padding:0 16px;border:1px solid #C1C1C1;border-radius:8px;background:#FFFFFF;font:600 14px Figtree,sans-serif;color:#3F3F3F;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box}
-.bp{background:#FF385C;border-color:#FF385C;color:#FFFFFF}
+.bp{background:#EE0000;border-color:#EE0000;color:#FFFFFF}
 .bai{background:#460479;border-color:#460479;color:#FFFFFF}
 .chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
 .ok{color:#067647;background:#ECFDF3}.warn{color:#B54708;background:#FFF4E5}.bad{color:#C50000;background:#F7D4D6}.info{color:#1E40AF;background:#EFF6FF}.ai{color:#460479;background:#F7F7F7}.neu{color:#3F3F3F;background:#F2F2F2}
@@ -29,7 +29,7 @@ body{margin:0}
 .t tbody tr:last-child td{border-bottom:0}
 .in{min-height:44px;padding:0 12px;border:1px solid #C1C1C1;border-radius:8px;font:15px Figtree,sans-serif;color:#222222;background:#FFFFFF;width:100%;box-sizing:border-box}
 .lbl{font-size:13px;font-weight:500;color:#3F3F3F;display:flex;flex-direction:column;gap:6px}
-a{color:#E00B41;text-decoration:none}a:hover{color:#222222}
+a{color:#C50000;text-decoration:none}a:hover{color:#222222}
 </style>
 </helmet>
 <div class="pg">
@@ -41,7 +41,7 @@ a{color:#E00B41;text-decoration:none}a:hover{color:#222222}
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
 <nav aria-label="Settings sections" style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 2px">
 <a href="#org" style="min-height: 40px; padding: 0 12px; border-radius: 8px; display: flex; align-items: center; font-size: 14px; font-weight: 500; color: #3F3F3F">Company details</a>
-<a href="#users" style="min-height: 40px; padding: 0 12px; border-radius: 8px; display: flex; align-items: center; font-size: 14px; font-weight: 600; color: #E00B41; background: #F7F7F7">Employees and permissions</a>
+<a href="#users" style="min-height: 40px; padding: 0 12px; border-radius: 8px; display: flex; align-items: center; font-size: 14px; font-weight: 600; color: #C50000; background: #F7F7F7">Employees and permissions</a>
 <a href="Warehouses.dc.html" style="min-height: 40px; padding: 0 12px; border-radius: 8px; display: flex; align-items: center; font-size: 14px; font-weight: 500; color: #3F3F3F">Warehouses and shelves</a>
 <a href="#approvals" style="min-height: 40px; padding: 0 12px; border-radius: 8px; display: flex; align-items: center; font-size: 14px; font-weight: 500; color: #3F3F3F">Purchase order approval</a>
 <a href="#notifications" style="min-height: 40px; padding: 0 12px; border-radius: 8px; display: flex; align-items: center; font-size: 14px; font-weight: 500; color: #3F3F3F">Expiry and alerts</a>
@@ -55,7 +55,7 @@ a{color:#E00B41;text-decoration:none}a:hover{color:#222222}
 <thead><tr><th scope="col" style="width: 34%">Person</th><th scope="col" style="width: 18%">Role</th><th scope="col" style="width: 26%">Warehouses</th><th scope="col" style="width: 22%">Last active</th></tr></thead>
 <tbody>
 <tr><td><span style="display: flex; gap: 10px; align-items: center"><span style="width: 34px; height: 34px; border-radius: 99px; background: #222222; color: #FFFFFF; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">TR</span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Tanvir Rahman</span><span style="font-size: 12px; color: #6A6A6A">tanvir@rahmandist.com</span></span></span></td><td><span class="chip neu">Owner</span></td><td>All</td><td>Today</td></tr>
-<tr><td><span style="display: flex; gap: 10px; align-items: center"><span style="width: 34px; height: 34px; border-radius: 99px; background: #FFD1DA; color: #E00B41; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">NA</span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Nusrat Akter</span><span style="font-size: 12px; color: #6A6A6A">nusrat@rahmandist.com</span></span></span></td><td><span class="chip info">Manager · approves POs up to ৳50,000</span></td><td>Dhaka Central, Chattogram Port</td><td>Now</td></tr>
+<tr><td><span style="display: flex; gap: 10px; align-items: center"><span style="width: 34px; height: 34px; border-radius: 99px; background: #F7D4D6; color: #C50000; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">NA</span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Nusrat Akter</span><span style="font-size: 12px; color: #6A6A6A">nusrat@rahmandist.com</span></span></span></td><td><span class="chip info">Manager · approves POs up to ৳50,000</span></td><td>Dhaka Central, Chattogram Port</td><td>Now</td></tr>
 <tr><td><span style="display: flex; gap: 10px; align-items: center"><span style="width: 34px; height: 34px; border-radius: 99px; background: #FFF4E5; color: #B54708; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">RH</span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Rafi Hasan</span><span style="font-size: 12px; color: #6A6A6A">rafi@rahmandist.com</span></span></span></td><td><span class="chip warn">Staff</span></td><td>Dhaka Central</td><td>12 min ago</td></tr>
 <tr><td><span style="display: flex; gap: 10px; align-items: center"><span style="width: 34px; height: 34px; border-radius: 99px; background: #FFF4E5; color: #B54708; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">MS</span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Mitu Sultana</span><span style="font-size: 12px; color: #6A6A6A">mitu@rahmandist.com</span></span></span></td><td><span class="chip warn">Staff · SR, adds shops</span></td><td>Dhaka Central</td><td>4 min ago</td></tr>
 <tr><td><span style="display: flex; gap: 10px; align-items: center"><span style="width: 34px; height: 34px; border-radius: 99px; background: #F2F2F2; color: #3F3F3F; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">KH</span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Kamal Hossain</span><span style="font-size: 12px; color: #6A6A6A">Golden Grain Mills</span></span></span></td><td><span class="chip neu">Supplier</span></td><td>Portal only</td><td>Yesterday</td></tr>

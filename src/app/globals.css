@@ -2,10 +2,10 @@
 
 /* Design tokens, mapped once. Sources: docs/design/README.md and .ai/rules/design-system.md */
 @theme {
-  /* Brand */
-  --color-primary: #ff385c;
-  --color-primary-active: #e00b41;
-  --color-primary-disabled: #ffd1da;
+  /* Brand red: buttons, logo, links, accents, focus ring, progress bar. White text on it is 4.5:1. */
+  --color-primary: #ee0000;
+  --color-primary-active: #c50000;
+  --color-primary-soft: #f7d4d6;
   --color-on-primary: #ffffff;
 
   /* Text */
@@ -24,7 +24,8 @@
   --color-hairline-soft: #ebebeb;
   --color-border-strong: #c1c1c1;
 
-  /* Errors: error-strong text on error-soft (see .ai/rules/error-handling.md) */
+  /* Errors: error-strong text on error-soft, always with an icon and a message, because the brand is
+     the same red (see .ai/rules/error-handling.md) */
   --color-error: #ee0000;
   --color-error-soft: #f7d4d6;
   --color-error-strong: #c50000;
@@ -75,7 +76,7 @@
   --color-destructive: var(--color-error-strong);
   --color-border: var(--color-hairline);
   --color-input: var(--color-border-strong);
-  --color-ring: var(--color-ink);
+  --color-ring: var(--color-primary);
 }
 
 /* inline: the font variable is set on <html> by next/font */
@@ -90,7 +91,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-ink);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 

@@ -1,6 +1,6 @@
 <!-- Append one line per lasting project decision: - YYYY-MM-DD | scope:<area> | <imperative decision> | why: <short reason> -->
 - 2026-12-15 | scope:domain | Use English only and no language prefix; add any future prefix inside the single Link component and one `[lang]` route group | why: keep routes and navigation consistent
-- 2026-12-15 | scope:design | Follow Airbnb design system with brand `#ff385c`; use theme tokens and no arbitrary values | why: keep UI consistent
+- 2026-12-15 | scope:design | Follow Airbnb design system with brand `#ee0000`; use theme tokens and no arbitrary values | why: keep UI consistent
 - 2026-12-15 | scope:routing | Group routes as `(public)`, `(platform)` and `(company)/workspace/[companySlug]`; organize modules by business domain, not user role | why: supersede nested role routes; company slug selects a workspace but never authorizes access
 - 2026-12-15 | scope:backend | Keep frontend and backend as separate repos; receive backend contracts through `backend-sync.md` | why: this repo does not own backend rules
 - 2026-12-15 | scope:tooling | Use TanStack Query, ofetch, zod, the existing GenericForm pattern, shadcn UI and Tailwind 4 when their dependencies are added | why: these are the selected project patterns
@@ -16,3 +16,4 @@
 - 2026-12-16 | scope:tooling | Commit, push, merge or open PRs only when the user asks for it in that message | why: the user reviews changes before they are committed
 - 2026-12-16 | scope:tooling | Depend on shadcn (`components.json`, `clsx`, `tailwind-merge`): add one component at a time to `src/components/ui/`, import `cn` from `@/lib/cn` and restyle it with our tokens | why: only Skeleton is needed now and one `cn` must know our text tokens
 - 2026-12-16 | scope:folders | Keep shared UI in `src/modules/shared/` (`loading`, `feedback`, `layout`, `status`), base primitives in `src/components/ui/` and formatters in `src/lib/format.ts`; reuse them before building new ones | why: every screen looks the same and nothing is built twice
+- 2026-12-16 | scope:design | Brand colour is red #EE0000, pressed #C50000; team choice, passes AA | why: white text on it is 4.53:1, and it replaces Airbnb pink

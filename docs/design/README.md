@@ -30,26 +30,32 @@ Font: the team chose **Figtree** on 2026-12-16; `src/app/layout.tsx` loads it wi
 
 ## Design tokens used
 
-Mapped as Tailwind theme tokens in `src/app/globals.css`. Where a row has two values, the second is the `-soft` token (`muted-soft`, `hairline-soft`), except surfaces: `surface-soft` / `surface-strong`.
+These are the token names in `src/app/globals.css`; use them as Tailwind classes (`bg-primary`, `text-muted`).
 
 | Token | Value | Use |
 |---|---|---|
-| primary | `#FF385C` | main actions only |
-| primary-active | `#E00B41` | pressed main action |
-| primary-disabled | `#FFD1DA` | disabled main action, light pink tints |
+| primary | `#EE0000` | brand red: main buttons, logo, links, accents, focus ring, progress bar |
+| primary-active | `#C50000` | primary when hovered or pressed |
+| primary-soft | `#F7D4D6` | light red tints |
+| on-primary | `#FFFFFF` | text on primary |
 | ink | `#222222` | headings, main text, active sidebar pill |
 | body | `#3F3F3F` | body text |
-| muted | `#6A6A6A` / `#929292` | secondary text |
-| hairline | `#DDDDDD` / `#EBEBEB` | borders and dividers |
+| muted, muted-soft | `#6A6A6A`, `#929292` | secondary text; not a background |
+| canvas | `#FFFFFF` | page and card background |
+| surface-soft, surface-strong | `#F7F7F7`, `#F2F2F2` | soft backgrounds |
+| hairline, hairline-soft | `#DDDDDD`, `#EBEBEB` | borders and dividers |
 | border-strong | `#C1C1C1` | secondary button border |
-| surface-soft | `#F7F7F7` / `#F2F2F2` | soft backgrounds |
-| error-strong on error-soft | `#C50000` on `#F7D4D6` | errors and blocked states |
-| success | `#067647` on `#ECFDF3` | done, paid, in stock (`.chip ok`) |
-| warning | `#B54708` on `#FFF4E5` | waiting, partly done, low stock (`.chip warn`) |
-| info | `#1E40AF` on `#EFF6FF` | information (`.chip info`) |
-| neutral | body on surface-strong | no judgement (`.chip neu`) |
+| error | `#EE0000` | error marks and bars; same red as the brand, so always add an icon and a message |
+| error-strong on error-soft | `#C50000` on `#F7D4D6` | error text and blocked states (`.chip bad`) |
+| success on success-soft | `#067647` on `#ECFDF3` | done, paid, in stock (`.chip ok`) |
+| warning on warning-soft | `#B54708` on `#FFF4E5` | waiting, partly done, low stock (`.chip warn`) |
+| info on info-soft | `#1E40AF` on `#EFF6FF` | information (`.chip info`) |
+| body on surface-strong | `#3F3F3F` on `#F2F2F2` | neutral status (`.chip neu`) |
 | luxe | `#460479` | AI assistant accent only |
-| radius | 8px / 14px / full | `rounded-sm` buttons and inputs, `rounded-md` cards, `rounded-full` pills |
+| page-title, section-title | 28px, 17px | `text-page-title` (`.h1`), `text-section-title` (`.h2`) |
+| radius | 8px, 14px, full | `rounded-sm` buttons and inputs, `rounded-md` cards, `rounded-full` pills |
+
+The artboards differ from the team's decisions in one place: some screens write short money as "৳31.2L". Always write "৳31.2 lakh" (`formatTakaShort`).
 
 ## Screen map
 
@@ -83,8 +89,9 @@ The canvas groups artboards into pages (see `artboards/canvas.json`). "Planned" 
 | `Shops.dc.html` | `customers` and `customers/[customerId]` (planned) — "shops" in the UI |
 | `RecordPayment.dc.html` | `payments` (planned) |
 | `Invoice.dc.html` | `invoices/[invoiceId]` (planned) |
-| `Inventory.dc.html` | `inventory` |
-| `ProductDetail.dc.html`, `ProductForm.dc.html` | `products/[productId]`, `products/new` (planned) |
+| `Inventory.dc.html` | `products` (page title "Products") |
+| `ProductDetail.dc.html` | `products/[productId]` (planned) |
+| `ProductForm.dc.html` | `products/new` (planned) |
 | `Warehouses.dc.html` | `warehouses/[warehouseId]/map` (planned) |
 | `Transfers.dc.html` | `transfers` |
 | `StockCount.dc.html` | `stock-adjustments` |
@@ -99,4 +106,4 @@ The canvas groups artboards into pages (see `artboards/canvas.json`). "Planned" 
 |---|---|
 | `SuperAdmin.dc.html` | `/platform/dashboard`, `/platform/companies`, `/platform/plans` |
 
-Not designed yet: phone screens for staff and SRs, the supplier portal `(portal)`, order tracking `/track/[trackingCode]`, register, help and problem reports. Build those from the PRD and ask before inventing a layout.
+Not designed yet: the `inventory` route, phone screens for staff and SRs, the supplier portal `(portal)`, order tracking `/track/[trackingCode]`, register, help and problem reports. Build those from the PRD and ask before inventing a layout.

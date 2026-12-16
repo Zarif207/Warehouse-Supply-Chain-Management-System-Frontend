@@ -19,7 +19,7 @@ body{margin:0}
 .mut{color:#6A6A6A;font-size:14px;margin:0}
 .card{background:#FFFFFF;border:1px solid #DDDDDD;border-radius:14px}
 .btn{min-height:44px;padding:0 16px;border:1px solid #C1C1C1;border-radius:8px;background:#FFFFFF;font:600 14px Figtree,sans-serif;color:#3F3F3F;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box}
-.bp{background:#FF385C;border-color:#FF385C;color:#FFFFFF}
+.bp{background:#EE0000;border-color:#EE0000;color:#FFFFFF}
 .bai{background:#460479;border-color:#460479;color:#FFFFFF}
 .chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
 .ok{color:#067647;background:#ECFDF3}.warn{color:#B54708;background:#FFF4E5}.bad{color:#C50000;background:#F7D4D6}.info{color:#1E40AF;background:#EFF6FF}.ai{color:#460479;background:#F7F7F7}.neu{color:#3F3F3F;background:#F2F2F2}
@@ -29,7 +29,7 @@ body{margin:0}
 .t tbody tr:last-child td{border-bottom:0}
 .in{min-height:44px;padding:0 12px;border:1px solid #C1C1C1;border-radius:8px;font:15px Figtree,sans-serif;color:#222222;background:#FFFFFF;width:100%;box-sizing:border-box}
 .lbl{font-size:13px;font-weight:500;color:#3F3F3F;display:flex;flex-direction:column;gap:6px}
-a{color:#E00B41;text-decoration:none}a:hover{color:#222222}
+a{color:#C50000;text-decoration:none}a:hover{color:#222222}
 </style>
 </helmet>
 <div class="pg">
@@ -43,9 +43,9 @@ a{color:#E00B41;text-decoration:none}a:hover{color:#222222}
 <div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" class="btn">Print invoice</button><button type="button" class="btn">Cancel order</button><a href="PickPack.dc.html" class="btn bp">Open pick list</a></div>
 </div>
 <ol aria-label="Order progress" class="card" style="list-style: none; margin: 0; padding: 20px 24px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
-<li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 6px; border-radius: 99px; background: #FF385C"></span><span style="font-size: 14px; font-weight: 600">Pending</span><span style="font-size: 12px; color: #6A6A6A">09:05 · by Karim (SR)</span></li>
-<li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 6px; border-radius: 99px; background: #FF385C"></span><span style="font-size: 14px; font-weight: 600">Confirmed</span><span style="font-size: 12px; color: #6A6A6A">09:20 · stock reserved</span></li>
-<li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 6px; border-radius: 99px; background: linear-gradient(90deg, #FF385C 50%, #FFD1DA 50%)"></span><span style="font-size: 14px; font-weight: 600; color: #E00B41">Picking</span><span style="font-size: 12px; color: #6A6A6A">Mitu S. · 2 of 4</span></li>
+<li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 6px; border-radius: 99px; background: #EE0000"></span><span style="font-size: 14px; font-weight: 600">Pending</span><span style="font-size: 12px; color: #6A6A6A">09:05 · by Karim (SR)</span></li>
+<li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 6px; border-radius: 99px; background: #EE0000"></span><span style="font-size: 14px; font-weight: 600">Confirmed</span><span style="font-size: 12px; color: #6A6A6A">09:20 · stock reserved</span></li>
+<li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 6px; border-radius: 99px; background: linear-gradient(90deg, #EE0000 50%, #F7D4D6 50%)"></span><span style="font-size: 14px; font-weight: 600; color: #C50000">Picking</span><span style="font-size: 12px; color: #6A6A6A">Mitu S. · 2 of 4</span></li>
 <li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 6px; border-radius: 99px; background: #DDDDDD"></span><span style="font-size: 14px; font-weight: 600; color: #6A6A6A">Packed</span></li>
 <li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 6px; border-radius: 99px; background: #DDDDDD"></span><span style="font-size: 14px; font-weight: 600; color: #6A6A6A">Out for delivery</span></li>
 <li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 6px; border-radius: 99px; background: #DDDDDD"></span><span style="font-size: 14px; font-weight: 600; color: #6A6A6A">Delivered</span></li>
@@ -78,7 +78,7 @@ a{color:#E00B41;text-decoration:none}a:hover{color:#222222}
 <label class="lbl" for="drv">Assign to staff<select id="drv" class="in"><option>Habib (staff)</option><option>Jamal (staff)</option></select></label>
 <label class="lbl" for="win">Shop email<input id="win" class="in" value="orders@citymart.example"></label>
 </div>
-<div style="display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 10px; background: #F7F7F7; font-size: 14px; color: #E00B41"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF385C" stroke-width="2" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"></path><circle cx="7" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg>When the goods leave, the shop gets a tracking link and a 6-digit delivery code. Staff enter the code at the shop.</div>
+<div style="display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 10px; background: #F7F7F7; font-size: 14px; color: #C50000"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EE0000" stroke-width="2" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"></path><circle cx="7" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg>When the goods leave, the shop gets a tracking link and a 6-digit delivery code. Staff enter the code at the shop.</div>
 </section>
 </div>
 <aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">

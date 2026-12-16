@@ -15,7 +15,7 @@ export function Hero({ status }: { status?: React.ReactNode }) {
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
           <a
             href="#"
-            className="rounded-sm bg-primary px-6 py-3.5 text-center font-semibold text-on-primary hover:bg-primary-active"
+            className="rounded-sm bg-primary px-6 py-3.5 text-center font-semibold text-on-primary hover:bg-primary-active active:bg-primary-active"
           >
             Start free trial
           </a>
@@ -27,7 +27,7 @@ export function Hero({ status }: { status?: React.ReactNode }) {
           </a>
         </div>
 
-        <p className="mt-6 text-sm text-muted">Free for 14 days. No card needed.</p>
+        <p className="mt-6 text-sm text-muted">Free for 30 days. No card needed.</p>
         {status && <div className="mt-8">{status}</div>}
       </div>
 

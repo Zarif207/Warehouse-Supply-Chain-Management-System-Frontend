@@ -41,7 +41,7 @@ export function RackView() {
                       }`}
                     >
                       <div
-                        className={`stock-bar absolute inset-x-0 bottom-0 ${low ? "bg-error" : "bg-canvas/85"}`}
+                        className={`stock-bar absolute inset-x-0 bottom-0 ${low ? "bg-warning" : "bg-canvas/85"}`}
                         style={{
                           height: `${fill * 100}%`,
                           ["--delay" as string]: `${(level * 6 + bay) * 35}ms`,
@@ -65,7 +65,7 @@ export function RackView() {
           <span className="text-xl font-bold tabular-nums">
             {binCode(highlight.level, highlight.bay)}
           </span>
-          <span className="rounded-full bg-error-soft px-2 py-0.5 text-xs font-semibold text-error-strong">
+          <span className="rounded-full bg-warning-soft px-2 py-0.5 text-xs font-semibold text-warning">
             Low stock
           </span>
         </div>

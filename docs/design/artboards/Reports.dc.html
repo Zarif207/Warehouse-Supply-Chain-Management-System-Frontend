@@ -19,7 +19,7 @@ body{margin:0}
 .mut{color:#6A6A6A;font-size:14px;margin:0}
 .card{background:#FFFFFF;border:1px solid #DDDDDD;border-radius:14px}
 .btn{min-height:44px;padding:0 16px;border:1px solid #C1C1C1;border-radius:8px;background:#FFFFFF;font:600 14px Figtree,sans-serif;color:#3F3F3F;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box}
-.bp{background:#FF385C;border-color:#FF385C;color:#FFFFFF}
+.bp{background:#EE0000;border-color:#EE0000;color:#FFFFFF}
 .bai{background:#460479;border-color:#460479;color:#FFFFFF}
 .chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
 .ok{color:#067647;background:#ECFDF3}.warn{color:#B54708;background:#FFF4E5}.bad{color:#C50000;background:#F7D4D6}.info{color:#1E40AF;background:#EFF6FF}.ai{color:#460479;background:#F7F7F7}.neu{color:#3F3F3F;background:#F2F2F2}
@@ -29,7 +29,7 @@ body{margin:0}
 .t tbody tr:last-child td{border-bottom:0}
 .in{min-height:44px;padding:0 12px;border:1px solid #C1C1C1;border-radius:8px;font:15px Figtree,sans-serif;color:#222222;background:#FFFFFF;width:100%;box-sizing:border-box}
 .lbl{font-size:13px;font-weight:500;color:#3F3F3F;display:flex;flex-direction:column;gap:6px}
-a{color:#E00B41;text-decoration:none}a:hover{color:#222222}
+a{color:#C50000;text-decoration:none}a:hover{color:#222222}
 </style>
 </helmet>
 <div class="pg">
@@ -46,10 +46,10 @@ a{color:#E00B41;text-decoration:none}a:hover{color:#222222}
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
 <section class="card" style="flex: 2 1 520px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: center"><h2 class="h2">Sales vs stock value, by month</h2><span style="display: flex; gap: 14px; font-size: 13px; color: #6A6A6A"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #FF385C"></span>Sales</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #FFD1DA"></span>Stock value</span></span></div>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: center"><h2 class="h2">Sales vs stock value, by month</h2><span style="display: flex; gap: 14px; font-size: 13px; color: #6A6A6A"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #EE0000"></span>Sales</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #F7D4D6"></span>Stock value</span></span></div>
 <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; align-items: end; height: 200px; border-bottom: 1px solid #DDDDDD">
 <sc-for list="{{months}}" as="m" hint-placeholder-count="6">
-<div style="height: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 4px"><div style="width: 42%; height: {{m.s}}; background: #FF385C; border-radius: 5px 5px 0 0"></div><div style="width: 42%; height: {{m.v}}; background: #FFD1DA; border-radius: 5px 5px 0 0"></div></div>
+<div style="height: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 4px"><div style="width: 42%; height: {{m.s}}; background: #EE0000; border-radius: 5px 5px 0 0"></div><div style="width: 42%; height: {{m.v}}; background: #F7D4D6; border-radius: 5px 5px 0 0"></div></div>
 </sc-for>
 </div>
 <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; font-size: 12px; color: #6A6A6A; text-align: center"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
@@ -58,8 +58,8 @@ a{color:#E00B41;text-decoration:none}a:hover{color:#222222}
 <h2 class="h2">Warehouses compared</h2>
 <p class="mut" style="font-size: 13px">Stock value in each warehouse, and what it lost in 90 days.</p>
 <div style="display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span>Dhaka Central · stock</span><span style="font-weight: 600">৳31.2L</span></div><div style="height: 12px; border-radius: 99px; background: #EBEBEB"><div style="width: 64%; height: 12px; border-radius: 99px; background: #FF385C"></div></div></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span>Chattogram Port · stock</span><span style="font-weight: 600">৳17.4L</span></div><div style="height: 12px; border-radius: 99px; background: #EBEBEB"><div style="width: 36%; height: 12px; border-radius: 99px; background: #FF385C"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span>Dhaka Central · stock</span><span style="font-weight: 600">৳31.2L</span></div><div style="height: 12px; border-radius: 99px; background: #EBEBEB"><div style="width: 64%; height: 12px; border-radius: 99px; background: #EE0000"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span>Chattogram Port · stock</span><span style="font-weight: 600">৳17.4L</span></div><div style="height: 12px; border-radius: 99px; background: #EBEBEB"><div style="width: 36%; height: 12px; border-radius: 99px; background: #EE0000"></div></div></div>
 <div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span>Losses · Dhaka ৳9,800 · Chattogram ৳4,800</span><span style="font-weight: 600">৳14,600</span></div><div style="height: 12px; border-radius: 99px; background: #EBEBEB"><div style="width: 30%; height: 12px; border-radius: 99px; background: #C1C1C1"></div></div></div>
 </div>
 <button type="button" class="btn" style="margin-top: auto">Open loss report</button>

@@ -29,7 +29,7 @@ Precedence: The Vercel skill wins over a conflicting pattern; finish the task an
 - Put `<Toaster position="top-right" />` once in app-wide providers. Use modal, toast, or both when appropriate.
 - Every form uses an external Zod schema; never define validation schema inside the form component. Prefer dotted purpose names such as `<module>.create.schema.ts`.
 - Keep field errors next to their controls. While a mutation is pending, prevent duplicate submission and show a clear pending state; show success feedback once the mutation succeeds.
-- Error tokens are fixed: `#ee0000`, `#f7d4d6`, `#c50000`. Define these once in theme and never place hex values in component classes.
+- Error tokens are fixed: `#ee0000`, `#f7d4d6`, `#c50000`. Define these once in theme and never place hex values in component classes. The brand is the same red, so every error shows an icon and a clear message; never rely on color alone.
 - If an optimistic update is used, roll it back on failure. Add a retry action to error UI.
 
 Source decisions retained: unchanged errors; section-level real boundaries and query throw; action feedback; auth/network interception; schema validation; Vercel error colors; image fallback; uncaught errors; monitoring; retry; optimistic rollback.

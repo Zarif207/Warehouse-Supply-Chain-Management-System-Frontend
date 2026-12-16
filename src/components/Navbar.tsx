@@ -38,7 +38,7 @@ export function Navbar() {
           </a>
           <a
             href="#"
-            className="rounded-sm bg-primary px-4 py-2 text-sm font-semibold text-on-primary hover:bg-primary-active"
+            className="rounded-sm bg-primary px-4 py-2 text-sm font-semibold text-on-primary hover:bg-primary-active active:bg-primary-active"
           >
             Start free trial
           </a>
@@ -86,7 +86,7 @@ export function Navbar() {
             </a>
             <a
               href="#"
-              className="rounded-sm bg-primary py-2.5 text-center font-semibold text-on-primary hover:bg-primary-active"
+              className="rounded-sm bg-primary py-2.5 text-center font-semibold text-on-primary hover:bg-primary-active active:bg-primary-active"
             >
               Start free trial
             </a>

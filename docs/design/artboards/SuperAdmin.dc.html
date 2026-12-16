@@ -19,7 +19,7 @@ body{margin:0}
 .mut{color:#6A6A6A;font-size:14px;margin:0}
 .card{background:#FFFFFF;border:1px solid #DDDDDD;border-radius:14px}
 .btn{min-height:44px;padding:0 16px;border:1px solid #C1C1C1;border-radius:8px;background:#FFFFFF;font:600 14px Figtree,sans-serif;color:#3F3F3F;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box}
-.bp{background:#FF385C;border-color:#FF385C;color:#FFFFFF}
+.bp{background:#EE0000;border-color:#EE0000;color:#FFFFFF}
 .bai{background:#460479;border-color:#460479;color:#FFFFFF}
 .chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
 .ok{color:#067647;background:#ECFDF3}.warn{color:#B54708;background:#FFF4E5}.bad{color:#C50000;background:#F7D4D6}.info{color:#1E40AF;background:#EFF6FF}.ai{color:#460479;background:#F7F7F7}.neu{color:#3F3F3F;background:#F2F2F2}
@@ -29,12 +29,12 @@ body{margin:0}
 .t tbody tr:last-child td{border-bottom:0}
 .in{min-height:44px;padding:0 12px;border:1px solid #C1C1C1;border-radius:8px;font:15px Figtree,sans-serif;color:#222222;background:#FFFFFF;width:100%;box-sizing:border-box}
 .lbl{font-size:13px;font-weight:500;color:#3F3F3F;display:flex;flex-direction:column;gap:6px}
-a{color:#E00B41;text-decoration:none}a:hover{color:#222222}
+a{color:#C50000;text-decoration:none}a:hover{color:#222222}
 </style>
 </helmet>
 <div style="min-height: 100vh; background: #F7F7F7; font-family: Figtree, system-ui, sans-serif; color: #222222">
 <header style="background: #222222; color: #FFFFFF; padding: 14px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
-<div style="display: flex; align-items: center; gap: 12px"><div style="width: 32px; height: 32px; border-radius: 9px; background: #FF385C; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 5H10a3.5 3.5 0 0 0 0 7h4a3.5 3.5 0 0 1 0 7H6" stroke-width="2.6" stroke-linecap="round"></path><path d="M8.7 16.3L6 19l2.7 2.7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><rect x="17.3" y="2.7" width="4.6" height="4.6" rx="1.2" fill="#FFFFFF" stroke="none"></rect></svg></div><span style="font: 700 19px Figtree, sans-serif">StockFlow</span><span style="font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: #FF385C; color: #FFFFFF">Platform admin</span></div>
+<div style="display: flex; align-items: center; gap: 12px"><div style="width: 32px; height: 32px; border-radius: 9px; background: #EE0000; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 5H10a3.5 3.5 0 0 0 0 7h4a3.5 3.5 0 0 1 0 7H6" stroke-width="2.6" stroke-linecap="round"></path><path d="M8.7 16.3L6 19l2.7 2.7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><rect x="17.3" y="2.7" width="4.6" height="4.6" rx="1.2" fill="#FFFFFF" stroke="none"></rect></svg></div><span style="font: 700 19px Figtree, sans-serif">StockFlow</span><span style="font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: #EE0000; color: #FFFFFF">Platform admin</span></div>
 <nav aria-label="Platform" style="display: flex; gap: 4px; flex-wrap: wrap"><a href="#tenants" style="min-height: 40px; padding: 0 12px; border-radius: 8px; display: flex; align-items: center; color: #FFFFFF; background: #3F3F3F; font-size: 14px; font-weight: 600">Companies</a><a href="#plans" style="min-height: 40px; padding: 0 12px; border-radius: 8px; display: flex; align-items: center; color: #C1C1C1; font-size: 14px">Plans</a><a href="#usage" style="min-height: 40px; padding: 0 12px; border-radius: 8px; display: flex; align-items: center; color: #C1C1C1; font-size: 14px">Problem reports</a><a href="#health" style="min-height: 40px; padding: 0 12px; border-radius: 8px; display: flex; align-items: center; color: #C1C1C1; font-size: 14px">System health</a></nav>
 </header>
 <main style="padding: 28px 32px 48px; max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
@@ -64,9 +64,9 @@ a{color:#E00B41;text-decoration:none}a:hover{color:#222222}
 <aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px">
 <h2 class="h2">Companies by plan</h2>
-<div style="display: flex; height: 14px; border-radius: 99px; overflow: clip"><span style="width: 22%; background: #FFD1DA"></span><span style="width: 52%; background: #FF385C"></span><span style="width: 26%; background: #460479"></span></div>
-<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #FFD1DA"></span>Free trial</span><span style="font-weight: 600">28</span></div>
-<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #FF385C"></span>Starter · ৳500</span><span style="font-weight: 600">67</span></div>
+<div style="display: flex; height: 14px; border-radius: 99px; overflow: clip"><span style="width: 22%; background: #F7D4D6"></span><span style="width: 52%; background: #EE0000"></span><span style="width: 26%; background: #460479"></span></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #F7D4D6"></span>Free trial</span><span style="font-weight: 600">28</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #EE0000"></span>Starter · ৳500</span><span style="font-weight: 600">67</span></div>
 <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #460479"></span>Business</span><span style="font-weight: 600">33</span></div>
 </section>
 <section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 10px">

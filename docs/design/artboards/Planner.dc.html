@@ -19,7 +19,7 @@ body{margin:0}
 .mut{color:#6A6A6A;font-size:14px;margin:0}
 .card{background:#FFFFFF;border:1px solid #DDDDDD;border-radius:14px}
 .btn{min-height:44px;padding:0 16px;border:1px solid #C1C1C1;border-radius:8px;background:#FFFFFF;font:600 14px Figtree,sans-serif;color:#3F3F3F;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box}
-.bp{background:#FF385C;border-color:#FF385C;color:#FFFFFF}
+.bp{background:#EE0000;border-color:#EE0000;color:#FFFFFF}
 .bai{background:#460479;border-color:#460479;color:#FFFFFF}
 .chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
 .ok{color:#067647;background:#ECFDF3}.warn{color:#B54708;background:#FFF4E5}.bad{color:#C50000;background:#F7D4D6}.info{color:#1E40AF;background:#EFF6FF}.ai{color:#460479;background:#F7F7F7}.neu{color:#3F3F3F;background:#F2F2F2}
@@ -29,7 +29,7 @@ body{margin:0}
 .t tbody tr:last-child td{border-bottom:0}
 .in{min-height:44px;padding:0 12px;border:1px solid #C1C1C1;border-radius:8px;font:15px Figtree,sans-serif;color:#222222;background:#FFFFFF;width:100%;box-sizing:border-box}
 .lbl{font-size:13px;font-weight:500;color:#3F3F3F;display:flex;flex-direction:column;gap:6px}
-a{color:#E00B41;text-decoration:none}a:hover{color:#222222}
+a{color:#C50000;text-decoration:none}a:hover{color:#222222}
 </style>
 </helmet>
 <div class="pg">
@@ -84,7 +84,7 @@ const rows = R.map((r, i) => {
  const on = i === this.state.sel;
  return { ...r, limit: r.nodata ? '—' : '≤ ' + limit + ' days', sales: r.nodata ? '4 days of sales' : r.s + ' a day',
   status: r.nodata ? 'Not enough data' : need ? 'Order now' : 'Enough stock', kind: r.nodata ? 'neu' : need ? 'bad' : 'ok',
-  qty: need ? r.q : '—', pick: () => this.setState({ sel: i }), bg: on ? '#F7F7F7' : '#FFFFFF', bar: on ? 'inset 3px 0 0 #FF385C' : 'none' };
+  qty: need ? r.q : '—', pick: () => this.setState({ sel: i }), bg: on ? '#F7F7F7' : '#FFFFFF', bar: on ? 'inset 3px 0 0 #EE0000' : 'none' };
 });
 const r = R[this.state.sel]; const need = !r.nodata && r.a / r.s <= r.d + 7;
 const raw = r.nodata ? 0 : 30 * r.s + r.d * r.s - r.a - r.o;
