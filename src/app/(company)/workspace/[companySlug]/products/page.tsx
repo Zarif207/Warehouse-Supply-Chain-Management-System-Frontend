@@ -1,3 +1,5 @@
+import { ProductsHomeLayout } from "@/modules/company/products/ProductsHomeLayout";
+
 export default function ProductsPage() {
-  return <div>Products</div>;
+  return <ProductsHomeLayout />;
 }

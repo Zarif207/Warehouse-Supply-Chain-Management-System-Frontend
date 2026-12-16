@@ -16,8 +16,8 @@ export function RackView() {
   return (
     <figure className="relative" aria-label="Aisle A stock levels, two bins below reorder point">
       <div className="rounded-md bg-ink p-3 sm:p-4">
-        <div className="mb-3 flex items-baseline justify-between px-1 text-canvas">
-          <span className="font-bold">Aisle A</span>
+        <div className="mb-3 flex items-baseline justify-between px-1 text-white">
+          <span className="text-title-md">Aisle A</span>
           <span className="text-sm text-hairline">24 bins, 2 low</span>
         </div>
 
@@ -27,7 +27,7 @@ export function RackView() {
             return (
               <div
                 key={level}
-                className="grid grid-cols-6 gap-1.5 border-b-4 border-canvas/15 pb-1.5"
+                className="grid grid-cols-6 gap-1.5 border-b-4 border-white/15 pb-1.5"
               >
                 {row.map((fill, bay) => {
                   const low = fill < LOW;
@@ -37,11 +37,11 @@ export function RackView() {
                       key={bay}
                       title={`${binCode(level, bay)}: ${Math.round(fill * 100)}% full`}
                       className={`relative h-12 overflow-hidden rounded-sm bg-canvas/10 sm:h-14 ${
-                        active ? "ring-2 ring-canvas ring-offset-2 ring-offset-ink" : ""
+                        active ? "ring-2 ring-primary ring-offset-2 ring-offset-ink" : ""
                       }`}
                     >
                       <div
-                        className={`stock-bar absolute inset-x-0 bottom-0 ${low ? "bg-error" : "bg-canvas/85"}`}
+                        className={`stock-bar absolute inset-x-0 bottom-0 ${low ? "bg-primary" : "bg-canvas/85"}`}
                         style={{
                           height: `${fill * 100}%`,
                           ["--delay" as string]: `${(level * 6 + bay) * 35}ms`,
@@ -57,15 +57,15 @@ export function RackView() {
       </div>
 
       {/* Floor line */}
-      <div className="mx-2 mt-3 h-2 rounded-full bg-hairline" aria-hidden="true" />
+      <div className="mx-2 mt-3 h-2 rounded-full bg-primary" aria-hidden="true" />
 
       {/* Pallet label for the highlighted bin */}
-      <figcaption className="mt-5 w-full rounded-md border border-hairline bg-canvas p-4 sm:absolute sm:-bottom-14 sm:-left-10 sm:mt-0 sm:w-64">
+      <figcaption className="mt-5 w-full rounded-md border border-hairline bg-canvas p-4 shadow-float sm:absolute sm:-bottom-14 sm:-left-10 sm:mt-0 sm:w-64">
         <div className="flex items-baseline justify-between">
-          <span className="text-xl font-bold tabular-nums">
+          <span className="text-display-sm tabular-nums">
             {binCode(highlight.level, highlight.bay)}
           </span>
-          <span className="rounded-full bg-error-soft px-2 py-0.5 text-xs font-semibold text-error-strong">
+          <span className="rounded-full bg-primary px-2.5 py-1 text-badge text-on-primary">
             Low stock
           </span>
         </div>
@@ -73,15 +73,15 @@ export function RackView() {
         <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
           <div>
             <dt className="text-muted">On hand</dt>
-            <dd className="font-semibold tabular-nums">38 boxes</dd>
+            <dd className="text-caption tabular-nums">38 boxes</dd>
           </div>
           <div>
             <dt className="text-muted">Reorder at</dt>
-            <dd className="font-semibold tabular-nums">50 boxes</dd>
+            <dd className="text-caption tabular-nums">50 boxes</dd>
           </div>
         </dl>
         <p className="mt-3 border-t border-hairline-soft pt-3 text-sm">
-          Purchase order sent to Ridgeway Supply
+          Reorder suggested from Ridgeway Supply
         </p>
       </figcaption>
     </figure>
