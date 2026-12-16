@@ -12,7 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Skeleton } from "@/components/ui/skeleton";
-import type { TWorkspaceCompany } from "./workspace-session";
+import { getInitials, type TWorkspaceCompany } from "./workspace-session";
 
 type TCompanySwitcherProps = {
   companies: TWorkspaceCompany[];
@@ -27,6 +27,14 @@ export function CompanySwitcher(props: TCompanySwitcherProps) {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="secondary" size="sm" className="max-w-56 justify-between">
+          {active && (
+            <span
+              className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-micro text-on-primary"
+              aria-hidden="true"
+            >
+              {getInitials(active.name)}
+            </span>
+          )}
           <span className="truncate">{active?.name ?? "Select company"}</span>
           <ChevronsUpDown className="size-4 text-muted" aria-hidden="true" />
         </Button>

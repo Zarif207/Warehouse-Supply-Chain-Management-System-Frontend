@@ -12,22 +12,52 @@ export type TDashboardStat = {
   isProblem?: boolean;
 };
 
-export type TAlertSeverity = "critical" | "warning" | "info";
+export type TSuggestionKind = "stockout" | "transfer" | "expiry";
 
-export type TDashboardAlert = {
+export type TDashboardSuggestion = {
   id: string;
-  severity: TAlertSeverity;
+  kind: TSuggestionKind;
+  label: string;
+  title: string;
+  detail: string;
+  actionLabel: string;
+  segment: string;
+};
+
+export type TStockFlowDay = {
+  // Short label such as "6 Dec"; only some days show it under the chart.
+  label: string;
+  received: number;
+  shipped: number;
+};
+
+export type TApprovalItem = {
+  id: string;
+  kind: string;
   title: string;
   detail: string;
   segment: string;
 };
 
-export type TWarehouseRow = {
+export type TSpaceRow = {
   id: string;
   name: string;
-  stockValue: number;
-  lowStockItems: number;
-  ordersToday: number;
+  // The right-hand figure, for example "78%" or "18 units".
+  value: string;
+  // 0 to 100, the width of the bar.
+  share: number;
+  detail: string;
+  tone: "normal" | "attention";
+};
+
+export type TMovementRow = {
+  id: string;
+  time: string;
+  type: string;
+  product: string;
+  shelf: string;
+  change: number;
+  by: string;
 };
 
 export type TDashboardTask = {
@@ -47,10 +77,12 @@ export type TUpNextItem = {
 
 export type TManagementDashboard = {
   variant: "management";
-  scope: "company" | "warehouses";
   stats: TDashboardStat[];
-  alerts: TDashboardAlert[];
-  warehouses: TWarehouseRow[];
+  suggestions: TDashboardSuggestion[];
+  stockFlow: TStockFlowDay[];
+  approvals: TApprovalItem[];
+  space: TSpaceRow[];
+  movements: TMovementRow[];
 };
 
 export type TStaffDashboard = {

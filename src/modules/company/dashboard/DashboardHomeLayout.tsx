@@ -1,13 +1,18 @@
 import { Suspense } from "react";
+import { Link } from "@/components/navigation/Link";
 import { PageHeader } from "@/components/PageHeader";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
+import { Button } from "@/components/ui/button";
 import type { TWorkspaceRole } from "@/modules/company/workspace-shell/workspace-nav";
+import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
 import { getDemoDashboard } from "./dashboard.demo";
 import { DashboardSkeleton } from "./DashboardSkeleton";
-import { AlertsSection } from "./sections/AlertsSection";
+import { ApprovalsSection } from "./sections/ApprovalsSection";
+import { MovementsSection } from "./sections/MovementsSection";
+import { SpaceUsedSection } from "./sections/SpaceUsedSection";
 import { StaffTasksSection } from "./sections/StaffTasksSection";
 import { StatCards } from "./sections/StatCards";
-import { WarehouseComparisonSection } from "./sections/WarehouseComparisonSection";
+import { StockFlowSection } from "./sections/StockFlowSection";
+import { SuggestionsSection } from "./sections/SuggestionsSection";
 
 type TDashboardHomeLayoutProps = {
   params: Promise<{ companySlug: string }>;
@@ -15,47 +20,71 @@ type TDashboardHomeLayoutProps = {
 
 export function DashboardHomeLayout(props: TDashboardHomeLayoutProps) {
   const { params } = props;
-  const { role } = placeholderSession;
+  const { role, userName } = placeholderSession;
 
   return (
-    <div className="flex flex-col gap-8">
-      <PageHeader title="Dashboard" description={getDescription(role)} />
-      <Suspense fallback={<DashboardSkeleton />}>
-        <DashboardContent params={params} role={role} />
-      </Suspense>
-    </div>
+    <Suspense fallback={<DashboardSkeleton />}>
+      <DashboardContent params={params} role={role} userName={userName} />
+    </Suspense>
   );
 }
 
 type TDashboardContentProps = {
   params: Promise<{ companySlug: string }>;
   role: TWorkspaceRole;
+  userName: string;
 };
 
 async function DashboardContent(props: TDashboardContentProps) {
-  const { params, role } = props;
+  const { params, role, userName } = props;
   const { companySlug } = await params;
   const base = `/workspace/${companySlug}`;
   const data = getDemoDashboard(role);
 
   if (data.variant === "staff") {
-    return <StaffTasksSection tasks={data.tasks} upNext={data.upNext} base={base} />;
+    return (
+      <div className="flex flex-col gap-8">
+        <PageHeader title="Dashboard" description="Your jobs for today." />
+        <StaffTasksSection tasks={data.tasks} upNext={data.upNext} base={base} />
+      </div>
+    );
   }
+
+  const firstName = userName.split(" ")[0];
+  const waiting = `${data.approvals.length} approvals and ${data.suggestions.length} suggestions need you`;
 
   return (
     <div className="flex flex-col gap-8">
-      <StatCards stats={data.stats} base={base} />
-      <AlertsSection alerts={data.alerts} base={base} />
-      <WarehouseComparisonSection
-        warehouses={data.warehouses}
-        title={data.scope === "company" ? "Warehouse comparison" : "Your warehouses"}
+      <PageHeader
+        title={`Welcome back, ${firstName}`}
+        description={waiting}
+        actions={
+          <>
+            <Button asChild variant="secondary" size="sm">
+              <Link href={`${base}/sales-orders`} prefetch={false}>
+                New sales order
+              </Link>
+            </Button>
+            <Button asChild size="sm">
+              <Link href={`${base}/purchase-orders`} prefetch={false}>
+                + New purchase order
+              </Link>
+            </Button>
+          </>
+        }
       />
+      <StatCards stats={data.stats} base={base} />
+      <SuggestionsSection suggestions={data.suggestions} base={base} />
+      <div className="grid gap-6 xl:grid-cols-[2fr_1fr]">
+        <div className="flex min-w-0 flex-col gap-6">
+          <StockFlowSection days={data.stockFlow} />
+          <ApprovalsSection approvals={data.approvals} base={base} />
+        </div>
+        <div className="flex min-w-0 flex-col gap-6">
+          <SpaceUsedSection rows={data.space} />
+        </div>
+      </div>
+      <MovementsSection rows={data.movements} />
     </div>
   );
-}
-
-function getDescription(role: TWorkspaceRole) {
-  if (role === "owner") return "Your whole company at a glance.";
-  if (role === "manager") return "The warehouses you manage at a glance.";
-  return "Your jobs for today.";
 }
