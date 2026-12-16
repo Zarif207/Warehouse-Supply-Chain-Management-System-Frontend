@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StockFlow batch and recall</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.pg{min-height:100vh;background:#F7F7F7;font-family:Figtree,system-ui,sans-serif;color:#222222;display:flex;flex-wrap:wrap;align-items:stretch}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.wrap{padding:28px 32px 48px;display:flex;flex-direction:column;gap:20px;max-width:1280px;width:100%;box-sizing:border-box}
+.h1{margin:0;font:600 28px/1.15 Figtree,sans-serif;letter-spacing:-0.01em}
+.h2{margin:0;font:600 17px/1.3 Figtree,sans-serif}
+.mut{color:#6A6A6A;font-size:14px;margin:0}
+.card{background:#FFFFFF;border:1px solid #DDDDDD;border-radius:14px}
+.btn{min-height:44px;padding:0 16px;border:1px solid #C1C1C1;border-radius:8px;background:#FFFFFF;font:600 14px Figtree,sans-serif;color:#3F3F3F;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box}
+.bp{background:#FF385C;border-color:#FF385C;color:#FFFFFF}
+.bai{background:#460479;border-color:#460479;color:#FFFFFF}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
+.ok{color:#067647;background:#ECFDF3}.warn{color:#B54708;background:#FFF4E5}.bad{color:#C50000;background:#F7D4D6}.info{color:#1E40AF;background:#EFF6FF}.ai{color:#460479;background:#F7F7F7}.neu{color:#3F3F3F;background:#F2F2F2}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th{text-align:left;font-weight:500;color:#6A6A6A;font-size:13px;padding:11px 16px;border-bottom:1px solid #DDDDDD;background:#F7F7F7}
+.t td{padding:13px 16px;border-bottom:1px solid #EBEBEB;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+.in{min-height:44px;padding:0 12px;border:1px solid #C1C1C1;border-radius:8px;font:15px Figtree,sans-serif;color:#222222;background:#FFFFFF;width:100%;box-sizing:border-box}
+.lbl{font-size:13px;font-weight:500;color:#3F3F3F;display:flex;flex-direction:column;gap:6px}
+a{color:#E00B41;text-decoration:none}a:hover{color:#222222}
+</style>
+</helmet>
+<div class="pg">
+<div style="flex: 1 1 248px; display: flex"><dc-import name="Sidebar" active="batches" hint-size="248px,1000px"></dc-import></div>
+<div class="main">
+<dc-import name="Topbar" hint-size="100%,68px"></dc-import>
+<main class="wrap">
+<nav aria-label="Breadcrumb" style="font-size: 13px; color: #6A6A6A; display: flex; gap: 6px"><a href="Batch.dc.html">Batches</a> <span>/</span> <span style="color: #222222">MJ-2411</span></nav>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px"><div><h1 class="h1">Batch MJ-2411 · Mango juice 1L</h1><p class="mut" style="margin-top: 6px">Sunline Beverages · received 4 Dec through PO-1031 · expires 12 Jan 2027 · counted in cases of 12</p></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><sc-if value="{{active}}" hint-placeholder-val="{{ true }}"><span class="chip ok" style="align-self: center">Can be sold</span><button type="button" class="btn" style="border-color: #C50000; color: #C50000" onClick="{{block}}">Block batch</button></sc-if><sc-if value="{{blocked}}" hint-placeholder-val="{{ false }}"><span class="chip bad" style="align-self: center">Blocked in every warehouse</span><button type="button" class="btn" onClick="{{unblock}}">Unblock (needs a reason)</button></sc-if></div></div>
+<sc-if value="{{blocked}}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #F7D4D6; border: 1px solid #C50000; color: #222222; border-radius: 12px; padding: 14px 18px; font-size: 14px; display: flex; flex-direction: column; gap: 4px"><strong style="color: #C50000">Blocked by Nusrat Akter · 15 Dec, 11:12 · reason: supplier reports a faulty seal</strong><span>The 14 cases on shelf A-3-12 stay there, but nobody can sell them. The 10 cases reserved for SO-5531 were moved to batch MJ-2412, so no order is short.</span></div></sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px"><div class="card" style="padding: 16px 18px"><span style="display: block; font-size: 13px; color: #6A6A6A">Received</span><span style="font: 600 26px Figtree, sans-serif">102 cases</span></div><div class="card" style="padding: 16px 18px"><span style="display: block; font-size: 13px; color: #6A6A6A">Good · damaged</span><span style="font: 600 26px Figtree, sans-serif">98 · 4</span></div><div class="card" style="padding: 16px 18px"><span style="display: block; font-size: 13px; color: #6A6A6A">Kept by shops</span><span style="font: 600 26px Figtree, sans-serif">72 cases</span></div><div class="card" style="padding: 16px 18px"><span style="display: block; font-size: 13px; color: #6A6A6A">In the warehouse</span><span style="font: 600 26px Figtree, sans-serif">24 cases</span></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<div style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h2 class="h2">Journey of this batch</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; font-size: 14px">
+<div style="border: 1px solid #EBEBEB; border-radius: 10px; padding: 12px"><span style="display: block; font-size: 12px; color: #6A6A6A">Supplier</span><strong>Sunline Beverages</strong><span style="display: block; color: #6A6A6A">PO-1031 · accepted</span></div>
+<div style="border: 1px solid #EBEBEB; border-radius: 10px; padding: 12px"><span style="display: block; font-size: 12px; color: #6A6A6A">Receiving · 4 Dec</span><strong>98 good · 4 damaged</strong><span style="display: block; color: #6A6A6A">by Rafi H. · GRN-214</span></div>
+<div style="border: 1px solid #EBEBEB; border-radius: 10px; padding: 12px"><span style="display: block; font-size: 12px; color: #6A6A6A">Shelves</span><strong>A-3-12 · Q-01</strong><span style="display: block; color: #6A6A6A">Dhaka Central</span></div>
+<div style="border: 1px solid #EBEBEB; border-radius: 10px; padding: 12px"><span style="display: block; font-size: 12px; color: #6A6A6A">Shops</span><strong>4 shops · 72 cases</strong><span style="display: block; color: #6A6A6A">plus 2 returned</span></div>
+</div>
+</section>
+<section class="card" style="overflow: clip">
+<div style="padding: 16px 18px 4px"><h2 class="h2">Where it is now</h2></div>
+<table class="t" style="width: 100%"><thead><tr><th scope="col" style="width: 34%">Place</th><th scope="col" style="width: 14%; text-align: right">Cases</th><th scope="col" style="width: 22%; text-align: right">Available</th><th scope="col" style="width: 30%">Note</th></tr></thead><tbody>
+<tr><td>Dhaka Central · shelf A-3-12</td><td style="text-align: right">24</td><td style="text-align: right">{{avail}}</td><td>10 reserved · {{reservedNote}}</td></tr>
+<tr><td>Dhaka Central · quarantine Q-01</td><td style="text-align: right">6</td><td style="text-align: right">0</td><td>4 damaged on arrival · 2 returned (RET-034)</td></tr>
+</tbody></table>
+</section>
+<section class="card" style="overflow: clip">
+<div style="padding: 16px 18px 4px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><h2 class="h2">Shops that received it</h2><span class="mut">Cases they kept, after returns</span></div>
+<table class="t" style="width: 100%"><thead><tr><th scope="col" style="width: 28%">Shop</th><th scope="col" style="width: 24%">Order</th><th scope="col" style="width: 12%; text-align: right">Cases</th><th scope="col" style="width: 36%">Recall contact</th></tr></thead><tbody>
+<tr><td><strong>FreshCart, Mirpur</strong></td><td>SO-5519 · 14 Dec</td><td style="text-align: right">24</td><td>orders@freshcart.com.bd</td></tr><tr><td><strong>Agrabad Superstore</strong></td><td>SO-5516 · 2 Dec</td><td style="text-align: right">10</td><td>agrabad.super@gmail.com</td></tr><tr><td><strong>Daily Bazar</strong></td><td>SO-5514 · 1 Dec</td><td style="text-align: right">18</td><td>dailybazar.uttara@gmail.com</td></tr><tr><td><strong>Corner Grocery</strong></td><td>SO-5480 · 26 Nov</td><td style="text-align: right">20</td><td><span style="color: #B54708">No email · call 01552-310-884</span></td></tr></tbody></table>
+</section>
+</div>
+<aside class="card" style="flex: 1 1 320px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h2 class="h2">Recall email</h2>
+<sc-if value="{{active}}" hint-placeholder-val="{{ true }}"><p class="mut">Block the batch first. Then StockFlow lists every shop that received it and drafts the email for you to check.</p></sc-if>
+<sc-if value="{{blocked}}" hint-placeholder-val="{{ false }}">
+<div style="border: 1px solid #DDDDDD; border-radius: 10px; padding: 14px; font-size: 14px; display: flex; flex-direction: column; gap: 8px">
+<span style="color: #6A6A6A; font-size: 12px">To: 3 shops · 1 shop has no email</span>
+<strong>Please stop selling Mango juice 1L, batch MJ-2411</strong>
+<span>Rahman Distribution has been told by the supplier that this batch may be faulty. Please keep the bottles aside. Our staff will collect them and adjust your bill.</span>
+</div>
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn bp" onClick="{{send}}">Send recall to 3 shops</button></sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><span class="chip ok">Sent 11:15 · saved in Emails</span></sc-if>
+<p class="mut" style="font-size: 13px">Call Corner Grocery on 01552-310-884. Goods that come back go to quarantine first.</p>
+</sc-if>
+</aside>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1350}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { blocked: false, sent: false }; }
+renderVals() {
+const b = this.state.blocked;
+return { blocked: b, active: !b, block: () => this.setState({ blocked: true }), unblock: () => this.setState({ blocked: false, sent: false }),
+ sent: this.state.sent, notSent: !this.state.sent, send: () => this.setState({ sent: true }),
+ avail: b ? '0' : '14', reservedNote: b ? 'Moved to MJ-2412' : 'SO-5531 · City Mart' };
+}
+}
+</script>
+</body>
+</html>

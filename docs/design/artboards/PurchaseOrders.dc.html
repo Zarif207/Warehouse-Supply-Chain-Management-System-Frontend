@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StockFlow purchase orders</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.pg{min-height:100vh;background:#F7F7F7;font-family:Figtree,system-ui,sans-serif;color:#222222;display:flex;flex-wrap:wrap;align-items:stretch}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.wrap{padding:28px 32px 48px;display:flex;flex-direction:column;gap:20px;max-width:1280px;width:100%;box-sizing:border-box}
+.h1{margin:0;font:600 28px/1.15 Figtree,sans-serif;letter-spacing:-0.01em}
+.h2{margin:0;font:600 17px/1.3 Figtree,sans-serif}
+.mut{color:#6A6A6A;font-size:14px;margin:0}
+.card{background:#FFFFFF;border:1px solid #DDDDDD;border-radius:14px}
+.btn{min-height:44px;padding:0 16px;border:1px solid #C1C1C1;border-radius:8px;background:#FFFFFF;font:600 14px Figtree,sans-serif;color:#3F3F3F;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box}
+.bp{background:#FF385C;border-color:#FF385C;color:#FFFFFF}
+.bai{background:#460479;border-color:#460479;color:#FFFFFF}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
+.ok{color:#067647;background:#ECFDF3}.warn{color:#B54708;background:#FFF4E5}.bad{color:#C50000;background:#F7D4D6}.info{color:#1E40AF;background:#EFF6FF}.ai{color:#460479;background:#F7F7F7}.neu{color:#3F3F3F;background:#F2F2F2}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th{text-align:left;font-weight:500;color:#6A6A6A;font-size:13px;padding:11px 16px;border-bottom:1px solid #DDDDDD;background:#F7F7F7}
+.t td{padding:13px 16px;border-bottom:1px solid #EBEBEB;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+.in{min-height:44px;padding:0 12px;border:1px solid #C1C1C1;border-radius:8px;font:15px Figtree,sans-serif;color:#222222;background:#FFFFFF;width:100%;box-sizing:border-box}
+.lbl{font-size:13px;font-weight:500;color:#3F3F3F;display:flex;flex-direction:column;gap:6px}
+a{color:#E00B41;text-decoration:none}a:hover{color:#222222}
+</style>
+</helmet>
+<div class="pg">
+<div style="flex: 1 1 248px; display: flex"><dc-import name="Sidebar" active="purchases" hint-size="248px,1000px"></dc-import></div>
+<div class="main">
+<dc-import name="Topbar" hint-size="100%,68px"></dc-import>
+<main class="wrap">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px"><div><h1 class="h1">Purchase orders</h1><p class="mut" style="margin-top: 6px">৳4.8 lakh on order from 5 suppliers · 2 deliveries due this week</p></div><div style="display: flex; gap: 10px"><button type="button" class="btn">Export</button><a href="PurchaseOrder.dc.html" class="btn bp">+ New purchase order</a></div></div>
+<div role="tablist" aria-label="Status" style="display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px">
+<button type="button" role="tab" aria-selected="true" class="btn" style="background: #222222; border-color: #222222; color: #FFFFFF; flex: none">All · 24</button>
+<button type="button" role="tab" aria-selected="false" class="btn" style="flex: none">Draft · 2</button>
+<button type="button" role="tab" aria-selected="false" class="btn" style="flex: none">Waiting for approval · 1</button>
+<button type="button" role="tab" aria-selected="false" class="btn" style="flex: none">Approved · 1</button>
+<button type="button" role="tab" aria-selected="false" class="btn" style="flex: none">Accepted · 2</button>
+<button type="button" role="tab" aria-selected="false" class="btn" style="flex: none">Partly received · 1</button>
+<button type="button" role="tab" aria-selected="false" class="btn" style="flex: none">Received · 16</button>
+<button type="button" role="tab" aria-selected="false" class="btn" style="flex: none">Cancelled · 1</button>
+</div>
+<section class="card" style="overflow: clip">
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 900px">
+<thead><tr><th scope="col" style="width: 11%">PO</th><th scope="col" style="width: 20%">Supplier</th><th scope="col" style="width: 14%">Deliver to</th><th scope="col" style="width: 8%; text-align: right">Lines</th><th scope="col" style="width: 12%; text-align: right">Total</th><th scope="col" style="width: 12%">Expected</th><th scope="col" style="width: 13%">Status</th><th scope="col" style="width: 10%">Created by</th></tr></thead>
+<tbody>
+<tr><td><a href="PurchaseOrder.dc.html" style="font-weight: 600">PO-1045</a></td><td>Sunline Beverages</td><td>Dhaka Central</td><td style="text-align: right">1</td><td style="text-align: right">৳62,000</td><td>23 Dec</td><td><span class="chip neu">Draft</span></td><td><span class="chip neu">Reorder planner</span></td></tr>
+<tr><td><a href="PurchaseOrder.dc.html" style="font-weight: 600">PO-1044</a></td><td>Golden Grain Mills</td><td>Dhaka Central</td><td style="text-align: right">3</td><td style="text-align: right">৳1,18,400</td><td>16 Dec</td><td><span class="chip info">Accepted</span></td><td>Nusrat A.</td></tr>
+<tr><td><a href="PurchaseOrder.dc.html" style="font-weight: 600">PO-1043</a></td><td>Riverbank Dairy</td><td>Chattogram Port</td><td style="text-align: right">2</td><td style="text-align: right">৳84,000</td><td>15 Dec</td><td><span class="chip warn">Partly received</span></td><td>Tanvir R.</td></tr>
+<tr><td><a href="PurchaseOrder.dc.html" style="font-weight: 600">PO-1042</a></td><td>Sunline Beverages</td><td>Dhaka Central</td><td style="text-align: right">1</td><td style="text-align: right">৳62,000</td><td>14 Dec</td><td><span class="chip warn">Waiting for approval</span></td><td>Arif K.</td></tr>
+<tr><td><a href="PurchaseOrder.dc.html" style="font-weight: 600">PO-1041</a></td><td>Delta Packaging</td><td>Dhaka Central</td><td style="text-align: right">4</td><td style="text-align: right">৳46,250</td><td><span style="color: #C50000; font-weight: 600">12 Dec · 2 days late</span></td><td><span class="chip info">Accepted</span></td><td>Nusrat A.</td></tr>
+<tr><td><a href="PurchaseOrder.dc.html" style="font-weight: 600">PO-1040</a></td><td>Green Field Agro</td><td>Chattogram Port</td><td style="text-align: right">2</td><td style="text-align: right">৳96,800</td><td>11 Dec</td><td><span class="chip ok">Received</span></td><td>Tanvir R.</td></tr>
+<tr><td><a href="PurchaseOrder.dc.html" style="font-weight: 600">PO-1039</a></td><td>Riverbank Dairy</td><td>Dhaka Central</td><td style="text-align: right">1</td><td style="text-align: right">৳29,400</td><td>9 Dec</td><td><span class="chip ok">Received</span></td><td>Nusrat A.</td></tr>
+<tr><td><a href="PurchaseOrder.dc.html" style="font-weight: 600">PO-1038</a></td><td>Sunline Beverages</td><td>Dhaka Central</td><td style="text-align: right">2</td><td style="text-align: right">৳71,300</td><td>8 Dec</td><td><span class="chip ok">Received</span></td><td>Arif K.</td></tr>
+</tbody>
+</table>
+</div>
+<div style="padding: 12px 16px; border-top: 1px solid #DDDDDD; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #6A6A6A; flex-wrap: wrap; gap: 10px"><span>Showing 8 of 24 · sample data</span><span style="display: flex; gap: 8px"><button type="button" class="btn">Previous</button><button type="button" class="btn">Next</button></span></div>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

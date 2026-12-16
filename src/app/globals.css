@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* Design tokens, mapped once. Sources: docs/design/README.md and .ai/rules/design-system.md */
+@theme {
+  /* Brand */
+  --color-primary: #ff385c;
+  --color-primary-active: #e00b41;
+  --color-primary-disabled: #ffd1da;
+  --color-on-primary: #ffffff;
+
+  /* Text */
+  --color-ink: #222222;
+  --color-body: #3f3f3f;
+  --color-muted: #6a6a6a;
+  --color-muted-soft: #929292;
+
+  /* Surfaces */
+  --color-canvas: #ffffff;
+  --color-surface-soft: #f7f7f7;
+  --color-surface-strong: #f2f2f2;
+
+  /* Borders */
+  --color-hairline: #dddddd;
+  --color-hairline-soft: #ebebeb;
+  --color-border-strong: #c1c1c1;
+
+  /* Errors: error-strong text on error-soft (see .ai/rules/error-handling.md) */
+  --color-error: #ee0000;
+  --color-error-soft: #f7d4d6;
+  --color-error-strong: #c50000;
+
+  /* AI assistant accent only */
+  --color-luxe: #460479;
+
+  /* sm: buttons and inputs, md: cards, full: pills */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-full: 9999px;
+}
+
+/* inline: the font variable is set on <html> by next/font */
+@theme inline {
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* Stock bars fill once on load */
+@keyframes stock-fill {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.stock-bar {
+  transform-origin: bottom;
+  animation: stock-fill 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stock-bar {
+    animation: none;
+  }
+}

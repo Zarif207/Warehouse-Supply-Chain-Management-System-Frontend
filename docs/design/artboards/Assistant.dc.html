@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StockFlow AI assistant</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.pg{min-height:100vh;background:#F7F7F7;font-family:Figtree,system-ui,sans-serif;color:#222222;display:flex;flex-wrap:wrap;align-items:stretch}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.wrap{padding:28px 32px 48px;display:flex;flex-direction:column;gap:20px;max-width:1280px;width:100%;box-sizing:border-box}
+.h1{margin:0;font:600 28px/1.15 Figtree,sans-serif;letter-spacing:-0.01em}
+.h2{margin:0;font:600 17px/1.3 Figtree,sans-serif}
+.mut{color:#6A6A6A;font-size:14px;margin:0}
+.card{background:#FFFFFF;border:1px solid #DDDDDD;border-radius:14px}
+.btn{min-height:44px;padding:0 16px;border:1px solid #C1C1C1;border-radius:8px;background:#FFFFFF;font:600 14px Figtree,sans-serif;color:#3F3F3F;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box}
+.bp{background:#FF385C;border-color:#FF385C;color:#FFFFFF}
+.bai{background:#460479;border-color:#460479;color:#FFFFFF}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
+.ok{color:#067647;background:#ECFDF3}.warn{color:#B54708;background:#FFF4E5}.bad{color:#C50000;background:#F7D4D6}.info{color:#1E40AF;background:#EFF6FF}.ai{color:#460479;background:#F7F7F7}.neu{color:#3F3F3F;background:#F2F2F2}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th{text-align:left;font-weight:500;color:#6A6A6A;font-size:13px;padding:11px 16px;border-bottom:1px solid #DDDDDD;background:#F7F7F7}
+.t td{padding:13px 16px;border-bottom:1px solid #EBEBEB;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+.in{min-height:44px;padding:0 12px;border:1px solid #C1C1C1;border-radius:8px;font:15px Figtree,sans-serif;color:#222222;background:#FFFFFF;width:100%;box-sizing:border-box}
+.lbl{font-size:13px;font-weight:500;color:#3F3F3F;display:flex;flex-direction:column;gap:6px}
+a{color:#E00B41;text-decoration:none}a:hover{color:#222222}
+</style>
+</helmet>
+<div class="pg">
+<div style="flex: 1 1 248px; display: flex"><dc-import name="Sidebar" active="assistant" hint-size="248px,1000px"></dc-import></div>
+<div class="main">
+<dc-import name="Topbar" hint-size="100%,68px"></dc-import>
+<main class="wrap">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div><h1 class="h1">Ask your warehouse</h1><p class="mut" style="margin-top: 6px">Ask about your stock in plain words. It only uses data you are allowed to see, and says so when it cannot find an answer.</p></div>
+<span class="chip neu">7 of 10 typed questions left today</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section class="card" aria-label="Conversation" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; overflow: clip">
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 20px; background: #FFFFFF">
+<div style="align-self: flex-end; max-width: 70%; background: #FF385C; color: #FFFFFF; padding: 12px 16px; border-radius: 14px 14px 4px 14px; font-size: 15px">Which products will expire this month?</div>
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<span style="flex: none; width: 34px; height: 34px; border-radius: 10px; background: #460479; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M12 8l1.6 2.4L16 12l-2.4 1.6L12 16l-1.6-2.4L8 12l2.4-1.6z"></path></svg></span>
+<div style="flex: 1 1 auto; min-width: 0; background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 4px 14px 14px 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Two products will expire this month: 71 bottles of mango juice on 20 December and 30 packets of biscuits on 28 December.</p>
+<div style="border: 1px solid #EBEBEB; border-radius: 10px; overflow: clip">
+<table class="t" style="width: 100%">
+<thead><tr><th scope="col" style="width: 44%">Product</th><th scope="col" style="width: 18%">Expires</th><th scope="col" style="width: 18%; text-align: right">Pieces</th><th scope="col" style="width: 20%; text-align: right">Shelf</th></tr></thead>
+<tbody>
+<tr><td>Mango juice 1L · MJ-2411</td><td>20 Dec</td><td style="text-align: right">71</td><td style="text-align: right">A-3-12</td></tr>
+<tr><td>Biscuits 200g · BS-2410</td><td>28 Dec</td><td style="text-align: right">30</td><td style="text-align: right">B-3-02</td></tr>
+</tbody>
+</table>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 13px; color: #6A6A6A; align-self: center">Data as of today, 10:42</span><a href="Inventory.dc.html" class="btn">Check on the batch list</a></div>
+</div>
+</div>
+<div style="align-self: flex-end; max-width: 70%; background: #FF385C; color: #FFFFFF; padding: 12px 16px; border-radius: 14px 14px 4px 14px; font-size: 15px">Which shops owe us money?</div>
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<span style="flex: none; width: 34px; height: 34px; border-radius: 10px; background: #460479; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M12 8l1.6 2.4L16 12l-2.4 1.6L12 16l-1.6-2.4L8 12l2.4-1.6z"></path></svg></span>
+<div style="flex: 1 1 auto; min-width: 0; background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 4px 14px 14px 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 15px; line-height: 1.55">41 shops owe <strong>৳3.9 lakh</strong>. 7 are overdue; these three owe the most.</p><div style="display: flex; flex-direction: column; gap: 10px"><div style="display: grid; grid-template-columns: 170px minmax(0, 1fr) 70px; gap: 12px; align-items: center; font-size: 14px"><span>Agrabad Superstore</span><div style="height: 10px; border-radius: 99px; background: #F7F7F7"><div style="width: 90%; height: 10px; border-radius: 99px; background: #FF385C"></div></div><span style="font-weight: 600">৳41,600</span></div><div style="display: grid; grid-template-columns: 170px minmax(0, 1fr) 70px; gap: 12px; align-items: center; font-size: 14px"><span>City Mart, Banani</span><div style="height: 10px; border-radius: 99px; background: #F7F7F7"><div style="width: 28%; height: 10px; border-radius: 99px; background: #FF385C"></div></div><span style="font-weight: 600">৳12,400</span></div><div style="display: grid; grid-template-columns: 170px minmax(0, 1fr) 70px; gap: 12px; align-items: center; font-size: 14px"><span>Daily Bazar, Uttara</span><div style="height: 10px; border-radius: 99px; background: #F7F7F7"><div style="width: 22%; height: 10px; border-radius: 99px; background: #FF385C"></div></div><span style="font-weight: 600">৳9,800</span></div></div><p style="margin: 0; font-size: 13px; color: #6A6A6A">Data as of today, 10:42 · ready-made question, answered without AI</p><div style="display: flex; flex-wrap: wrap; gap: 8px"><a href="Reports.dc.html" class="btn">Check on the dues page</a></div>
+</div>
+</div>
+</div>
+<div style="padding: 16px; border-top: 1px solid #DDDDDD; display: flex; gap: 10px; align-items: center">
+<label for="ask" style="flex: 1 1 auto; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 14px; border: 1.5px solid #DDDDDD; border-radius: 12px; background: #FFFFFF"><input id="ask" placeholder="Type a question about your stock…" style="border: 0; outline: none; font: 15px Figtree, sans-serif; width: 100%; color: #222222"></label>
+<button type="button" aria-label="Send question" class="btn bp" style="width: 52px; min-height: 52px; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+</section>
+<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 class="h2">Ready-made questions · no limit</h2>
+<button type="button" class="btn" style="justify-content: flex-start; text-align: left; font-weight: 500">What will run out soon?</button>
+<button type="button" class="btn" style="justify-content: flex-start; text-align: left; font-weight: 500">Which shops owe us money?</button>
+<button type="button" class="btn" style="justify-content: flex-start; text-align: left; font-weight: 500">What will expire soon?</button>
+<button type="button" class="btn" style="justify-content: flex-start; text-align: left; font-weight: 500">Which deliveries are late?</button>
+</section>
+<section class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<h2 class="h2">Planner suggestions</h2>
+<div style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid #EBEBEB"><span class="chip bad" style="align-self: flex-start">Reorder planner</span><span style="font-size: 14px; font-weight: 600">Order mango juice now</span><span style="font-size: 13px; color: #6A6A6A">8 days left; the supplier needs 10 + 7 safety days</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid #EBEBEB"><span class="chip neu" style="align-self: flex-start">Transfer suggestion</span><span style="font-size: 14px; font-weight: 600">Move 100 packets of biscuits to Chattogram</span><span style="font-size: 13px; color: #6A6A6A">They would expire in Dhaka before they sell</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="chip neu" style="align-self: flex-start">Company documents</span><span style="font-size: 14px; font-weight: 600">Return policy.pdf</span><span style="font-size: 13px; color: #6A6A6A">Answers from it show the document and the part used</span></div>
+</section>
+</aside>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
