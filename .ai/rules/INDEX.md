@@ -14,6 +14,7 @@
 | `.ai/rules/routing.md` | Group tree, authentication guards and current URL map | adding routes or guards |
 | `.ai/rules/vercel-best-practices.md` | Skill precedence and refresh procedure | React/Next decisions |
 | `.ai/rules/working-agreement.md` | Finish work, environment/tooling expectations, quality gates and sync rules | every code or architecture task |
+| `docs/design/README.md` | Approved screen designs: layout, section order, labels, copy and the artboard-to-route map | building or changing a screen |
 
 ## Sync map
-When a fact changes, update its home file and every file that links to it, in the same change. Tenant/cache isolation lives in `.ai/rules/multi-tenancy.md`; route and guard ownership lives in `.ai/rules/routing.md`; screen and props shape lives in `.ai/rules/jsx.md`; file placement lives in `.ai/rules/folder-structure.md`.
+When a fact changes, update its home file and every file that links to it, in the same change. Tenant/cache isolation lives in `.ai/rules/multi-tenancy.md`; route and guard ownership lives in `.ai/rules/routing.md`; screen and props shape lives in `.ai/rules/jsx.md`; file placement lives in `.ai/rules/folder-structure.md`; screen layout, section order, labels and copy live in `docs/design/README.md`.

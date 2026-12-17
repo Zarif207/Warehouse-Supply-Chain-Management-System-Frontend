@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StockFlow features</title>
+<script src="./support.js"></script>
+<script src="/_blob/867774dc2fc1fc05dfcc5d830aaf84fa" async></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.site{background:#FFFFFF;font-family:Figtree,system-ui,sans-serif;color:#222222;overflow-x:clip}
+.iw{max-width:1240px;margin:0 auto;padding-left:32px;padding-right:32px;box-sizing:border-box}
+.bpd{background:#F7F7F7;color:#222222;border-bottom:1px solid #DDDDDD}
+.d1{margin:0;font:700 clamp(36px,4.4vw,58px)/1.1 Figtree,sans-serif;letter-spacing:-0.02em}
+.d2{margin:0;font:700 clamp(28px,3vw,40px)/1.15 Figtree,sans-serif;letter-spacing:-0.025em}
+.d3{margin:0;font:700 20px/1.3 Figtree,sans-serif;letter-spacing:-0.01em}
+.mk{background:linear-gradient(100deg,transparent 0 1%,#FFD1DA 1% 98%,transparent 98%) 0 90%/100% 46% no-repeat;padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ul{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C45 3 95 2 128 6s52 5 69-1' fill='none' stroke='%23FF385C' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") 0 100%/100% .3em no-repeat;padding-bottom:.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ul.w{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C45 3 95 2 128 6s52 5 69-1' fill='none' stroke='%23FF385C' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E")}
+.hand{font:700 27px/1.05 Figtree,cursive;color:#FF385C}
+.lead{font-size:19px;line-height:1.55;margin:0}
+.bin{display:inline-flex;align-items:center;gap:8px;font:600 14px Figtree,sans-serif;align-self:flex-start}
+.bin i{width:18px;height:3px;border-radius:2px;background:currentColor;display:inline-block}
+.btn{min-height:48px;padding:0 20px;border:1px solid #C1C1C1;border-radius:8px;background:#FFFFFF;font:600 15px Figtree,sans-serif;color:#222222;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box}
+.bo{background:#FF385C;border-color:#FF385C;color:#FFFFFF}.bp{background:#FF385C;border-color:#FF385C;color:#FFFFFF}.bg{background:#FFFFFF;border-color:#FFD1DA;color:#E00B41}
+.card{background:#FFFFFF;border:1px solid #DDDDDD;border-radius:12px}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
+.ok{color:#067647;background:#ECFDF3}.warn{color:#B54708;background:#FFF4E5}.bad{color:#C50000;background:#F7D4D6}.info{color:#1E40AF;background:#EFF6FF}.ai{color:#460479;background:#F7F7F7}.neu{color:#3F3F3F;background:#F2F2F2}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:15px}
+.t th{text-align:left;font-weight:600;color:#3F3F3F;font-size:14px;padding:14px 18px;border-bottom:1px solid #DDDDDD;background:#F7F7F7}
+.t td{padding:14px 18px;border-bottom:1px solid #EBEBEB;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+.in{min-height:48px;padding:0 14px;border:1.5px solid #C1C1C1;border-radius:8px;font:16px Figtree,sans-serif;color:#222222;background:#FFFFFF;width:100%;box-sizing:border-box}
+.lbl{font-size:14px;font-weight:500;color:#3F3F3F;display:flex;flex-direction:column;gap:6px}
+a{color:#E00B41}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}@keyframes floaty{50%{transform:translateY(-9px)}}@keyframes dash{to{stroke-dashoffset:-28}}@keyframes blink{50%{opacity:.15}}@keyframes grow{from{transform:scaleY(0)}}@keyframes puff{0%{transform:translateY(0);opacity:.6}100%{transform:translateY(-14px);opacity:0}}@keyframes marq{to{transform:translateX(-50%)}}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.fl{animation:floaty 4.5s ease-in-out infinite}.flow{animation:dash 1.1s linear infinite}.scan{animation:blink 1.4s ease-in-out infinite}.pop{animation:floaty 3s ease-in-out infinite}.smoke{animation:puff 2.6s ease-out infinite}.grow{animation:grow 1.4s cubic-bezier(.2,.7,.2,1) both;transform-origin:bottom}.marq{animation:marq 28s linear infinite}
+.truck{animation:drive 7s linear infinite}.van{animation:deliver 6s linear infinite 1.5s}.cv{animation:belt 6s linear infinite}
+.lift{transition:transform .25s ease,box-shadow .25s ease}.lift:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(34,34,34,.12)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@keyframes drive{0%{transform:translate(0,0);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:translate(95px,55px);opacity:0}}@keyframes deliver{0%{transform:translate(0,0);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:translate(69px,40px);opacity:0}}@keyframes belt{0%{transform:translate(0,0);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translate(107px,62px);opacity:0}}
+
+@supports (animation-timeline: view()){.pxs{animation:pxk linear both;animation-timeline:view();animation-range:cover 0% cover 100%}}
+@keyframes pxk{from{transform:translateY(26px) scale(1.1)}to{transform:translateY(-26px) scale(1.1)}}
+.s3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .7s ease}
+.s3-hero[data-sf3d=off]{background:url(/_blob/c0df8deb09bec0631dde5924fbb8e5c9) center/cover no-repeat!important}
+.s3-login[data-sf3d=off]{background:url(/_blob/86e2ecde217053abd58c518f03b9bf24) center/cover no-repeat!important}
+.s3-journey[data-sf3d=off]{background:url(/_blob/d0d4025a4055afde0a2a386f40a76fbe) center/cover no-repeat!important}
+.bxb{animation:bxb 1.3s ease-in-out infinite;transform-box:view-box;transform-origin:60px 128px}
+@keyframes bxb{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.bxs{animation:bxs 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bxs{50%{transform:scaleX(.8)}}
+.bxw{animation:bxw .8s ease-in-out infinite alternate;transform-box:view-box;transform-origin:96px 74px}
+@keyframes bxw{from{transform:rotate(-28deg)}to{transform:rotate(18deg)}}
+.bxe{animation:bxe 4.2s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bxe{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.bxt{animation:bxt 2.6s ease-in-out infinite;transform-box:view-box;transform-origin:60px 40px}
+@keyframes bxt{50%{transform:rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.bxb,.bxs,.bxw,.bxe,.bxt{animation:none}}
+</style>
+</helmet>
+<div class="site">
+<dc-import name="SiteNav" active="features" dark="{{ true }}" hint-size="100%,120px"></dc-import>
+<section class="bpd" style="padding: 80px 0 64px">
+<div class="iw" style="display: flex; flex-direction: column; gap: 24px">
+<span class="bin" style="color: #E00B41"><i></i>Product tour</span>
+<h1 class="d1" style="color: #222222; max-width: 900px">Walk the warehouse with us. Dock <span class="mk">to doorstep.</span></h1>
+<p class="lead" style="color: #6A6A6A; max-width: 640px">Seven stops, each one a problem distributors fight every week, and how StockFlow handles it.</p>
+<nav aria-label="Tour stops" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px">
+<a href="#receive" class="btn bg" style="min-height: 44px">Receiving</a><a href="#bins" class="btn bg" style="min-height: 44px">Shelves</a><a href="#reserve" class="btn bg" style="min-height: 44px">Reservations</a><a href="#pick" class="btn bg" style="min-height: 44px">Picking</a><a href="#transfer" class="btn bg" style="min-height: 44px">Transfers</a><a href="#audit" class="btn bg" style="min-height: 44px">Counts and ledger</a><a href="#ai" class="btn bg" style="min-height: 44px">AI</a>
+</nav>
+</div>
+</section>
+
+<section id="receive" style="padding: 96px 0; background: #FFFFFF">
+<div class="iw" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="position:relative;border-radius:22px;overflow:clip;border:1px solid #EBEBEB;background:radial-gradient(120% 90% at 50% 35%,#FFFFFF,#F7F7F7)"><div class="s3 s3-dock" style="position:relative;height:300px;"><canvas data-scene="dock" ref="{{ sf3d }}" aria-hidden="true"></canvas><span style="position:absolute;left:16px;bottom:14px;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.94);color:#222222;font:600 13px Figtree,sans-serif;padding:7px 12px;border-radius:99px;box-shadow:0 4px 14px rgba(34,34,34,.1)"><span style="width:7px;height:7px;border-radius:9px;background:#FF385C"></span>Live: PO-1042 at Dock 1</span></div></div>
+<span class="bin" style="color: #067647"><i></i>Stop 1 · Dock</span>
+<h2 class="d2">Buy it, then <span class="ul">check it.</span></h2>
+<p class="lead" style="color: #6A6A6A">Every delivery is checked against its purchase order before it reaches a shelf. Good stock is shelved; damaged stock goes to quarantine and the supplier is paid only for good pieces.</p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; color: #3F3F3F"><li>Good, damaged and missing counted separately</li><li>Batch and expiry recorded on arrival</li><li>Short and late deliveries flagged automatically</li></ul>
+</div>
+<div class="card lift" style="flex: 1 1 500px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 24px 60px rgba(34,34,34,.08)">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font: 600 17px Figtree, sans-serif">PO-1042 · Sunline Beverages</span><span class="chip info">At dock 2</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<div style="background: #F7F7F7; border-radius: 12px; padding: 14px"><span style="display: block; font-size: 13px; color: #6A6A6A">Arrived</span><span style="font: 700 32px Figtree, sans-serif">100</span></div>
+<div style="background: #ECFDF3; border-radius: 12px; padding: 14px"><span style="display: block; font-size: 13px; color: #05603A">Good</span><span style="font: 700 32px Figtree, sans-serif; color: #067647">96</span></div>
+<div style="background: #F7D4D6; border-radius: 12px; padding: 14px"><span style="display: block; font-size: 13px; color: #C50000">Damaged</span><span style="font: 700 32px Figtree, sans-serif; color: #C50000">4</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 15px"><span style="display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#067647" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Packaging intact</span><span style="display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#067647" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Expiry more than 60 days away</span><span style="display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C50000" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>4 cases crushed: moved to quarantine</span></div>
+</div>
+</div>
+</section>
+
+<section id="bins" style="padding: 96px 0; background: #F7F7F7">
+<div class="iw" style="display: flex; flex-wrap: wrap-reverse; gap: 56px; align-items: center">
+<div class="card lift" style="flex: 1 1 500px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 8px; align-items: center; font: 600 15px Figtree, sans-serif"><span style="padding: 6px 12px; border-radius: 8px; background: #FF385C; color: #FFFFFF">Zone A</span>→<span style="padding: 6px 12px; border-radius: 8px; background: #FF385C; color: #FFFFFF">Rack 3</span>→<span style="padding: 6px 12px; border-radius: 8px; background: #222222; color: #FFFFFF">Shelf 12</span></div>
+<div style="display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{bins}}" as="b" hint-placeholder-count="64"><span style="aspect-ratio: 1; border-radius: 4px; background: {{b}}"></span></sc-for>
+</div>
+<span style="font-size: 14px; color: #6A6A6A">Each square is a shelf. Grey is empty, pink is in use, orange is expiring soon, dark is selected.</span>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="position:relative;border-radius:22px;overflow:clip;border:1px solid #EBEBEB;background:radial-gradient(120% 90% at 50% 35%,#FFFFFF,#F7F7F7)"><div class="s3 s3-racks" style="position:relative;height:300px;"><canvas data-scene="racks" ref="{{ sf3d }}" aria-hidden="true"></canvas><span style="position:absolute;left:16px;bottom:14px;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.94);color:#222222;font:600 13px Figtree,sans-serif;padding:7px 12px;border-radius:99px;box-shadow:0 4px 14px rgba(34,34,34,.1)"><span style="width:7px;height:7px;border-radius:9px;background:#FF385C"></span>Shelf B-07-1 · putting away</span></div></div>
+<span class="bin" style="color: #222222"><i></i>Stop 2 · Shelves</span>
+<h2 class="d2">Every product gets <span class="mk">an address.</span></h2>
+<p class="lead" style="color: #6A6A6A">Zones, racks and shelves, each with a code. Staff scan the shelf when they put stock away, and the map shows which shelves are empty, in use or expiring soon.</p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; color: #3F3F3F"><li>A colour map of every shelf</li><li>Scan the shelf to put stock away</li><li>A quarantine area that can never be sold from</li></ul>
+</div>
+</div>
+</section>
+
+<section id="reserve" style="padding: 96px 0; background: #FFFFFF">
+<div class="iw" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<span class="bin" style="color: #B54708"><i></i>Stop 3 · Orders</span>
+<h2 class="d2">Two orders. One last carton. <span class="ul">One winner.</span></h2>
+<p class="lead" style="color: #6A6A6A">When two orders are confirmed for the last carton at the same moment, exactly one succeeds and the other is told the stock is short. Confirmed orders reserve their stock, so nothing is promised twice.</p>
+</div>
+<div style="flex: 1 1 500px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div class="card lift" style="padding: 18px; display: flex; gap: 14px; align-items: center; border-color: #ABEFC6; background: #F6FEF9"><span style="width: 44px; height: 44px; border-radius: 99px; background: #F2F2F2; color: #E00B41; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">MS</span><span style="flex: 1; font-size: 15px"><strong>SO-5540</strong> confirmed: last carton of Sugar 1kg reserved</span><span class="chip ok">Confirmed</span></div>
+<div class="card lift" style="padding: 18px; display: flex; gap: 14px; align-items: center; border-color: #FEDF89; background: #FFFCF5"><span style="width: 44px; height: 44px; border-radius: 99px; background: #FFF4E5; color: #B54708; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">SP</span><span style="flex: 1; font-size: 15px"><strong>SO-5541</strong> confirmed 0.3 seconds later: 1 carton short</span><span class="chip warn">Short</span></div>
+<div class="card lift" style="padding: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; text-align: center"><span><span style="display: block; font-size: 13px; color: #6A6A6A">On hand</span><span style="font: 700 28px Figtree, sans-serif">96</span></span><span><span style="display: block; font-size: 13px; color: #6A6A6A">Reserved</span><span style="font: 700 28px Figtree, sans-serif; color: #B54708">34</span></span><span><span style="display: block; font-size: 13px; color: #6A6A6A">Available</span><span style="font: 700 28px Figtree, sans-serif; color: #E00B41">62</span></span></div>
+</div>
+</div>
+</section>
+
+<section id="pick" style="padding: 96px 0; background: #F7F7F7">
+<div class="iw" style="display: flex; flex-wrap: wrap-reverse; gap: 56px; align-items: center">
+<div style="flex: 1 1 500px; min-width: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<div class="card lift" style="padding: 16px; text-align: center; border: 2px solid #067647"><svg width="54" height="54" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l16 9v18l-16 9-16-9V15z" fill="#9CC5A1"></path><path d="M8 15l16 9 16-9M24 24v18" fill="none" stroke="#3E7A4A" stroke-width="2"></path></svg><span style="display: block; font-size: 13px; font-weight: 600; color: #067647; margin-top: 8px">Exp 12 Jan</span><span style="display: block; font-size: 13px; font-weight: 700; color: #067647">Ships first</span></div>
+<div class="card lift" style="padding: 16px; text-align: center"><svg width="54" height="54" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l16 9v18l-16 9-16-9V15z" fill="#E2B07A"></path><path d="M8 15l16 9 16-9M24 24v18" fill="none" stroke="#B07A45" stroke-width="2"></path></svg><span style="display: block; font-size: 13px; color: #6A6A6A; margin-top: 8px">Exp 08 Feb</span></div>
+<div class="card lift" style="padding: 16px; text-align: center"><svg width="54" height="54" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l16 9v18l-16 9-16-9V15z" fill="#E2B07A"></path><path d="M8 15l16 9 16-9M24 24v18" fill="none" stroke="#B07A45" stroke-width="2"></path></svg><span style="display: block; font-size: 13px; color: #6A6A6A; margin-top: 8px">Exp 15 Mar</span></div>
+<div class="card lift" style="padding: 16px; text-align: center"><svg width="54" height="54" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l16 9v18l-16 9-16-9V15z" fill="#E2B07A"></path><path d="M8 15l16 9 16-9M24 24v18" fill="none" stroke="#B07A45" stroke-width="2"></path></svg><span style="display: block; font-size: 13px; color: #6A6A6A; margin-top: 8px">Exp 30 Apr</span></div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="position:relative;border-radius:22px;overflow:clip;border:1px solid #EBEBEB;background:radial-gradient(120% 90% at 50% 35%,#FFFFFF,#F7F7F7)"><div class="s3 s3-pack" style="position:relative;height:280px;"><canvas data-scene="pack" ref="{{ sf3d }}" aria-hidden="true"></canvas><span style="position:absolute;left:16px;bottom:14px;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.94);color:#222222;font:600 13px Figtree,sans-serif;padding:7px 12px;border-radius:99px;box-shadow:0 4px 14px rgba(34,34,34,.1)"><span style="width:7px;height:7px;border-radius:9px;background:#FF385C"></span>Pack station → conveyor → Dock 2</span></div></div>
+<span class="bin" style="color: #460479"><i></i>Stop 4 · Picking</span>
+<h2 class="d2">First to expire, first <span class="mk">to ship.</span></h2>
+<p class="lead" style="color: #6A6A6A">Pick lists go in shelf order and always send the batch that expires first. Staff scan the shelf and the product, so a wrong batch is caught on the spot.</p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; color: #3F3F3F"><li>Report a missing item from the pick list</li><li>Print the invoice when packed</li><li>6-digit delivery code and a tracking link for the shop</li></ul>
+</div>
+</div>
+</section>
+
+<section id="transfer" style="padding: 96px 0; background: #FFFFFF">
+<div class="iw" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="position:relative;border-radius:22px;overflow:clip;border:1px solid #EBEBEB;background:radial-gradient(120% 90% at 50% 35%,#FFFFFF,#EEF2E8)"><div class="s3 s3-transfer" style="position:relative;height:280px;"><canvas data-scene="transfer" ref="{{ sf3d }}" aria-hidden="true"></canvas><span style="position:absolute;left:16px;bottom:14px;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.94);color:#222222;font:600 13px Figtree,sans-serif;padding:7px 12px;border-radius:99px;box-shadow:0 4px 14px rgba(34,34,34,.1)"><span style="width:7px;height:7px;border-radius:9px;background:#FF385C"></span>TR-221 · Dhaka → Chattogram</span></div></div>
+<span class="bin" style="color: #0E9384"><i></i>Stop 5 · On the road</span>
+<h2 class="d2">20 leave. 19 arrive. <span class="ul">You'll know.</span></h2>
+<p class="lead" style="color: #6A6A6A">Transfers go Draft, In transit, Received. Stock on the road belongs to neither building, and any difference is reported and the owner is told.</p>
+</div>
+<div class="card lift" style="flex: 1 1 500px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><span style="background: #222222; color: #FFFFFF; border-radius: 8px; padding: 8px; font-size: 13px; font-weight: 600; text-align: center">Draft</span><span style="background: #222222; color: #FFFFFF; border-radius: 8px; padding: 8px; font-size: 13px; font-weight: 600; text-align: center">In transit</span><span style="background: #FF385C; color: #FFFFFF; border-radius: 8px; padding: 8px; font-size: 13px; font-weight: 600; text-align: center">Received with a difference</span></div>
+<div style="display: flex; align-items: center; gap: 12px"><span style="flex: none; text-align: center; font-size: 14px"><svg width="56" height="46" viewBox="0 0 64 52" aria-hidden="true"><path d="M4 20L32 4l28 16v30H4z" fill="#F7F7F7" stroke="#FF385C" stroke-width="2"></path><rect x="22" y="28" width="20" height="22" fill="#FFFFFF" stroke="#FF385C" stroke-width="2"></rect></svg><span style="display: block; font-weight: 600">20 leave</span></span><span style="flex: 1; border-top: 3px dashed #0E9384"></span><span style="flex: none; text-align: center; font-size: 14px"><svg width="56" height="46" viewBox="0 0 64 52" aria-hidden="true"><path d="M4 20L32 4l28 16v30H4z" fill="#E6F6F4" stroke="#0E9384" stroke-width="2"></path><rect x="22" y="28" width="20" height="22" fill="#FFFFFF" stroke="#0E9384" stroke-width="2"></rect></svg><span style="display: block; font-weight: 600; color: #C50000">19 arrive</span></span></div>
+<span style="background: #F7D4D6; color: #C50000; border-radius: 10px; padding: 12px 14px; font-size: 14px">1 box missing on TR-117 · difference report sent to the owner</span>
+</div>
+</div>
+</section>
+
+<section id="audit" style="padding: 96px 0; background: #F7F7F7">
+<div class="iw" style="display: flex; flex-wrap: wrap-reverse; gap: 56px; align-items: center">
+<div class="card lift" style="flex: 1 1 500px; min-width: 0; overflow: clip">
+<table class="t" style="width: 100%">
+<thead><tr><th scope="col" style="width: 24%">Change</th><th scope="col" style="width: 34%">Reason</th><th scope="col" style="width: 22%">By</th><th scope="col" style="width: 20%">Status</th></tr></thead>
+<tbody>
+<tr><td style="font-weight: 600; color: #C50000">−1 mango juice</td><td>Damaged</td><td>Arif K.</td><td><span class="chip ok">Approved</span></td></tr>
+<tr><td style="font-weight: 600; color: #C50000">−4 milk powder</td><td>Expired</td><td>Arif K.</td><td><span class="chip warn">Waiting</span></td></tr>
+<tr><td style="font-weight: 600; color: #067647">+96 mango juice</td><td>GRN-221</td><td>Rafi H.</td><td><span class="chip neu">Locked</span></td></tr>
+</tbody>
+</table>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<span class="bin" style="color: #3F3F3F"><i></i>Stop 6 · The record</span>
+<h2 class="d2">Every change leaves <span class="mk">a record.</span></h2>
+<p class="lead" style="color: #6A6A6A">Stock is never edited directly. Counts that don't match need a reason and a manager's approval; then the change is written to a ledger nobody can rewrite.</p>
+</div>
+</div>
+</section>
+
+<section id="ai" style="padding: 104px 0; background-color: #222222; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 32px 32px">
+<div class="iw" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<span class="bin" style="color: #FFD1DA"><i></i>Stop 7 · The AI assistant</span>
+<h2 class="d2" style="color: #FFFFFF">Ask in plain words. <span class="ul w">Get plain answers.</span></h2>
+<p class="lead" style="color: #C1C1C1">Ready-made questions answer straight from your data, with the time it was read. Ten typed questions a day. The assistant only reads: it never changes stock or orders.</p>
+<a href="Contact.dc.html" class="btn" style="align-self: flex-start; background: #460479; border-color: #460479; color: #FFFFFF">See the assistant in a demo</a>
+</div>
+<div style="flex: 1 1 500px; min-width: 0; background: #222222; border: 1px solid #3F3F3F; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: flex-end; background: #460479; color: #FFFFFF; border-radius: 12px 12px 4px 12px; padding: 10px 14px; font-size: 15px">What expires in the next 7 days?</span>
+<div style="background: #3F3F3F; border-radius: 4px 14px 14px 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; color: #EBEBEB; font-size: 15px">
+<span>Two batches in Dhaka Central · data from 10:40</span>
+<span style="display: flex; justify-content: space-between; background: #222222; border-radius: 8px; padding: 10px 12px"><span>Mango juice 1L · 71 bottles</span><span style="color: #FFD1DA; font-weight: 600">20 Dec</span></span>
+<span style="display: flex; justify-content: space-between; background: #222222; border-radius: 8px; padding: 10px 12px"><span>Biscuits · 30 packs</span><span style="color: #FFD1DA; font-weight: 600">28 Dec</span></span>
+<span style="display: flex; gap: 8px; flex-wrap: wrap"><span style="background: #460479; color: #FFFFFF; border-radius: 8px; padding: 8px 12px; font-size: 14px; font-weight: 600">Open expiring batches</span><span style="border: 1px solid #6A6A6A; border-radius: 8px; padding: 8px 12px; font-size: 14px">Suggest a transfer</span></span>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: #FFFFFF; padding: 88px 0">
+<div class="iw" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; position: relative"><span aria-hidden="true" style="position:absolute;right:6px;top:-128px;z-index:3;display:block;width:100px;height:116px;pointer-events:none"><svg width="100" height="116" viewBox="0 0 120 140" aria-hidden="true" style="overflow:visible;"><ellipse class="bxs" cx="60" cy="132" rx="34" ry="6" fill="rgba(34,34,34,.18)"></ellipse><g class="bxb"><rect x="40" y="108" width="10" height="20" rx="4" fill="#222222"></rect><rect x="70" y="108" width="10" height="20" rx="4" fill="#222222"></rect><rect x="34" y="124" width="18" height="8" rx="4" fill="#FF385C"></rect><rect x="68" y="124" width="18" height="8" rx="4" fill="#FF385C"></rect><g class="bxt"><path d="M22 44L60 30l38 14-38 14z" fill="#EDC08A"></path><path d="M22 44l38 14v54L22 98z" fill="#D9A066"></path><path d="M98 44L60 58v54l38-14z" fill="#C28A52"></path><path d="M41 37l38 14" stroke="#B7793D" stroke-width="7"></path><path d="M22 44l-8 -12 38-12 8 10z" fill="#E3B47C"></path><path d="M98 44l8-12-38-12-8 10z" fill="#E3B47C"></path><rect x="66" y="84" width="22" height="14" rx="2" fill="#FFFFFF" transform="skewY(-20)"></rect><ellipse class="bxe" cx="34" cy="72" rx="4.2" ry="5.6" fill="#222222"></ellipse><ellipse class="bxe" cx="50" cy="78" rx="4.2" ry="5.6" fill="#222222"></ellipse><circle cx="35.5" cy="70" r="1.4" fill="#FFFFFF"></circle><circle cx="51.5" cy="76" r="1.4" fill="#FFFFFF"></circle><ellipse cx="28" cy="82" rx="4" ry="2.6" fill="#FF385C" opacity=".7"></ellipse><ellipse cx="55" cy="90" rx="4" ry="2.6" fill="#FF385C" opacity=".7"></ellipse><path d="M36 86q6 6 13 3" stroke="#222222" stroke-width="2.6" fill="none" stroke-linecap="round"></path><path d="M24 78q-12 8-8 22" stroke="#C28A52" stroke-width="6" fill="none" stroke-linecap="round"></path></g><g class="bxw"><path d="M96 74q14-10 16-26" stroke="#C28A52" stroke-width="6" fill="none" stroke-linecap="round"></path><circle cx="112" cy="46" r="5.5" fill="#FFFFFF" stroke="#C28A52" stroke-width="2.5"></circle></g></g></svg><span style="position:absolute;bottom:104px;right:33px;white-space:nowrap;background:#222222;color:#FFFFFF;font:700 13px Figtree,sans-serif;padding:8px 12px;border-radius:12px 12px 2px 12px;box-shadow:0 8px 20px rgba(34,34,34,.18)">Your stock next!</span></span><h2 class="d2" style="flex: 1 1 520px">Seen enough of the tour? Try it on your <span class="mk">own stock.</span></h2><div style="display: flex; gap: 12px; flex-wrap: wrap"><a href="Onboarding.dc.html" class="btn bo" style="min-height: 56px; padding: 0 28px">Start free trial</a><a href="Pricing.dc.html" class="btn" style="min-height: 56px">See pricing</a></div></div>
+</section>
+<dc-import name="SiteFooter" hint-size="100%,1080px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5220}}'>
+class Component extends DCLogic {
+_rv() {
+const pal = ['#EBEBEB', '#FFD1DA', '#FF385C', '#E00B41', '#FDBA74'];
+const bins = Array.from({ length: 64 }, (_, i) => (i === 27 ? '#222222' : pal[(i * 7 + (i % 5) * 3) % 5 === 4 && i % 3 ? 2 : (i * 7 + (i % 5) * 3) % 5]));
+return { bins };
+}
+
+renderVals() {
+const v = this._rv();
+v.sf3d = this.sf3d;
+return v;
+}
+sf3d = (el) => {
+this._sf = this._sf || [];
+if (!el) {
+this._sf = this._sf.filter((h) => { if (h.el.isConnected) return true; h.dispose(); return false; });
+return;
+}
+const go = () => {
+if (!el.isConnected || this._sf.some((h) => h.el === el)) return;
+const h = window.SF3D.mount(el, el.getAttribute('data-scene'));
+h.el = el;
+this._sf.push(h);
+};
+if (window.SF3D) go(); else window.addEventListener('sf3d-ready', go, { once: true });
+}
+componentWillUnmount() {
+(this._sf || []).forEach((h) => h.dispose());
+this._sf = [];
+}
+}
+</script>
+</body>
+</html>

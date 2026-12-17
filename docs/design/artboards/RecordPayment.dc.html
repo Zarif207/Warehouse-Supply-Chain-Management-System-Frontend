@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StockFlow record a payment</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.pg{min-height:100vh;background:#F7F7F7;font-family:Figtree,system-ui,sans-serif;color:#222222;display:flex;flex-wrap:wrap;align-items:stretch}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.wrap{padding:28px 32px 48px;display:flex;flex-direction:column;gap:20px;max-width:1280px;width:100%;box-sizing:border-box}
+.h1{margin:0;font:600 28px/1.15 Figtree,sans-serif;letter-spacing:-0.01em}
+.h2{margin:0;font:600 17px/1.3 Figtree,sans-serif}
+.mut{color:#6A6A6A;font-size:14px;margin:0}
+.card{background:#FFFFFF;border:1px solid #DDDDDD;border-radius:14px}
+.btn{min-height:44px;padding:0 16px;border:1px solid #C1C1C1;border-radius:8px;background:#FFFFFF;font:600 14px Figtree,sans-serif;color:#3F3F3F;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box}
+.bp{background:#FF385C;border-color:#FF385C;color:#FFFFFF}
+.bai{background:#460479;border-color:#460479;color:#FFFFFF}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
+.ok{color:#067647;background:#ECFDF3}.warn{color:#B54708;background:#FFF4E5}.bad{color:#C50000;background:#F7D4D6}.info{color:#1E40AF;background:#EFF6FF}.ai{color:#460479;background:#F7F7F7}.neu{color:#3F3F3F;background:#F2F2F2}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th{text-align:left;font-weight:500;color:#6A6A6A;font-size:13px;padding:11px 16px;border-bottom:1px solid #DDDDDD;background:#F7F7F7}
+.t td{padding:13px 16px;border-bottom:1px solid #EBEBEB;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+.in{min-height:44px;padding:0 12px;border:1px solid #C1C1C1;border-radius:8px;font:15px Figtree,sans-serif;color:#222222;background:#FFFFFF;width:100%;box-sizing:border-box}
+.lbl{font-size:13px;font-weight:500;color:#3F3F3F;display:flex;flex-direction:column;gap:6px}
+a{color:#E00B41;text-decoration:none}a:hover{color:#222222}
+</style>
+</helmet>
+<div class="pg">
+<div style="flex: 1 1 248px; display: flex"><dc-import name="Sidebar" active="shops" hint-size="248px,1000px"></dc-import></div>
+<div class="main">
+<dc-import name="Topbar" hint-size="100%,68px"></dc-import>
+<main class="wrap">
+<nav aria-label="Breadcrumb" style="font-size: 13px; color: #6A6A6A; display: flex; gap: 6px"><a href="Shops.dc.html">Shops and dues</a> <span>/</span> <a href="Shops.dc.html">Agrabad Superstore</a> <span>/</span> <span style="color: #222222">Record a payment</span></nav>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px"><div><h1 class="h1">Record a payment</h1><p class="mut" style="margin-top: 6px">Agrabad Superstore · due ৳12,400 · the money itself is paid outside StockFlow</p></div><div style="display: flex; gap: 10px; flex-wrap: wrap"></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<section class="card" style="flex: 2 1 520px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<sc-if value="{{notDone}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
+<label class="lbl" for="pa">Amount (BDT)<input id="pa" class="in" value="5,000" inputmode="numeric"></label>
+<label class="lbl" for="pd">Date<input id="pd" class="in" value="15 Dec 2026"></label>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="lbl">Method</span>
+<div role="radiogroup" aria-label="Method" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{methods}}" as="x" hint-placeholder-count="4"><button type="button" role="radio" onClick="{{x.pick}}" style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid {{x.line}}; background: {{x.bg}}; color: {{x.fg}}; font: 600 14px Figtree, sans-serif; cursor: pointer">{{x.label}}</button></sc-for></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="lbl">Use the money for</span>
+<button type="button" onClick="{{pickOld}}" style="text-align: left; padding: 14px 16px; border-radius: 10px; border: 2px solid {{oldBorder}}; background: #FFFFFF; font: 14px Figtree, sans-serif; color: #222222; cursor: pointer"><strong>The oldest unpaid order first</strong><span style="display: block; color: #6A6A6A; margin-top: 3px">SO-5516 is paid off, and the rest goes to SO-5530.</span></button>
+<button type="button" onClick="{{pickOne}}" style="text-align: left; padding: 14px 16px; border-radius: 10px; border: 2px solid {{oneBorder}}; background: #FFFFFF; font: 14px Figtree, sans-serif; color: #222222; cursor: pointer"><strong>One order I choose</strong><span style="display: block; color: #6A6A6A; margin-top: 3px">All ৳5,000 goes to SO-5530.</span></button>
+</div>
+<label class="lbl" for="pn">Note (optional)<input id="pn" class="in" placeholder="e.g. bKash transaction ID"></label>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" class="btn bp" onClick="{{save}}">Save payment</button><a href="Shops.dc.html" class="btn">Cancel</a></div>
+</sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<span class="chip ok">Saved · 15 Dec, 11:04 · received by Nusrat Akter</span>
+<h2 class="h2">৳5,000 by {{method}} recorded. Agrabad Superstore now owes ৳7,400.</h2>
+<p class="mut">The payment is permanent. If it was entered wrongly, add a correcting entry.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><a href="Shops.dc.html" class="btn bp">Back to the shop</a><button type="button" class="btn" onClick="{{again}}">Record another</button></div>
+</div>
+</sc-if>
+</section>
+<aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 class="h2">What changes</h2>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span>SO-5516 due</span><strong>{{s1}}</strong></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span>SO-5530 due</span><strong>{{s2}}</strong></div>
+<div style="display: flex; justify-content: space-between; font-size: 15px; border-top: 1px solid #EBEBEB; padding-top: 10px"><span>Total due</span><strong>৳12,400 → ৳7,400</strong></div>
+<p class="mut" style="font-size: 13px">If a shop pays more than it owes, the extra stays as its balance for the next order.</p>
+</section>
+<section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 class="h2">Money with collectors</h2>
+<p class="mut" style="font-size: 13px">Collected by staff or an SR, but not yet handed in to a manager.</p>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px"><span><strong>Karim (SR)</strong><span style="display: block; color: #6A6A6A; font-size: 12px">1 payment · Agrabad Superstore</span></span><span style="display: flex; align-items: center; gap: 10px"><strong>৳5,600</strong><button type="button" class="btn" style="min-height: 36px">Confirm handed in</button></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px"><span><strong>Habib (staff)</strong><span style="display: block; color: #6A6A6A; font-size: 12px">3 deliveries today</span></span><span style="display: flex; align-items: center; gap: 10px"><strong>৳12,800</strong><button type="button" class="btn" style="min-height: 36px">Confirm handed in</button></span></div>
+</section>
+</aside>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { m: 0, apply: 0, done: false }; }
+renderVals() {
+const M = ['Cash', 'bKash', 'Nagad', 'Bank transfer'];
+const methods = M.map((label, i) => ({ label, pick: () => this.setState({ m: i }), bg: i === this.state.m ? '#222222' : '#FFFFFF', fg: i === this.state.m ? '#FFFFFF' : '#3F3F3F', line: i === this.state.m ? '#222222' : '#C1C1C1' }));
+const old = this.state.apply === 0;
+return { methods, oldOn: old, oneOn: !old, pickOld: () => this.setState({ apply: 0 }), pickOne: () => this.setState({ apply: 1 }),
+ oldBorder: old ? '#222222' : '#DDDDDD', oneBorder: old ? '#DDDDDD' : '#222222',
+ s1: old ? '৳4,400 → ৳0' : '৳4,400', s2: old ? '৳8,000 → ৳7,400' : '৳8,000 → ৳3,000',
+ done: this.state.done, notDone: !this.state.done, save: () => this.setState({ done: true }), again: () => this.setState({ done: false }),
+ method: M[this.state.m] };
+}
+}
+</script>
+</body>
+</html>

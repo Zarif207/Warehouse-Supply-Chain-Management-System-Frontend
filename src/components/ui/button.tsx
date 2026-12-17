@@ -1,0 +1,49 @@
+import { Slot } from "@radix-ui/react-slot";
+import { cva, type VariantProps } from "class-variance-authority";
+import type { ComponentProps } from "react";
+import { cn } from "@/lib/cn";
+
+const buttonVariants = cva(
+  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium transition-colors disabled:cursor-not-allowed [&_svg]:size-5 [&_svg]:shrink-0",
+  {
+    variants: {
+      variant: {
+        primary:
+          "rounded-sm bg-primary text-on-primary active:bg-primary-active disabled:bg-primary-disabled",
+        secondary:
+          "rounded-sm border border-ink bg-canvas text-ink hover:bg-surface-soft disabled:border-hairline disabled:text-muted-soft disabled:hover:bg-canvas",
+        tertiary:
+          "rounded-sm text-ink hover:underline disabled:text-muted-soft disabled:no-underline",
+        pill: "rounded-full bg-primary text-on-primary active:bg-primary-active disabled:bg-primary-disabled",
+        icon: "rounded-full bg-surface-strong text-ink hover:bg-hairline-soft disabled:text-muted-soft",
+      },
+      size: {
+        md: "h-12 px-6 text-title-sm",
+        sm: "h-10 px-4 text-caption",
+        icon: "size-10",
+      },
+    },
+    defaultVariants: { variant: "primary", size: "md" },
+  },
+);
+
+type TButtonProps = ComponentProps<"button"> &
+  VariantProps<typeof buttonVariants> & {
+    asChild?: boolean;
+  };
+
+export function Button(props: TButtonProps) {
+  const { className, variant, size, asChild = false, type = "button", ...rest } = props;
+  const Component = asChild ? Slot : "button";
+  const buttonType = asChild ? undefined : type;
+
+  return (
+    <Component
+      type={buttonType}
+      className={cn(buttonVariants({ variant, size }), className)}
+      {...rest}
+    />
+  );
+}
+
+export { buttonVariants };

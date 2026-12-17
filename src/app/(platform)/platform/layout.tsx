@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { PlatformShell } from "@/modules/platform/platform-shell/PlatformShell";
 
 type PlatformLayoutProps = {
   children: ReactNode;
@@ -6,5 +7,5 @@ type PlatformLayoutProps = {
 
 export default function PlatformLayout(props: PlatformLayoutProps) {
   const { children } = props;
-  return children;
+  return <PlatformShell>{children}</PlatformShell>;
 }

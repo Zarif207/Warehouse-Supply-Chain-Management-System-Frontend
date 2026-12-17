@@ -1,3 +1,5 @@
-export default function DashboardPage() {
-  return <div>Dashboard</div>;
+import { PlatformDashboardHomeLayout } from "@/modules/platform/dashboard/PlatformDashboardHomeLayout";
+
+export default function PlatformDashboardPage() {
+  return <PlatformDashboardHomeLayout />;
 }
