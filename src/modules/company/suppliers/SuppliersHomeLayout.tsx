@@ -5,7 +5,23 @@ import { placeholderSession } from "@/modules/company/workspace-shell/workspace-
 import { SuppliersSection } from "./sections/SuppliersSection";
 import { demoSuppliers } from "./suppliers.demo";
 
-export function SuppliersHomeLayout() {
+type TSuppliersHomeLayoutProps = {
+  params: Promise<{ companySlug: string }>;
+};
+
+export function SuppliersHomeLayout(props: TSuppliersHomeLayoutProps) {
+  const { params } = props;
+
+  return (
+    <Suspense fallback={<SuppliersSkeleton />}>
+      <SuppliersContent params={params} />
+    </Suspense>
+  );
+}
+
+async function SuppliersContent(props: TSuppliersHomeLayoutProps) {
+  const { params } = props;
+  const { companySlug } = await params;
   const { role } = placeholderSession;
 
   return (
@@ -14,9 +30,11 @@ export function SuppliersHomeLayout() {
         title="Suppliers"
         description={`${demoSuppliers.length} suppliers · you owe only for good pieces received, minus debit notes and payments`}
       />
-      <Suspense fallback={<SuppliersSkeleton />}>
-        <SuppliersSection initialSuppliers={demoSuppliers} canEdit={role !== "staff"} />
-      </Suspense>
+      <SuppliersSection
+        initialSuppliers={demoSuppliers}
+        companySlug={companySlug}
+        canEdit={role !== "staff"}
+      />
     </div>
   );
 }
