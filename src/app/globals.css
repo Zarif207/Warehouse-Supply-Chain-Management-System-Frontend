@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+/*
+ * Airbnb design system tokens, mapped once.
+ * Source: .ai/reference/design-system/airbnb_design_system.md
+ * Components use these theme classes only: no arbitrary values, no hard-coded colors.
+ */
+@theme {
+  /* Brand */
+  --color-primary: #ff385c;
+  --color-primary-active: #e00b41;
+  --color-primary-disabled: #ffd1da;
+  --color-primary-ring: rgb(255 56 92 / 12%);
+  --color-on-primary: #ffffff;
+
+  /* Text */
+  --color-ink: #222222;
+  --color-body: #3f3f3f;
+  --color-muted: #6a6a6a;
+  --color-muted-soft: #929292;
+  --color-link: #428bff;
+
+  /* Surfaces */
+  --color-canvas: #ffffff;
+  --color-surface-soft: #f7f7f7;
+  --color-surface-card: #ffffff;
+  --color-surface-strong: #f2f2f2;
+  --color-scrim: #000000;
+
+  /* Borders */
+  --color-hairline: #dddddd;
+  --color-hairline-soft: #ebebeb;
+  --color-border-strong: #c1c1c1;
+
+  /* AI assistant accent only */
+  --color-luxe: #460479;
+
+  /* Error (fixed Vercel values, see .ai/rules/error-handling.md) */
+  --color-error: #ee0000;
+  --color-error-soft: #f7d4d6;
+  --color-error-strong: #c50000;
+  --color-error-ring: rgb(238 0 0 / 10%);
+  --color-success: #067647;
+  --color-success-soft: #ecfdf3;
+  --color-success-border: #abefc6;
+
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+
+  /* The single elevation tier */
+  --shadow-float:
+    rgba(0, 0, 0, 0.02) 0 0 0 1px, rgba(0, 0, 0, 0.04) 0 2px 6px 0, rgba(0, 0, 0, 0.1) 0 4px 8px 0;
+  --shadow-airbnb:
+    0 0 0 1px rgb(0 0 0 / 2%), 0 2px 6px rgb(0 0 0 / 4%), 0 4px 8px rgb(0 0 0 / 10%);
+
+  /* Font: Figtree, set on <html> by next/font in the root layout */
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+
+  /* Typography scale */
+  --text-display-xl: 28px;
+  --text-display-xl--line-height: 1.43;
+  --text-display-xl--font-weight: 700;
+  --text-display-lg: 22px;
+  --text-display-lg--line-height: 1.18;
+  --text-display-lg--letter-spacing: -0.44px;
+  --text-display-lg--font-weight: 500;
+  --text-display-md: 21px;
+  --text-display-md--line-height: 1.43;
+  --text-display-md--font-weight: 700;
+  --text-display-sm: 20px;
+  --text-display-sm--line-height: 1.2;
+  --text-display-sm--letter-spacing: -0.18px;
+  --text-display-sm--font-weight: 600;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 1.25;
+  --text-title-md--font-weight: 600;
+  --text-title-sm: 16px;
+  --text-title-sm--line-height: 1.25;
+  --text-title-sm--font-weight: 500;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 1.5;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 1.43;
+  --text-caption: 14px;
+  --text-caption--line-height: 1.29;
+  --text-caption--font-weight: 500;
+  --text-caption-sm: 13px;
+  --text-caption-sm--line-height: 1.23;
+  --text-micro: 12px;
+  --text-micro--line-height: 1.33;
+  --text-micro--font-weight: 700;
+  --text-micro-label: 12px;
+  --text-micro-label--line-height: 1.33;
+  --text-micro-label--font-weight: 700;
+  --text-badge: 11px;
+  --text-badge--line-height: 1.18;
+  --text-badge--font-weight: 600;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Focus: 2px ink outline, no glow (design system, text-input) */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* Stock bars fill once on load */
+@keyframes stock-fill {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.stock-bar {
+  transform-origin: bottom;
+  animation: stock-fill 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* Authentication input design */
+.auth-field-control {
+  background-color: var(--color-canvas);
+}
+
+.auth-field-control:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-ring);
+}
+
+.auth-field-control[data-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.auth-field-control[data-invalid="true"]:focus-within {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 3px var(--color-error-ring);
+}
+
+.auth-field-input:focus,
+.auth-field-input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.auth-field-input:-webkit-autofill,
+.auth-field-input:-webkit-autofill:hover,
+.auth-field-input:-webkit-autofill:focus,
+.auth-field-input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--color-ink);
+  caret-color: var(--color-ink);
+  -webkit-box-shadow: 0 0 0 1000px var(--color-canvas) inset;
+  box-shadow: 0 0 0 1000px var(--color-canvas) inset;
+  transition: background-color 99999s ease-out 0s;
+}
+
+.auth-field-input::placeholder {
+  color: var(--color-muted-soft);
+  opacity: 1;
+}
+
+.auth-field-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Shared authentication feedback */
+.auth-feedback {
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.auth-feedback--info {
+  border-color: var(--color-hairline);
+  background: var(--color-surface-soft);
+  color: var(--color-muted);
+}
+
+.auth-feedback--error {
+  border-color: var(--color-error-soft);
+  background: var(--color-error-soft);
+  color: var(--color-error-strong);
+}
+
+.auth-feedback--success {
+  border-color: var(--color-success-border);
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+/* Shared authentication actions */
+.auth-action {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.auth-action:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.auth-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stock-bar {
+    animation: none;
+  }
+
+  .auth-action {
+    transition: none;
+  }
+
+  .auth-action:active:not(:disabled) {
+    transform: none;
+  }
+}

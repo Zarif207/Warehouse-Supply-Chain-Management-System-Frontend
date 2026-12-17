@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StockFlow invoice</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.pg{min-height:100vh;background:#F7F7F7;font-family:Figtree,system-ui,sans-serif;color:#222222;display:flex;flex-wrap:wrap;align-items:stretch}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.wrap{padding:28px 32px 48px;display:flex;flex-direction:column;gap:20px;max-width:1280px;width:100%;box-sizing:border-box}
+.h1{margin:0;font:600 28px/1.15 Figtree,sans-serif;letter-spacing:-0.01em}
+.h2{margin:0;font:600 17px/1.3 Figtree,sans-serif}
+.mut{color:#6A6A6A;font-size:14px;margin:0}
+.card{background:#FFFFFF;border:1px solid #DDDDDD;border-radius:14px}
+.btn{min-height:44px;padding:0 16px;border:1px solid #C1C1C1;border-radius:8px;background:#FFFFFF;font:600 14px Figtree,sans-serif;color:#3F3F3F;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box}
+.bp{background:#FF385C;border-color:#FF385C;color:#FFFFFF}
+.bai{background:#460479;border-color:#460479;color:#FFFFFF}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
+.ok{color:#067647;background:#ECFDF3}.warn{color:#B54708;background:#FFF4E5}.bad{color:#C50000;background:#F7D4D6}.info{color:#1E40AF;background:#EFF6FF}.ai{color:#460479;background:#F7F7F7}.neu{color:#3F3F3F;background:#F2F2F2}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th{text-align:left;font-weight:500;color:#6A6A6A;font-size:13px;padding:11px 16px;border-bottom:1px solid #DDDDDD;background:#F7F7F7}
+.t td{padding:13px 16px;border-bottom:1px solid #EBEBEB;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+.in{min-height:44px;padding:0 12px;border:1px solid #C1C1C1;border-radius:8px;font:15px Figtree,sans-serif;color:#222222;background:#FFFFFF;width:100%;box-sizing:border-box}
+.lbl{font-size:13px;font-weight:500;color:#3F3F3F;display:flex;flex-direction:column;gap:6px}
+a{color:#E00B41;text-decoration:none}a:hover{color:#222222}
+</style>
+</helmet>
+<div class="pg">
+<div style="flex: 1 1 248px; display: flex"><dc-import name="Sidebar" active="sales" hint-size="248px,1000px"></dc-import></div>
+<div class="main">
+<dc-import name="Topbar" hint-size="100%,68px"></dc-import>
+<main class="wrap">
+<nav aria-label="Breadcrumb" style="font-size: 13px; color: #6A6A6A; display: flex; gap: 6px"><a href="SalesOrders.dc.html">Sales orders</a> <span>/</span> <a href="SalesOrder.dc.html">SO-5516</a> <span>/</span> <span style="color: #222222">Invoice</span></nav>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px"><div><h1 class="h1">Invoice INV-5516</h1><p class="mut" style="margin-top: 6px">Created when the order was packed. A return at delivery makes a revised version with the same number, and the first one is kept.</p></div><div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" class="btn">Download PDF</button><button type="button" class="btn bp">Print</button></div></div>
+<div role="tablist" aria-label="Invoice version" style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" role="tab" aria-selected="{{v2}}" onClick="{{pick2}}" style="min-height: 40px; padding: 0 14px; border-radius: 99px; border: 1px solid {{t2.line}}; background: {{t2.bg}}; color: {{t2.fg}}; font: 600 14px Figtree, sans-serif; cursor: pointer">Version 2 · revised</button><button type="button" role="tab" aria-selected="{{v1}}" onClick="{{pick1}}" style="min-height: 40px; padding: 0 14px; border-radius: 99px; border: 1px solid {{t1.line}}; background: {{t1.bg}}; color: {{t1.fg}}; font: 600 14px Figtree, sans-serif; cursor: pointer">Version 1 · when packed</button></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<article class="card" style="flex: 2 1 640px; min-width: 0; padding: 40px 44px; display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font: 700 22px Figtree, sans-serif">Rahman Distribution</span><span class="mut">Plot 14, Tejgaon Industrial Area, Dhaka 1208</span><span class="mut">01711-100-200 · accounts@rahmandist.com.bd</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px; text-align: right"><span style="font: 700 22px Figtree, sans-serif; color: #FF385C">INVOICE</span><span style="font-size: 14px">INV-5516 · <strong>{{label}}</strong></span><span class="mut">Order SO-5516 · dated 2 Dec 2026</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; background: #F7F7F7; border-radius: 10px; padding: 16px 18px; font-size: 14px">
+<div><span style="display: block; color: #6A6A6A; font-size: 12px">Bill to</span><strong>Agrabad Superstore</strong><span style="display: block">CDA Avenue, Agrabad, Chattogram</span><span style="display: block">01819-224-310</span></div>
+<div><span style="display: block; color: #6A6A6A; font-size: 12px">Entered by · confirmed by</span>Karim (SR) · Nusrat Akter<span style="display: block; color: #6A6A6A; font-size: 12px; margin-top: 6px">Delivered by</span>Habib (staff) · code accepted</div>
+</div>
+<table class="t" style="width: 100%"><thead><tr><th scope="col" style="width: 46%">Product</th><th scope="col" style="width: 12%; text-align: right">Qty</th><th scope="col" style="width: 20%; text-align: right">Price</th><th scope="col" style="width: 22%; text-align: right">Total</th></tr></thead><tbody>
+<tr><td>Mango juice 1L · case of 12 · batch MJ-2411<sc-if value="{{v2}}" hint-placeholder-val="{{ true }}"><span style="display: block; font-size: 12px; color: #C50000">2 cases returned at delivery · damaged</span></sc-if></td><td style="text-align: right">{{mQty}}</td><td style="text-align: right">৳780</td><td style="text-align: right">{{mTotal}}</td></tr>
+<tr><td>Rice 5kg · bag</td><td style="text-align: right">15</td><td style="text-align: right">৳520</td><td style="text-align: right">৳7,800</td></tr>
+<tr><td>Sugar 1kg · packet</td><td style="text-align: right">20</td><td style="text-align: right">৳145</td><td style="text-align: right">৳2,900</td></tr>
+</tbody></table>
+<div style="align-self: flex-end; width: min(100%, 340px); display: flex; flex-direction: column; gap: 9px; font-size: 14px">
+<div style="display: flex; justify-content: space-between"><span style="color: #6A6A6A">Subtotal</span><span>{{sub}}</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #6A6A6A">Discount · given by Nusrat A.</span><span>−৳500</span></div>
+<div style="display: flex; justify-content: space-between; font: 600 17px Figtree, sans-serif; border-top: 1px solid #DDDDDD; padding-top: 10px"><span>Total</span><span>{{total}}</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #6A6A6A">Paid at delivery</span><span>{{paid}}</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #6A6A6A">Earlier due</span><span>৳0</span></div>
+<div style="display: flex; justify-content: space-between; font-weight: 600"><span>New total due</span><span>{{newDue}}</span></div>
+</div>
+<p class="mut" style="font-size: 13px; border-top: 1px solid #EBEBEB; padding-top: 14px">Prices include VAT. Please pay within 15 days of delivery.</p>
+</article>
+<aside class="card" style="flex: 1 1 280px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 class="h2">Why there are two versions</h2>
+<p class="mut">The shop accepted 10 of 12 cases of mango juice. Two were damaged, so they went to quarantine as RET-034, and the shop pays only for what it kept.</p>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span>Version 1</span><strong>৳19,560</strong></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span>Version 2</span><strong>৳18,000</strong></div>
+<a href="Returns.dc.html" style="font-weight: 600; font-size: 14px">Open RET-034 →</a>
+</aside>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1250}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { v: 2 }; }
+renderVals() {
+const v2 = this.state.v === 2;
+const tab = (on) => ({ bg: on ? '#222222' : '#FFFFFF', fg: on ? '#FFFFFF' : '#3F3F3F', line: on ? '#222222' : '#C1C1C1' });
+return { v2, v1: !v2, t2: tab(v2), t1: tab(!v2), pick2: () => this.setState({ v: 2 }), pick1: () => this.setState({ v: 1 }),
+ mQty: v2 ? '10' : '12', mTotal: v2 ? '৳7,800' : '৳9,360', sub: v2 ? '৳18,500' : '৳20,060', total: v2 ? '৳18,000' : '৳19,560',
+ paid: v2 ? '৳8,000' : '৳0', newDue: v2 ? '৳10,000' : '৳19,560', label: v2 ? 'Version 2 · revised at delivery, 2 Dec 16:20' : 'Version 1 · created when packed, 2 Dec 09:40' };
+}
+}
+</script>
+</body>
+</html>

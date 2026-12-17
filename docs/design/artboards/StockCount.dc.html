@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StockFlow stock counts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.pg{min-height:100vh;background:#F7F7F7;font-family:Figtree,system-ui,sans-serif;color:#222222;display:flex;flex-wrap:wrap;align-items:stretch}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.wrap{padding:28px 32px 48px;display:flex;flex-direction:column;gap:20px;max-width:1280px;width:100%;box-sizing:border-box}
+.h1{margin:0;font:600 28px/1.15 Figtree,sans-serif;letter-spacing:-0.01em}
+.h2{margin:0;font:600 17px/1.3 Figtree,sans-serif}
+.mut{color:#6A6A6A;font-size:14px;margin:0}
+.card{background:#FFFFFF;border:1px solid #DDDDDD;border-radius:14px}
+.btn{min-height:44px;padding:0 16px;border:1px solid #C1C1C1;border-radius:8px;background:#FFFFFF;font:600 14px Figtree,sans-serif;color:#3F3F3F;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box}
+.bp{background:#FF385C;border-color:#FF385C;color:#FFFFFF}
+.bai{background:#460479;border-color:#460479;color:#FFFFFF}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
+.ok{color:#067647;background:#ECFDF3}.warn{color:#B54708;background:#FFF4E5}.bad{color:#C50000;background:#F7D4D6}.info{color:#1E40AF;background:#EFF6FF}.ai{color:#460479;background:#F7F7F7}.neu{color:#3F3F3F;background:#F2F2F2}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th{text-align:left;font-weight:500;color:#6A6A6A;font-size:13px;padding:11px 16px;border-bottom:1px solid #DDDDDD;background:#F7F7F7}
+.t td{padding:13px 16px;border-bottom:1px solid #EBEBEB;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+.in{min-height:44px;padding:0 12px;border:1px solid #C1C1C1;border-radius:8px;font:15px Figtree,sans-serif;color:#222222;background:#FFFFFF;width:100%;box-sizing:border-box}
+.lbl{font-size:13px;font-weight:500;color:#3F3F3F;display:flex;flex-direction:column;gap:6px}
+a{color:#E00B41;text-decoration:none}a:hover{color:#222222}
+</style>
+</helmet>
+<div class="pg">
+<div style="flex: 1 1 248px; display: flex"><dc-import name="Sidebar" active="counts" hint-size="248px,1000px"></dc-import></div>
+<div class="main">
+<dc-import name="Topbar" hint-size="100%,68px"></dc-import>
+<main class="wrap">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px"><div><h1 class="h1">Stock counts and corrections</h1><p class="mut" style="margin-top: 6px">Count shelves regularly. Staff count without seeing the system's figure. A difference changes stock only after a manager or the owner approves it, and nobody approves their own count except the owner.</p></div><div style="display: flex; gap: 10px"><button type="button" class="btn bp">+ Start a count</button></div></div>
+<section class="card" style="padding: 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px"><span class="chip info" style="align-self: flex-start">In progress</span><span style="font: 600 19px Figtree, sans-serif; margin-top: 6px">Cycle count CC-014</span><span class="mut">Dhaka Central · Zone A, racks 1 to 3 · started 08:30 by Arif K.</span></div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span>46 of 66 shelves counted</span><span style="font-weight: 600">70%</span></div><div style="height: 10px; border-radius: 99px; background: #EBEBEB"><div style="width: 70%; height: 10px; border-radius: 99px; background: #FF385C"></div></div></div>
+<div style="display: flex; gap: 20px"><div><span style="display: block; font-size: 12px; color: #6A6A6A">Matched</span><span style="font: 600 22px Figtree, sans-serif; color: #067647">43</span></div><div><span style="display: block; font-size: 12px; color: #6A6A6A">Differences</span><span style="font: 600 22px Figtree, sans-serif; color: #C50000">3</span></div></div>
+</section>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<section class="card" style="flex: 999 1 560px; min-width: 0; overflow: clip">
+<div style="padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><h2 class="h2">Count lines</h2><span style="display: flex; gap: 6px"><span class="chip bad">3 differences</span><span class="chip neu">20 to count</span></span></div>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 640px">
+<thead><tr><th scope="col" style="width: 12%">Shelf</th><th scope="col" style="width: 28%">Product · batch</th><th scope="col" style="width: 13%; text-align: right">Expected</th><th scope="col" style="width: 13%; text-align: right">Counted</th><th scope="col" style="width: 14%; text-align: right">Difference</th><th scope="col" style="width: 20%">Status</th></tr></thead>
+<tbody>
+<tr><td style="font-weight: 600">A-3-12</td><td>Mango juice 1L · MJ-2411</td><td style="text-align: right">25</td><td style="text-align: right">24</td><td style="text-align: right; font-weight: 600; color: #C50000">−1</td><td><span class="chip warn">Needs reason</span></td></tr>
+<tr><td style="font-weight: 600">A-1-04</td><td>Green tea 100 bags · GT-2410</td><td style="text-align: right">120</td><td style="text-align: right">120</td><td style="text-align: right; color: #6A6A6A">0</td><td><span class="chip ok">Matched</span></td></tr>
+<tr><td style="font-weight: 600">A-2-09</td><td>Milk powder 500g · MP-2409</td><td style="text-align: right">70</td><td style="text-align: right">66</td><td style="text-align: right; font-weight: 600; color: #C50000">−4</td><td><span class="chip ai">Sent for approval</span></td></tr>
+<tr><td style="font-weight: 600">A-2-10</td><td>Milk powder 500g · MP-2411</td><td style="text-align: right">70</td><td style="text-align: right">71</td><td style="text-align: right; font-weight: 600; color: #067647">+1</td><td><span class="chip ai">Sent for approval</span></td></tr>
+<tr><td style="font-weight: 600">A-3-13</td><td>Mango juice 1L · MJ-2412</td><td style="text-align: right">40</td><td style="text-align: right">40</td><td style="text-align: right; color: #6A6A6A">0</td><td><span class="chip ok">Matched</span></td></tr>
+<tr><td style="font-weight: 600">A-3-14</td><td>Orange juice 1L</td><td style="text-align: right">0</td><td style="text-align: right">—</td><td style="text-align: right; color: #6A6A6A">—</td><td><span class="chip neu">Not counted</span></td></tr>
+</tbody>
+</table>
+</div>
+<div style="padding: 16px 20px; border-top: 1px solid #DDDDDD; display: flex; flex-wrap: wrap; gap: 12px; align-items: end; background: #FFFBF5">
+<label class="lbl" for="rsn" style="flex: 1 1 220px">Reason for A-3-12 (−1)<select id="rsn" class="in"><option>Damaged</option><option>Lost</option><option>Found</option><option>Expired</option><option>Entry mistake</option></select></label>
+<label class="lbl" for="nt" style="flex: 2 1 260px">Note<input id="nt" class="in" value="One bottle leaking, case opened"></label>
+<button type="button" class="btn bp">Send for approval</button>
+</div>
+</section>
+<aside class="card" style="flex: 1 1 320px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 class="h2">Waiting for approval</h2><span class="chip warn">3</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding-bottom: 14px; border-bottom: 1px solid #EBEBEB"><span style="font-size: 12px; color: #6A6A6A">ADJ-063 · A-2-09 · from count</span><span style="font-size: 14px; font-weight: 600">Milk powder 500g: 4 less</span><span style="font-size: 13px; color: #3F3F3F">Reason: Expired · counted by Rafi H. · "Tins dented, past date"</span><div style="display: flex; gap: 8px; margin-top: 4px"><button type="button" class="btn bp" style="flex: 1">Approve</button><button type="button" class="btn" style="flex: 1">Reject</button></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding-bottom: 14px; border-bottom: 1px solid #EBEBEB"><span style="font-size: 12px; color: #6A6A6A">ADJ-064 · A-2-10 · from count</span><span style="font-size: 14px; font-weight: 600">Milk powder 500g: 1 more</span><span style="font-size: 13px; color: #3F3F3F">Reason: Entry mistake · counted by Rafi H.</span><div style="display: flex; gap: 8px; margin-top: 4px"><button type="button" class="btn bp" style="flex: 1">Approve</button><button type="button" class="btn" style="flex: 1">Reject</button></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #6A6A6A">ADJ-062 · B-4-07 · from count</span><span style="font-size: 14px; font-weight: 600">Soybean oil 5L: 2 less</span><span style="font-size: 13px; color: #3F3F3F">Reason: Damaged · counted by Mitu S.</span><div style="display: flex; gap: 8px; margin-top: 4px"><button type="button" class="btn bp" style="flex: 1">Approve</button><button type="button" class="btn" style="flex: 1">Reject</button></div></div>
+<div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: 10px; background: #F2F2F2; font-size: 13px; color: #3F3F3F"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3F3F3F" stroke-width="2" aria-hidden="true" style="flex: none; margin-top: 2px"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 018 0v4"></path></svg>Approved corrections are written to the stock movements with the reason, the counter and the approver, and can't be edited. A correction can't take stock below what is reserved.</div>
+</aside>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1050}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

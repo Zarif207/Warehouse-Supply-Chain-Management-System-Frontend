@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StockFlow purchase order detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.pg{min-height:100vh;background:#F7F7F7;font-family:Figtree,system-ui,sans-serif;color:#222222;display:flex;flex-wrap:wrap;align-items:stretch}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.wrap{padding:28px 32px 48px;display:flex;flex-direction:column;gap:20px;max-width:1280px;width:100%;box-sizing:border-box}
+.h1{margin:0;font:600 28px/1.15 Figtree,sans-serif;letter-spacing:-0.01em}
+.h2{margin:0;font:600 17px/1.3 Figtree,sans-serif}
+.mut{color:#6A6A6A;font-size:14px;margin:0}
+.card{background:#FFFFFF;border:1px solid #DDDDDD;border-radius:14px}
+.btn{min-height:44px;padding:0 16px;border:1px solid #C1C1C1;border-radius:8px;background:#FFFFFF;font:600 14px Figtree,sans-serif;color:#3F3F3F;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box}
+.bp{background:#FF385C;border-color:#FF385C;color:#FFFFFF}
+.bai{background:#460479;border-color:#460479;color:#FFFFFF}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
+.ok{color:#067647;background:#ECFDF3}.warn{color:#B54708;background:#FFF4E5}.bad{color:#C50000;background:#F7D4D6}.info{color:#1E40AF;background:#EFF6FF}.ai{color:#460479;background:#F7F7F7}.neu{color:#3F3F3F;background:#F2F2F2}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th{text-align:left;font-weight:500;color:#6A6A6A;font-size:13px;padding:11px 16px;border-bottom:1px solid #DDDDDD;background:#F7F7F7}
+.t td{padding:13px 16px;border-bottom:1px solid #EBEBEB;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+.in{min-height:44px;padding:0 12px;border:1px solid #C1C1C1;border-radius:8px;font:15px Figtree,sans-serif;color:#222222;background:#FFFFFF;width:100%;box-sizing:border-box}
+.lbl{font-size:13px;font-weight:500;color:#3F3F3F;display:flex;flex-direction:column;gap:6px}
+a{color:#E00B41;text-decoration:none}a:hover{color:#222222}
+</style>
+</helmet>
+<div class="pg">
+<div style="flex: 1 1 248px; display: flex"><dc-import name="Sidebar" active="purchases" hint-size="248px,1000px"></dc-import></div>
+<div class="main">
+<dc-import name="Topbar" hint-size="100%,68px"></dc-import>
+<main class="wrap">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #6A6A6A; display: flex; gap: 8px"><a href="PurchaseOrders.dc.html">Purchase orders</a><span>/</span><span>PO-1043</span></nav>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<div><div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h1 class="h1">PO-1043</h1><span class="chip warn">Partly received</span></div><p class="mut" style="margin-top: 6px">Riverbank Dairy → Chattogram Port · created 5 Dec by Tanvir R. · approved by Nusrat A.</p></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" class="btn">Download PDF</button><button type="button" class="btn">Record payment</button><a href="Receiving.dc.html" class="btn bp">Receive the rest</a></div>
+</div>
+<ol aria-label="Order progress" class="card" style="list-style: none; margin: 0; padding: 20px 24px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+<li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 6px; border-radius: 99px; background: #FF385C"></span><span style="font-size: 14px; font-weight: 600">Draft</span><span style="font-size: 12px; color: #6A6A6A">5 Dec</span></li>
+<li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 6px; border-radius: 99px; background: #FF385C"></span><span style="font-size: 14px; font-weight: 600">Approved</span><span style="font-size: 12px; color: #6A6A6A">5 Dec · Nusrat A.</span></li>
+<li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 6px; border-radius: 99px; background: #FF385C"></span><span style="font-size: 14px; font-weight: 600">Accepted</span><span style="font-size: 12px; color: #6A6A6A">6 Dec · by supplier</span></li>
+<li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 6px; border-radius: 99px; background: linear-gradient(90deg, #FF385C 60%, #FFD1DA 60%)"></span><span style="font-size: 14px; font-weight: 600; color: #E00B41">Partly received</span><span style="font-size: 12px; color: #6A6A6A">12 Dec · 140 of 200</span></li>
+<li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 6px; border-radius: 99px; background: #DDDDDD"></span><span style="font-size: 14px; font-weight: 600; color: #6A6A6A">Received</span><span style="font-size: 12px; color: #6A6A6A">Due 15 Dec</span></li>
+</ol>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section class="card" style="overflow: clip">
+<div style="padding: 18px 20px"><h2 class="h2">Order lines</h2></div>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 680px">
+<thead><tr><th scope="col" style="width: 28%">Product</th><th scope="col" style="width: 11%; text-align: right">Ordered</th><th scope="col" style="width: 11%; text-align: right">Received</th><th scope="col" style="width: 11%; text-align: right">Good</th><th scope="col" style="width: 11%; text-align: right">Damaged</th><th scope="col" style="width: 13%; text-align: right">Unit cost</th><th scope="col" style="width: 15%; text-align: right">Line total</th></tr></thead>
+<tbody>
+<tr><td><span style="display: block; font-weight: 600">Milk powder 500g</span><span style="font-size: 12px; color: #6A6A6A">MP-500</span></td><td style="text-align: right">120</td><td style="text-align: right">120</td><td style="text-align: right; color: #067647; font-weight: 600">116</td><td style="text-align: right; color: #C50000; font-weight: 600">4</td><td style="text-align: right">৳420</td><td style="text-align: right">৳50,400</td></tr>
+<tr><td><span style="display: block; font-weight: 600">Yogurt cups 6-pack</span><span style="font-size: 12px; color: #6A6A6A">YG-6</span></td><td style="text-align: right">80</td><td style="text-align: right">20</td><td style="text-align: right; color: #067647; font-weight: 600">20</td><td style="text-align: right">0</td><td style="text-align: right">৳420</td><td style="text-align: right">৳33,600</td></tr>
+</tbody>
+<tfoot><tr><td style="padding: 14px 16px; font-weight: 600; border-top: 1px solid #DDDDDD">Total</td><td style="text-align: right; padding: 14px 16px; border-top: 1px solid #DDDDDD; font-weight: 600">200</td><td style="text-align: right; padding: 14px 16px; border-top: 1px solid #DDDDDD; font-weight: 600">140</td><td style="text-align: right; padding: 14px 16px; border-top: 1px solid #DDDDDD; font-weight: 600">136</td><td style="text-align: right; padding: 14px 16px; border-top: 1px solid #DDDDDD; font-weight: 600">4</td><td style="padding: 14px 16px; border-top: 1px solid #DDDDDD"><br></td><td style="text-align: right; padding: 14px 16px; border-top: 1px solid #DDDDDD; font: 600 16px Figtree, sans-serif">৳84,000</td></tr></tfoot>
+</table>
+</div>
+</section>
+<section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 class="h2">Deliveries</h2>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; padding: 14px; border: 1px solid #DDDDDD; border-radius: 12px">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">GRN-220 · 12 Dec, 14:10</span><span style="font-size: 13px; color: #6A6A6A">Checked by Shila P. · 140 arrived · 4 damaged sent to quarantine</span></span>
+<span style="display: flex; gap: 8px"><span class="chip ok">136 good</span><span class="chip bad">4 damaged</span></span>
+</div>
+<div style="display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 10px; background: #F7D4D6; color: #C50000; font-size: 14px; flex-wrap: wrap"><span style="flex: 1 1 260px">4 damaged tins went to quarantine. You owe only for good pieces: 136 × ৳420 = ৳57,120.</span><button type="button" class="btn">Open quarantine</button></div>
+</section>
+</div>
+<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<h2 class="h2">Supplier</h2>
+<a href="Suppliers.dc.html" style="font-size: 15px; font-weight: 600">Riverbank Dairy</a>
+<span class="mut">orders@riverbankdairy.example · 01711-555-482</span>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #6A6A6A">Owed so far</span><span style="font-weight: 600">৳57,120</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #6A6A6A">Paid · Due</span><span style="font-weight: 600">৳0 · ৳57,120</span></div>
+</section>
+<section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h2 class="h2">Activity</h2>
+<div style="display: flex; gap: 12px"><span style="flex: none; width: 10px; height: 10px; margin-top: 5px; border-radius: 99px; background: #FF385C"></span><span style="font-size: 14px">Shila P. received 140 units<span style="display: block; font-size: 12px; color: #6A6A6A">12 Dec, 14:10</span></span></div>
+<div style="display: flex; gap: 12px"><span style="flex: none; width: 10px; height: 10px; margin-top: 5px; border-radius: 99px; background: #C1C1C1"></span><span style="font-size: 14px">Supplier accepted in the portal, delivery 12 and 15 Dec<span style="display: block; font-size: 12px; color: #6A6A6A">6 Dec, 11:32</span></span></div>
+<div style="display: flex; gap: 12px"><span style="flex: none; width: 10px; height: 10px; margin-top: 5px; border-radius: 99px; background: #C1C1C1"></span><span style="font-size: 14px">Nusrat A. approved the order<span style="display: block; font-size: 12px; color: #6A6A6A">5 Dec, 16:05</span></span></div>
+<div style="display: flex; gap: 12px"><span style="flex: none; width: 10px; height: 10px; margin-top: 5px; border-radius: 99px; background: #C1C1C1"></span><span style="font-size: 14px">Tanvir R. created the draft<span style="display: block; font-size: 12px; color: #6A6A6A">5 Dec, 15:40</span></span></div>
+</section>
+</aside>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

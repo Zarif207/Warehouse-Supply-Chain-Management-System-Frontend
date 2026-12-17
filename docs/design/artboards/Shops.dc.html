@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StockFlow shops and dues</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.pg{min-height:100vh;background:#F7F7F7;font-family:Figtree,system-ui,sans-serif;color:#222222;display:flex;flex-wrap:wrap;align-items:stretch}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.wrap{padding:28px 32px 48px;display:flex;flex-direction:column;gap:20px;max-width:1280px;width:100%;box-sizing:border-box}
+.h1{margin:0;font:600 28px/1.15 Figtree,sans-serif;letter-spacing:-0.01em}
+.h2{margin:0;font:600 17px/1.3 Figtree,sans-serif}
+.mut{color:#6A6A6A;font-size:14px;margin:0}
+.card{background:#FFFFFF;border:1px solid #DDDDDD;border-radius:14px}
+.btn{min-height:44px;padding:0 16px;border:1px solid #C1C1C1;border-radius:8px;background:#FFFFFF;font:600 14px Figtree,sans-serif;color:#3F3F3F;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box}
+.bp{background:#FF385C;border-color:#FF385C;color:#FFFFFF}
+.bai{background:#460479;border-color:#460479;color:#FFFFFF}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
+.ok{color:#067647;background:#ECFDF3}.warn{color:#B54708;background:#FFF4E5}.bad{color:#C50000;background:#F7D4D6}.info{color:#1E40AF;background:#EFF6FF}.ai{color:#460479;background:#F7F7F7}.neu{color:#3F3F3F;background:#F2F2F2}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th{text-align:left;font-weight:500;color:#6A6A6A;font-size:13px;padding:11px 16px;border-bottom:1px solid #DDDDDD;background:#F7F7F7}
+.t td{padding:13px 16px;border-bottom:1px solid #EBEBEB;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+.in{min-height:44px;padding:0 12px;border:1px solid #C1C1C1;border-radius:8px;font:15px Figtree,sans-serif;color:#222222;background:#FFFFFF;width:100%;box-sizing:border-box}
+.lbl{font-size:13px;font-weight:500;color:#3F3F3F;display:flex;flex-direction:column;gap:6px}
+a{color:#E00B41;text-decoration:none}a:hover{color:#222222}
+</style>
+</helmet>
+<div class="pg">
+<div style="flex: 1 1 248px; display: flex"><dc-import name="Sidebar" active="shops" hint-size="248px,1000px"></dc-import></div>
+<div class="main">
+<dc-import name="Topbar" hint-size="100%,68px"></dc-import>
+<main class="wrap">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px"><div><h1 class="h1">Shops and dues</h1><p class="mut" style="margin-top: 6px">Money that shops still have to pay. Orders can be delivered and still unpaid.</p></div><div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" class="btn">+ Add shop</button><a href="RecordPayment.dc.html" class="btn bp">Record a payment</a></div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px"><div class="card" style="padding: 16px 18px"><span style="display: block; font-size: 13px; color: #6A6A6A">Total shop dues</span><span style="font: 600 26px Figtree, sans-serif">৳3.9 lakh</span></div><div class="card" style="padding: 16px 18px"><span style="display: block; font-size: 13px; color: #6A6A6A">Overdue shops</span><span style="font: 600 26px Figtree, sans-serif; color: #C50000">7</span></div><div class="card" style="padding: 16px 18px"><span style="display: block; font-size: 13px; color: #6A6A6A">Not handed in yet</span><span style="font: 600 26px Figtree, sans-serif; color: #B54708">৳18,400</span></div><div class="card" style="padding: 16px 18px"><span style="display: block; font-size: 13px; color: #6A6A6A">Over or near credit limit</span><span style="font: 600 26px Figtree, sans-serif">2</span></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" class="btn" style="background: #222222; border-color: #222222; color: #FFFFFF">All shops · 214</button><button type="button" class="btn">Overdue · 7</button><button type="button" class="btn">Unpaid · 31</button><button type="button" class="btn">Has balance · 4</button><button type="button" class="btn">All SRs ▾</button></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<section class="card" style="flex: 2 1 560px; min-width: 0; overflow: clip">
+<table class="t" style="width: 100%"><thead><tr><th scope="col" style="width: 30%">Shop</th><th scope="col" style="width: 14%">SR</th><th scope="col" style="width: 13%; text-align: right">Due</th><th scope="col" style="width: 14%; text-align: right">Credit limit</th><th scope="col" style="width: 13%">Oldest unpaid</th><th scope="col" style="width: 16%">Status</th></tr></thead><tbody>
+<tr style="background: #F7F7F7"><td style="box-shadow: inset 3px 0 0 #FF385C"><strong>Agrabad Superstore</strong><span style="display: block; font-size: 12px; color: #6A6A6A">Chattogram · 01819-224-310</span></td><td>Karim (SR)</td><td style="text-align: right">৳12,400</td><td style="text-align: right">৳60,000</td><td>2 Dec</td><td><span class="chip warn">Partly paid</span></td></tr>
+<tr><td><strong>Corner Grocery</strong><span style="display: block; font-size: 12px; color: #6A6A6A">Mohammadpur · no email</span></td><td>Karim (SR)</td><td style="text-align: right">৳38,750</td><td style="text-align: right">৳40,000</td><td>14 Nov</td><td><span class="chip bad">Overdue · 16 days</span></td></tr>
+<tr><td><strong>Daily Bazar</strong><span style="display: block; font-size: 12px; color: #6A6A6A">Uttara · 01711-880-412</span></td><td>Rumana (SR)</td><td style="text-align: right">৳21,300</td><td style="text-align: right">৳50,000</td><td>20 Nov</td><td><span class="chip bad">Overdue · 10 days</span></td></tr>
+<tr><td><strong>City Mart, Banani</strong><span style="display: block; font-size: 12px; color: #6A6A6A">Banani · 01712-555-901</span></td><td>Karim (SR)</td><td style="text-align: right">৳0</td><td style="text-align: right">৳80,000</td><td>—</td><td><span class="chip ok">Paid</span></td></tr>
+<tr><td><strong>FreshCart, Mirpur</strong><span style="display: block; font-size: 12px; color: #6A6A6A">Mirpur 10 · 01913-440-118</span></td><td>Rumana (SR)</td><td style="text-align: right">৳9,600</td><td style="text-align: right">৳30,000</td><td>11 Dec</td><td><span class="chip neu">Unpaid</span></td></tr>
+<tr><td><strong>Hasan Store</strong><span style="display: block; font-size: 12px; color: #6A6A6A">Dhanmondi · 01558-301-776</span></td><td>Phone orders</td><td style="text-align: right">−৳1,200</td><td style="text-align: right">৳20,000</td><td>—</td><td><span class="chip info">Balance ৳1,200</span></td></tr>
+</tbody></table>
+</section>
+<section class="card" style="flex: 1 1 400px; min-width: 0; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><div><h2 class="h2">Agrabad Superstore</h2><p class="mut" style="margin-top: 4px">SR Karim · pays 15 days after delivery · added by Karim (Add shops permission)</p></div><span class="chip warn">Partly paid</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<div style="background: #F7F7F7; border-radius: 8px; padding: 12px"><span style="display: block; font-size: 12px; color: #6A6A6A">Total due</span><span style="font: 600 20px Figtree, sans-serif">৳12,400</span></div>
+<div style="background: #F7F7F7; border-radius: 8px; padding: 12px"><span style="display: block; font-size: 12px; color: #6A6A6A">Credit limit</span><span style="font: 600 20px Figtree, sans-serif">৳60,000</span></div>
+<div style="background: #F7F7F7; border-radius: 8px; padding: 12px"><span style="display: block; font-size: 12px; color: #6A6A6A">Balance</span><span style="font: 600 20px Figtree, sans-serif">৳0</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 0; border: 1px solid #EBEBEB; border-radius: 10px; overflow: clip; font-size: 14px">
+<div style="display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 8px; padding: 9px 12px; background: #F7F7F7; color: #6A6A6A; font-size: 12px"><span>Order</span><span style="text-align: right">Bill</span><span style="text-align: right">Paid</span><span style="text-align: right">Due</span></div>
+<div style="display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 8px; padding: 10px 12px; border-top: 1px solid #EBEBEB"><span><a href="Invoice.dc.html">SO-5516</a> · 2 Dec</span><span style="text-align: right">৳18,000</span><span style="text-align: right">৳13,600</span><span style="text-align: right; font-weight: 600">৳4,400</span></div>
+<div style="display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 8px; padding: 10px 12px; border-top: 1px solid #EBEBEB"><span>SO-5530 · 9 Dec</span><span style="text-align: right">৳8,000</span><span style="text-align: right">৳0</span><span style="text-align: right; font-weight: 600">৳8,000</span></div>
+<div style="display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 8px; padding: 10px 12px; border-top: 1px solid #EBEBEB; color: #6A6A6A"><span>SO-5498 · 24 Nov</span><span style="text-align: right">৳9,000</span><span style="text-align: right">৳9,000</span><span style="text-align: right">৳0</span></div>
+<div style="display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 8px; padding: 10px 12px; border-top: 1px solid #DDDDDD; font-weight: 600"><span>Total</span><span></span><span></span><span style="text-align: right">৳12,400</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600">Payments and returns</span>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: #6A6A6A">10 Dec · ৳5,600 · bKash · to Karim</span><span style="font-weight: 400; text-align: right"><span class="chip warn">With the collector</span></span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: #6A6A6A">2 Dec · RET-034 · 2 cases returned at delivery</span><span style="font-weight: 400; text-align: right">−৳1,560 off the bill</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: #6A6A6A">2 Dec · ৳8,000 · cash · to Habib</span><span style="font-weight: 400; text-align: right"><span class="chip ok">Handed in</span></span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: #6A6A6A">24 Nov · ৳9,000 · bank transfer · to Nusrat</span><span style="font-weight: 400; text-align: right"><span class="chip ok">Received</span></span></div>
+</div>
+<p class="mut" style="font-size: 13px">Payments can't be edited or deleted. A mistake is fixed with a new entry.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><a href="RecordPayment.dc.html" class="btn bp">Record a payment</a><button type="button" class="btn">Change credit limit</button></div>
+</section>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
