@@ -25,3 +25,33 @@ export type TShopFormValues = Pick<
 >;
 
 export const defaultPaymentDays = 15;
+
+// One order bill of a shop. What is still due on it is bill minus paid.
+export type TShopBill = {
+  id: string;
+  orderNumber: string;
+  // ISO date, for example "2026-12-15".
+  date: string;
+  bill: number;
+  paid: number;
+};
+
+export type TShopEntryKind = "payment" | "return" | "opening";
+
+// Money collected by staff or an SR is "with the collector" until a manager confirms it.
+export type TPaymentState = "received" | "with_collector" | "handed_in";
+
+export type TShopEntry = {
+  id: string;
+  date: string;
+  text: string;
+  // Shown on the right: the amount, or what a return took off the bill.
+  amountLabel: string;
+  kind: TShopEntryKind;
+  state?: TPaymentState;
+};
+
+export type TShopLedger = {
+  bills: TShopBill[];
+  entries: TShopEntry[];
+};

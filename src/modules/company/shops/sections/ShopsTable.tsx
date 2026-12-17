@@ -1,5 +1,5 @@
 import { MoreHorizontal } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Link } from "@/components/navigation/Link";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -16,17 +16,18 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { formatBdt } from "@/lib/formatNumber";
-import { getOverdueDays, isOverdue, isOverLimit } from "../shop-credit";
 import type { TShop } from "../shops.types";
+import { ShopStatusBadge } from "./ShopStatusBadge";
 
 type TShopsTableProps = {
   shops: TShop[];
+  companySlug: string;
   canEdit: boolean;
   onEdit: (shop: TShop) => void;
 };
 
 export function ShopsTable(props: TShopsTableProps) {
-  const { shops, canEdit, onEdit } = props;
+  const { shops, companySlug, canEdit, onEdit } = props;
 
   return (
     <Table>
@@ -48,7 +49,12 @@ export function ShopsTable(props: TShopsTableProps) {
           <TableRow key={shop.id}>
             <TableCell>
               <div className="flex flex-col">
-                <span className="text-title-sm">{shop.name}</span>
+                <Link
+                  href={`/workspace/${companySlug}/customers/${shop.id}`}
+                  className="text-title-sm hover:underline"
+                >
+                  {shop.name}
+                </Link>
                 <span className="text-body-sm text-muted">
                   {shop.area} · {shop.phone}
                 </span>
@@ -65,7 +71,7 @@ export function ShopsTable(props: TShopsTableProps) {
               {shop.oldestUnpaidDays === null ? "—" : `${shop.oldestUnpaidDays} days ago`}
             </TableCell>
             <TableCell>
-              <ShopStatus shop={shop} />
+              <ShopStatusBadge shop={shop} />
             </TableCell>
             <TableCell className="text-right">
               {canEdit && (
@@ -86,14 +92,4 @@ export function ShopsTable(props: TShopsTableProps) {
       </TableBody>
     </Table>
   );
-}
-
-function ShopStatus(props: { shop: TShop }) {
-  const { shop } = props;
-
-  if (isOverLimit(shop)) return <Badge variant="error">Over limit</Badge>;
-  if (isOverdue(shop)) return <Badge variant="error">Overdue · {getOverdueDays(shop)} days</Badge>;
-  if (shop.due > 0) return <Badge variant="outline">Unpaid</Badge>;
-  if (shop.balance > 0) return <Badge variant="neutral">Balance {formatBdt(shop.balance)}</Badge>;
-  return <Badge variant="neutral">Paid</Badge>;
 }

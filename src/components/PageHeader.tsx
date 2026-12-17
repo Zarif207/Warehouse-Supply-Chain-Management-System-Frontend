@@ -15,7 +15,7 @@ export function PageHeader(props: TPageHeaderProps) {
         <h1 className="text-display-lg">{title}</h1>
         {description && <p className="text-body-sm text-muted">{description}</p>}
       </div>
-      {actions && <div className="flex items-center gap-3">{actions}</div>}
+      {actions && <div className="flex flex-wrap items-center gap-3">{actions}</div>}
     </div>
   );
 }
