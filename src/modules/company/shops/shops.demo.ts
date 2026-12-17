@@ -109,3 +109,7 @@ export const demoShops: TShop[] = baseShops.map((shop, index) => ({
   salesRep: reps[index % reps.length],
   oldestUnpaidDays: shop.due > 0 ? 5 + ((index * 7) % 30) : null,
 }));
+
+export function getDemoShop(id: string) {
+  return demoShops.find((shop) => shop.id === id);
+}

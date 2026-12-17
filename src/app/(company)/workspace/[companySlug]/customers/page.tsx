@@ -1,5 +1,6 @@
 import { ShopsHomeLayout } from "@/modules/company/shops/ShopsHomeLayout";
 
-export default function CustomersPage() {
-  return <ShopsHomeLayout />;
+export default function CustomersPage(props: PageProps<"/workspace/[companySlug]/customers">) {
+  const { params } = props;
+  return <ShopsHomeLayout params={params} />;
 }
