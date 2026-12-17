@@ -1,3 +1,5 @@
+import { ReceivingHomeLayout } from "@/modules/company/receiving/ReceivingHomeLayout";
+
 export default function ReceivingPage() {
-  return <div>Receiving</div>;
+  return <ReceivingHomeLayout />;
 }
