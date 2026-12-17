@@ -10,6 +10,7 @@
   --color-primary: #ff385c;
   --color-primary-active: #e00b41;
   --color-primary-disabled: #ffd1da;
+  --color-primary-ring: rgb(255 56 92 / 12%);
   --color-on-primary: #ffffff;
 
   /* Text */
@@ -22,6 +23,7 @@
   /* Surfaces */
   --color-canvas: #ffffff;
   --color-surface-soft: #f7f7f7;
+  --color-surface-card: #ffffff;
   --color-surface-strong: #f2f2f2;
   --color-scrim: #000000;
 
@@ -37,6 +39,10 @@
   --color-error: #ee0000;
   --color-error-soft: #f7d4d6;
   --color-error-strong: #c50000;
+  --color-error-ring: rgb(238 0 0 / 10%);
+  --color-success: #067647;
+  --color-success-soft: #ecfdf3;
+  --color-success-border: #abefc6;
 
   /* Radius */
   --radius-xs: 4px;
@@ -48,6 +54,8 @@
   /* The single elevation tier */
   --shadow-float:
     rgba(0, 0, 0, 0.02) 0 0 0 1px, rgba(0, 0, 0, 0.04) 0 2px 6px 0, rgba(0, 0, 0, 0.1) 0 4px 8px 0;
+  --shadow-airbnb:
+    0 0 0 1px rgb(0 0 0 / 2%), 0 2px 6px rgb(0 0 0 / 4%), 0 4px 8px rgb(0 0 0 / 10%);
 
   /* Font: Figtree, set on <html> by next/font in the root layout */
   --font-sans: var(--font-figtree), system-ui, sans-serif;
@@ -85,6 +93,9 @@
   --text-micro: 12px;
   --text-micro--line-height: 1.33;
   --text-micro--font-weight: 700;
+  --text-micro-label: 12px;
+  --text-micro-label--line-height: 1.33;
+  --text-micro-label--font-weight: 700;
   --text-badge: 11px;
   --text-badge--line-height: 1.18;
   --text-badge--font-weight: 600;
@@ -115,8 +126,108 @@ body {
   animation-delay: var(--delay, 0ms);
 }
 
+/* Authentication input design */
+.auth-field-control {
+  background-color: var(--color-canvas);
+}
+
+.auth-field-control:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-ring);
+}
+
+.auth-field-control[data-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.auth-field-control[data-invalid="true"]:focus-within {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 3px var(--color-error-ring);
+}
+
+.auth-field-input:focus,
+.auth-field-input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.auth-field-input:-webkit-autofill,
+.auth-field-input:-webkit-autofill:hover,
+.auth-field-input:-webkit-autofill:focus,
+.auth-field-input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--color-ink);
+  caret-color: var(--color-ink);
+  -webkit-box-shadow: 0 0 0 1000px var(--color-canvas) inset;
+  box-shadow: 0 0 0 1000px var(--color-canvas) inset;
+  transition: background-color 99999s ease-out 0s;
+}
+
+.auth-field-input::placeholder {
+  color: var(--color-muted-soft);
+  opacity: 1;
+}
+
+.auth-field-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Shared authentication feedback */
+.auth-feedback {
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.auth-feedback--info {
+  border-color: var(--color-hairline);
+  background: var(--color-surface-soft);
+  color: var(--color-muted);
+}
+
+.auth-feedback--error {
+  border-color: var(--color-error-soft);
+  background: var(--color-error-soft);
+  color: var(--color-error-strong);
+}
+
+.auth-feedback--success {
+  border-color: var(--color-success-border);
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+/* Shared authentication actions */
+.auth-action {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.auth-action:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.auth-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .stock-bar {
     animation: none;
+  }
+
+  .auth-action {
+    transition: none;
+  }
+
+  .auth-action:active:not(:disabled) {
+    transform: none;
   }
 }

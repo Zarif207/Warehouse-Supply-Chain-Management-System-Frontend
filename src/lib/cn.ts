@@ -15,6 +15,7 @@ const fontSizeTokens = [
   "caption",
   "caption-sm",
   "micro",
+  "micro-label",
   "badge",
 ];
 
