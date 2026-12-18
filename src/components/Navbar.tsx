@@ -9,6 +9,7 @@ import { Logo } from "./Logo";
 // Only routes and sections that exist. "/features", "/solutions" and "/contact" join when built.
 const links = [
   { label: "Features", href: "/#features" },
+  { label: "Solutions", href: "/solutions" },
   { label: "How it works", href: "/#how-it-works" },
   { label: "Pricing", href: "/pricing" },
 ];

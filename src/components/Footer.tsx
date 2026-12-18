@@ -8,6 +8,7 @@ const columns = [
     title: "Explore StockFlow",
     links: [
       { label: "Features", href: "/#features" },
+      { label: "Solutions", href: "/solutions" },
       { label: "How it works", href: "/#how-it-works" },
       { label: "Rules and approvals", href: "/#rules" },
     ],
