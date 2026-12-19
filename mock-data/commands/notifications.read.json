@@ -1,0 +1,23 @@
+{
+  "endpoint": "POST /api/v1/notifications/{id}/read",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/notifications/6e29f3e2-df16-4b58-b16a-32c4727393f9/read",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Marked as read",
+    "requestId": "00000000-0000-4000-8000-000000000215",
+    "data": {
+      "id": "6e29f3e2-df16-4b58-b16a-32c4727393f9",
+      "kind": "COUNT_APPROVAL_NEEDED",
+      "title": "CNT-16 is ready to check",
+      "linkPath": "/stock-adjustments/6fd40e0f-abc9-4592-9ded-20631bcfb18c",
+      "readAt": "2026-12-19T08:00:00.000Z",
+      "createdAt": "2026-12-17T14:00:00.000Z"
+    }
+  }
+}

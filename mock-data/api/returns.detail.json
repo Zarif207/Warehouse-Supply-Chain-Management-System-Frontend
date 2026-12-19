@@ -1,0 +1,54 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Return loaded",
+  "requestId": "00000000-0000-4000-8000-000000000052",
+  "data": {
+    "id": "5c2f1902-434b-4502-9ad0-18696e617c2a",
+    "returnNumber": "RET-34",
+    "shop": {
+      "id": "480245af-f64f-4d95-84bf-37e2fcc15e07",
+      "name": "Karim Store"
+    },
+    "salesOrder": {
+      "id": "65c78f23-047c-4b36-8e03-b031de8b2aa0",
+      "soNumber": "SO-5531"
+    },
+    "deliveryId": "394efe06-88dd-4946-a2cd-adc5f12304e6",
+    "warehouse": {
+      "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+      "name": "Dhaka",
+      "code": "DHK"
+    },
+    "status": "IN_QUARANTINE",
+    "creditAmount": "140.00",
+    "recordedBy": {
+      "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+      "name": "Jamal"
+    },
+    "createdAt": "2026-11-24T07:00:00.000Z",
+    "updatedAt": "2026-11-24T07:00:00.000Z",
+    "atDelivery": true,
+    "items": [
+      {
+        "id": "e8284716-39ba-437b-9993-b4cbfe2ef372",
+        "salesOrderItemId": "ddb1e3d6-adee-4b7c-8027-ebc1cb3276e1",
+        "product": {
+          "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+          "name": "Mango Juice 250 ml",
+          "sku": "MJ-250"
+        },
+        "batch": {
+          "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+          "batchNumber": "MJ-2412",
+          "expiryDate": "2027-06-30"
+        },
+        "quantity": 2,
+        "reason": "DAMAGED",
+        "unitPrice": "70.00",
+        "decision": null
+      }
+    ]
+  }
+}

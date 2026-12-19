@@ -1,0 +1,61 @@
+{
+  "endpoint": "POST /api/v1/shops/{id}/payments",
+  "note": "The Idempotency-Key header waits for Q15.",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/shops/3282ef45-5ba5-4ebd-85b5-8943dae74d40/payments",
+    "headers": {
+      "Idempotency-Key": "one-uuid-per-form-kept-when-retrying"
+    },
+    "body": {
+      "amount": "15920.60",
+      "method": "BKASH",
+      "paidOn": "2026-10-27",
+      "reference": "TX41504357"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Payment recorded",
+    "requestId": "00000000-0000-4000-8000-000000000173",
+    "data": {
+      "id": "ff43d100-cfaa-4c21-ba75-3937eaaa217a",
+      "shop": {
+        "id": "3282ef45-5ba5-4ebd-85b5-8943dae74d40",
+        "name": "Nasirabad Store"
+      },
+      "amount": "15920.60",
+      "method": "BKASH",
+      "paidOn": "2026-10-27",
+      "reference": "TX41504357",
+      "deliveryId": null,
+      "receivedBy": {
+        "id": "f3107841-74c7-4e46-8bd9-c67cd41f7275",
+        "name": "Tania"
+      },
+      "collectionStatus": "HANDED_IN",
+      "handedInConfirmedBy": null,
+      "handedInAt": null,
+      "reversesPaymentId": null,
+      "createdAt": "2026-10-27T07:44:00.000Z",
+      "allocations": [
+        {
+          "salesOrder": {
+            "id": "b2b20412-a9b9-47a2-bca3-64909718f83a",
+            "soNumber": "SO-5456"
+          },
+          "amount": "3807.60"
+        },
+        {
+          "salesOrder": {
+            "id": "1c7332f1-7dd3-4276-957a-b7835603e882",
+            "soNumber": "SO-5455"
+          },
+          "amount": "3613.00"
+        }
+      ]
+    }
+  }
+}

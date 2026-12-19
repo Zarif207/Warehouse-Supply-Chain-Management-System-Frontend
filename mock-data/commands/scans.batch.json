@@ -1,0 +1,69 @@
+{
+  "endpoint": "POST /api/v1/scans/batch",
+  "note": "Where offline receiving scans wait is open in Q27. The last scan shows a repeat.",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/scans/batch",
+    "body": {
+      "scans": [
+        {
+          "clientScanId": "4e2d9785-2cfb-4f85-9018-f942ef0e404e",
+          "contextType": "RECEIVING",
+          "contextId": "5af0147c-2671-4c59-b3a1-3cd84961b61d",
+          "code": "2000000010328",
+          "quantity": 264,
+          "scannedAt": "2026-12-06T04:09:58.000Z"
+        },
+        {
+          "clientScanId": "72b6bab3-079e-45c7-9ab7-ce15803133a2",
+          "contextType": "RECEIVING",
+          "contextId": "5af0147c-2671-4c59-b3a1-3cd84961b61d",
+          "code": "2000000010335",
+          "quantity": 216,
+          "scannedAt": "2026-12-06T04:09:58.000Z"
+        },
+        {
+          "clientScanId": "8ff7799f-e086-4033-8db0-d22dfbe858b0",
+          "contextType": "RECEIVING",
+          "contextId": "5af0147c-2671-4c59-b3a1-3cd84961b61d",
+          "code": "MC-10",
+          "quantity": 240,
+          "scannedAt": "2026-12-06T04:09:58.000Z"
+        },
+        {
+          "clientScanId": "4e2d9785-2cfb-4f85-9018-f942ef0e404e",
+          "contextType": "RECEIVING",
+          "contextId": "5af0147c-2671-4c59-b3a1-3cd84961b61d",
+          "code": "2000000010328",
+          "quantity": 264,
+          "scannedAt": "2026-12-06T04:09:58.000Z"
+        }
+      ]
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Scans uploaded",
+    "requestId": "00000000-0000-4000-8000-000000000142",
+    "data": [
+      {
+        "clientScanId": "4e2d9785-2cfb-4f85-9018-f942ef0e404e",
+        "result": "APPLIED"
+      },
+      {
+        "clientScanId": "72b6bab3-079e-45c7-9ab7-ce15803133a2",
+        "result": "APPLIED"
+      },
+      {
+        "clientScanId": "8ff7799f-e086-4033-8db0-d22dfbe858b0",
+        "result": "APPLIED"
+      },
+      {
+        "clientScanId": "4e2d9785-2cfb-4f85-9018-f942ef0e404e",
+        "result": "ALREADY_APPLIED"
+      }
+    ]
+  }
+}

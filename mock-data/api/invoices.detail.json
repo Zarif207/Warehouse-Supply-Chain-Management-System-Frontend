@@ -1,0 +1,63 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Invoice loaded",
+  "requestId": "00000000-0000-4000-8000-000000000054",
+  "data": {
+    "id": "ee06ad91-29ec-4e4d-b1c6-fe75887b155f",
+    "invoiceNumber": "INV-5531",
+    "revisionNo": 2,
+    "isCurrent": true,
+    "salesOrder": {
+      "id": "65c78f23-047c-4b36-8e03-b031de8b2aa0",
+      "soNumber": "SO-5531"
+    },
+    "revisionReason": "Revised at delivery",
+    "shopName": "Karim Store",
+    "shopPhone": "01711000000",
+    "shopAddress": "Mirpur Bazar, Dhaka",
+    "companyName": "City Traders",
+    "companyAddress": "House 24, Road 7, Mirpur, Dhaka",
+    "companyPhone": "01700000001",
+    "companyEmail": "accounts@city-traders.example.com",
+    "subtotalAmount": "1260.00",
+    "discountAmount": "0.00",
+    "totalAmount": "1260.00",
+    "paidAmount": "1000.00",
+    "previousDueAmount": "0.00",
+    "paymentTermsDays": 15,
+    "createdAt": "2026-11-24T07:00:00.000Z",
+    "dueAmount": "260.00",
+    "enteredBy": {
+      "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+      "name": "Rafi"
+    },
+    "confirmedBy": {
+      "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+      "name": "Sadia"
+    },
+    "deliveredBy": {
+      "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+      "name": "Jamal"
+    },
+    "items": [
+      {
+        "id": "8e9f4083-bc9e-4103-a2e6-707950c41df2",
+        "product": {
+          "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+          "name": "Mango Juice 250 ml",
+          "sku": "MJ-250"
+        },
+        "productName": "Mango Juice 250 ml",
+        "sku": "MJ-250",
+        "cartonLabel": "carton",
+        "batchNumbers": "MJ-2412",
+        "quantity": 18,
+        "unitPrice": "70.00",
+        "lineTotal": "1260.00",
+        "returnNote": "2 returned at delivery · damaged"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "endpoint": "POST /api/v1/opening/dues",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/opening/dues",
+    "body": {
+      "partyType": "SHOP",
+      "shopId": "4c57232e-7c2c-4cd8-808b-599a3b223a0c",
+      "amount": "7000.00",
+      "asOfDate": "2026-10-20"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Opening due saved",
+    "requestId": "00000000-0000-4000-8000-000000000207",
+    "data": {
+      "id": "3c4236f9-d4c0-4e86-a86e-22a29c9a717c",
+      "partyType": "SHOP",
+      "shop": {
+        "id": "4c57232e-7c2c-4cd8-808b-599a3b223a0c",
+        "name": "Bhai Bhai Store"
+      },
+      "supplier": null,
+      "amount": "7000.00",
+      "asOfDate": "2026-10-20",
+      "enteredBy": {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "name": "Shakil"
+      },
+      "createdAt": "2026-10-20T09:00:00.000Z"
+    }
+  }
+}

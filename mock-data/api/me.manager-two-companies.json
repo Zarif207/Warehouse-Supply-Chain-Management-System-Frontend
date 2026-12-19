@@ -1,0 +1,64 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Session loaded",
+  "requestId": "00000000-0000-4000-8000-000000000003",
+  "data": {
+    "user": {
+      "id": "7803ebe3-2351-4c5a-b83d-bb2e0309dc95",
+      "name": "Imran",
+      "email": "imran@example.com",
+      "imageUrl": null,
+      "isPlatformAdmin": false
+    },
+    "memberships": [
+      {
+        "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+        "company": {
+          "id": "3f6a06a9-7e10-452d-af14-963d7eef36d9",
+          "name": "City Traders",
+          "slug": "city-traders"
+        },
+        "role": "MANAGER",
+        "permissions": {
+          "canApprovePo": false,
+          "approvalLimitAmount": null,
+          "isSalesRep": false,
+          "canAddShops": false
+        },
+        "warehouses": [
+          {
+            "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+            "name": "Chattogram",
+            "code": "CTG"
+          }
+        ]
+      },
+      {
+        "id": "20f16a2a-9191-4531-a912-9d668ef62977",
+        "company": {
+          "id": "542fcd00-794c-48cd-bb39-b332b73d48d4",
+          "name": "Meghna Distributors",
+          "slug": "meghna-distributors"
+        },
+        "role": "MANAGER",
+        "permissions": {
+          "canApprovePo": true,
+          "approvalLimitAmount": "30000.00",
+          "isSalesRep": false,
+          "canAddShops": false
+        },
+        "warehouses": [
+          {
+            "id": "af569c82-3183-4924-8980-47c26cee57be",
+            "name": "Cumilla",
+            "code": "CML"
+          }
+        ]
+      }
+    ],
+    "supplierCompanies": [],
+    "activeCompanyId": "3f6a06a9-7e10-452d-af14-963d7eef36d9"
+  }
+}

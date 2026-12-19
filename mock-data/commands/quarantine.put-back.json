@@ -1,0 +1,53 @@
+{
+  "endpoint": "POST /api/v1/quarantine/{id}/decisions",
+  "note": "The id is the stock balance id. See point 4 in docs/api.",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/quarantine/c72c0f93-d699-44a3-9585-e3d8fb117cce/decisions",
+    "body": {
+      "sourceType": "SHOP_RETURN",
+      "sourceId": "4d4f3673-2d57-4527-82c8-285cb6396b4e",
+      "quantity": 2,
+      "disposition": "PUT_BACK",
+      "targetShelfId": "d62e5b7e-f046-4dc8-ab57-2c1255ac8ec5"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Decision saved",
+    "requestId": "00000000-0000-4000-8000-000000000146",
+    "data": {
+      "id": "aa47dbe3-95d5-42a9-aaa5-a352b3d66026",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "product": {
+        "id": "08e0406c-62b6-41c8-8f4b-2d6dc0429a5c",
+        "name": "Iodised Salt 1 kg",
+        "sku": "IS-1K"
+      },
+      "batch": null,
+      "sourceType": "SHOP_RETURN",
+      "sourceId": "4d4f3673-2d57-4527-82c8-285cb6396b4e",
+      "quantity": 2,
+      "disposition": "PUT_BACK",
+      "targetShelf": {
+        "id": "d62e5b7e-f046-4dc8-ab57-2c1255ac8ec5",
+        "code": "B-03-03",
+        "type": "SHELF"
+      },
+      "unitCost": "31.00",
+      "debitNote": null,
+      "decidedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "note": null,
+      "createdAt": "2026-12-04T08:47:00.000Z"
+    }
+  }
+}

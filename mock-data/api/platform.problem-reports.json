@@ -1,0 +1,117 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Problem reports loaded",
+  "requestId": "00000000-0000-4000-8000-000000000089",
+  "data": [
+    {
+      "id": "ac9f1e34-6919-435c-a652-193298f13e84",
+      "reportedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "subject": "Invoice does not print",
+      "pagePath": "/invoices",
+      "status": "OPEN",
+      "closedAt": null,
+      "createdAt": "2026-12-15T05:00:00.000Z",
+      "updatedAt": "2026-12-15T05:00:00.000Z",
+      "replies": [
+        {
+          "id": "168b82fd-ab6b-4947-8068-b8b18ba852f5",
+          "author": {
+            "id": "cc7eaf75-03aa-4e8f-a95a-fab99d09d20f",
+            "name": "Sadia"
+          },
+          "body": "It started this morning.",
+          "createdAt": "2026-12-15T05:00:00.000Z"
+        }
+      ],
+      "company": {
+        "id": "3f6a06a9-7e10-452d-af14-963d7eef36d9",
+        "name": "City Traders"
+      }
+    },
+    {
+      "id": "462e332a-c5b8-49d8-a144-652c2aa98aa3",
+      "reportedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "subject": "Cannot scan in the cold room",
+      "pagePath": "/receiving",
+      "status": "ANSWERED",
+      "closedAt": null,
+      "createdAt": "2026-12-15T05:00:00.000Z",
+      "updatedAt": "2026-12-15T05:00:00.000Z",
+      "replies": [
+        {
+          "id": "4b75fc4e-4457-4794-a746-bb3c8cb6ba81",
+          "author": {
+            "id": "cc7eaf75-03aa-4e8f-a95a-fab99d09d20f",
+            "name": "Sadia"
+          },
+          "body": "It started this morning.",
+          "createdAt": "2026-12-15T05:00:00.000Z"
+        },
+        {
+          "id": "b79064eb-bd3e-4081-8095-8772d8aab158",
+          "author": {
+            "id": "33c3cbbe-04dd-41c2-8dd8-e04c4f908c80",
+            "name": "Nadia"
+          },
+          "body": "Thanks. Please refresh and try again.",
+          "createdAt": "2026-12-15T08:00:00.000Z"
+        }
+      ],
+      "company": {
+        "id": "3f6a06a9-7e10-452d-af14-963d7eef36d9",
+        "name": "City Traders"
+      }
+    },
+    {
+      "id": "aedb6e00-8012-42a3-8520-e582f817fc9e",
+      "reportedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "subject": "Wrong shop name on an invoice",
+      "pagePath": "/customers",
+      "status": "CLOSED",
+      "closedAt": "2026-12-16T05:00:00.000Z",
+      "createdAt": "2026-12-15T05:00:00.000Z",
+      "updatedAt": "2026-12-15T05:00:00.000Z",
+      "replies": [
+        {
+          "id": "c24f0a97-d5ec-4986-91b8-317cd4a91ded",
+          "author": {
+            "id": "cc7eaf75-03aa-4e8f-a95a-fab99d09d20f",
+            "name": "Sadia"
+          },
+          "body": "It started this morning.",
+          "createdAt": "2026-12-15T05:00:00.000Z"
+        },
+        {
+          "id": "10ec82c4-a428-46bd-9ef9-d30166b8c66d",
+          "author": {
+            "id": "33c3cbbe-04dd-41c2-8dd8-e04c4f908c80",
+            "name": "Nadia"
+          },
+          "body": "Thanks. Please refresh and try again.",
+          "createdAt": "2026-12-15T08:00:00.000Z"
+        }
+      ],
+      "company": {
+        "id": "3f6a06a9-7e10-452d-af14-963d7eef36d9",
+        "name": "City Traders"
+      }
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 20,
+    "total": 3,
+    "totalPages": 1
+  }
+}

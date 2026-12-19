@@ -1,0 +1,37 @@
+{
+  "endpoint": "POST /api/v1/racks/{id}/shelves",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/racks/2b46c7b1-c6e4-41b8-96d8-9d2316a6fb92/shelves",
+    "body": {
+      "count": 2
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Shelves added",
+    "requestId": "00000000-0000-4000-8000-000000000127",
+    "data": [
+      {
+        "id": "00000000-0000-4000-9000-000000000004",
+        "code": "A-01-05",
+        "type": "SHELF",
+        "isActive": true,
+        "lastCountedAt": null,
+        "state": "EMPTY",
+        "pieces": 0
+      },
+      {
+        "id": "00000000-0000-4000-9000-000000000005",
+        "code": "A-01-06",
+        "type": "SHELF",
+        "isActive": true,
+        "lastCountedAt": null,
+        "state": "EMPTY",
+        "pieces": 0
+      }
+    ]
+  }
+}

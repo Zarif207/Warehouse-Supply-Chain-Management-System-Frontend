@@ -1,0 +1,18 @@
+{
+  "endpoint": "POST /api/v1/notifications/read-all",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/notifications/read-all",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "All marked as read",
+    "requestId": "00000000-0000-4000-8000-000000000216",
+    "data": {
+      "unread": 0
+    }
+  }
+}

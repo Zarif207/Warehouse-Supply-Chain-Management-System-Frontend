@@ -1,0 +1,239 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Sales order loaded",
+  "requestId": "00000000-0000-4000-8000-000000000044",
+  "data": {
+    "id": "65c78f23-047c-4b36-8e03-b031de8b2aa0",
+    "soNumber": "SO-5531",
+    "shop": {
+      "id": "480245af-f64f-4d95-84bf-37e2fcc15e07",
+      "name": "Karim Store",
+      "contactPerson": "Karim",
+      "phone": "01711000000",
+      "email": "karim-store@shops.example.com",
+      "area": "Mirpur",
+      "address": "Mirpur Bazar, Dhaka",
+      "homeWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "assignedSr": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "creditLimit": "10000.00",
+      "paymentTermsDays": 15,
+      "addedBy": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "isActive": true,
+      "createdAt": "2026-11-23T05:00:00.000Z",
+      "updatedAt": "2026-12-04T10:00:00.000Z",
+      "due": "0.00",
+      "balance": "0.00",
+      "oldestUnpaidDays": null,
+      "isOverdue": false
+    },
+    "warehouse": {
+      "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+      "name": "Dhaka",
+      "code": "DHK"
+    },
+    "status": "PARTLY_DELIVERED",
+    "enteredBy": {
+      "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+      "name": "Rafi"
+    },
+    "salesRep": {
+      "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+      "name": "Rafi"
+    },
+    "confirmedBy": {
+      "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+      "name": "Sadia"
+    },
+    "confirmedAt": "2026-11-23T08:00:00.000Z",
+    "creditOverrideReason": null,
+    "subtotalAmount": "1260.00",
+    "discountType": null,
+    "discountValue": null,
+    "discountAmount": "0.00",
+    "discountGivenBy": null,
+    "totalAmount": "1260.00",
+    "amountPaid": "1260.00",
+    "paymentStatus": "PAID",
+    "dueDate": "2026-12-09",
+    "requestedDeliveryDate": "2026-11-24",
+    "deliveredAt": "2026-11-24T07:00:00.000Z",
+    "createdAt": "2026-11-23T05:00:00.000Z",
+    "updatedAt": "2026-12-04T10:00:00.000Z",
+    "isOverdue": false,
+    "lineCount": 1,
+    "pieces": 20,
+    "area": "Mirpur",
+    "deliveryAddress": "Mirpur Bazar, Dhaka",
+    "notes": null,
+    "items": [
+      {
+        "id": "ddb1e3d6-adee-4b7c-8027-ebc1cb3276e1",
+        "product": {
+          "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+          "name": "Mango Juice 250 ml",
+          "sku": "MJ-250"
+        },
+        "quantityOrdered": 20,
+        "unitSellingPrice": "70.00",
+        "unitBuyingCost": "50.00",
+        "quantityAccepted": 18,
+        "lineTotal": "1260.00",
+        "available": 0,
+        "quantityShort": 0,
+        "reservations": [
+          {
+            "id": "e5886167-55f8-44c7-b96d-a79ecdcd837d",
+            "shelf": {
+              "id": "54f49a5f-c4d7-4f29-8c0b-4a551e5af90a",
+              "code": "A-01-03",
+              "type": "SHELF"
+            },
+            "batch": {
+              "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+              "batchNumber": "MJ-2412",
+              "expiryDate": "2027-06-30"
+            },
+            "quantity": 20,
+            "pickedQuantity": 20,
+            "status": "FULFILLED"
+          }
+        ]
+      }
+    ],
+    "delivery": {
+      "id": "394efe06-88dd-4946-a2cd-adc5f12304e6",
+      "salesOrder": {
+        "id": "65c78f23-047c-4b36-8e03-b031de8b2aa0",
+        "soNumber": "SO-5531"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "status": "PARTLY_DELIVERED",
+      "trackingToken": "FyeWlHi0wqqzR9zvJH0n2sc2lrGtlYSAvhEmKncgOA8",
+      "codeSentAt": "2026-11-24T04:30:00.000Z",
+      "wrongCodeCount": 0,
+      "dispatchedAt": "2026-11-24T04:30:00.000Z",
+      "completedAt": "2026-11-24T07:00:00.000Z",
+      "failureReason": null,
+      "failureOutcome": null,
+      "overrideBy": null,
+      "note": "Some pieces came back with the rider",
+      "createdAt": "2026-11-23T08:00:00.000Z",
+      "updatedAt": "2026-11-24T07:00:00.000Z",
+      "shop": {
+        "id": "480245af-f64f-4d95-84bf-37e2fcc15e07",
+        "name": "Karim Store",
+        "phone": "01711000000",
+        "email": "karim-store@shops.example.com",
+        "address": "Mirpur Bazar, Dhaka",
+        "area": "Mirpur"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "orderStatus": "PARTLY_DELIVERED",
+      "pieces": 20,
+      "totalAmount": "1260.00",
+      "codeTriesLeft": 5
+    },
+    "invoices": [
+      {
+        "id": "70827177-4c45-406b-832e-3afcafb6334a",
+        "invoiceNumber": "INV-5531",
+        "revisionNo": 1,
+        "isCurrent": false
+      },
+      {
+        "id": "ee06ad91-29ec-4e4d-b1c6-fe75887b155f",
+        "invoiceNumber": "INV-5531",
+        "revisionNo": 2,
+        "isCurrent": true
+      }
+    ],
+    "statusHistory": [
+      {
+        "id": "1d348ee7-53c2-4c12-a714-6d80ab2f103d",
+        "fromStatus": null,
+        "toStatus": "PENDING",
+        "reason": null,
+        "changedBy": {
+          "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+          "name": "Rafi"
+        },
+        "createdAt": "2026-11-23T05:00:00.000Z"
+      },
+      {
+        "id": "c409e114-4a08-427c-a31e-ac75667789f1",
+        "fromStatus": "PENDING",
+        "toStatus": "CONFIRMED",
+        "reason": null,
+        "changedBy": {
+          "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+          "name": "Sadia"
+        },
+        "createdAt": "2026-11-23T08:00:00.000Z"
+      },
+      {
+        "id": "dfa12bb1-8ef1-4226-8b9f-f637de96e2ff",
+        "fromStatus": "CONFIRMED",
+        "toStatus": "PICKING",
+        "reason": null,
+        "changedBy": {
+          "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+          "name": "Jamal"
+        },
+        "createdAt": "2026-11-24T03:30:00.000Z"
+      },
+      {
+        "id": "53c40166-be55-443a-a973-9a228d517066",
+        "fromStatus": "PICKING",
+        "toStatus": "PACKED",
+        "reason": null,
+        "changedBy": {
+          "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+          "name": "Jamal"
+        },
+        "createdAt": "2026-11-24T04:00:00.000Z"
+      },
+      {
+        "id": "3c2d4aa9-182d-470b-acb7-59ccbc226559",
+        "fromStatus": "PACKED",
+        "toStatus": "OUT_FOR_DELIVERY",
+        "reason": null,
+        "changedBy": {
+          "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+          "name": "Jamal"
+        },
+        "createdAt": "2026-11-24T04:30:00.000Z"
+      },
+      {
+        "id": "c2cf1a24-4333-4287-bfc9-2e320987789f",
+        "fromStatus": "OUT_FOR_DELIVERY",
+        "toStatus": "PARTLY_DELIVERED",
+        "reason": null,
+        "changedBy": {
+          "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+          "name": "Jamal"
+        },
+        "createdAt": "2026-11-24T07:00:00.000Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "endpoint": "POST /api/v1/purchase-orders/{id}/receipts",
+  "note": "The Idempotency-Key header waits for Q15.",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/purchase-orders/5ed1cc4c-b7bd-45a7-96b7-82a59953c155/receipts",
+    "headers": {
+      "Idempotency-Key": "one-uuid-per-form-kept-when-retrying"
+    },
+    "body": {
+      "lines": [
+        {
+          "purchaseOrderItemId": "74f2361c-4529-4349-b727-447124b91381",
+          "quantityGood": 90,
+          "quantityDamaged": 10,
+          "batchNumber": "MJ-2412",
+          "expiryDate": "2027-06-30"
+        }
+      ],
+      "damageNote": "Crushed cartons on arrival"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Goods received",
+    "requestId": "00000000-0000-4000-8000-000000000167",
+    "data": {
+      "id": "f79bd661-41c5-4ffd-8cc8-fdc93b10d002",
+      "grnNumber": "GRN-220",
+      "purchaseOrder": {
+        "id": "5ed1cc4c-b7bd-45a7-96b7-82a59953c155",
+        "poNumber": "PO-1046"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "receivedBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "receivedAt": "2026-11-21T05:00:00.000Z",
+      "damageNote": "Crushed cartons on arrival",
+      "checklist": {
+        "packagingIntact": false,
+        "labelsMatch": true,
+        "expiryOk": true,
+        "sealOk": false
+      },
+      "createdAt": "2026-11-21T05:00:00.000Z",
+      "updatedAt": "2026-11-21T05:00:00.000Z",
+      "items": [
+        {
+          "id": "f67fdc43-20c9-4ee1-833c-b3292fba322f",
+          "purchaseOrderItemId": "74f2361c-4529-4349-b727-447124b91381",
+          "product": {
+            "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+            "name": "Mango Juice 250 ml",
+            "sku": "MJ-250"
+          },
+          "batch": {
+            "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+            "batchNumber": "MJ-2412",
+            "expiryDate": "2027-06-30"
+          },
+          "quantityArrived": 100,
+          "quantityGood": 90,
+          "quantityDamaged": 10,
+          "putawayShelf": {
+            "id": "54f49a5f-c4d7-4f29-8c0b-4a551e5af90a",
+            "code": "A-01-03",
+            "type": "SHELF"
+          }
+        }
+      ]
+    }
+  }
+}

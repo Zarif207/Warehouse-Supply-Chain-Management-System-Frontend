@@ -1,0 +1,33 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Health loaded",
+  "requestId": "00000000-0000-4000-8000-000000000087",
+  "data": [
+    {
+      "id": "api",
+      "name": "API",
+      "status": "OPERATIONAL",
+      "checkedAt": "2026-12-19T08:00:00.000Z"
+    },
+    {
+      "id": "database",
+      "name": "Database",
+      "status": "OPERATIONAL",
+      "checkedAt": "2026-12-19T08:00:00.000Z"
+    },
+    {
+      "id": "email",
+      "name": "Email",
+      "status": "DEGRADED",
+      "checkedAt": "2026-12-19T08:00:00.000Z"
+    },
+    {
+      "id": "storage",
+      "name": "File storage",
+      "status": "OPERATIONAL",
+      "checkedAt": "2026-12-19T08:00:00.000Z"
+    }
+  ]
+}

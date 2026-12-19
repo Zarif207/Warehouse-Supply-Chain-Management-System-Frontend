@@ -1,0 +1,109 @@
+{
+  "endpoint": "POST /api/v1/opening/stock",
+  "note": "Who may enter it and when it closes wait for Q10 and Q26.",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/opening/stock",
+    "body": {
+      "lines": [
+        {
+          "shelfId": "f643b1a1-ff8e-4022-b6e0-88c68781e970",
+          "productId": "51da472d-de79-4f41-8beb-6517f64258ff",
+          "quantity": 624,
+          "unitCost": "48.00",
+          "batchNumber": "OJ250-OP1",
+          "expiryDate": "2027-07-29"
+        },
+        {
+          "shelfId": "9dad33d4-0524-4246-84ab-694b72d74ea8",
+          "productId": "07b1d20c-cc8c-45f1-8e32-6930cacc82c2",
+          "quantity": 630,
+          "unitCost": "22.00",
+          "batchNumber": "LD200-OP1",
+          "expiryDate": "2027-04-20"
+        }
+      ]
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Opening stock saved",
+    "requestId": "00000000-0000-4000-8000-000000000206",
+    "data": [
+      {
+        "id": "9a40702e-3bbc-4717-949c-0e54099c77d8",
+        "warehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "shelf": {
+          "id": "f643b1a1-ff8e-4022-b6e0-88c68781e970",
+          "code": "A-03-01",
+          "type": "SHELF"
+        },
+        "product": {
+          "id": "51da472d-de79-4f41-8beb-6517f64258ff",
+          "name": "Orange Juice 250 ml",
+          "sku": "OJ-250"
+        },
+        "batch": {
+          "id": "150d3dbe-b58e-4ddf-ad83-3ce23d87fdd1",
+          "batchNumber": "OJ250-OP1",
+          "expiryDate": "2027-07-29"
+        },
+        "movementType": "OPENING",
+        "quantityDelta": 624,
+        "unitCost": "48.00",
+        "movementGroupId": null,
+        "referenceType": "OPENING",
+        "referenceId": "042bb513-1b2a-477d-8daa-f5f1c951cc13",
+        "reason": null,
+        "createdBy": {
+          "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+          "name": "Shakil"
+        },
+        "createdAt": "2026-10-20T04:00:00.000Z",
+        "referenceNumber": null
+      },
+      {
+        "id": "97e8205c-9381-44ca-ae6b-c9b098715620",
+        "warehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "shelf": {
+          "id": "9dad33d4-0524-4246-84ab-694b72d74ea8",
+          "code": "A-04-04",
+          "type": "SHELF"
+        },
+        "product": {
+          "id": "07b1d20c-cc8c-45f1-8e32-6930cacc82c2",
+          "name": "Lychee Drink 200 ml",
+          "sku": "LD-200"
+        },
+        "batch": {
+          "id": "49064f9a-5d10-4e3f-9d5a-65f468a57b66",
+          "batchNumber": "LD200-OP1",
+          "expiryDate": "2027-04-20"
+        },
+        "movementType": "OPENING",
+        "quantityDelta": 630,
+        "unitCost": "22.00",
+        "movementGroupId": null,
+        "referenceType": "OPENING",
+        "referenceId": "042bb513-1b2a-477d-8daa-f5f1c951cc13",
+        "reason": null,
+        "createdBy": {
+          "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+          "name": "Shakil"
+        },
+        "createdAt": "2026-10-20T04:00:00.000Z",
+        "referenceNumber": null
+      }
+    ]
+  }
+}

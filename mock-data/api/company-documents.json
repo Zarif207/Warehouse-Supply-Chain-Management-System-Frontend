@@ -1,0 +1,57 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Documents loaded",
+  "requestId": "00000000-0000-4000-8000-000000000076",
+  "data": [
+    {
+      "id": "08455ef9-e935-4827-a3be-62d024a4840e",
+      "fileName": "Supplier terms.pdf",
+      "mimeType": "application/pdf",
+      "status": "READY",
+      "uploadedBy": {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "name": "Shakil"
+      },
+      "createdAt": "2026-12-15T05:00:00.000Z",
+      "updatedAt": "2026-12-15T05:00:00.000Z"
+    },
+    {
+      "id": "39595ab8-7c04-4a04-8177-169118312438",
+      "fileName": "Return policy.txt",
+      "mimeType": "text/plain",
+      "status": "READY",
+      "uploadedBy": {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "name": "Shakil"
+      },
+      "createdAt": "2026-12-15T05:00:00.000Z",
+      "updatedAt": "2026-12-15T05:00:00.000Z"
+    },
+    {
+      "id": "43c04be6-4858-4927-b4e3-3b402cba4c41",
+      "fileName": "Scanned price list.pdf",
+      "mimeType": "application/pdf",
+      "status": "FAILED",
+      "uploadedBy": {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "name": "Shakil"
+      },
+      "createdAt": "2026-12-15T05:00:00.000Z",
+      "updatedAt": "2026-12-15T05:00:00.000Z"
+    },
+    {
+      "id": "7a4c2592-2105-4aee-9bf3-f5b9e9a1e790",
+      "fileName": "Safety guide.pdf",
+      "mimeType": "application/pdf",
+      "status": "PROCESSING",
+      "uploadedBy": {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "name": "Shakil"
+      },
+      "createdAt": "2026-12-15T05:00:00.000Z",
+      "updatedAt": "2026-12-15T05:00:00.000Z"
+    }
+  ]
+}

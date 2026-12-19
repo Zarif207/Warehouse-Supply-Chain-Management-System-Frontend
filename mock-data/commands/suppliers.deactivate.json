@@ -1,0 +1,34 @@
+{
+  "endpoint": "POST /api/v1/suppliers/{id}/deactivate",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/suppliers/077aae5a-68d8-41dc-b5cf-867e3c23de17/deactivate",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Supplier deactivated",
+    "requestId": "00000000-0000-4000-8000-000000000151",
+    "data": {
+      "id": "077aae5a-68d8-41dc-b5cf-867e3c23de17",
+      "name": "Old Town Packaging",
+      "contactPerson": "Idris",
+      "phone": "01800001099",
+      "email": null,
+      "address": "Chawkbazar, Dhaka",
+      "city": "Dhaka",
+      "leadTimeDays": 7,
+      "paymentTermsDays": null,
+      "isActive": false,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-10-18T03:00:00.000Z",
+      "due": "0.00",
+      "portalStatus": "NONE",
+      "openPurchaseOrders": 0,
+      "totalPaid": "0.00",
+      "productCount": 0
+    }
+  }
+}

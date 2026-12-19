@@ -1,0 +1,22 @@
+{
+  "endpoint": "PATCH /api/v1/zones/{id}",
+  "request": {
+    "method": "PATCH",
+    "url": "/api/v1/zones/7344180f-25ef-4a70-a87a-bbd226029033",
+    "body": {
+      "name": "Drinks"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Zone saved",
+    "requestId": "00000000-0000-4000-8000-000000000128",
+    "data": {
+      "id": "7344180f-25ef-4a70-a87a-bbd226029033",
+      "name": "Drinks",
+      "sortOrder": 1
+    }
+  }
+}

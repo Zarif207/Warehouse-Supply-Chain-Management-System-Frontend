@@ -1,0 +1,50 @@
+{
+  "endpoint": "POST /api/v1/stock-counts/{id}/lines/{lineId}/approve",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/stock-counts/a719528d-5c8b-45b3-aac8-7dab6e1c6f05/lines/4e97cf51-2418-44f5-a2b4-03785d632190/approve",
+    "body": {
+      "reason": "DAMAGED"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Correction approved",
+    "requestId": "00000000-0000-4000-8000-000000000204",
+    "data": {
+      "id": "4e97cf51-2418-44f5-a2b4-03785d632190",
+      "shelf": {
+        "id": "53a09c87-1b9e-4473-bcbb-525c38a4bcfa",
+        "code": "C-03-04",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "07724f19-76eb-47ba-9685-bdaa280b2fbb",
+        "name": "Milk Powder 500 g",
+        "sku": "MP-500"
+      },
+      "batch": {
+        "id": "8fdb3fa0-b1df-42ab-b98e-508fb48c09bf",
+        "batchNumber": "MP500-OP1",
+        "expiryDate": "2027-01-14"
+      },
+      "systemQtyAtStart": 297,
+      "countedQty": 296,
+      "countedBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "difference": -1,
+      "reason": "DAMAGED",
+      "note": null,
+      "lineStatus": "APPROVED",
+      "decidedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "decidedAt": "2026-11-01T14:30:00.000Z"
+    }
+  }
+}

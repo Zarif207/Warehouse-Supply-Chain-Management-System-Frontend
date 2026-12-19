@@ -1,0 +1,78 @@
+{
+  "endpoint": "PATCH /api/v1/portal/purchase-orders/{id}/promised-date",
+  "note": "The last moment for a date change waits for Q33.",
+  "request": {
+    "method": "PATCH",
+    "url": "/api/v1/portal/purchase-orders/7080ea63-5bf2-41b6-a248-51726a519962/promised-date",
+    "body": {
+      "promisedDeliveryDate": "2026-12-24"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Delivery date changed",
+    "requestId": "00000000-0000-4000-8000-000000000225",
+    "data": {
+      "id": "7080ea63-5bf2-41b6-a248-51726a519962",
+      "poNumber": "PO-1067",
+      "status": "ACCEPTED",
+      "totalAmount": "13248.00",
+      "requestedDeliveryDate": "2026-12-25",
+      "promisedDeliveryDate": "2026-12-24",
+      "declineReason": null,
+      "sentAt": "2026-12-17T04:52:00.000Z",
+      "deliverTo": {
+        "name": "Dhaka",
+        "address": "Plot 12, Tejgaon Industrial Area, Dhaka"
+      },
+      "notes": null,
+      "items": [
+        {
+          "id": "0cc50856-3169-4a57-af56-e25570a5d8a5",
+          "product": {
+            "id": "431689f0-b949-49a3-98ab-d43647871220",
+            "name": "Drinking Water 500 ml",
+            "sku": "DW-500"
+          },
+          "quantityOrdered": 216,
+          "unitBuyingPrice": "11.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 216,
+          "lineTotal": "2376.00"
+        },
+        {
+          "id": "2e96b1e2-beb1-4529-a95b-acf5171b76b2",
+          "product": {
+            "id": "51da472d-de79-4f41-8beb-6517f64258ff",
+            "name": "Orange Juice 250 ml",
+            "sku": "OJ-250"
+          },
+          "quantityOrdered": 144,
+          "unitBuyingPrice": "48.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 144,
+          "lineTotal": "6912.00"
+        },
+        {
+          "id": "04063644-4847-4ed5-a2ab-1b8380523d3b",
+          "product": {
+            "id": "07b1d20c-cc8c-45f1-8e32-6930cacc82c2",
+            "name": "Lychee Drink 200 ml",
+            "sku": "LD-200"
+          },
+          "quantityOrdered": 180,
+          "unitBuyingPrice": "22.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 180,
+          "lineTotal": "3960.00"
+        }
+      ],
+      "receipts": []
+    }
+  }
+}

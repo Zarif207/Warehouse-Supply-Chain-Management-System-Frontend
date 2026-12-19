@@ -1,0 +1,16 @@
+{
+  "endpoint": "DELETE /api/v1/company-documents/{id}",
+  "request": {
+    "method": "DELETE",
+    "url": "/api/v1/company-documents/7a4c2592-2105-4aee-9bf3-f5b9e9a1e790",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Document removed",
+    "requestId": "00000000-0000-4000-8000-000000000213",
+    "data": null
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "endpoint": "PATCH /api/v1/products/{id}",
+  "request": {
+    "method": "PATCH",
+    "url": "/api/v1/products/40e06ec5-569d-457f-8c93-a5a54da26b39",
+    "body": {
+      "sellingPrice": "99.00"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Product saved",
+    "requestId": "00000000-0000-4000-8000-000000000135",
+    "data": {
+      "id": "40e06ec5-569d-457f-8c93-a5a54da26b39",
+      "name": "UHT Milk 500 ml",
+      "sku": "UM-500",
+      "barcode": "2000000010052",
+      "category": {
+        "id": "2d1cc5ce-19e6-432f-80d5-bd15e5daf9c8",
+        "name": "Dairy"
+      },
+      "mainSupplier": {
+        "id": "80359e05-f2fb-4ff6-b7ce-16e827455bf6",
+        "name": "Padma Dairy Supply"
+      },
+      "cartonSize": 12,
+      "cartonLabel": "carton",
+      "buyingPrice": "52.00",
+      "sellingPrice": "99.00",
+      "tracksBatch": true,
+      "reorderPoint": 36,
+      "imagePath": null,
+      "isActive": true,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-10-18T03:00:00.000Z",
+      "stock": {
+        "onHand": 1449,
+        "reserved": 42,
+        "available": 1407,
+        "quarantined": 0
+      },
+      "description": "UHT Milk 500 ml. Sold by the piece, 12 pieces per carton.",
+      "stockByWarehouse": [
+        {
+          "warehouse": {
+            "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+            "name": "Dhaka",
+            "code": "DHK"
+          },
+          "onHand": 573,
+          "reserved": 42,
+          "available": 531,
+          "quarantined": 0
+        },
+        {
+          "warehouse": {
+            "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+            "name": "Chattogram",
+            "code": "CTG"
+          },
+          "onHand": 876,
+          "reserved": 0,
+          "available": 876,
+          "quarantined": 0
+        }
+      ]
+    }
+  }
+}

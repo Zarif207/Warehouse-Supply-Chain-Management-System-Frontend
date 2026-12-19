@@ -1,0 +1,360 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Stock count loaded",
+  "requestId": "00000000-0000-4000-8000-000000000060",
+  "data": {
+    "id": "6fd40e0f-abc9-4592-9ded-20631bcfb18c",
+    "countNumber": "CNT-16",
+    "warehouse": {
+      "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+      "name": "Dhaka",
+      "code": "DHK"
+    },
+    "scopeType": "RACK",
+    "scopeRefId": "a3eecb76-1a18-4a56-87f9-f5595c30411e",
+    "status": "SUBMITTED",
+    "assignedTo": {
+      "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+      "name": "Jamal"
+    },
+    "startedBy": {
+      "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+      "name": "Sadia"
+    },
+    "startedAt": "2026-12-17T13:00:00.000Z",
+    "submittedAt": "2026-12-17T14:00:00.000Z",
+    "createdAt": "2026-12-17T13:00:00.000Z",
+    "updatedAt": "2026-12-17T14:00:00.000Z",
+    "scopeCode": "C-03",
+    "items": [
+      {
+        "id": "d0363bbe-044d-4a6a-84c5-f5c6a8b20401",
+        "shelf": {
+          "id": "53a09c87-1b9e-4473-bcbb-525c38a4bcfa",
+          "code": "C-03-04",
+          "type": "SHELF"
+        },
+        "product": {
+          "id": "07724f19-76eb-47ba-9685-bdaa280b2fbb",
+          "name": "Milk Powder 500 g",
+          "sku": "MP-500"
+        },
+        "batch": {
+          "id": "8fdb3fa0-b1df-42ab-b98e-508fb48c09bf",
+          "batchNumber": "MP500-OP1",
+          "expiryDate": "2027-01-14"
+        },
+        "systemQtyAtStart": 215,
+        "countedQty": 213,
+        "countedBy": {
+          "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+          "name": "Jamal"
+        },
+        "difference": -2,
+        "reason": "DAMAGED",
+        "note": null,
+        "lineStatus": "PENDING_APPROVAL",
+        "decidedBy": null,
+        "decidedAt": null
+      },
+      {
+        "id": "aa606cf9-434f-44b9-8624-f2497f567f28",
+        "shelf": {
+          "id": "53a09c87-1b9e-4473-bcbb-525c38a4bcfa",
+          "code": "C-03-04",
+          "type": "SHELF"
+        },
+        "product": {
+          "id": "07724f19-76eb-47ba-9685-bdaa280b2fbb",
+          "name": "Milk Powder 500 g",
+          "sku": "MP-500"
+        },
+        "batch": {
+          "id": "55e8fc9d-1a49-49cd-8670-b4deca9a9c9b",
+          "batchNumber": "MP500-OP2",
+          "expiryDate": "2028-01-22"
+        },
+        "systemQtyAtStart": 313,
+        "countedQty": 313,
+        "countedBy": {
+          "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+          "name": "Jamal"
+        },
+        "difference": 0,
+        "reason": null,
+        "note": null,
+        "lineStatus": "MATCHED",
+        "decidedBy": null,
+        "decidedAt": null
+      },
+      {
+        "id": "69f5e473-af76-4177-b7fb-de4528061199",
+        "shelf": {
+          "id": "2ef074bd-1d1b-4d1f-a426-978df2ca4d0b",
+          "code": "C-03-03",
+          "type": "SHELF"
+        },
+        "product": {
+          "id": "22cc2913-9dcb-4952-b02e-c18068432722",
+          "name": "Chinigura Rice 1 kg",
+          "sku": "CR-1K"
+        },
+        "batch": null,
+        "systemQtyAtStart": 781,
+        "countedQty": 781,
+        "countedBy": {
+          "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+          "name": "Jamal"
+        },
+        "difference": 0,
+        "reason": null,
+        "note": null,
+        "lineStatus": "MATCHED",
+        "decidedBy": null,
+        "decidedAt": null
+      },
+      {
+        "id": "c47aeca2-ffd7-466d-9074-6e14c4bc762e",
+        "shelf": {
+          "id": "df3a631a-a8e3-4060-a262-6934edc2a23f",
+          "code": "C-03-02",
+          "type": "SHELF"
+        },
+        "product": {
+          "id": "97abb8f0-1b06-48eb-8c4f-ce355d9df2c2",
+          "name": "Mustard Oil 500 ml",
+          "sku": "MO-500"
+        },
+        "batch": {
+          "id": "e1f8b89a-7501-4990-889e-1072a073905a",
+          "batchNumber": "MO500-OP1",
+          "expiryDate": "2026-12-28"
+        },
+        "systemQtyAtStart": 194,
+        "countedQty": 194,
+        "countedBy": {
+          "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+          "name": "Jamal"
+        },
+        "difference": 0,
+        "reason": null,
+        "note": null,
+        "lineStatus": "MATCHED",
+        "decidedBy": null,
+        "decidedAt": null
+      },
+      {
+        "id": "316ced95-5780-4466-8867-099cbd5f8947",
+        "shelf": {
+          "id": "df3a631a-a8e3-4060-a262-6934edc2a23f",
+          "code": "C-03-02",
+          "type": "SHELF"
+        },
+        "product": {
+          "id": "97abb8f0-1b06-48eb-8c4f-ce355d9df2c2",
+          "name": "Mustard Oil 500 ml",
+          "sku": "MO-500"
+        },
+        "batch": {
+          "id": "4a578e61-e585-4720-b62f-13973ee63791",
+          "batchNumber": "MO500-OP2",
+          "expiryDate": "2027-10-25"
+        },
+        "systemQtyAtStart": 312,
+        "countedQty": 312,
+        "countedBy": {
+          "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+          "name": "Jamal"
+        },
+        "difference": 0,
+        "reason": null,
+        "note": null,
+        "lineStatus": "MATCHED",
+        "decidedBy": null,
+        "decidedAt": null
+      },
+      {
+        "id": "8b57a651-727e-4ea9-b441-e57b280cffbe",
+        "shelf": {
+          "id": "4179fb66-1ec8-48bf-932e-7db3ee046a90",
+          "code": "C-03-01",
+          "type": "SHELF"
+        },
+        "product": {
+          "id": "eafa4658-92ac-49d6-8361-d8c2c1aa8263",
+          "name": "Butter Biscuit 80 g",
+          "sku": "BB-80"
+        },
+        "batch": {
+          "id": "ccd1f405-5200-4db6-b1b5-5b2d047bda03",
+          "batchNumber": "BB80-OP2",
+          "expiryDate": "2027-07-31"
+        },
+        "systemQtyAtStart": 312,
+        "countedQty": 312,
+        "countedBy": {
+          "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+          "name": "Jamal"
+        },
+        "difference": 0,
+        "reason": null,
+        "note": null,
+        "lineStatus": "MATCHED",
+        "decidedBy": null,
+        "decidedAt": null
+      },
+      {
+        "id": "cc05dd1f-6f0d-4bdf-adb1-952cc2bf2e47",
+        "shelf": {
+          "id": "df3a631a-a8e3-4060-a262-6934edc2a23f",
+          "code": "C-03-02",
+          "type": "SHELF"
+        },
+        "product": {
+          "id": "97abb8f0-1b06-48eb-8c4f-ce355d9df2c2",
+          "name": "Mustard Oil 500 ml",
+          "sku": "MO-500"
+        },
+        "batch": {
+          "id": "9ee008e4-2b33-40e5-a5f6-c97c364c0c73",
+          "batchNumber": "MO-2801D",
+          "expiryDate": "2028-01-08"
+        },
+        "systemQtyAtStart": 171,
+        "countedQty": 171,
+        "countedBy": {
+          "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+          "name": "Jamal"
+        },
+        "difference": 0,
+        "reason": null,
+        "note": null,
+        "lineStatus": "MATCHED",
+        "decidedBy": null,
+        "decidedAt": null
+      },
+      {
+        "id": "151040b6-cd71-47e6-b133-964cb59d781f",
+        "shelf": {
+          "id": "df3a631a-a8e3-4060-a262-6934edc2a23f",
+          "code": "C-03-02",
+          "type": "SHELF"
+        },
+        "product": {
+          "id": "97abb8f0-1b06-48eb-8c4f-ce355d9df2c2",
+          "name": "Mustard Oil 500 ml",
+          "sku": "MO-500"
+        },
+        "batch": {
+          "id": "55780488-dc47-4540-be24-e62c061326fa",
+          "batchNumber": "MO-2801F",
+          "expiryDate": "2028-01-13"
+        },
+        "systemQtyAtStart": 264,
+        "countedQty": 264,
+        "countedBy": {
+          "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+          "name": "Jamal"
+        },
+        "difference": 0,
+        "reason": null,
+        "note": null,
+        "lineStatus": "MATCHED",
+        "decidedBy": null,
+        "decidedAt": null
+      },
+      {
+        "id": "5f4a5e23-f311-4c22-8f5a-f0cf671a6808",
+        "shelf": {
+          "id": "df3a631a-a8e3-4060-a262-6934edc2a23f",
+          "code": "C-03-02",
+          "type": "SHELF"
+        },
+        "product": {
+          "id": "97abb8f0-1b06-48eb-8c4f-ce355d9df2c2",
+          "name": "Mustard Oil 500 ml",
+          "sku": "MO-500"
+        },
+        "batch": {
+          "id": "e723383b-d92b-4381-b957-865996286667",
+          "batchNumber": "MO-2708F",
+          "expiryDate": "2027-08-10"
+        },
+        "systemQtyAtStart": 264,
+        "countedQty": 264,
+        "countedBy": {
+          "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+          "name": "Jamal"
+        },
+        "difference": 0,
+        "reason": null,
+        "note": null,
+        "lineStatus": "MATCHED",
+        "decidedBy": null,
+        "decidedAt": null
+      },
+      {
+        "id": "a046500e-9f09-40fd-8c97-aa83a811ddee",
+        "shelf": {
+          "id": "53a09c87-1b9e-4473-bcbb-525c38a4bcfa",
+          "code": "C-03-04",
+          "type": "SHELF"
+        },
+        "product": {
+          "id": "07724f19-76eb-47ba-9685-bdaa280b2fbb",
+          "name": "Milk Powder 500 g",
+          "sku": "MP-500"
+        },
+        "batch": {
+          "id": "94971f56-5fa1-459d-9c44-36680e335092",
+          "batchNumber": "MP-2710E",
+          "expiryDate": "2027-10-24"
+        },
+        "systemQtyAtStart": 228,
+        "countedQty": 228,
+        "countedBy": {
+          "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+          "name": "Jamal"
+        },
+        "difference": 0,
+        "reason": null,
+        "note": null,
+        "lineStatus": "MATCHED",
+        "decidedBy": null,
+        "decidedAt": null
+      },
+      {
+        "id": "1dfc2328-0d9c-4b3f-9f7a-c3379cb2c654",
+        "shelf": {
+          "id": "df3a631a-a8e3-4060-a262-6934edc2a23f",
+          "code": "C-03-02",
+          "type": "SHELF"
+        },
+        "product": {
+          "id": "97abb8f0-1b06-48eb-8c4f-ce355d9df2c2",
+          "name": "Mustard Oil 500 ml",
+          "sku": "MO-500"
+        },
+        "batch": {
+          "id": "12a5de03-0ee1-464e-977a-116b5cf4024c",
+          "batchNumber": "MO-2706H",
+          "expiryDate": "2027-06-29"
+        },
+        "systemQtyAtStart": 192,
+        "countedQty": 192,
+        "countedBy": {
+          "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+          "name": "Jamal"
+        },
+        "difference": 0,
+        "reason": null,
+        "note": null,
+        "lineStatus": "MATCHED",
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,371 @@
+{
+  "endpoint": "POST /api/v1/stock-counts",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/stock-counts",
+    "body": {
+      "warehouseId": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+      "scopeType": "WAREHOUSE",
+      "scopeRefId": null,
+      "assignedToMemberId": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Stock count started",
+    "requestId": "00000000-0000-4000-8000-000000000201",
+    "data": {
+      "id": "24e067ae-31da-4ab1-859a-1970fc74b250",
+      "countNumber": "CNT-18",
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "scopeType": "WAREHOUSE",
+      "scopeRefId": null,
+      "status": "OPEN",
+      "assignedTo": {
+        "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+        "name": "Babul"
+      },
+      "startedBy": {
+        "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+        "name": "Imran"
+      },
+      "startedAt": "2026-12-19T06:00:00.000Z",
+      "submittedAt": null,
+      "createdAt": "2026-12-19T06:00:00.000Z",
+      "updatedAt": "2026-12-19T06:00:00.000Z",
+      "scopeCode": null,
+      "items": [
+        {
+          "id": "18bfa5ab-64cf-4944-a9a4-4f789ed0adea",
+          "shelf": {
+            "id": "e4bb78db-8de2-421c-903d-7e6bdb5f4e45",
+            "code": "A-03-01",
+            "type": "SHELF"
+          },
+          "product": {
+            "id": "51da472d-de79-4f41-8beb-6517f64258ff",
+            "name": "Orange Juice 250 ml",
+            "sku": "OJ-250"
+          },
+          "batch": {
+            "id": "150d3dbe-b58e-4ddf-ad83-3ce23d87fdd1",
+            "batchNumber": "OJ250-OP1",
+            "expiryDate": "2027-07-29"
+          },
+          "systemQtyAtStart": 366,
+          "countedQty": null,
+          "countedBy": null,
+          "difference": null,
+          "reason": null,
+          "note": null,
+          "lineStatus": "NOT_COUNTED",
+          "decidedBy": null,
+          "decidedAt": null
+        },
+        {
+          "id": "ba4f883b-f542-4879-8fe8-0a3a5c62f8f6",
+          "shelf": {
+            "id": "f9603f4a-7f63-4a9e-8c6a-def86bb332d1",
+            "code": "A-04-04",
+            "type": "SHELF"
+          },
+          "product": {
+            "id": "07b1d20c-cc8c-45f1-8e32-6930cacc82c2",
+            "name": "Lychee Drink 200 ml",
+            "sku": "LD-200"
+          },
+          "batch": {
+            "id": "49064f9a-5d10-4e3f-9d5a-65f468a57b66",
+            "batchNumber": "LD200-OP1",
+            "expiryDate": "2027-04-20"
+          },
+          "systemQtyAtStart": 234,
+          "countedQty": null,
+          "countedBy": null,
+          "difference": null,
+          "reason": null,
+          "note": null,
+          "lineStatus": "NOT_COUNTED",
+          "decidedBy": null,
+          "decidedAt": null
+        },
+        {
+          "id": "51c77410-e08c-468f-b537-d957064ab76a",
+          "shelf": {
+            "id": "24574a25-acf9-443d-9cfc-a6f41baea3fe",
+            "code": "B-02-03",
+            "type": "SHELF"
+          },
+          "product": {
+            "id": "431689f0-b949-49a3-98ab-d43647871220",
+            "name": "Drinking Water 500 ml",
+            "sku": "DW-500"
+          },
+          "batch": {
+            "id": "45533c5b-684e-4b1c-879d-2a476e2589ce",
+            "batchNumber": "DW500-OP1",
+            "expiryDate": "2027-01-07"
+          },
+          "systemQtyAtStart": 60,
+          "countedQty": null,
+          "countedBy": null,
+          "difference": null,
+          "reason": null,
+          "note": null,
+          "lineStatus": "NOT_COUNTED",
+          "decidedBy": null,
+          "decidedAt": null
+        },
+        {
+          "id": "1eaf6a76-fa9a-4803-bb3d-2ef973ccfef8",
+          "shelf": {
+            "id": "24574a25-acf9-443d-9cfc-a6f41baea3fe",
+            "code": "B-02-03",
+            "type": "SHELF"
+          },
+          "product": {
+            "id": "431689f0-b949-49a3-98ab-d43647871220",
+            "name": "Drinking Water 500 ml",
+            "sku": "DW-500"
+          },
+          "batch": {
+            "id": "c96ac7e4-25ce-478b-99c7-d5f580efe1a8",
+            "batchNumber": "DW500-OP2",
+            "expiryDate": "2027-07-24"
+          },
+          "systemQtyAtStart": 312,
+          "countedQty": null,
+          "countedBy": null,
+          "difference": null,
+          "reason": null,
+          "note": null,
+          "lineStatus": "NOT_COUNTED",
+          "decidedBy": null,
+          "decidedAt": null
+        },
+        {
+          "id": "4a95d77e-9b7f-4d51-8d88-1448878db8b1",
+          "shelf": {
+            "id": "6a8a9919-c7fe-4a89-8772-9b75fb686e21",
+            "code": "A-01-02",
+            "type": "SHELF"
+          },
+          "product": {
+            "id": "396b0a7a-2f8c-4ff2-afd8-376acf7aa3f6",
+            "name": "Coconut Water 330 ml",
+            "sku": "CW-330"
+          },
+          "batch": {
+            "id": "d46228a1-5d01-4fbe-abfa-7372159674c4",
+            "batchNumber": "CW330-OP1",
+            "expiryDate": "2026-12-15"
+          },
+          "systemQtyAtStart": 96,
+          "countedQty": null,
+          "countedBy": null,
+          "difference": null,
+          "reason": null,
+          "note": null,
+          "lineStatus": "NOT_COUNTED",
+          "decidedBy": null,
+          "decidedAt": null
+        },
+        {
+          "id": "a444ab16-23ad-4516-92ca-27de41692cfa",
+          "shelf": {
+            "id": "6a8a9919-c7fe-4a89-8772-9b75fb686e21",
+            "code": "A-01-02",
+            "type": "SHELF"
+          },
+          "product": {
+            "id": "396b0a7a-2f8c-4ff2-afd8-376acf7aa3f6",
+            "name": "Coconut Water 330 ml",
+            "sku": "CW-330"
+          },
+          "batch": {
+            "id": "8706fdb6-c516-4db5-b9e4-20a03d0a3143",
+            "batchNumber": "CW330-OP2",
+            "expiryDate": "2027-01-12"
+          },
+          "systemQtyAtStart": 96,
+          "countedQty": null,
+          "countedBy": null,
+          "difference": null,
+          "reason": null,
+          "note": null,
+          "lineStatus": "NOT_COUNTED",
+          "decidedBy": null,
+          "decidedAt": null
+        },
+        {
+          "id": "67ddb697-1ea4-4071-ad3b-b786ab3ea8ca",
+          "shelf": {
+            "id": "fc3d39e5-0291-44ae-9fd1-8c70877ea714",
+            "code": "A-03-02",
+            "type": "SHELF"
+          },
+          "product": {
+            "id": "40e06ec5-569d-457f-8c93-a5a54da26b39",
+            "name": "UHT Milk 500 ml",
+            "sku": "UM-500"
+          },
+          "batch": {
+            "id": "fdd27a8c-6a2f-4093-b5f1-dcce8d3e5f35",
+            "batchNumber": "UM500-OP1",
+            "expiryDate": "2027-05-12"
+          },
+          "systemQtyAtStart": 528,
+          "countedQty": null,
+          "countedBy": null,
+          "difference": null,
+          "reason": null,
+          "note": null,
+          "lineStatus": "NOT_COUNTED",
+          "decidedBy": null,
+          "decidedAt": null
+        },
+        {
+          "id": "051d225e-87a1-469a-a97a-1ff36f9ee982",
+          "shelf": {
+            "id": "27a174dc-23b4-4ddb-b639-ad15c2b9d244",
+            "code": "B-01-01",
+            "type": "SHELF"
+          },
+          "product": {
+            "id": "07724f19-76eb-47ba-9685-bdaa280b2fbb",
+            "name": "Milk Powder 500 g",
+            "sku": "MP-500"
+          },
+          "batch": {
+            "id": "8fdb3fa0-b1df-42ab-b98e-508fb48c09bf",
+            "batchNumber": "MP500-OP1",
+            "expiryDate": "2027-01-14"
+          },
+          "systemQtyAtStart": 246,
+          "countedQty": null,
+          "countedBy": null,
+          "difference": null,
+          "reason": null,
+          "note": null,
+          "lineStatus": "NOT_COUNTED",
+          "decidedBy": null,
+          "decidedAt": null
+        },
+        {
+          "id": "5a2adadf-0897-4131-a17a-3deaec06219e",
+          "shelf": {
+            "id": "27a174dc-23b4-4ddb-b639-ad15c2b9d244",
+            "code": "B-01-01",
+            "type": "SHELF"
+          },
+          "product": {
+            "id": "07724f19-76eb-47ba-9685-bdaa280b2fbb",
+            "name": "Milk Powder 500 g",
+            "sku": "MP-500"
+          },
+          "batch": {
+            "id": "55e8fc9d-1a49-49cd-8670-b4deca9a9c9b",
+            "batchNumber": "MP500-OP2",
+            "expiryDate": "2028-01-22"
+          },
+          "systemQtyAtStart": 312,
+          "countedQty": null,
+          "countedBy": null,
+          "difference": null,
+          "reason": null,
+          "note": null,
+          "lineStatus": "NOT_COUNTED",
+          "decidedBy": null,
+          "decidedAt": null
+        },
+        {
+          "id": "8cbf878c-6597-47ad-9010-0cc44b068e74",
+          "shelf": {
+            "id": "3f4d4101-d900-4ea2-b098-296c6dc30380",
+            "code": "B-02-04",
+            "type": "SHELF"
+          },
+          "product": {
+            "id": "df46d3fb-cbd3-4edf-8376-13bc723e5288",
+            "name": "Sweet Yogurt Cup 100 g",
+            "sku": "SY-100"
+          },
+          "batch": {
+            "id": "3d3a3997-1eaa-49b3-b1b5-0aa02d7244ae",
+            "batchNumber": "SY100-OP1",
+            "expiryDate": "2027-06-02"
+          },
+          "systemQtyAtStart": 408,
+          "countedQty": null,
+          "countedBy": null,
+          "difference": null,
+          "reason": null,
+          "note": null,
+          "lineStatus": "NOT_COUNTED",
+          "decidedBy": null,
+          "decidedAt": null
+        },
+        {
+          "id": "315864c9-1104-4ce0-81ef-c31142bd3cac",
+          "shelf": {
+            "id": "9d660f47-bac9-4bc6-a4c6-6da38a959f43",
+            "code": "A-01-04",
+            "type": "SHELF"
+          },
+          "product": {
+            "id": "7a4a7073-b408-44eb-9892-9a14bb602450",
+            "name": "Butter 200 g",
+            "sku": "BT-200"
+          },
+          "batch": {
+            "id": "21fd683a-a624-4e0a-8b18-6417883ba990",
+            "batchNumber": "BT200-OP1",
+            "expiryDate": "2027-12-04"
+          },
+          "systemQtyAtStart": 580,
+          "countedQty": null,
+          "countedBy": null,
+          "difference": null,
+          "reason": null,
+          "note": null,
+          "lineStatus": "NOT_COUNTED",
+          "decidedBy": null,
+          "decidedAt": null
+        },
+        {
+          "id": "94921cc9-48bc-4840-8214-e1c3fa1799e3",
+          "shelf": {
+            "id": "48bfa0d5-544f-4336-b6cb-6807d53ef07a",
+            "code": "A-03-03",
+            "type": "SHELF"
+          },
+          "product": {
+            "id": "67cb1ac6-4ed0-425a-93ac-f6efbe67a626",
+            "name": "Condensed Milk 390 g",
+            "sku": "CM-390"
+          },
+          "batch": {
+            "id": "4f30f56d-8878-4700-a4a3-d006b114acbc",
+            "batchNumber": "CM390-OP1",
+            "expiryDate": "2027-01-02"
+          },
+          "systemQtyAtStart": 24,
+          "countedQty": null,
+          "countedBy": null,
+          "difference": null,
+          "reason": null,
+          "note": null,
+          "lineStatus": "NOT_COUNTED",
+          "decidedBy": null,
+          "decidedAt": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Purchase order loaded",
+  "requestId": "00000000-0000-4000-8000-000000000035",
+  "data": {
+    "id": "5ed1cc4c-b7bd-45a7-96b7-82a59953c155",
+    "poNumber": "PO-1046",
+    "supplier": {
+      "id": "f3c75fbe-0960-4123-bd02-ac6cc0eb8a77",
+      "name": "Fresh Foods",
+      "email": "orders@fresh-foods.example.com",
+      "phone": "01800001001",
+      "usesPortal": true
+    },
+    "warehouse": {
+      "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+      "name": "Dhaka",
+      "code": "DHK"
+    },
+    "status": "RECEIVED",
+    "source": "MANUAL",
+    "totalAmount": "5000.00",
+    "requestedDeliveryDate": "2026-11-21",
+    "promisedDeliveryDate": "2026-11-21",
+    "acceptedVia": "PORTAL",
+    "responseRecordedBy": null,
+    "declineReason": null,
+    "createdBy": {
+      "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+      "name": "Sadia"
+    },
+    "approvedBy": {
+      "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+      "name": "Sadia"
+    },
+    "approvedAt": "2026-11-14T04:40:00.000Z",
+    "sentAt": "2026-11-14T04:40:00.000Z",
+    "respondedAt": "2026-11-15T06:00:00.000Z",
+    "closedAt": null,
+    "createdAt": "2026-11-14T04:00:00.000Z",
+    "updatedAt": "2026-11-21T05:00:00.000Z",
+    "lineCount": 1,
+    "piecesOrdered": 100,
+    "paidAmount": "0.00",
+    "lateDays": 0,
+    "notes": null,
+    "supplierNote": null,
+    "items": [
+      {
+        "id": "74f2361c-4529-4349-b727-447124b91381",
+        "product": {
+          "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+          "name": "Mango Juice 250 ml",
+          "sku": "MJ-250"
+        },
+        "quantityOrdered": 100,
+        "unitBuyingPrice": "50.00",
+        "quantityGood": 90,
+        "quantityDamaged": 10,
+        "quantityOutstanding": 0,
+        "lineTotal": "5000.00"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "f79bd661-41c5-4ffd-8cc8-fdc93b10d002",
+        "grnNumber": "GRN-220",
+        "purchaseOrder": {
+          "id": "5ed1cc4c-b7bd-45a7-96b7-82a59953c155",
+          "poNumber": "PO-1046"
+        },
+        "warehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "receivedBy": {
+          "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+          "name": "Jamal"
+        },
+        "receivedAt": "2026-11-21T05:00:00.000Z",
+        "damageNote": "Crushed cartons on arrival",
+        "checklist": {
+          "packagingIntact": false,
+          "labelsMatch": true,
+          "expiryOk": true,
+          "sealOk": false
+        },
+        "createdAt": "2026-11-21T05:00:00.000Z",
+        "updatedAt": "2026-11-21T05:00:00.000Z",
+        "items": [
+          {
+            "id": "f67fdc43-20c9-4ee1-833c-b3292fba322f",
+            "purchaseOrderItemId": "74f2361c-4529-4349-b727-447124b91381",
+            "product": {
+              "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+              "name": "Mango Juice 250 ml",
+              "sku": "MJ-250"
+            },
+            "batch": {
+              "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+              "batchNumber": "MJ-2412",
+              "expiryDate": "2027-06-30"
+            },
+            "quantityArrived": 100,
+            "quantityGood": 90,
+            "quantityDamaged": 10,
+            "putawayShelf": {
+              "id": "54f49a5f-c4d7-4f29-8c0b-4a551e5af90a",
+              "code": "A-01-03",
+              "type": "SHELF"
+            }
+          }
+        ]
+      }
+    ],
+    "statusHistory": [
+      {
+        "id": "525a25d8-03df-414a-a8c9-7c4ef58f16a0",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "reason": null,
+        "changedBy": {
+          "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+          "name": "Sadia"
+        },
+        "changedBySupplierAccountId": null,
+        "createdAt": "2026-11-14T04:00:00.000Z"
+      },
+      {
+        "id": "eb575634-27b7-4dd0-b34f-81ac73226c96",
+        "fromStatus": "DRAFT",
+        "toStatus": "WAITING_FOR_APPROVAL",
+        "reason": null,
+        "changedBy": {
+          "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+          "name": "Sadia"
+        },
+        "changedBySupplierAccountId": null,
+        "createdAt": "2026-11-14T04:20:00.000Z"
+      },
+      {
+        "id": "ead1c90e-8c5a-4a5b-aa4e-2a0fe07987eb",
+        "fromStatus": "WAITING_FOR_APPROVAL",
+        "toStatus": "APPROVED",
+        "reason": null,
+        "changedBy": {
+          "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+          "name": "Sadia"
+        },
+        "changedBySupplierAccountId": null,
+        "createdAt": "2026-11-14T04:40:00.000Z"
+      },
+      {
+        "id": "adb53059-feae-45fe-87d1-ea74b2b8f2d8",
+        "fromStatus": "APPROVED",
+        "toStatus": "ACCEPTED",
+        "reason": null,
+        "changedBy": null,
+        "changedBySupplierAccountId": "a54c41b2-2e5b-4817-9eb9-f99402e5dc4c",
+        "createdAt": "2026-11-15T06:00:00.000Z"
+      },
+      {
+        "id": "65fc86c4-bb97-4c6e-9876-4efbf78341c0",
+        "fromStatus": "ACCEPTED",
+        "toStatus": "RECEIVED",
+        "reason": null,
+        "changedBy": {
+          "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+          "name": "Jamal"
+        },
+        "changedBySupplierAccountId": null,
+        "createdAt": "2026-11-21T05:00:00.000Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Recall list loaded",
+  "requestId": "00000000-0000-4000-8000-000000000027",
+  "data": [
+    {
+      "shop": {
+        "id": "480245af-f64f-4d95-84bf-37e2fcc15e07",
+        "name": "Karim Store",
+        "phone": "01711000000",
+        "email": "karim-store@shops.example.com"
+      },
+      "salesOrder": {
+        "id": "65c78f23-047c-4b36-8e03-b031de8b2aa0",
+        "soNumber": "SO-5531"
+      },
+      "quantitySent": 20,
+      "quantityReturned": 2,
+      "quantityKept": 18
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "endpoint": "POST /api/v1/sales-orders/{id}/deliveries",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/sales-orders/d3c466e9-4954-4b46-9b38-9b9377130b60/deliveries",
+    "body": {
+      "assignedToMemberId": "453863a5-b175-43bb-878c-69168069cc62"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Delivery assigned",
+    "requestId": "00000000-0000-4000-8000-000000000182",
+    "data": {
+      "id": "f47d4a16-d8e7-4988-9cb2-3289a93ca856",
+      "salesOrder": {
+        "id": "d3c466e9-4954-4b46-9b38-9b9377130b60",
+        "soNumber": "SO-5592"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "status": "ASSIGNED",
+      "trackingToken": "JMLjVesRi0_oGtTL8xEcPyNrtyZJnVxUjAQh3Agj88k",
+      "codeSentAt": null,
+      "wrongCodeCount": 0,
+      "dispatchedAt": null,
+      "completedAt": null,
+      "failureReason": null,
+      "failureOutcome": null,
+      "overrideBy": null,
+      "note": null,
+      "createdAt": "2026-12-18T04:23:00.000Z",
+      "updatedAt": "2026-12-18T04:23:00.000Z",
+      "shop": {
+        "id": "ce8e59b3-ddc2-4a67-93a6-41eba641f4ee",
+        "name": "Bhorer Alo Store",
+        "phone": "01700002015",
+        "email": "bhorer-alo-store@shops.example.com",
+        "address": "Savar Bazar, Dhaka",
+        "area": "Savar"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "orderStatus": "PICKING",
+      "pieces": 228,
+      "totalAmount": "10962.00",
+      "codeTriesLeft": 5
+    }
+  }
+}

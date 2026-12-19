@@ -1,0 +1,38 @@
+{
+  "endpoint": "POST /api/v1/members/{id}/reactivate",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/members/762319ab-9559-4319-b039-22fef1cac324/reactivate",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Member reactivated",
+    "requestId": "00000000-0000-4000-8000-000000000119",
+    "data": {
+      "id": "762319ab-9559-4319-b039-22fef1cac324",
+      "name": "Habib",
+      "email": "habib@example.com",
+      "role": "STAFF",
+      "status": "ACTIVE",
+      "canApprovePo": false,
+      "approvalLimitAmount": null,
+      "isSalesRep": false,
+      "canAddShops": false,
+      "warehouses": [
+        {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        }
+      ],
+      "lastActiveAt": "2026-12-19T06:09:00.000Z",
+      "openTasks": 0,
+      "uncollectedCash": "0.00",
+      "invitation": null,
+      "createdAt": "2026-10-18T03:00:00.000Z"
+    }
+  }
+}

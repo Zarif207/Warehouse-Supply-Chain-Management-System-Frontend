@@ -1,0 +1,22 @@
+{
+  "endpoint": "PATCH /api/v1/categories/{id}",
+  "request": {
+    "method": "PATCH",
+    "url": "/api/v1/categories/c84132c4-cd31-425f-a73a-0feb9b05ec5d",
+    "body": {
+      "name": "Cold drinks"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Category renamed",
+    "requestId": "00000000-0000-4000-8000-000000000140",
+    "data": {
+      "id": "c84132c4-cd31-425f-a73a-0feb9b05ec5d",
+      "name": "Cold drinks",
+      "productCount": 5
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "endpoint": "POST /api/v1/transfers/{id}/cancel",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/transfers/c73df311-fec8-4119-af6d-70f7c5e46e9f/cancel",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Transfer cancelled",
+    "requestId": "00000000-0000-4000-8000-000000000199",
+    "data": {
+      "id": "c73df311-fec8-4119-af6d-70f7c5e46e9f",
+      "transferNumber": "TR-20",
+      "fromWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "toWarehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "status": "CANCELLED",
+      "source": "MANUAL",
+      "createdBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "sentBy": null,
+      "receivedBy": null,
+      "sentAt": null,
+      "receivedAt": null,
+      "differenceValue": "0.00",
+      "createdAt": "2026-11-30T04:03:00.000Z",
+      "updatedAt": "2026-11-30T05:03:00.000Z",
+      "items": [
+        {
+          "id": "4ba236ce-9933-40c3-8ee6-27a76df1febf",
+          "product": {
+            "id": "51da472d-de79-4f41-8beb-6517f64258ff",
+            "name": "Orange Juice 250 ml",
+            "sku": "OJ-250"
+          },
+          "batch": {
+            "id": "150d3dbe-b58e-4ddf-ad83-3ce23d87fdd1",
+            "batchNumber": "OJ250-OP1",
+            "expiryDate": "2027-07-29"
+          },
+          "fromShelf": null,
+          "quantitySent": 24,
+          "quantityReceivedGood": null,
+          "quantityReceivedDamaged": null,
+          "unitCost": "48.00",
+          "quantityMissing": null
+        },
+        {
+          "id": "140ab791-d163-4427-bec2-300a74db8ae6",
+          "product": {
+            "id": "dd7b4bad-66b4-4912-b2ff-701a4650f771",
+            "name": "Dishwash Bar 300 g",
+            "sku": "DB-300"
+          },
+          "batch": null,
+          "fromShelf": null,
+          "quantitySent": 24,
+          "quantityReceivedGood": null,
+          "quantityReceivedDamaged": null,
+          "unitCost": "28.00",
+          "quantityMissing": null
+        },
+        {
+          "id": "da3382c2-daaf-4179-8ff8-9cbb895ea349",
+          "product": {
+            "id": "6d424ecb-3f0b-44e5-b403-3d8fb9be59df",
+            "name": "Soybean Oil 1 L",
+            "sku": "SO-1L"
+          },
+          "batch": {
+            "id": "c2951896-2d51-4561-993f-472be07f54ba",
+            "batchNumber": "SO1L-OP1",
+            "expiryDate": "2027-12-19"
+          },
+          "fromShelf": null,
+          "quantitySent": 24,
+          "quantityReceivedGood": null,
+          "quantityReceivedDamaged": null,
+          "unitCost": "162.00",
+          "quantityMissing": null
+        },
+        {
+          "id": "f2bf8da0-c7d8-4a1c-b0d8-d8531941946b",
+          "product": {
+            "id": "e02573a2-d59e-4c89-9cbf-31ca763fb478",
+            "name": "Coconut Hair Oil 200 ml",
+            "sku": "HO-200"
+          },
+          "batch": {
+            "id": "a9d02dd4-a795-4cd8-859d-8ddf61b85d03",
+            "batchNumber": "HO-2707F",
+            "expiryDate": "2027-07-21"
+          },
+          "fromShelf": null,
+          "quantitySent": 24,
+          "quantityReceivedGood": null,
+          "quantityReceivedDamaged": null,
+          "unitCost": "108.00",
+          "quantityMissing": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "endpoint": "POST /api/v1/sales-orders/{id}/confirm",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/sales-orders/aab9afde-11d1-47c0-ae37-6a40f66c8f60/confirm",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Sales order confirmed",
+    "requestId": "00000000-0000-4000-8000-000000000178",
+    "data": {
+      "id": "aab9afde-11d1-47c0-ae37-6a40f66c8f60",
+      "soNumber": "SO-5540",
+      "shop": {
+        "id": "4c57232e-7c2c-4cd8-808b-599a3b223a0c",
+        "name": "Bhai Bhai Store",
+        "contactPerson": "Abdul Malek",
+        "phone": "01700002001",
+        "email": "bhai-bhai-store@shops.example.com",
+        "area": "Mirpur",
+        "address": "Mirpur Bazar, Dhaka",
+        "homeWarehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "assignedSr": {
+          "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+          "name": "Rafi"
+        },
+        "creditLimit": "15000.00",
+        "paymentTermsDays": 7,
+        "addedBy": {
+          "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+          "name": "Rafi"
+        },
+        "isActive": true,
+        "createdAt": "2026-10-20T09:00:00.000Z",
+        "updatedAt": "2026-11-30T06:50:00.000Z",
+        "due": "0.00",
+        "balance": "0.00",
+        "oldestUnpaidDays": null,
+        "isOverdue": false
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "CONFIRMED",
+      "enteredBy": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "salesRep": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "confirmedAt": "2026-12-08T05:00:00.000Z",
+      "creditOverrideReason": null,
+      "subtotalAmount": "700.00",
+      "discountType": null,
+      "discountValue": null,
+      "discountAmount": "0.00",
+      "discountGivenBy": null,
+      "totalAmount": "700.00",
+      "amountPaid": "0.00",
+      "paymentStatus": "UNPAID",
+      "dueDate": null,
+      "requestedDeliveryDate": "2026-11-27",
+      "deliveredAt": null,
+      "createdAt": "2026-11-26T10:46:00.000Z",
+      "updatedAt": "2026-12-08T05:00:00.000Z",
+      "isOverdue": false,
+      "lineCount": 1,
+      "pieces": 10,
+      "area": "Mirpur",
+      "deliveryAddress": "Mirpur Bazar, Dhaka",
+      "notes": null,
+      "items": [
+        {
+          "id": "de5e2838-9d86-4d27-b990-dc9c984639b9",
+          "product": {
+            "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+            "name": "Mango Juice 250 ml",
+            "sku": "MJ-250"
+          },
+          "quantityOrdered": 10,
+          "unitSellingPrice": "70.00",
+          "unitBuyingCost": "50.00",
+          "quantityAccepted": null,
+          "lineTotal": "700.00",
+          "available": 0,
+          "quantityShort": 10,
+          "reservations": []
+        }
+      ],
+      "delivery": null,
+      "invoices": [],
+      "statusHistory": [
+        {
+          "id": "445c4ba2-a109-4a67-9f73-b2cac4f8ce19",
+          "fromStatus": null,
+          "toStatus": "PENDING",
+          "reason": null,
+          "changedBy": {
+            "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+            "name": "Rafi"
+          },
+          "createdAt": "2026-11-26T10:46:00.000Z"
+        },
+        {
+          "id": "da14ff99-4137-4c48-a0bf-2622a9958946",
+          "fromStatus": "PENDING",
+          "toStatus": "CONFIRMED",
+          "reason": null,
+          "changedBy": {
+            "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+            "name": "Sadia"
+          },
+          "createdAt": "2026-12-08T05:00:00.000Z"
+        }
+      ]
+    }
+  }
+}

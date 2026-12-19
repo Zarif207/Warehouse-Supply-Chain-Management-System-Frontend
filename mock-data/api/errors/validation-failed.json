@@ -1,0 +1,20 @@
+{
+  "success": false,
+  "statusCode": 422,
+  "code": "VALIDATION_FAILED",
+  "message": "Please check the highlighted fields.",
+  "requestId": "00000000-0000-4000-8000-000000000107",
+  "data": null,
+  "issues": [
+    {
+      "path": "body.phone",
+      "code": "REQUIRED",
+      "message": "Phone is required."
+    },
+    {
+      "path": "body.lines.0.quantity",
+      "code": "OUT_OF_RANGE",
+      "message": "Quantity must be at least 1."
+    }
+  ]
+}

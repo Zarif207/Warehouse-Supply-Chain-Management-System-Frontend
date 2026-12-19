@@ -1,0 +1,159 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Quarantine loaded",
+  "requestId": "00000000-0000-4000-8000-000000000029",
+  "data": [
+    {
+      "id": "f48fe326-cdbc-421a-92a3-8c83cf1d5b02",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "product": {
+        "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+        "name": "Mango Juice 250 ml",
+        "sku": "MJ-250"
+      },
+      "batch": {
+        "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+        "batchNumber": "MJ-2412",
+        "expiryDate": "2027-06-30"
+      },
+      "quantity": 2,
+      "unitCost": "50.00",
+      "sourceType": "SHOP_RETURN",
+      "sourceId": "5c2f1902-434b-4502-9ad0-18696e617c2a",
+      "sourceNumber": "RET-34",
+      "arrivedAt": "2026-11-24T07:00:00.000Z"
+    },
+    {
+      "id": "0c036f16-734e-4151-8bde-a4034ac37bbb",
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "product": {
+        "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+        "name": "Mango Juice 250 ml",
+        "sku": "MJ-250"
+      },
+      "batch": {
+        "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+        "batchNumber": "MJ-2412",
+        "expiryDate": "2027-06-30"
+      },
+      "quantity": 1,
+      "unitCost": "50.00",
+      "sourceType": "TRANSFER",
+      "sourceId": "fb480842-f1b2-4904-a82a-d5d95ed78fb2",
+      "sourceNumber": "TR-21",
+      "arrivedAt": "2026-12-06T09:00:00.000Z"
+    },
+    {
+      "id": "392a3dd9-9bfb-45c6-aad2-fcf7d96d76ae",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "product": {
+        "id": "0493228d-1dc1-4be6-90a8-a2b15c8bdde5",
+        "name": "Hand Wash 200 ml",
+        "sku": "HW-200"
+      },
+      "batch": {
+        "id": "85c2d93d-14d3-46f2-9afe-6ddf5d24d8a3",
+        "batchNumber": "HW-2707H",
+        "expiryDate": "2027-07-12"
+      },
+      "quantity": 1,
+      "unitCost": "64.00",
+      "sourceType": "SHOP_RETURN",
+      "sourceId": "62ca94fa-27de-4b0b-88c4-5c23d6c50122",
+      "sourceNumber": "RET-43",
+      "arrivedAt": "2026-12-12T07:22:00.000Z"
+    },
+    {
+      "id": "d931fc8a-26f2-4e6a-ab84-93d80112cf21",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "product": {
+        "id": "e53db332-6754-4bc6-a798-3e3784c2b28b",
+        "name": "Semolina 500 g",
+        "sku": "SM-500"
+      },
+      "batch": {
+        "id": "9f15f9ca-58b0-428e-9c6b-4cc8885be76f",
+        "batchNumber": "SM500-OP2",
+        "expiryDate": "2027-11-05"
+      },
+      "quantity": 2,
+      "unitCost": "34.00",
+      "sourceType": "SHOP_RETURN",
+      "sourceId": "62ca94fa-27de-4b0b-88c4-5c23d6c50122",
+      "sourceNumber": "RET-43",
+      "arrivedAt": "2026-12-12T07:22:00.000Z"
+    },
+    {
+      "id": "6e445841-1309-44e9-bee9-d2bcb4730a62",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "product": {
+        "id": "51da472d-de79-4f41-8beb-6517f64258ff",
+        "name": "Orange Juice 250 ml",
+        "sku": "OJ-250"
+      },
+      "batch": {
+        "id": "150d3dbe-b58e-4ddf-ad83-3ce23d87fdd1",
+        "batchNumber": "OJ250-OP1",
+        "expiryDate": "2027-07-29"
+      },
+      "quantity": 1,
+      "unitCost": "48.00",
+      "sourceType": "SHOP_RETURN",
+      "sourceId": "a3c43017-8fce-458c-9b3b-2313dd955bcc",
+      "sourceNumber": "RET-44",
+      "arrivedAt": "2026-12-16T07:37:00.000Z"
+    },
+    {
+      "id": "168ac994-55b7-4b6e-b19f-24f6133ab2e6",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "product": {
+        "id": "e02573a2-d59e-4c89-9cbf-31ca763fb478",
+        "name": "Coconut Hair Oil 200 ml",
+        "sku": "HO-200"
+      },
+      "batch": {
+        "id": "5379c3b2-c8de-4e42-8d0d-baa6b631de6f",
+        "batchNumber": "HO-2712E",
+        "expiryDate": "2027-12-30"
+      },
+      "quantity": 13,
+      "unitCost": "108.00",
+      "sourceType": "RECEIVING",
+      "sourceId": "e07d1199-e20f-43af-a7a0-c4357c5d3b75",
+      "sourceNumber": "GRN-236",
+      "arrivedAt": "2026-12-19T04:21:00.000Z"
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 20,
+    "total": 6,
+    "totalPages": 1
+  }
+}

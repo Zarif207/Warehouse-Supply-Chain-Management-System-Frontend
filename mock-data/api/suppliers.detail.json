@@ -1,0 +1,64 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Supplier loaded",
+  "requestId": "00000000-0000-4000-8000-000000000031",
+  "data": {
+    "id": "80359e05-f2fb-4ff6-b7ce-16e827455bf6",
+    "name": "Padma Dairy Supply",
+    "contactPerson": "Salma",
+    "phone": "01800001002",
+    "email": "orders@padma-dairy-supply.example.com",
+    "address": "Industrial Area, Sirajganj",
+    "city": "Sirajganj",
+    "leadTimeDays": 3,
+    "paymentTermsDays": 15,
+    "isActive": true,
+    "createdAt": "2026-10-18T03:00:00.000Z",
+    "updatedAt": "2026-12-12T06:41:00.000Z",
+    "due": "231523.00",
+    "portalStatus": "ACTIVE",
+    "openPurchaseOrders": 0,
+    "totalPaid": "317805.00",
+    "productCount": 6,
+    "products": [
+      {
+        "id": "40e06ec5-569d-457f-8c93-a5a54da26b39",
+        "name": "UHT Milk 500 ml",
+        "sku": "UM-500",
+        "buyingPrice": "52.00"
+      },
+      {
+        "id": "07724f19-76eb-47ba-9685-bdaa280b2fbb",
+        "name": "Milk Powder 500 g",
+        "sku": "MP-500",
+        "buyingPrice": "360.00"
+      },
+      {
+        "id": "df46d3fb-cbd3-4edf-8376-13bc723e5288",
+        "name": "Sweet Yogurt Cup 100 g",
+        "sku": "SY-100",
+        "buyingPrice": "28.00"
+      },
+      {
+        "id": "7a4a7073-b408-44eb-9892-9a14bb602450",
+        "name": "Butter 200 g",
+        "sku": "BT-200",
+        "buyingPrice": "215.00"
+      },
+      {
+        "id": "67cb1ac6-4ed0-425a-93ac-f6efbe67a626",
+        "name": "Condensed Milk 390 g",
+        "sku": "CM-390",
+        "buyingPrice": "78.00"
+      },
+      {
+        "id": "5ce5c0ba-ae08-4286-802b-f5c53b4b8234",
+        "name": "Chocolate Milk 200 ml",
+        "sku": "CH-200",
+        "buyingPrice": "33.00"
+      }
+    ]
+  }
+}

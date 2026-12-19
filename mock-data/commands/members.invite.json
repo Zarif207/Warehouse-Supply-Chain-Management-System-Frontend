@@ -1,0 +1,53 @@
+{
+  "endpoint": "POST /api/v1/members/invitations",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/members/invitations",
+    "body": {
+      "name": "Mitu",
+      "email": "mitu@example.com",
+      "role": "STAFF",
+      "warehouseIds": [
+        "3b064f7c-3020-4c30-8302-ee41a527235d"
+      ],
+      "canApprovePo": false,
+      "approvalLimitAmount": null,
+      "isSalesRep": false,
+      "canAddShops": false
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Invitation sent",
+    "requestId": "00000000-0000-4000-8000-000000000114",
+    "data": {
+      "id": "bbab0b49-460e-4fcb-8f20-34565f8b3397",
+      "name": "Mitu",
+      "email": "mitu@example.com",
+      "role": "STAFF",
+      "status": "INVITED",
+      "canApprovePo": false,
+      "approvalLimitAmount": null,
+      "isSalesRep": false,
+      "canAddShops": false,
+      "warehouses": [
+        {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        }
+      ],
+      "lastActiveAt": null,
+      "openTasks": 0,
+      "uncollectedCash": "0.00",
+      "invitation": {
+        "id": "ce0d04e5-0237-49c1-84a4-744fea5ffa68",
+        "status": "PENDING",
+        "expiresAt": "2026-12-24T04:00:00.000Z"
+      },
+      "createdAt": "2026-10-18T03:00:00.000Z"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "success": false,
+  "statusCode": 409,
+  "code": "CREDIT_LIMIT_REASON_REQUIRED",
+  "message": "This order goes over the shop's credit limit. Give a reason to continue.",
+  "requestId": "00000000-0000-4000-8000-000000000100",
+  "data": null,
+  "details": {
+    "creditLimit": "10000.00",
+    "due": "8400.00",
+    "orderTotal": "3200.00"
+  }
+}

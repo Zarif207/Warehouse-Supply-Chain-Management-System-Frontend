@@ -1,0 +1,85 @@
+{
+  "endpoint": "POST /api/v1/sales-orders/{id}/returns",
+  "note": "How the credit is matched to a bill waits for Q22.",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/sales-orders/13ad11a4-6972-4daa-91ee-4a969a7a51c7/returns",
+    "body": {
+      "lines": [
+        {
+          "salesOrderItemId": "8b9ab8e0-f4c7-4e30-9e5e-18c5bca99dac",
+          "batchId": "150d3dbe-b58e-4ddf-ad83-3ce23d87fdd1",
+          "quantity": 2,
+          "reason": "WRONG_PRODUCT"
+        }
+      ]
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Return recorded",
+    "requestId": "00000000-0000-4000-8000-000000000185",
+    "data": {
+      "id": "d4abb34a-1a85-405d-918f-dabfec990e53",
+      "returnNumber": "RET-28",
+      "shop": {
+        "id": "e561d346-c197-41c2-886f-4daf1547f978",
+        "name": "Tista Store"
+      },
+      "salesOrder": {
+        "id": "13ad11a4-6972-4daa-91ee-4a969a7a51c7",
+        "soNumber": "SO-5465"
+      },
+      "deliveryId": null,
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "DECIDED",
+      "creditAmount": "136.00",
+      "recordedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "createdAt": "2026-10-30T07:58:00.000Z",
+      "updatedAt": "2026-10-31T09:58:00.000Z",
+      "atDelivery": false,
+      "items": [
+        {
+          "id": "14bf8ae5-60d8-4ee6-b015-dec3b8c50809",
+          "salesOrderItemId": "8b9ab8e0-f4c7-4e30-9e5e-18c5bca99dac",
+          "product": {
+            "id": "51da472d-de79-4f41-8beb-6517f64258ff",
+            "name": "Orange Juice 250 ml",
+            "sku": "OJ-250"
+          },
+          "batch": {
+            "id": "150d3dbe-b58e-4ddf-ad83-3ce23d87fdd1",
+            "batchNumber": "OJ250-OP1",
+            "expiryDate": "2027-07-29"
+          },
+          "quantity": 2,
+          "reason": "WRONG_PRODUCT",
+          "unitPrice": "68.00",
+          "decision": {
+            "id": "8571b1ef-6235-4e41-8b73-ea52d603d7d8",
+            "disposition": "PUT_BACK",
+            "targetShelf": {
+              "id": "f643b1a1-ff8e-4022-b6e0-88c68781e970",
+              "code": "A-03-01",
+              "type": "SHELF"
+            },
+            "decidedBy": {
+              "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+              "name": "Sadia"
+            },
+            "decidedAt": "2026-10-31T09:58:00.000Z"
+          }
+        }
+      ]
+    }
+  }
+}

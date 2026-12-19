@@ -1,0 +1,145 @@
+{
+  "endpoint": "POST /api/v1/transfers",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/transfers",
+    "body": {
+      "fromWarehouseId": "3b064f7c-3020-4c30-8302-ee41a527235d",
+      "toWarehouseId": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+      "lines": [
+        {
+          "productId": "eafa4658-92ac-49d6-8361-d8c2c1aa8263",
+          "batchId": "ccd1f405-5200-4db6-b1b5-5b2d047bda03",
+          "quantitySent": 48
+        },
+        {
+          "productId": "2867180a-da0a-4d17-bc87-11e08673ff59",
+          "batchId": "c9d0193d-118d-4aeb-98b1-a6fcbea30dfc",
+          "quantitySent": 72
+        },
+        {
+          "productId": "6d424ecb-3f0b-44e5-b403-3d8fb9be59df",
+          "batchId": "c2951896-2d51-4561-993f-472be07f54ba",
+          "quantitySent": 24
+        },
+        {
+          "productId": "2867180a-da0a-4d17-bc87-11e08673ff59",
+          "batchId": "808adcac-1617-4596-bed8-20c298e96689",
+          "quantitySent": 72
+        }
+      ]
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Transfer created",
+    "requestId": "00000000-0000-4000-8000-000000000196",
+    "data": {
+      "id": "2d65df21-656f-457f-bd1e-08aa131b5343",
+      "transferNumber": "TR-25",
+      "fromWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "toWarehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "status": "DRAFT",
+      "source": "MANUAL",
+      "createdBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "sentBy": null,
+      "receivedBy": null,
+      "sentAt": null,
+      "receivedAt": null,
+      "differenceValue": "0.00",
+      "createdAt": "2026-12-19T04:03:00.000Z",
+      "updatedAt": "2026-12-19T04:03:00.000Z",
+      "items": [
+        {
+          "id": "d5ec58e3-644d-4a46-a4db-008065aec376",
+          "product": {
+            "id": "eafa4658-92ac-49d6-8361-d8c2c1aa8263",
+            "name": "Butter Biscuit 80 g",
+            "sku": "BB-80"
+          },
+          "batch": {
+            "id": "ccd1f405-5200-4db6-b1b5-5b2d047bda03",
+            "batchNumber": "BB80-OP2",
+            "expiryDate": "2027-07-31"
+          },
+          "fromShelf": null,
+          "quantitySent": 48,
+          "quantityReceivedGood": null,
+          "quantityReceivedDamaged": null,
+          "unitCost": "14.00",
+          "quantityMissing": null
+        },
+        {
+          "id": "e92d4d4d-db1a-4fb5-9ec9-c69ddeaa6b53",
+          "product": {
+            "id": "2867180a-da0a-4d17-bc87-11e08673ff59",
+            "name": "Beauty Soap 100 g",
+            "sku": "BS-100"
+          },
+          "batch": {
+            "id": "c9d0193d-118d-4aeb-98b1-a6fcbea30dfc",
+            "batchNumber": "BS-2801H",
+            "expiryDate": "2028-01-21"
+          },
+          "fromShelf": null,
+          "quantitySent": 72,
+          "quantityReceivedGood": null,
+          "quantityReceivedDamaged": null,
+          "unitCost": "42.00",
+          "quantityMissing": null
+        },
+        {
+          "id": "791048eb-2a81-440e-a3a5-f442c33acf03",
+          "product": {
+            "id": "6d424ecb-3f0b-44e5-b403-3d8fb9be59df",
+            "name": "Soybean Oil 1 L",
+            "sku": "SO-1L"
+          },
+          "batch": {
+            "id": "c2951896-2d51-4561-993f-472be07f54ba",
+            "batchNumber": "SO1L-OP1",
+            "expiryDate": "2027-12-19"
+          },
+          "fromShelf": null,
+          "quantitySent": 24,
+          "quantityReceivedGood": null,
+          "quantityReceivedDamaged": null,
+          "unitCost": "162.00",
+          "quantityMissing": null
+        },
+        {
+          "id": "1d449928-ffa3-47e9-91fb-eda0bf9b775c",
+          "product": {
+            "id": "2867180a-da0a-4d17-bc87-11e08673ff59",
+            "name": "Beauty Soap 100 g",
+            "sku": "BS-100"
+          },
+          "batch": {
+            "id": "808adcac-1617-4596-bed8-20c298e96689",
+            "batchNumber": "BS-2708G",
+            "expiryDate": "2027-08-18"
+          },
+          "fromShelf": null,
+          "quantitySent": 72,
+          "quantityReceivedGood": null,
+          "quantityReceivedDamaged": null,
+          "unitCost": "42.00",
+          "quantityMissing": null
+        }
+      ]
+    }
+  }
+}

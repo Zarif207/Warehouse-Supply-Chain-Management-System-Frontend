@@ -1,0 +1,70 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Question history loaded",
+  "requestId": "00000000-0000-4000-8000-000000000075",
+  "data": [
+    {
+      "id": "18487e2a-cd11-40a5-aa20-19a9fb4194fb",
+      "member": {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "name": "Shakil"
+      },
+      "kind": "PRESET",
+      "question": "Which shops are overdue?",
+      "answer": "See the overdue list. Numbers come from today's dues.",
+      "dataAsOf": "2026-12-15T05:00:00.000Z",
+      "citations": null,
+      "status": "ANSWERED",
+      "createdAt": "2026-12-15T05:00:00.000Z"
+    },
+    {
+      "id": "2710991c-9f9c-4a29-9619-e23a2e588816",
+      "member": {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "name": "Shakil"
+      },
+      "kind": "TYPED",
+      "question": "How many days do we have to pay Padma Dairy Supply?",
+      "answer": "15 days after delivery.",
+      "dataAsOf": "2026-12-15T05:00:00.000Z",
+      "citations": [
+        {
+          "documentName": "Supplier terms.pdf",
+          "excerpt": "Payment is due within 15 days of delivery."
+        }
+      ],
+      "status": "ANSWERED",
+      "createdAt": "2026-12-15T05:00:00.000Z"
+    },
+    {
+      "id": "1e5f535f-b646-4f15-aa26-01a46240ba17",
+      "member": {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "name": "Shakil"
+      },
+      "kind": "TYPED",
+      "question": "What will sales be next year?",
+      "answer": null,
+      "dataAsOf": "2026-12-15T05:00:00.000Z",
+      "citations": null,
+      "status": "FAILED",
+      "createdAt": "2026-12-15T05:00:00.000Z"
+    },
+    {
+      "id": "825d779a-bf1e-4f23-a9dd-95a952aa6471",
+      "member": {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "name": "Shakil"
+      },
+      "kind": "TYPED",
+      "question": "List every shelf in Dhaka",
+      "answer": null,
+      "dataAsOf": "2026-12-15T05:00:00.000Z",
+      "citations": null,
+      "status": "LIMIT_REACHED",
+      "createdAt": "2026-12-15T05:00:00.000Z"
+    }
+  ]
+}

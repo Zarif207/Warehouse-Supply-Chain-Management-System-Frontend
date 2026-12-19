@@ -1,0 +1,19 @@
+{
+  "endpoint": "POST /api/v1/opening/lock",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/opening/lock",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Opening entries closed",
+    "requestId": "00000000-0000-4000-8000-000000000208",
+    "data": {
+      "lockedAt": "2026-10-21T12:00:00.000Z",
+      "isLocked": true
+    }
+  }
+}

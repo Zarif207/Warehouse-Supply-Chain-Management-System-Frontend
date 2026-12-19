@@ -1,0 +1,26 @@
+{
+  "endpoint": "POST /api/v1/zones/{id}/racks",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/zones/7344180f-25ef-4a70-a87a-bbd226029033/racks",
+    "body": {
+      "code": "A-09",
+      "gridX": 9,
+      "gridY": 9
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Rack added",
+    "requestId": "00000000-0000-4000-8000-000000000126",
+    "data": {
+      "id": "00000000-0000-4000-9000-000000000003",
+      "code": "A-09",
+      "gridX": 9,
+      "gridY": 9,
+      "shelves": []
+    }
+  }
+}

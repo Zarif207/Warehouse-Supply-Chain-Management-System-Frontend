@@ -1,0 +1,56 @@
+{
+  "endpoint": "POST /api/v1/quarantine/{id}/decisions",
+  "note": "The id is the stock balance id. See point 4 in docs/api.",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/quarantine/fb764cc5-9e2b-4757-97cf-c0edada0b6c9/decisions",
+    "body": {
+      "sourceType": "SHOP_RETURN",
+      "sourceId": "88f92297-825b-4f37-ba8a-9eed23203f7a",
+      "quantity": 2,
+      "disposition": "RETURN_TO_SUPPLIER",
+      "note": "Damage found inside sealed cartons"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Decision saved",
+    "requestId": "00000000-0000-4000-8000-000000000148",
+    "data": {
+      "id": "a91ba73a-09af-463f-88be-8c84b696992d",
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "product": {
+        "id": "29e3dfb8-d9cb-4713-ae3e-9ed2bc0c4986",
+        "name": "Cumin Powder 100 g",
+        "sku": "CU-100"
+      },
+      "batch": {
+        "id": "d2b1d964-c79f-4042-a949-14f5103840f3",
+        "batchNumber": "CU100-OP1",
+        "expiryDate": "2026-12-31"
+      },
+      "sourceType": "SHOP_RETURN",
+      "sourceId": "88f92297-825b-4f37-ba8a-9eed23203f7a",
+      "quantity": 2,
+      "disposition": "RETURN_TO_SUPPLIER",
+      "targetShelf": null,
+      "unitCost": "74.00",
+      "debitNote": {
+        "id": "a2d03e3e-7d1c-4cf6-9172-1236935233a8",
+        "dnNumber": "DN-16"
+      },
+      "decidedBy": {
+        "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+        "name": "Imran"
+      },
+      "note": "Damage found inside sealed cartons",
+      "createdAt": "2026-12-06T00:45:00.000Z"
+    }
+  }
+}

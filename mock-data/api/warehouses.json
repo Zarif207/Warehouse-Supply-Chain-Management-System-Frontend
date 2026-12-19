@@ -1,0 +1,53 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Warehouses loaded",
+  "requestId": "00000000-0000-4000-8000-000000000013",
+  "data": [
+    {
+      "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+      "name": "Dhaka",
+      "code": "DHK",
+      "city": "Dhaka",
+      "address": "Plot 12, Tejgaon Industrial Area, Dhaka",
+      "isActive": true,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-10-18T03:00:00.000Z",
+      "managers": [
+        {
+          "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+          "name": "Sadia"
+        }
+      ],
+      "shelvesTotal": 48,
+      "shelvesUsed": 44,
+      "stockValue": "2906971.00"
+    },
+    {
+      "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+      "name": "Chattogram",
+      "code": "CTG",
+      "city": "Chattogram",
+      "address": "Block B, Sagorika Road, Chattogram",
+      "isActive": true,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-10-18T03:00:00.000Z",
+      "managers": [
+        {
+          "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+          "name": "Imran"
+        }
+      ],
+      "shelvesTotal": 32,
+      "shelvesUsed": 27,
+      "stockValue": "2868404.00"
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 20,
+    "total": 2,
+    "totalPages": 1
+  }
+}

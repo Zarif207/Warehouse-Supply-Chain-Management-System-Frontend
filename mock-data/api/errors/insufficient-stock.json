@@ -1,0 +1,32 @@
+{
+  "success": false,
+  "statusCode": 409,
+  "code": "INSUFFICIENT_STOCK",
+  "message": "Not enough stock for some products.",
+  "requestId": "00000000-0000-4000-8000-000000000099",
+  "data": null,
+  "details": {
+    "lines": [
+      {
+        "salesOrderItemId": "67d7d30a-1a94-4148-b5e0-8a4730671a1a",
+        "product": {
+          "id": "9f9144c9-c27f-41c4-a604-d2bc93589730",
+          "name": "Toothpaste 100 g",
+          "sku": "TH-100"
+        },
+        "requested": 6,
+        "available": 0
+      },
+      {
+        "salesOrderItemId": "e5fbd6b5-c545-4e1c-9339-616fb8ad4040",
+        "product": {
+          "id": "2867180a-da0a-4d17-bc87-11e08673ff59",
+          "name": "Beauty Soap 100 g",
+          "sku": "BS-100"
+        },
+        "requested": 24,
+        "available": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,891 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Sales orders loaded",
+  "requestId": "00000000-0000-4000-8000-000000000043",
+  "data": [
+    {
+      "id": "7889cacf-4423-44c4-a541-fc285cc7df82",
+      "soNumber": "SO-5607",
+      "shop": {
+        "id": "220af259-5e60-411c-8649-b5adf034ddbf",
+        "name": "Al-Amin Store"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "PENDING",
+      "enteredBy": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "salesRep": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "confirmedBy": null,
+      "confirmedAt": null,
+      "creditOverrideReason": null,
+      "subtotalAmount": "12209.00",
+      "discountType": null,
+      "discountValue": null,
+      "discountAmount": "0.00",
+      "discountGivenBy": null,
+      "totalAmount": "12209.00",
+      "amountPaid": "0.00",
+      "paymentStatus": "UNPAID",
+      "dueDate": null,
+      "requestedDeliveryDate": "2026-12-20",
+      "deliveredAt": null,
+      "createdAt": "2026-12-19T07:40:00.000Z",
+      "updatedAt": "2026-12-19T07:40:00.000Z",
+      "isOverdue": false,
+      "lineCount": 8,
+      "pieces": 170,
+      "area": "Rampura"
+    },
+    {
+      "id": "286320bc-7527-4a7b-8eab-b6f8fb5eb268",
+      "soNumber": "SO-5606",
+      "shop": {
+        "id": "a99bb790-be1f-4e42-944b-168a1b437557",
+        "name": "Lal Dighi Traders"
+      },
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "status": "PENDING",
+      "enteredBy": {
+        "id": "f3107841-74c7-4e46-8bd9-c67cd41f7275",
+        "name": "Tania"
+      },
+      "salesRep": {
+        "id": "f3107841-74c7-4e46-8bd9-c67cd41f7275",
+        "name": "Tania"
+      },
+      "confirmedBy": null,
+      "confirmedAt": null,
+      "creditOverrideReason": null,
+      "subtotalAmount": "12109.00",
+      "discountType": null,
+      "discountValue": null,
+      "discountAmount": "0.00",
+      "discountGivenBy": null,
+      "totalAmount": "12109.00",
+      "amountPaid": "0.00",
+      "paymentStatus": "UNPAID",
+      "dueDate": null,
+      "requestedDeliveryDate": "2026-12-20",
+      "deliveredAt": null,
+      "createdAt": "2026-12-19T07:40:00.000Z",
+      "updatedAt": "2026-12-19T07:40:00.000Z",
+      "isOverdue": false,
+      "lineCount": 14,
+      "pieces": 154,
+      "area": "Kotwali"
+    },
+    {
+      "id": "63f738c4-80d2-4d89-a5e3-3650c3711b63",
+      "soNumber": "SO-5605",
+      "shop": {
+        "id": "9ea9365a-805a-40db-a916-4b230fafa631",
+        "name": "Mayer Doa Store"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "PENDING",
+      "enteredBy": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "salesRep": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "confirmedBy": null,
+      "confirmedAt": null,
+      "creditOverrideReason": null,
+      "subtotalAmount": "6576.00",
+      "discountType": null,
+      "discountValue": null,
+      "discountAmount": "0.00",
+      "discountGivenBy": null,
+      "totalAmount": "6576.00",
+      "amountPaid": "0.00",
+      "paymentStatus": "UNPAID",
+      "dueDate": null,
+      "requestedDeliveryDate": "2026-12-20",
+      "deliveredAt": null,
+      "createdAt": "2026-12-19T06:13:00.000Z",
+      "updatedAt": "2026-12-19T06:13:00.000Z",
+      "isOverdue": false,
+      "lineCount": 8,
+      "pieces": 103,
+      "area": "Azimpur"
+    },
+    {
+      "id": "bbab3ba6-3b67-4db4-9e4e-45cab6a681b0",
+      "soNumber": "SO-5604",
+      "shop": {
+        "id": "e561d346-c197-41c2-886f-4daf1547f978",
+        "name": "Tista Store"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "PENDING",
+      "enteredBy": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "salesRep": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "confirmedBy": null,
+      "confirmedAt": null,
+      "creditOverrideReason": null,
+      "subtotalAmount": "8499.00",
+      "discountType": null,
+      "discountValue": null,
+      "discountAmount": "0.00",
+      "discountGivenBy": null,
+      "totalAmount": "8499.00",
+      "amountPaid": "0.00",
+      "paymentStatus": "UNPAID",
+      "dueDate": null,
+      "requestedDeliveryDate": "2026-12-20",
+      "deliveredAt": null,
+      "createdAt": "2026-12-19T05:20:00.000Z",
+      "updatedAt": "2026-12-19T05:20:00.000Z",
+      "isOverdue": false,
+      "lineCount": 16,
+      "pieces": 140,
+      "area": "Motijheel"
+    },
+    {
+      "id": "5c207243-71f0-44b0-b9a2-e65aac2c7d39",
+      "soNumber": "SO-5603",
+      "shop": {
+        "id": "14053de5-e827-4449-81e6-5c5edd573875",
+        "name": "Purbasha Traders"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "PENDING",
+      "enteredBy": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "salesRep": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "confirmedBy": null,
+      "confirmedAt": null,
+      "creditOverrideReason": null,
+      "subtotalAmount": "11205.00",
+      "discountType": null,
+      "discountValue": null,
+      "discountAmount": "0.00",
+      "discountGivenBy": null,
+      "totalAmount": "11205.00",
+      "amountPaid": "0.00",
+      "paymentStatus": "UNPAID",
+      "dueDate": null,
+      "requestedDeliveryDate": "2026-12-20",
+      "deliveredAt": null,
+      "createdAt": "2026-12-19T03:37:00.000Z",
+      "updatedAt": "2026-12-19T03:37:00.000Z",
+      "isOverdue": false,
+      "lineCount": 11,
+      "pieces": 131,
+      "area": "Keraniganj"
+    },
+    {
+      "id": "92509476-6a51-416b-ad63-2a835e08b56b",
+      "soNumber": "SO-5602",
+      "shop": {
+        "id": "2b43ddf3-cb2a-4653-b718-73f1b2b41a3a",
+        "name": "Shuvo Departmental"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "PICKING",
+      "enteredBy": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "salesRep": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "confirmedAt": "2026-12-18T08:34:00.000Z",
+      "creditOverrideReason": null,
+      "subtotalAmount": "17177.00",
+      "discountType": "PERCENT",
+      "discountValue": "5.00",
+      "discountAmount": "858.85",
+      "discountGivenBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "totalAmount": "16318.15",
+      "amountPaid": "0.00",
+      "paymentStatus": "UNPAID",
+      "dueDate": null,
+      "requestedDeliveryDate": "2026-12-19",
+      "deliveredAt": null,
+      "createdAt": "2026-12-18T06:54:00.000Z",
+      "updatedAt": "2026-12-18T09:04:00.000Z",
+      "isOverdue": false,
+      "lineCount": 17,
+      "pieces": 303,
+      "area": "Farmgate"
+    },
+    {
+      "id": "7ff3d23d-3362-4d45-95e9-af72c7928691",
+      "soNumber": "SO-5601",
+      "shop": {
+        "id": "03d7a788-c7dd-443e-aee0-b1e02571cb10",
+        "name": "Friends Grocery"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "OUT_FOR_DELIVERY",
+      "enteredBy": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "salesRep": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "confirmedAt": "2026-12-18T08:30:00.000Z",
+      "creditOverrideReason": null,
+      "subtotalAmount": "10984.00",
+      "discountType": null,
+      "discountValue": null,
+      "discountAmount": "0.00",
+      "discountGivenBy": null,
+      "totalAmount": "10984.00",
+      "amountPaid": "0.00",
+      "paymentStatus": "UNPAID",
+      "dueDate": null,
+      "requestedDeliveryDate": "2026-12-19",
+      "deliveredAt": null,
+      "createdAt": "2026-12-18T06:40:00.000Z",
+      "updatedAt": "2026-12-18T10:20:00.000Z",
+      "isOverdue": false,
+      "lineCount": 8,
+      "pieces": 178,
+      "area": "Malibagh"
+    },
+    {
+      "id": "40e6aa0b-33c0-4cb0-bc74-2c55743d1e75",
+      "soNumber": "SO-5600",
+      "shop": {
+        "id": "0498a159-1ed0-467c-ab06-c25730d456fd",
+        "name": "Asha Super Shop"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "PACKED",
+      "enteredBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "salesRep": null,
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "confirmedAt": "2026-12-18T08:07:00.000Z",
+      "creditOverrideReason": null,
+      "subtotalAmount": "14187.00",
+      "discountType": null,
+      "discountValue": null,
+      "discountAmount": "0.00",
+      "discountGivenBy": null,
+      "totalAmount": "14187.00",
+      "amountPaid": "0.00",
+      "paymentStatus": "UNPAID",
+      "dueDate": null,
+      "requestedDeliveryDate": "2026-12-19",
+      "deliveredAt": null,
+      "createdAt": "2026-12-18T06:03:00.000Z",
+      "updatedAt": "2026-12-18T09:27:00.000Z",
+      "isOverdue": false,
+      "lineCount": 17,
+      "pieces": 160,
+      "area": "Bashundhara"
+    },
+    {
+      "id": "eda9b06d-2c9f-4491-ae2c-3403e7e16f39",
+      "soNumber": "SO-5599",
+      "shop": {
+        "id": "0498a159-1ed0-467c-ab06-c25730d456fd",
+        "name": "Asha Super Shop"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "OUT_FOR_DELIVERY",
+      "enteredBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "salesRep": null,
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "confirmedAt": "2026-12-18T07:54:00.000Z",
+      "creditOverrideReason": null,
+      "subtotalAmount": "10261.00",
+      "discountType": null,
+      "discountValue": null,
+      "discountAmount": "0.00",
+      "discountGivenBy": null,
+      "totalAmount": "10261.00",
+      "amountPaid": "0.00",
+      "paymentStatus": "UNPAID",
+      "dueDate": null,
+      "requestedDeliveryDate": "2026-12-19",
+      "deliveredAt": null,
+      "createdAt": "2026-12-18T05:30:00.000Z",
+      "updatedAt": "2026-12-18T09:44:00.000Z",
+      "isOverdue": false,
+      "lineCount": 17,
+      "pieces": 152,
+      "area": "Bashundhara"
+    },
+    {
+      "id": "77772fa7-25b7-4346-83a3-d17fcd125b62",
+      "soNumber": "SO-5598",
+      "shop": {
+        "id": "220af259-5e60-411c-8649-b5adf034ddbf",
+        "name": "Al-Amin Store"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "PACKED",
+      "enteredBy": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "salesRep": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "confirmedAt": "2026-12-18T06:25:00.000Z",
+      "creditOverrideReason": null,
+      "subtotalAmount": "18390.00",
+      "discountType": null,
+      "discountValue": null,
+      "discountAmount": "0.00",
+      "discountGivenBy": null,
+      "totalAmount": "18390.00",
+      "amountPaid": "0.00",
+      "paymentStatus": "UNPAID",
+      "dueDate": null,
+      "requestedDeliveryDate": "2026-12-19",
+      "deliveredAt": null,
+      "createdAt": "2026-12-18T05:26:00.000Z",
+      "updatedAt": "2026-12-18T07:45:00.000Z",
+      "isOverdue": false,
+      "lineCount": 17,
+      "pieces": 339,
+      "area": "Rampura"
+    },
+    {
+      "id": "0fccce7a-3cc9-4741-ba49-c9d4a769b84e",
+      "soNumber": "SO-5597",
+      "shop": {
+        "id": "4c57232e-7c2c-4cd8-808b-599a3b223a0c",
+        "name": "Bhai Bhai Store"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "PACKED",
+      "enteredBy": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "salesRep": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "confirmedAt": "2026-12-18T07:40:00.000Z",
+      "creditOverrideReason": null,
+      "subtotalAmount": "13156.00",
+      "discountType": null,
+      "discountValue": null,
+      "discountAmount": "0.00",
+      "discountGivenBy": null,
+      "totalAmount": "13156.00",
+      "amountPaid": "0.00",
+      "paymentStatus": "UNPAID",
+      "dueDate": null,
+      "requestedDeliveryDate": "2026-12-19",
+      "deliveredAt": null,
+      "createdAt": "2026-12-18T05:18:00.000Z",
+      "updatedAt": "2026-12-18T09:00:00.000Z",
+      "isOverdue": false,
+      "lineCount": 18,
+      "pieces": 173,
+      "area": "Mirpur"
+    },
+    {
+      "id": "18ac5429-a1cf-42d7-94be-294ffea239af",
+      "soNumber": "SO-5596",
+      "shop": {
+        "id": "1f7555ac-e45c-4e11-b1aa-99cd4f1dbb67",
+        "name": "Haque Mart"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "CANCELLED",
+      "enteredBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "salesRep": null,
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "confirmedAt": "2026-12-18T06:28:00.000Z",
+      "creditOverrideReason": null,
+      "subtotalAmount": "16117.00",
+      "discountType": "AMOUNT",
+      "discountValue": "100.00",
+      "discountAmount": "100.00",
+      "discountGivenBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "totalAmount": "16017.00",
+      "amountPaid": "0.00",
+      "paymentStatus": "UNPAID",
+      "dueDate": null,
+      "requestedDeliveryDate": "2026-12-19",
+      "deliveredAt": null,
+      "createdAt": "2026-12-18T05:06:00.000Z",
+      "updatedAt": "2026-12-18T07:28:00.000Z",
+      "isOverdue": false,
+      "lineCount": 17,
+      "pieces": 214,
+      "area": "Banani"
+    },
+    {
+      "id": "c6983596-e083-46c0-b5f0-cf4070bd73be",
+      "soNumber": "SO-5595",
+      "shop": {
+        "id": "220af259-5e60-411c-8649-b5adf034ddbf",
+        "name": "Al-Amin Store"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "CONFIRMED",
+      "enteredBy": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "salesRep": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "confirmedAt": "2026-12-18T05:58:00.000Z",
+      "creditOverrideReason": null,
+      "subtotalAmount": "12819.00",
+      "discountType": null,
+      "discountValue": null,
+      "discountAmount": "0.00",
+      "discountGivenBy": null,
+      "totalAmount": "12819.00",
+      "amountPaid": "0.00",
+      "paymentStatus": "UNPAID",
+      "dueDate": null,
+      "requestedDeliveryDate": "2026-12-19",
+      "deliveredAt": null,
+      "createdAt": "2026-12-18T04:22:00.000Z",
+      "updatedAt": "2026-12-18T05:58:00.000Z",
+      "isOverdue": false,
+      "lineCount": 13,
+      "pieces": 209,
+      "area": "Rampura"
+    },
+    {
+      "id": "73b86687-0b8b-48e8-bafa-97dc400939ec",
+      "soNumber": "SO-5594",
+      "shop": {
+        "id": "44cec4fc-0176-4187-8d02-ab2c189088f8",
+        "name": "Janata Grocery"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "OUT_FOR_DELIVERY",
+      "enteredBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "salesRep": null,
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "confirmedAt": "2026-12-18T06:13:00.000Z",
+      "creditOverrideReason": null,
+      "subtotalAmount": "7803.00",
+      "discountType": null,
+      "discountValue": null,
+      "discountAmount": "0.00",
+      "discountGivenBy": null,
+      "totalAmount": "7803.00",
+      "amountPaid": "0.00",
+      "paymentStatus": "UNPAID",
+      "dueDate": null,
+      "requestedDeliveryDate": "2026-12-19",
+      "deliveredAt": null,
+      "createdAt": "2026-12-18T04:16:00.000Z",
+      "updatedAt": "2026-12-18T08:03:00.000Z",
+      "isOverdue": false,
+      "lineCount": 9,
+      "pieces": 72,
+      "area": "Badda"
+    },
+    {
+      "id": "a9d257fe-f8df-4dfe-8635-65dddaa5a4f1",
+      "soNumber": "SO-5593",
+      "shop": {
+        "id": "6f36c4a5-cf1f-44ea-8907-9d2980fba5f4",
+        "name": "Ma Babar Doa Store"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "CONFIRMED",
+      "enteredBy": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "salesRep": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "confirmedAt": "2026-12-18T05:13:00.000Z",
+      "creditOverrideReason": "Regular shop, pays every month",
+      "subtotalAmount": "6679.00",
+      "discountType": null,
+      "discountValue": null,
+      "discountAmount": "0.00",
+      "discountGivenBy": null,
+      "totalAmount": "6679.00",
+      "amountPaid": "0.00",
+      "paymentStatus": "UNPAID",
+      "dueDate": null,
+      "requestedDeliveryDate": "2026-12-19",
+      "deliveredAt": null,
+      "createdAt": "2026-12-18T03:35:00.000Z",
+      "updatedAt": "2026-12-18T05:13:00.000Z",
+      "isOverdue": false,
+      "lineCount": 8,
+      "pieces": 97,
+      "area": "Shyamoli"
+    },
+    {
+      "id": "d3c466e9-4954-4b46-9b38-9b9377130b60",
+      "soNumber": "SO-5592",
+      "shop": {
+        "id": "ce8e59b3-ddc2-4a67-93a6-41eba641f4ee",
+        "name": "Bhorer Alo Store"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "PICKING",
+      "enteredBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "salesRep": null,
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "confirmedAt": "2026-12-18T04:23:00.000Z",
+      "creditOverrideReason": null,
+      "subtotalAmount": "10962.00",
+      "discountType": null,
+      "discountValue": null,
+      "discountAmount": "0.00",
+      "discountGivenBy": null,
+      "totalAmount": "10962.00",
+      "amountPaid": "0.00",
+      "paymentStatus": "UNPAID",
+      "dueDate": null,
+      "requestedDeliveryDate": "2026-12-19",
+      "deliveredAt": null,
+      "createdAt": "2026-12-18T03:29:00.000Z",
+      "updatedAt": "2026-12-18T04:53:00.000Z",
+      "isOverdue": false,
+      "lineCount": 13,
+      "pieces": 228,
+      "area": "Savar"
+    },
+    {
+      "id": "389678b2-745c-428e-ad94-2e01aaab047e",
+      "soNumber": "SO-5591",
+      "shop": {
+        "id": "b36c9986-8274-4ff9-992c-dadefcb26e6b",
+        "name": "Bismillah Enterprise"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "PICKING",
+      "enteredBy": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "salesRep": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "confirmedAt": "2026-12-18T05:33:00.000Z",
+      "creditOverrideReason": null,
+      "subtotalAmount": "7727.00",
+      "discountType": null,
+      "discountValue": null,
+      "discountAmount": "0.00",
+      "discountGivenBy": null,
+      "totalAmount": "7727.00",
+      "amountPaid": "0.00",
+      "paymentStatus": "UNPAID",
+      "dueDate": null,
+      "requestedDeliveryDate": "2026-12-19",
+      "deliveredAt": null,
+      "createdAt": "2026-12-18T03:11:00.000Z",
+      "updatedAt": "2026-12-18T06:03:00.000Z",
+      "isOverdue": false,
+      "lineCount": 8,
+      "pieces": 119,
+      "area": "Jatrabari"
+    },
+    {
+      "id": "5d396241-5e20-4d5b-a8e2-5ae86e65138d",
+      "soNumber": "SO-5590",
+      "shop": {
+        "id": "03d7a788-c7dd-443e-aee0-b1e02571cb10",
+        "name": "Friends Grocery"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "CONFIRMED",
+      "enteredBy": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "salesRep": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "confirmedAt": "2026-12-18T05:18:00.000Z",
+      "creditOverrideReason": null,
+      "subtotalAmount": "11180.00",
+      "discountType": "PERCENT",
+      "discountValue": "5.00",
+      "discountAmount": "559.00",
+      "discountGivenBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "totalAmount": "10621.00",
+      "amountPaid": "0.00",
+      "paymentStatus": "UNPAID",
+      "dueDate": null,
+      "requestedDeliveryDate": "2026-12-19",
+      "deliveredAt": null,
+      "createdAt": "2026-12-18T03:09:00.000Z",
+      "updatedAt": "2026-12-18T05:18:00.000Z",
+      "isOverdue": false,
+      "lineCount": 8,
+      "pieces": 130,
+      "area": "Malibagh"
+    },
+    {
+      "id": "b56c805b-bc8a-4ced-a8c0-2c77ff4b652a",
+      "soNumber": "SO-5589",
+      "shop": {
+        "id": "e561d346-c197-41c2-886f-4daf1547f978",
+        "name": "Tista Store"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "PACKED",
+      "enteredBy": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "salesRep": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "confirmedAt": "2026-12-17T06:00:00.000Z",
+      "creditOverrideReason": null,
+      "subtotalAmount": "8715.00",
+      "discountType": null,
+      "discountValue": null,
+      "discountAmount": "0.00",
+      "discountGivenBy": null,
+      "totalAmount": "8715.00",
+      "amountPaid": "0.00",
+      "paymentStatus": "UNPAID",
+      "dueDate": null,
+      "requestedDeliveryDate": "2026-12-18",
+      "deliveredAt": null,
+      "createdAt": "2026-12-17T04:00:00.000Z",
+      "updatedAt": "2026-12-18T06:20:00.000Z",
+      "isOverdue": false,
+      "lineCount": 14,
+      "pieces": 136,
+      "area": "Motijheel"
+    },
+    {
+      "id": "414d7947-6792-4c7b-840a-bb9240eb8d98",
+      "soNumber": "SO-5588",
+      "shop": {
+        "id": "44cec4fc-0176-4187-8d02-ab2c189088f8",
+        "name": "Janata Grocery"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "DELIVERED",
+      "enteredBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "salesRep": null,
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "confirmedAt": "2026-12-16T06:24:00.000Z",
+      "creditOverrideReason": null,
+      "subtotalAmount": "8449.00",
+      "discountType": null,
+      "discountValue": null,
+      "discountAmount": "0.00",
+      "discountGivenBy": null,
+      "totalAmount": "8449.00",
+      "amountPaid": "4000.00",
+      "paymentStatus": "PARTLY_PAID",
+      "dueDate": "2027-01-01",
+      "requestedDeliveryDate": "2026-12-17",
+      "deliveredAt": "2026-12-17T08:15:00.000Z",
+      "createdAt": "2026-12-16T03:55:00.000Z",
+      "updatedAt": "2026-12-17T08:15:00.000Z",
+      "isOverdue": false,
+      "lineCount": 8,
+      "pieces": 97,
+      "area": "Badda"
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 20,
+    "total": 154,
+    "totalPages": 8
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Companies loaded",
+  "requestId": "00000000-0000-4000-8000-000000000083",
+  "data": [
+    {
+      "id": "98acfbf7-d07b-4fa7-add3-b3df2cf3c291",
+      "name": "Rupsha Wholesale",
+      "slug": "rupsha-wholesale",
+      "status": "ACTIVE",
+      "owner": {
+        "name": "Owner 1",
+        "email": "owner@rupsha-wholesale.example.com"
+      },
+      "subscriptionStatus": "TRIAL",
+      "plan": null,
+      "trialEndsAt": "2027-01-09T05:00:00.000Z",
+      "warehousesUsed": 1,
+      "usersUsed": 1,
+      "warehousesLimit": 5,
+      "usersLimit": 30,
+      "createdAt": "2026-12-10T05:00:00.000Z"
+    },
+    {
+      "id": "94e658dc-08e4-41b8-99c0-16c14e21522b",
+      "name": "Bonosree Mart Supply",
+      "slug": "bonosree-mart-supply",
+      "status": "ACTIVE",
+      "owner": {
+        "name": "Owner 6",
+        "email": "owner@bonosree-mart-supply.example.com"
+      },
+      "subscriptionStatus": "ACTIVE",
+      "plan": {
+        "id": "b26df938-86a2-41da-b39b-1445ece6988e",
+        "code": "STARTER",
+        "name": "Starter"
+      },
+      "trialEndsAt": "2026-11-19T05:00:00.000Z",
+      "warehousesUsed": 1,
+      "usersUsed": 1,
+      "warehousesLimit": 1,
+      "usersLimit": 5,
+      "createdAt": "2026-10-20T05:00:00.000Z"
+    },
+    {
+      "id": "542fcd00-794c-48cd-bb39-b332b73d48d4",
+      "name": "Meghna Distributors",
+      "slug": "meghna-distributors",
+      "status": "ACTIVE",
+      "owner": {
+        "name": "Ruma",
+        "email": "ruma@example.com"
+      },
+      "subscriptionStatus": "ACTIVE",
+      "plan": {
+        "id": "f06c05c5-faae-4492-9a51-c50b2bd5e841",
+        "code": "BUSINESS",
+        "name": "Business"
+      },
+      "trialEndsAt": "2026-11-17T03:00:00.000Z",
+      "warehousesUsed": 1,
+      "usersUsed": 4,
+      "warehousesLimit": 5,
+      "usersLimit": 30,
+      "createdAt": "2026-10-18T03:00:00.000Z"
+    },
+    {
+      "id": "3f6a06a9-7e10-452d-af14-963d7eef36d9",
+      "name": "City Traders",
+      "slug": "city-traders",
+      "status": "ACTIVE",
+      "owner": {
+        "name": "Shakil",
+        "email": "shakil@example.com"
+      },
+      "subscriptionStatus": "ACTIVE",
+      "plan": {
+        "id": "f06c05c5-faae-4492-9a51-c50b2bd5e841",
+        "code": "BUSINESS",
+        "name": "Business"
+      },
+      "trialEndsAt": "2026-11-17T03:00:00.000Z",
+      "warehousesUsed": 2,
+      "usersUsed": 11,
+      "warehousesLimit": 5,
+      "usersLimit": 30,
+      "createdAt": "2026-10-18T03:00:00.000Z"
+    },
+    {
+      "id": "549b24e8-1178-4bc7-b6ea-559f76c10abf",
+      "name": "Teesta Foods",
+      "slug": "teesta-foods",
+      "status": "ACTIVE",
+      "owner": {
+        "name": "Owner 2",
+        "email": "owner@teesta-foods.example.com"
+      },
+      "subscriptionStatus": "ENDED",
+      "plan": null,
+      "trialEndsAt": "2026-11-04T05:00:00.000Z",
+      "warehousesUsed": 1,
+      "usersUsed": 1,
+      "warehousesLimit": 5,
+      "usersLimit": 30,
+      "createdAt": "2026-10-05T05:00:00.000Z"
+    },
+    {
+      "id": "6005c156-fe9c-45b2-a3f5-79aaf7e465dd",
+      "name": "Karnali Stores",
+      "slug": "karnali-stores",
+      "status": "ACTIVE",
+      "owner": {
+        "name": "Owner 5",
+        "email": "owner@karnali-stores.example.com"
+      },
+      "subscriptionStatus": "CANCELLED",
+      "plan": {
+        "id": "b26df938-86a2-41da-b39b-1445ece6988e",
+        "code": "STARTER",
+        "name": "Starter"
+      },
+      "trialEndsAt": "2026-10-15T05:00:00.000Z",
+      "warehousesUsed": 1,
+      "usersUsed": 1,
+      "warehousesLimit": 1,
+      "usersLimit": 5,
+      "createdAt": "2026-09-15T05:00:00.000Z"
+    },
+    {
+      "id": "8d699a13-2734-4934-acd5-c9750a49292d",
+      "name": "Jamuna Supply House",
+      "slug": "jamuna-supply-house",
+      "status": "ACTIVE",
+      "owner": {
+        "name": "Owner 4",
+        "email": "owner@jamuna-supply-house.example.com"
+      },
+      "subscriptionStatus": "PAST_DUE",
+      "plan": {
+        "id": "f06c05c5-faae-4492-9a51-c50b2bd5e841",
+        "code": "BUSINESS",
+        "name": "Business"
+      },
+      "trialEndsAt": "2026-09-30T05:00:00.000Z",
+      "warehousesUsed": 1,
+      "usersUsed": 1,
+      "warehousesLimit": 5,
+      "usersLimit": 30,
+      "createdAt": "2026-08-31T05:00:00.000Z"
+    },
+    {
+      "id": "1037d153-1e4a-4872-9084-bbd01dffc22c",
+      "name": "Surma Trading",
+      "slug": "surma-trading",
+      "status": "SUSPENDED",
+      "owner": {
+        "name": "Owner 3",
+        "email": "owner@surma-trading.example.com"
+      },
+      "subscriptionStatus": "ACTIVE",
+      "plan": {
+        "id": "b26df938-86a2-41da-b39b-1445ece6988e",
+        "code": "STARTER",
+        "name": "Starter"
+      },
+      "trialEndsAt": "2026-08-31T05:00:00.000Z",
+      "warehousesUsed": 1,
+      "usersUsed": 1,
+      "warehousesLimit": 1,
+      "usersLimit": 5,
+      "createdAt": "2026-08-01T05:00:00.000Z"
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 20,
+    "total": 8,
+    "totalPages": 1
+  }
+}

@@ -1,0 +1,877 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Transfers loaded",
+  "requestId": "00000000-0000-4000-8000-000000000057",
+  "data": [
+    {
+      "id": "2d65df21-656f-457f-bd1e-08aa131b5343",
+      "transferNumber": "TR-25",
+      "fromWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "toWarehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "status": "DRAFT",
+      "source": "MANUAL",
+      "createdBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "sentBy": null,
+      "receivedBy": null,
+      "sentAt": null,
+      "receivedAt": null,
+      "differenceValue": "0.00",
+      "createdAt": "2026-12-19T04:03:00.000Z",
+      "updatedAt": "2026-12-19T04:03:00.000Z",
+      "items": [
+        {
+          "id": "d5ec58e3-644d-4a46-a4db-008065aec376",
+          "product": {
+            "id": "eafa4658-92ac-49d6-8361-d8c2c1aa8263",
+            "name": "Butter Biscuit 80 g",
+            "sku": "BB-80"
+          },
+          "batch": {
+            "id": "ccd1f405-5200-4db6-b1b5-5b2d047bda03",
+            "batchNumber": "BB80-OP2",
+            "expiryDate": "2027-07-31"
+          },
+          "fromShelf": null,
+          "quantitySent": 48,
+          "quantityReceivedGood": null,
+          "quantityReceivedDamaged": null,
+          "unitCost": "14.00",
+          "quantityMissing": null
+        },
+        {
+          "id": "e92d4d4d-db1a-4fb5-9ec9-c69ddeaa6b53",
+          "product": {
+            "id": "2867180a-da0a-4d17-bc87-11e08673ff59",
+            "name": "Beauty Soap 100 g",
+            "sku": "BS-100"
+          },
+          "batch": {
+            "id": "c9d0193d-118d-4aeb-98b1-a6fcbea30dfc",
+            "batchNumber": "BS-2801H",
+            "expiryDate": "2028-01-21"
+          },
+          "fromShelf": null,
+          "quantitySent": 72,
+          "quantityReceivedGood": null,
+          "quantityReceivedDamaged": null,
+          "unitCost": "42.00",
+          "quantityMissing": null
+        },
+        {
+          "id": "791048eb-2a81-440e-a3a5-f442c33acf03",
+          "product": {
+            "id": "6d424ecb-3f0b-44e5-b403-3d8fb9be59df",
+            "name": "Soybean Oil 1 L",
+            "sku": "SO-1L"
+          },
+          "batch": {
+            "id": "c2951896-2d51-4561-993f-472be07f54ba",
+            "batchNumber": "SO1L-OP1",
+            "expiryDate": "2027-12-19"
+          },
+          "fromShelf": null,
+          "quantitySent": 24,
+          "quantityReceivedGood": null,
+          "quantityReceivedDamaged": null,
+          "unitCost": "162.00",
+          "quantityMissing": null
+        },
+        {
+          "id": "1d449928-ffa3-47e9-91fb-eda0bf9b775c",
+          "product": {
+            "id": "2867180a-da0a-4d17-bc87-11e08673ff59",
+            "name": "Beauty Soap 100 g",
+            "sku": "BS-100"
+          },
+          "batch": {
+            "id": "808adcac-1617-4596-bed8-20c298e96689",
+            "batchNumber": "BS-2708G",
+            "expiryDate": "2027-08-18"
+          },
+          "fromShelf": null,
+          "quantitySent": 72,
+          "quantityReceivedGood": null,
+          "quantityReceivedDamaged": null,
+          "unitCost": "42.00",
+          "quantityMissing": null
+        }
+      ]
+    },
+    {
+      "id": "9da05849-56db-42d1-9389-8ca9736be016",
+      "transferNumber": "TR-24",
+      "fromWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "toWarehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "status": "IN_TRANSIT",
+      "source": "MANUAL",
+      "createdBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "sentBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "receivedBy": null,
+      "sentAt": "2026-12-18T06:22:00.000Z",
+      "receivedAt": null,
+      "differenceValue": "0.00",
+      "createdAt": "2026-12-18T04:22:00.000Z",
+      "updatedAt": "2026-12-18T06:22:00.000Z",
+      "items": [
+        {
+          "id": "739af973-85fd-4a37-af6c-6d4462cf386b",
+          "product": {
+            "id": "0493228d-1dc1-4be6-90a8-a2b15c8bdde5",
+            "name": "Hand Wash 200 ml",
+            "sku": "HW-200"
+          },
+          "batch": {
+            "id": "14bd72bc-545d-4c4c-adca-dc14af961adf",
+            "batchNumber": "HW-2712A",
+            "expiryDate": "2027-12-20"
+          },
+          "fromShelf": {
+            "id": "d424d33c-9935-41c9-9fed-fea4951c7a3d",
+            "code": "A-01-01",
+            "type": "SHELF"
+          },
+          "quantitySent": 24,
+          "quantityReceivedGood": null,
+          "quantityReceivedDamaged": null,
+          "unitCost": "64.00",
+          "quantityMissing": null
+        },
+        {
+          "id": "6184843d-6a05-4e9d-bffe-62dca0e5fbcf",
+          "product": {
+            "id": "ac350d62-3538-4612-a106-b6172dc1ab32",
+            "name": "Flattened Rice 1 kg",
+            "sku": "FR-1K"
+          },
+          "batch": null,
+          "fromShelf": {
+            "id": "de3b44a5-30c9-4250-9756-e81ac5e2a797",
+            "code": "B-03-04",
+            "type": "SHELF"
+          },
+          "quantitySent": 24,
+          "quantityReceivedGood": null,
+          "quantityReceivedDamaged": null,
+          "unitCost": "58.00",
+          "quantityMissing": null
+        },
+        {
+          "id": "682c0f1e-c299-4d63-abcf-422caa1d45b0",
+          "product": {
+            "id": "6d424ecb-3f0b-44e5-b403-3d8fb9be59df",
+            "name": "Soybean Oil 1 L",
+            "sku": "SO-1L"
+          },
+          "batch": {
+            "id": "5cccaaa7-2037-4b12-abe1-7b34b22edc92",
+            "batchNumber": "SO-2705B",
+            "expiryDate": "2027-05-08"
+          },
+          "fromShelf": {
+            "id": "6d25295a-97ce-4744-a490-e43208a2ae0c",
+            "code": "C-01-03",
+            "type": "SHELF"
+          },
+          "quantitySent": 24,
+          "quantityReceivedGood": null,
+          "quantityReceivedDamaged": null,
+          "unitCost": "162.00",
+          "quantityMissing": null
+        },
+        {
+          "id": "c211810c-6529-464b-8e4b-f41f7193aa19",
+          "product": {
+            "id": "792b5821-3829-4807-aa6f-63a6ad95f691",
+            "name": "Laundry Powder 500 g",
+            "sku": "LP-500"
+          },
+          "batch": null,
+          "fromShelf": {
+            "id": "d29d64e2-2c6d-4163-92d9-374704df90da",
+            "code": "C-04-01",
+            "type": "SHELF"
+          },
+          "quantitySent": 24,
+          "quantityReceivedGood": null,
+          "quantityReceivedDamaged": null,
+          "unitCost": "68.00",
+          "quantityMissing": null
+        }
+      ]
+    },
+    {
+      "id": "bfa183f0-f42d-48ee-bed9-30444fea4244",
+      "transferNumber": "TR-23",
+      "fromWarehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "toWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "RECEIVED",
+      "source": "MANUAL",
+      "createdBy": {
+        "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+        "name": "Imran"
+      },
+      "sentBy": {
+        "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+        "name": "Imran"
+      },
+      "receivedBy": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "sentAt": "2026-12-14T06:58:00.000Z",
+      "receivedAt": "2026-12-15T06:58:00.000Z",
+      "differenceValue": "0.00",
+      "createdAt": "2026-12-14T04:58:00.000Z",
+      "updatedAt": "2026-12-15T06:58:00.000Z",
+      "items": [
+        {
+          "id": "e07327ea-c681-4508-99f5-2fb8f4c206ae",
+          "product": {
+            "id": "205c7195-9935-4bf6-b9da-34fdb06d65f3",
+            "name": "Instant Noodles 62 g",
+            "sku": "IN-62"
+          },
+          "batch": {
+            "id": "aa25b9fc-c1f5-4fcd-9e94-027899bcb9e7",
+            "batchNumber": "IN62-OP2",
+            "expiryDate": "2027-06-06"
+          },
+          "fromShelf": {
+            "id": "a74fc66d-363f-43f5-9c28-29a253efbff8",
+            "code": "A-01-01",
+            "type": "SHELF"
+          },
+          "quantitySent": 48,
+          "quantityReceivedGood": 48,
+          "quantityReceivedDamaged": 0,
+          "unitCost": "15.00",
+          "quantityMissing": 0
+        },
+        {
+          "id": "39d948d8-7971-42bb-bb12-f57c87574dc0",
+          "product": {
+            "id": "e53db332-6754-4bc6-a798-3e3784c2b28b",
+            "name": "Semolina 500 g",
+            "sku": "SM-500"
+          },
+          "batch": {
+            "id": "2ae628e5-c016-4ff2-8e9d-764492c59c8b",
+            "batchNumber": "SM-2709H",
+            "expiryDate": "2027-09-29"
+          },
+          "fromShelf": {
+            "id": "18d791cd-0d64-4e8c-ba59-48e024ab26c5",
+            "code": "B-03-02",
+            "type": "SHELF"
+          },
+          "quantitySent": 24,
+          "quantityReceivedGood": 24,
+          "quantityReceivedDamaged": 0,
+          "unitCost": "34.00",
+          "quantityMissing": 0
+        }
+      ]
+    },
+    {
+      "id": "cf879517-fead-4501-85d4-588470df9a39",
+      "transferNumber": "TR-22",
+      "fromWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "toWarehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "status": "RECEIVED",
+      "source": "SUGGESTION",
+      "createdBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "sentBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "receivedBy": {
+        "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+        "name": "Babul"
+      },
+      "sentAt": "2026-12-11T06:34:00.000Z",
+      "receivedAt": "2026-12-12T06:34:00.000Z",
+      "differenceValue": "0.00",
+      "createdAt": "2026-12-11T04:34:00.000Z",
+      "updatedAt": "2026-12-12T06:34:00.000Z",
+      "items": [
+        {
+          "id": "d80b2768-1498-4482-a10d-e726b61f138c",
+          "product": {
+            "id": "2867180a-da0a-4d17-bc87-11e08673ff59",
+            "name": "Beauty Soap 100 g",
+            "sku": "BS-100"
+          },
+          "batch": {
+            "id": "c9d0193d-118d-4aeb-98b1-a6fcbea30dfc",
+            "batchNumber": "BS-2801H",
+            "expiryDate": "2028-01-21"
+          },
+          "fromShelf": {
+            "id": "4a61f2df-ef64-4b08-8d0e-7c11f575d4bc",
+            "code": "B-01-01",
+            "type": "SHELF"
+          },
+          "quantitySent": 72,
+          "quantityReceivedGood": 72,
+          "quantityReceivedDamaged": 0,
+          "unitCost": "42.00",
+          "quantityMissing": 0
+        },
+        {
+          "id": "01f8c944-877f-49a7-8f1f-e6409ea65779",
+          "product": {
+            "id": "0493228d-1dc1-4be6-90a8-a2b15c8bdde5",
+            "name": "Hand Wash 200 ml",
+            "sku": "HW-200"
+          },
+          "batch": {
+            "id": "13de6ac3-b6f8-4acb-90fc-4a3a17eb4274",
+            "batchNumber": "HW200-OP1",
+            "expiryDate": "2027-08-22"
+          },
+          "fromShelf": {
+            "id": "d424d33c-9935-41c9-9fed-fea4951c7a3d",
+            "code": "A-01-01",
+            "type": "SHELF"
+          },
+          "quantitySent": 24,
+          "quantityReceivedGood": 24,
+          "quantityReceivedDamaged": 0,
+          "unitCost": "64.00",
+          "quantityMissing": 0
+        }
+      ]
+    },
+    {
+      "id": "fb480842-f1b2-4904-a82a-d5d95ed78fb2",
+      "transferNumber": "TR-21",
+      "fromWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "toWarehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "status": "RECEIVED_WITH_DIFFERENCE",
+      "source": "MANUAL",
+      "createdBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "sentBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "receivedBy": {
+        "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+        "name": "Babul"
+      },
+      "sentAt": "2026-12-05T05:00:00.000Z",
+      "receivedAt": "2026-12-06T09:00:00.000Z",
+      "differenceValue": "50.00",
+      "createdAt": "2026-12-05T04:00:00.000Z",
+      "updatedAt": "2026-12-06T09:00:00.000Z",
+      "items": [
+        {
+          "id": "ddfc0bbf-31d8-4535-ae4b-604a69926839",
+          "product": {
+            "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+            "name": "Mango Juice 250 ml",
+            "sku": "MJ-250"
+          },
+          "batch": {
+            "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+            "batchNumber": "MJ-2412",
+            "expiryDate": "2027-06-30"
+          },
+          "fromShelf": {
+            "id": "54f49a5f-c4d7-4f29-8c0b-4a551e5af90a",
+            "code": "A-01-03",
+            "type": "SHELF"
+          },
+          "quantitySent": 40,
+          "quantityReceivedGood": 38,
+          "quantityReceivedDamaged": 1,
+          "unitCost": "50.00",
+          "quantityMissing": 1
+        }
+      ]
+    },
+    {
+      "id": "c73df311-fec8-4119-af6d-70f7c5e46e9f",
+      "transferNumber": "TR-20",
+      "fromWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "toWarehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "status": "CANCELLED",
+      "source": "MANUAL",
+      "createdBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "sentBy": null,
+      "receivedBy": null,
+      "sentAt": null,
+      "receivedAt": null,
+      "differenceValue": "0.00",
+      "createdAt": "2026-11-30T04:03:00.000Z",
+      "updatedAt": "2026-11-30T05:03:00.000Z",
+      "items": [
+        {
+          "id": "4ba236ce-9933-40c3-8ee6-27a76df1febf",
+          "product": {
+            "id": "51da472d-de79-4f41-8beb-6517f64258ff",
+            "name": "Orange Juice 250 ml",
+            "sku": "OJ-250"
+          },
+          "batch": {
+            "id": "150d3dbe-b58e-4ddf-ad83-3ce23d87fdd1",
+            "batchNumber": "OJ250-OP1",
+            "expiryDate": "2027-07-29"
+          },
+          "fromShelf": null,
+          "quantitySent": 24,
+          "quantityReceivedGood": null,
+          "quantityReceivedDamaged": null,
+          "unitCost": "48.00",
+          "quantityMissing": null
+        },
+        {
+          "id": "140ab791-d163-4427-bec2-300a74db8ae6",
+          "product": {
+            "id": "dd7b4bad-66b4-4912-b2ff-701a4650f771",
+            "name": "Dishwash Bar 300 g",
+            "sku": "DB-300"
+          },
+          "batch": null,
+          "fromShelf": null,
+          "quantitySent": 24,
+          "quantityReceivedGood": null,
+          "quantityReceivedDamaged": null,
+          "unitCost": "28.00",
+          "quantityMissing": null
+        },
+        {
+          "id": "da3382c2-daaf-4179-8ff8-9cbb895ea349",
+          "product": {
+            "id": "6d424ecb-3f0b-44e5-b403-3d8fb9be59df",
+            "name": "Soybean Oil 1 L",
+            "sku": "SO-1L"
+          },
+          "batch": {
+            "id": "c2951896-2d51-4561-993f-472be07f54ba",
+            "batchNumber": "SO1L-OP1",
+            "expiryDate": "2027-12-19"
+          },
+          "fromShelf": null,
+          "quantitySent": 24,
+          "quantityReceivedGood": null,
+          "quantityReceivedDamaged": null,
+          "unitCost": "162.00",
+          "quantityMissing": null
+        },
+        {
+          "id": "f2bf8da0-c7d8-4a1c-b0d8-d8531941946b",
+          "product": {
+            "id": "e02573a2-d59e-4c89-9cbf-31ca763fb478",
+            "name": "Coconut Hair Oil 200 ml",
+            "sku": "HO-200"
+          },
+          "batch": {
+            "id": "a9d02dd4-a795-4cd8-859d-8ddf61b85d03",
+            "batchNumber": "HO-2707F",
+            "expiryDate": "2027-07-21"
+          },
+          "fromShelf": null,
+          "quantitySent": 24,
+          "quantityReceivedGood": null,
+          "quantityReceivedDamaged": null,
+          "unitCost": "108.00",
+          "quantityMissing": null
+        }
+      ]
+    },
+    {
+      "id": "7c3f6ef9-a018-4786-93c7-738a19420558",
+      "transferNumber": "TR-19",
+      "fromWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "toWarehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "status": "RECEIVED_WITH_DIFFERENCE",
+      "source": "MANUAL",
+      "createdBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "sentBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "receivedBy": {
+        "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+        "name": "Babul"
+      },
+      "sentAt": "2026-11-25T06:33:00.000Z",
+      "receivedAt": "2026-11-26T06:33:00.000Z",
+      "differenceValue": "14.00",
+      "createdAt": "2026-11-25T04:33:00.000Z",
+      "updatedAt": "2026-11-26T06:33:00.000Z",
+      "items": [
+        {
+          "id": "f22ec954-0ad0-4233-b370-53562d3ae591",
+          "product": {
+            "id": "f92b5789-e0f9-4a2f-b187-8bb9c40ef26a",
+            "name": "Plain Cake 60 g",
+            "sku": "CK-60"
+          },
+          "batch": {
+            "id": "88943f7f-8597-49c8-b8cc-40b87574db23",
+            "batchNumber": "CK60-OP1",
+            "expiryDate": "2027-06-15"
+          },
+          "fromShelf": {
+            "id": "2d4e081a-e631-4c94-bc08-68c4d9655abe",
+            "code": "C-01-01",
+            "type": "SHELF"
+          },
+          "quantitySent": 24,
+          "quantityReceivedGood": 21,
+          "quantityReceivedDamaged": 2,
+          "unitCost": "14.00",
+          "quantityMissing": 1
+        },
+        {
+          "id": "1244efe1-f027-48e4-b0ba-ba918528a693",
+          "product": {
+            "id": "40e06ec5-569d-457f-8c93-a5a54da26b39",
+            "name": "UHT Milk 500 ml",
+            "sku": "UM-500"
+          },
+          "batch": {
+            "id": "fdd27a8c-6a2f-4093-b5f1-dcce8d3e5f35",
+            "batchNumber": "UM500-OP1",
+            "expiryDate": "2027-05-12"
+          },
+          "fromShelf": {
+            "id": "73536600-ff2d-4b84-9d90-f41f63e0e3cc",
+            "code": "C-02-01",
+            "type": "SHELF"
+          },
+          "quantitySent": 24,
+          "quantityReceivedGood": 24,
+          "quantityReceivedDamaged": 0,
+          "unitCost": "52.00",
+          "quantityMissing": 0
+        }
+      ]
+    },
+    {
+      "id": "c82f5fa4-441e-4152-be3a-4c2453954701",
+      "transferNumber": "TR-18",
+      "fromWarehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "toWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "RECEIVED",
+      "source": "MANUAL",
+      "createdBy": {
+        "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+        "name": "Imran"
+      },
+      "sentBy": {
+        "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+        "name": "Imran"
+      },
+      "receivedBy": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "sentAt": "2026-11-16T06:10:00.000Z",
+      "receivedAt": "2026-11-17T06:10:00.000Z",
+      "differenceValue": "0.00",
+      "createdAt": "2026-11-16T04:10:00.000Z",
+      "updatedAt": "2026-11-17T06:10:00.000Z",
+      "items": [
+        {
+          "id": "76581742-6370-4e9d-8fda-6ca7e2159017",
+          "product": {
+            "id": "7e4823f3-e880-4055-b5ef-b8ef730a99d4",
+            "name": "Black Tea 400 g",
+            "sku": "BT-400"
+          },
+          "batch": {
+            "id": "24162972-dd26-425a-8965-f72ab5146e68",
+            "batchNumber": "BT400-OP2",
+            "expiryDate": "2027-12-30"
+          },
+          "fromShelf": {
+            "id": "db17668d-3cad-4e72-86bd-5e07506bf487",
+            "code": "B-01-04",
+            "type": "SHELF"
+          },
+          "quantitySent": 24,
+          "quantityReceivedGood": 24,
+          "quantityReceivedDamaged": 0,
+          "unitCost": "178.00",
+          "quantityMissing": 0
+        },
+        {
+          "id": "be420ea6-3ed0-453d-bf92-f4a51aeac454",
+          "product": {
+            "id": "f92b5789-e0f9-4a2f-b187-8bb9c40ef26a",
+            "name": "Plain Cake 60 g",
+            "sku": "CK-60"
+          },
+          "batch": {
+            "id": "88943f7f-8597-49c8-b8cc-40b87574db23",
+            "batchNumber": "CK60-OP1",
+            "expiryDate": "2027-06-15"
+          },
+          "fromShelf": {
+            "id": "f9603f4a-7f63-4a9e-8c6a-def86bb332d1",
+            "code": "A-04-04",
+            "type": "SHELF"
+          },
+          "quantitySent": 24,
+          "quantityReceivedGood": 24,
+          "quantityReceivedDamaged": 0,
+          "unitCost": "14.00",
+          "quantityMissing": 0
+        }
+      ]
+    },
+    {
+      "id": "d7d0f9f8-0568-4aa4-b9c6-3bdd8e8ef801",
+      "transferNumber": "TR-17",
+      "fromWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "toWarehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "status": "RECEIVED",
+      "source": "SUGGESTION",
+      "createdBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "sentBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "receivedBy": {
+        "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+        "name": "Babul"
+      },
+      "sentAt": "2026-11-07T06:34:00.000Z",
+      "receivedAt": "2026-11-08T06:34:00.000Z",
+      "differenceValue": "0.00",
+      "createdAt": "2026-11-07T04:34:00.000Z",
+      "updatedAt": "2026-11-08T06:34:00.000Z",
+      "items": [
+        {
+          "id": "37a7aee4-2354-4b69-9fe5-803327a82163",
+          "product": {
+            "id": "6d424ecb-3f0b-44e5-b403-3d8fb9be59df",
+            "name": "Soybean Oil 1 L",
+            "sku": "SO-1L"
+          },
+          "batch": {
+            "id": "c2951896-2d51-4561-993f-472be07f54ba",
+            "batchNumber": "SO1L-OP1",
+            "expiryDate": "2027-12-19"
+          },
+          "fromShelf": {
+            "id": "6d25295a-97ce-4744-a490-e43208a2ae0c",
+            "code": "C-01-03",
+            "type": "SHELF"
+          },
+          "quantitySent": 24,
+          "quantityReceivedGood": 24,
+          "quantityReceivedDamaged": 0,
+          "unitCost": "162.00",
+          "quantityMissing": 0
+        },
+        {
+          "id": "7b6299b6-a4f2-4b54-a81d-6ace6cbbc3bb",
+          "product": {
+            "id": "e02573a2-d59e-4c89-9cbf-31ca763fb478",
+            "name": "Coconut Hair Oil 200 ml",
+            "sku": "HO-200"
+          },
+          "batch": {
+            "id": "e1c7ee4d-e8a5-4152-a97b-f0c6e10a3973",
+            "batchNumber": "HO-2707C",
+            "expiryDate": "2027-07-30"
+          },
+          "fromShelf": {
+            "id": "022a29fa-defe-43ea-a8de-4bbbbf266bc2",
+            "code": "C-02-02",
+            "type": "SHELF"
+          },
+          "quantitySent": 24,
+          "quantityReceivedGood": 24,
+          "quantityReceivedDamaged": 0,
+          "unitCost": "108.00",
+          "quantityMissing": 0
+        }
+      ]
+    },
+    {
+      "id": "5deac323-6081-4394-8af1-aee471b1b1f8",
+      "transferNumber": "TR-16",
+      "fromWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "toWarehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "status": "RECEIVED",
+      "source": "MANUAL",
+      "createdBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "sentBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "receivedBy": {
+        "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+        "name": "Babul"
+      },
+      "sentAt": "2026-10-30T06:04:00.000Z",
+      "receivedAt": "2026-10-31T06:04:00.000Z",
+      "differenceValue": "0.00",
+      "createdAt": "2026-10-30T04:04:00.000Z",
+      "updatedAt": "2026-10-31T06:04:00.000Z",
+      "items": [
+        {
+          "id": "8f521ade-ddf6-4bb5-9a11-629610ece3f9",
+          "product": {
+            "id": "c416b1e6-923b-4b83-80fe-30f9abd2b3a6",
+            "name": "Exercise Book 120 pages",
+            "sku": "EB-120"
+          },
+          "batch": null,
+          "fromShelf": {
+            "id": "8439ca44-6602-49eb-b7a0-c095cf923778",
+            "code": "B-04-02",
+            "type": "SHELF"
+          },
+          "quantitySent": 60,
+          "quantityReceivedGood": 60,
+          "quantityReceivedDamaged": 0,
+          "unitCost": "32.00",
+          "quantityMissing": 0
+        },
+        {
+          "id": "8d932801-f57b-4296-b323-f593a59ad3ad",
+          "product": {
+            "id": "ba5754b8-d782-4af9-90ef-d6b8322e836f",
+            "name": "Maida Flour 1 kg",
+            "sku": "MF-1K"
+          },
+          "batch": {
+            "id": "c615aeb1-5ccc-4226-8a09-87a2c7fa1ee7",
+            "batchNumber": "MF1K-OP1",
+            "expiryDate": "2028-01-10"
+          },
+          "fromShelf": {
+            "id": "af8df805-b397-42b8-ad62-f20ec1c5b8d2",
+            "code": "A-04-02",
+            "type": "SHELF"
+          },
+          "quantitySent": 24,
+          "quantityReceivedGood": 24,
+          "quantityReceivedDamaged": 0,
+          "unitCost": "56.00",
+          "quantityMissing": 0
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 20,
+    "total": 10,
+    "totalPages": 1
+  }
+}

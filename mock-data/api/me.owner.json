@@ -1,0 +1,36 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Session loaded",
+  "requestId": "00000000-0000-4000-8000-000000000001",
+  "data": {
+    "user": {
+      "id": "5b0da480-3ebb-43a8-8715-578cef50fef0",
+      "name": "Shakil",
+      "email": "shakil@example.com",
+      "imageUrl": null,
+      "isPlatformAdmin": false
+    },
+    "memberships": [
+      {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "company": {
+          "id": "3f6a06a9-7e10-452d-af14-963d7eef36d9",
+          "name": "City Traders",
+          "slug": "city-traders"
+        },
+        "role": "OWNER",
+        "permissions": {
+          "canApprovePo": false,
+          "approvalLimitAmount": null,
+          "isSalesRep": false,
+          "canAddShops": false
+        },
+        "warehouses": []
+      }
+    ],
+    "supplierCompanies": [],
+    "activeCompanyId": "3f6a06a9-7e10-452d-af14-963d7eef36d9"
+  }
+}

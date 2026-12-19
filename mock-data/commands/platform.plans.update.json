@@ -1,0 +1,27 @@
+{
+  "endpoint": "PATCH /api/v1/platform/plans/{id}",
+  "request": {
+    "method": "PATCH",
+    "url": "/api/v1/platform/plans/b26df938-86a2-41da-b39b-1445ece6988e",
+    "body": {
+      "monthlyPrice": "600.00",
+      "maxUsers": 6
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Plan saved",
+    "requestId": "00000000-0000-4000-8000-000000000228",
+    "data": {
+      "id": "b26df938-86a2-41da-b39b-1445ece6988e",
+      "code": "STARTER",
+      "name": "Starter",
+      "monthlyPrice": "600.00",
+      "maxWarehouses": 1,
+      "maxUsers": 6,
+      "isActive": true
+    }
+  }
+}

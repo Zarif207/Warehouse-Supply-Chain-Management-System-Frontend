@@ -1,0 +1,42 @@
+{
+  "endpoint": "POST /api/v1/suppliers",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/suppliers",
+    "body": {
+      "name": "Green Valley Foods",
+      "contactPerson": "Anwar",
+      "phone": "01800002999",
+      "email": null,
+      "address": "Savar, Dhaka",
+      "leadTimeDays": 5,
+      "paymentTermsDays": 15
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Supplier created",
+    "requestId": "00000000-0000-4000-8000-000000000149",
+    "data": {
+      "id": "00000000-0000-4000-9000-000000000008",
+      "name": "Green Valley Foods",
+      "contactPerson": "Anwar",
+      "phone": "01800002999",
+      "email": null,
+      "address": "Savar, Dhaka",
+      "city": "Dhaka",
+      "leadTimeDays": 5,
+      "paymentTermsDays": 15,
+      "isActive": true,
+      "createdAt": "2026-12-19T08:00:00.000Z",
+      "updatedAt": "2026-12-19T08:00:00.000Z",
+      "due": "0.00",
+      "portalStatus": "NONE",
+      "openPurchaseOrders": 0,
+      "totalPaid": "0.00",
+      "productCount": 0
+    }
+  }
+}

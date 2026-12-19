@@ -1,0 +1,11 @@
+{
+  "success": false,
+  "statusCode": 409,
+  "code": "INVALID_STATUS_TRANSITION",
+  "message": "This order has already moved on. Refresh to see its current status.",
+  "requestId": "00000000-0000-4000-8000-000000000098",
+  "data": null,
+  "details": {
+    "currentStatus": "PACKED"
+  }
+}

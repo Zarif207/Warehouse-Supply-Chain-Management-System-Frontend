@@ -1,0 +1,36 @@
+{
+  "endpoint": "PATCH /api/v1/suppliers/{id}",
+  "request": {
+    "method": "PATCH",
+    "url": "/api/v1/suppliers/80359e05-f2fb-4ff6-b7ce-16e827455bf6",
+    "body": {
+      "leadTimeDays": 4
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Supplier saved",
+    "requestId": "00000000-0000-4000-8000-000000000150",
+    "data": {
+      "id": "80359e05-f2fb-4ff6-b7ce-16e827455bf6",
+      "name": "Padma Dairy Supply",
+      "contactPerson": "Salma",
+      "phone": "01800001002",
+      "email": "orders@padma-dairy-supply.example.com",
+      "address": "Industrial Area, Sirajganj",
+      "city": "Sirajganj",
+      "leadTimeDays": 4,
+      "paymentTermsDays": 15,
+      "isActive": true,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-12-12T06:41:00.000Z",
+      "due": "231523.00",
+      "portalStatus": "ACTIVE",
+      "openPurchaseOrders": 0,
+      "totalPaid": "317805.00",
+      "productCount": 6
+    }
+  }
+}

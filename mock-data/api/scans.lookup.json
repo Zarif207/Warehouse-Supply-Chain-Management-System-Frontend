@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Code found",
+  "requestId": "00000000-0000-4000-8000-000000000028",
+  "data": {
+    "kind": "PRODUCT",
+    "product": {
+      "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+      "name": "Mango Juice 250 ml",
+      "sku": "MJ-250",
+      "barcode": "2000000010007",
+      "tracksBatch": true
+    },
+    "batch": null,
+    "shelf": null
+  }
+}

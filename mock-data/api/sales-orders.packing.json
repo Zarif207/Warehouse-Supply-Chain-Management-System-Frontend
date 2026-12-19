@@ -1,0 +1,121 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Packing list loaded",
+  "requestId": "00000000-0000-4000-8000-000000000048",
+  "data": {
+    "salesOrder": {
+      "id": "389678b2-745c-428e-ad94-2e01aaab047e",
+      "soNumber": "SO-5591",
+      "status": "PICKING"
+    },
+    "shop": {
+      "id": "b36c9986-8274-4ff9-992c-dadefcb26e6b",
+      "name": "Bismillah Enterprise",
+      "area": "Jatrabari"
+    },
+    "assignedTo": {
+      "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+      "name": "Jamal"
+    },
+    "lines": [
+      {
+        "salesOrderItemId": "19b93c48-bc7b-4b61-847b-29001b92c4e7",
+        "product": {
+          "id": "5d43ed3d-51e8-41f1-908d-6c2c97816d5a",
+          "name": "Steel Scrubber",
+          "sku": "SS-01",
+          "barcode": null
+        },
+        "quantity": 12,
+        "picked": 12,
+        "scanned": 0
+      },
+      {
+        "salesOrderItemId": "41edfc6e-d334-4da8-9a5b-508a4f66b6e7",
+        "product": {
+          "id": "b3a60bc2-b1d0-4816-aebc-f26ee750fba2",
+          "name": "Floor Cleaner 1 L",
+          "sku": "FC-1L",
+          "barcode": "2000000010359"
+        },
+        "quantity": 4,
+        "picked": 4,
+        "scanned": 0
+      },
+      {
+        "salesOrderItemId": "9d68fb4e-4b99-4ffb-ba59-070f8ea8cce1",
+        "product": {
+          "id": "ac350d62-3538-4612-a106-b6172dc1ab32",
+          "name": "Flattened Rice 1 kg",
+          "sku": "FR-1K",
+          "barcode": "2000000010168"
+        },
+        "quantity": 24,
+        "picked": 24,
+        "scanned": 0
+      },
+      {
+        "salesOrderItemId": "1229bc54-2b76-4a4c-b6a0-b38666e18d57",
+        "product": {
+          "id": "f15d08df-e752-408b-a45d-cf95f907200a",
+          "name": "Toilet Cleaner 750 ml",
+          "sku": "TC-750",
+          "barcode": "2000000010366"
+        },
+        "quantity": 7,
+        "picked": 7,
+        "scanned": 0
+      },
+      {
+        "salesOrderItemId": "f4655f2d-5800-4377-8c4c-e32ab89798c8",
+        "product": {
+          "id": "51da472d-de79-4f41-8beb-6517f64258ff",
+          "name": "Orange Juice 250 ml",
+          "sku": "OJ-250",
+          "barcode": "2000000010014"
+        },
+        "quantity": 24,
+        "picked": 0,
+        "scanned": 0
+      },
+      {
+        "salesOrderItemId": "30663954-a68e-4de5-92a9-2c89771f4e9a",
+        "product": {
+          "id": "5ce5c0ba-ae08-4286-802b-f5c53b4b8234",
+          "name": "Chocolate Milk 200 ml",
+          "sku": "CH-200",
+          "barcode": "2000000010106"
+        },
+        "quantity": 24,
+        "picked": 0,
+        "scanned": 0
+      },
+      {
+        "salesOrderItemId": "fc44dfcf-0230-4151-8afa-c98b2cade08a",
+        "product": {
+          "id": "ba5754b8-d782-4af9-90ef-d6b8322e836f",
+          "name": "Maida Flour 1 kg",
+          "sku": "MF-1K",
+          "barcode": "2000000010144"
+        },
+        "quantity": 12,
+        "picked": 0,
+        "scanned": 0
+      },
+      {
+        "salesOrderItemId": "0dc02245-52a3-46b4-9fec-9d2aaef7b449",
+        "product": {
+          "id": "08e0406c-62b6-41c8-8f4b-2d6dc0429a5c",
+          "name": "Iodised Salt 1 kg",
+          "sku": "IS-1K",
+          "barcode": "2000000010229"
+        },
+        "quantity": 12,
+        "picked": 0,
+        "scanned": 0
+      }
+    ]
+  }
+}

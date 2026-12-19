@@ -1,0 +1,372 @@
+{
+  "endpoint": "POST /api/v1/sales-orders/{id}/cancel",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/sales-orders/1deafb17-11c9-4ac3-8e0d-b54aba7a3f5d/cancel",
+    "body": {
+      "reason": "Shop changed its mind"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Sales order cancelled",
+    "requestId": "00000000-0000-4000-8000-000000000181",
+    "data": {
+      "id": "1deafb17-11c9-4ac3-8e0d-b54aba7a3f5d",
+      "soNumber": "SO-5463",
+      "shop": {
+        "id": "03d7a788-c7dd-443e-aee0-b1e02571cb10",
+        "name": "Friends Grocery",
+        "contactPerson": "Nazma",
+        "phone": "01700002014",
+        "email": "friends-grocery@shops.example.com",
+        "area": "Malibagh",
+        "address": "Malibagh Bazar, Dhaka",
+        "homeWarehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "assignedSr": {
+          "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+          "name": "Lima"
+        },
+        "creditLimit": "60000.00",
+        "paymentTermsDays": 15,
+        "addedBy": {
+          "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+          "name": "Sadia"
+        },
+        "isActive": true,
+        "createdAt": "2026-10-20T09:00:00.000Z",
+        "updatedAt": "2026-11-27T07:49:00.000Z",
+        "due": "9027.00",
+        "balance": "0.00",
+        "oldestUnpaidDays": 22,
+        "isOverdue": true
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "CANCELLED",
+      "enteredBy": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "salesRep": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "confirmedBy": null,
+      "confirmedAt": null,
+      "creditOverrideReason": null,
+      "subtotalAmount": "18851.00",
+      "discountType": null,
+      "discountValue": null,
+      "discountAmount": "0.00",
+      "discountGivenBy": null,
+      "totalAmount": "18851.00",
+      "amountPaid": "0.00",
+      "paymentStatus": "UNPAID",
+      "dueDate": null,
+      "requestedDeliveryDate": "2026-10-26",
+      "deliveredAt": null,
+      "createdAt": "2026-10-25T07:39:00.000Z",
+      "updatedAt": "2026-10-25T08:22:00.000Z",
+      "isOverdue": false,
+      "lineCount": 16,
+      "pieces": 292,
+      "area": "Malibagh",
+      "deliveryAddress": "Malibagh Bazar, Dhaka",
+      "notes": null,
+      "items": [
+        {
+          "id": "8359f27a-a615-4955-8fa2-e81b2ffd833e",
+          "product": {
+            "id": "7a4a7073-b408-44eb-9892-9a14bb602450",
+            "name": "Butter 200 g",
+            "sku": "BT-200"
+          },
+          "quantityOrdered": 12,
+          "unitSellingPrice": "255.00",
+          "unitBuyingCost": "215.00",
+          "quantityAccepted": null,
+          "lineTotal": "3060.00",
+          "available": 703,
+          "quantityShort": 0,
+          "reservations": []
+        },
+        {
+          "id": "e8826a1f-4722-4fbf-9189-44e5900f9543",
+          "product": {
+            "id": "e53db332-6754-4bc6-a798-3e3784c2b28b",
+            "name": "Semolina 500 g",
+            "sku": "SM-500"
+          },
+          "quantityOrdered": 48,
+          "unitSellingPrice": "44.00",
+          "unitBuyingCost": "34.00",
+          "quantityAccepted": null,
+          "lineTotal": "2112.00",
+          "available": 400,
+          "quantityShort": 0,
+          "reservations": []
+        },
+        {
+          "id": "aa308455-151f-4bc7-a40e-f95febdbd047",
+          "product": {
+            "id": "29e3dfb8-d9cb-4713-ae3e-9ed2bc0c4986",
+            "name": "Cumin Powder 100 g",
+            "sku": "CU-100"
+          },
+          "quantityOrdered": 12,
+          "unitSellingPrice": "95.00",
+          "unitBuyingCost": "74.00",
+          "quantityAccepted": null,
+          "lineTotal": "1140.00",
+          "available": 433,
+          "quantityShort": 0,
+          "reservations": []
+        },
+        {
+          "id": "503241e9-b8f5-4de8-8f6e-42c1d27775d4",
+          "product": {
+            "id": "47bb8c65-9adc-4d9b-9d2f-810011ee5e1f",
+            "name": "Toast Biscuit 300 g",
+            "sku": "TB-300"
+          },
+          "quantityOrdered": 12,
+          "unitSellingPrice": "75.00",
+          "unitBuyingCost": "58.00",
+          "quantityAccepted": null,
+          "lineTotal": "900.00",
+          "available": 52,
+          "quantityShort": 0,
+          "reservations": []
+        },
+        {
+          "id": "ed52202b-78fc-46a3-8f5e-481530cb27f8",
+          "product": {
+            "id": "df46d3fb-cbd3-4edf-8376-13bc723e5288",
+            "name": "Sweet Yogurt Cup 100 g",
+            "sku": "SY-100"
+          },
+          "quantityOrdered": 48,
+          "unitSellingPrice": "38.00",
+          "unitBuyingCost": "28.00",
+          "quantityAccepted": null,
+          "lineTotal": "1824.00",
+          "available": 378,
+          "quantityShort": 0,
+          "reservations": []
+        },
+        {
+          "id": "56ee6885-74bc-4b5e-97f0-f701ec0b3992",
+          "product": {
+            "id": "b3a60bc2-b1d0-4816-aebc-f26ee750fba2",
+            "name": "Floor Cleaner 1 L",
+            "sku": "FC-1L"
+          },
+          "quantityOrdered": 2,
+          "unitSellingPrice": "210.00",
+          "unitBuyingCost": "168.00",
+          "quantityAccepted": null,
+          "lineTotal": "420.00",
+          "available": 673,
+          "quantityShort": 0,
+          "reservations": []
+        },
+        {
+          "id": "c7913591-3ed5-45d6-9336-27853247eda8",
+          "product": {
+            "id": "ba551014-7255-4d19-968a-e0d3d5d15601",
+            "name": "Chanachur 150 g",
+            "sku": "CN-150"
+          },
+          "quantityOrdered": 24,
+          "unitSellingPrice": "45.00",
+          "unitBuyingCost": "33.00",
+          "quantityAccepted": null,
+          "lineTotal": "1080.00",
+          "available": 396,
+          "quantityShort": 0,
+          "reservations": []
+        },
+        {
+          "id": "37c25375-9a27-4492-887c-676da381fb0c",
+          "product": {
+            "id": "7765a45d-5c7a-4527-999e-b93d2a758fbc",
+            "name": "Ball Pen Blue, box of 12",
+            "sku": "BP-12"
+          },
+          "quantityOrdered": 48,
+          "unitSellingPrice": "72.00",
+          "unitBuyingCost": "54.00",
+          "quantityAccepted": null,
+          "lineTotal": "3456.00",
+          "available": 196,
+          "quantityShort": 0,
+          "reservations": []
+        },
+        {
+          "id": "ed6b27d5-e0ef-441f-9396-41356e4b4bc4",
+          "product": {
+            "id": "97abb8f0-1b06-48eb-8c4f-ce355d9df2c2",
+            "name": "Mustard Oil 500 ml",
+            "sku": "MO-500"
+          },
+          "quantityOrdered": 5,
+          "unitSellingPrice": "140.00",
+          "unitBuyingCost": "118.00",
+          "quantityAccepted": null,
+          "lineTotal": "700.00",
+          "available": 1381,
+          "quantityShort": 0,
+          "reservations": []
+        },
+        {
+          "id": "0b6535e6-0355-41d2-9e91-b7ad85989792",
+          "product": {
+            "id": "2867180a-da0a-4d17-bc87-11e08673ff59",
+            "name": "Beauty Soap 100 g",
+            "sku": "BS-100"
+          },
+          "quantityOrdered": 24,
+          "unitSellingPrice": "55.00",
+          "unitBuyingCost": "42.00",
+          "quantityAccepted": null,
+          "lineTotal": "1320.00",
+          "available": 1474,
+          "quantityShort": 0,
+          "reservations": []
+        },
+        {
+          "id": "82cbe512-843c-4aef-b180-938412fbe68e",
+          "product": {
+            "id": "07724f19-76eb-47ba-9685-bdaa280b2fbb",
+            "name": "Milk Powder 500 g",
+            "sku": "MP-500"
+          },
+          "quantityOrdered": 1,
+          "unitSellingPrice": "415.00",
+          "unitBuyingCost": "360.00",
+          "quantityAccepted": null,
+          "lineTotal": "415.00",
+          "available": 732,
+          "quantityShort": 0,
+          "reservations": []
+        },
+        {
+          "id": "228781f7-9499-4925-80f8-c9f06d8d0da0",
+          "product": {
+            "id": "7e4823f3-e880-4055-b5ef-b8ef730a99d4",
+            "name": "Black Tea 400 g",
+            "sku": "BT-400"
+          },
+          "quantityOrdered": 2,
+          "unitSellingPrice": "210.00",
+          "unitBuyingCost": "178.00",
+          "quantityAccepted": null,
+          "lineTotal": "420.00",
+          "available": 515,
+          "quantityShort": 0,
+          "reservations": []
+        },
+        {
+          "id": "d3f97f1a-539a-4157-8fe3-d3084adc1b26",
+          "product": {
+            "id": "40e06ec5-569d-457f-8c93-a5a54da26b39",
+            "name": "UHT Milk 500 ml",
+            "sku": "UM-500"
+          },
+          "quantityOrdered": 12,
+          "unitSellingPrice": "62.00",
+          "unitBuyingCost": "52.00",
+          "quantityAccepted": null,
+          "lineTotal": "744.00",
+          "available": 531,
+          "quantityShort": 0,
+          "reservations": []
+        },
+        {
+          "id": "2397a532-8ddb-4c1f-8430-d88248d6578e",
+          "product": {
+            "id": "08e0406c-62b6-41c8-8f4b-2d6dc0429a5c",
+            "name": "Iodised Salt 1 kg",
+            "sku": "IS-1K"
+          },
+          "quantityOrdered": 12,
+          "unitSellingPrice": "40.00",
+          "unitBuyingCost": "31.00",
+          "quantityAccepted": null,
+          "lineTotal": "480.00",
+          "available": 878,
+          "quantityShort": 0,
+          "reservations": []
+        },
+        {
+          "id": "1029382f-dca0-4156-824c-faecf4c07128",
+          "product": {
+            "id": "ba5754b8-d782-4af9-90ef-d6b8322e836f",
+            "name": "Maida Flour 1 kg",
+            "sku": "MF-1K"
+          },
+          "quantityOrdered": 6,
+          "unitSellingPrice": "70.00",
+          "unitBuyingCost": "56.00",
+          "quantityAccepted": null,
+          "lineTotal": "420.00",
+          "available": 546,
+          "quantityShort": 0,
+          "reservations": []
+        },
+        {
+          "id": "26bf3e87-a457-49c1-8c2d-06f9292b1c29",
+          "product": {
+            "id": "c5844a21-05ba-4af4-af08-3094aac11822",
+            "name": "Potato Chips 25 g",
+            "sku": "PC-25"
+          },
+          "quantityOrdered": 24,
+          "unitSellingPrice": "15.00",
+          "unitBuyingCost": "11.00",
+          "quantityAccepted": null,
+          "lineTotal": "360.00",
+          "available": 300,
+          "quantityShort": 0,
+          "reservations": []
+        }
+      ],
+      "delivery": null,
+      "invoices": [],
+      "statusHistory": [
+        {
+          "id": "de9758bf-3651-4708-a0ed-081479382ba6",
+          "fromStatus": null,
+          "toStatus": "PENDING",
+          "reason": null,
+          "changedBy": {
+            "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+            "name": "Lima"
+          },
+          "createdAt": "2026-10-25T07:39:00.000Z"
+        },
+        {
+          "id": "59c9121d-104a-4eb8-ad95-cfd638a4078c",
+          "fromStatus": "PENDING",
+          "toStatus": "CANCELLED",
+          "reason": "Shop changed its mind",
+          "changedBy": {
+            "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+            "name": "Sadia"
+          },
+          "createdAt": "2026-10-25T08:22:00.000Z"
+        }
+      ]
+    }
+  }
+}
