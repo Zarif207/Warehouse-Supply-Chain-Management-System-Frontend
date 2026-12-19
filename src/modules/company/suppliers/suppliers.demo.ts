@@ -103,3 +103,7 @@ export const demoSuppliers: TSupplier[] = baseSuppliers.map((supplier) => {
     owed: supplier.payable + paid,
   };
 });
+
+export function getDemoSupplier(id: string) {
+  return demoSuppliers.find((supplier) => supplier.id === id);
+}
