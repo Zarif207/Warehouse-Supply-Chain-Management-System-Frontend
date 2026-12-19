@@ -1,3 +1,6 @@
-export default function ReportsPage() {
-  return <div>Reports</div>;
+import { ReportsHomeLayout } from "@/modules/company/reports/ReportsHomeLayout";
+
+export default function ReportsPage(props: PageProps<"/workspace/[companySlug]/reports">) {
+  const { params } = props;
+  return <ReportsHomeLayout params={params} />;
 }
