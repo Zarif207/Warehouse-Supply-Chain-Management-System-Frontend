@@ -49,6 +49,10 @@ src/app/
 | `/workspace/[companySlug]/reports` |
 | `/workspace/[companySlug]/ai-assistant` |
 | `/workspace/[companySlug]/settings` |
+| `/portal/dashboard` |
+| `/portal/purchase-orders` |
+| `/portal/purchase-orders/[purchaseOrderId]` |
+| `/portal/payments` |
 
 ## Planned routes from the PRD
 
@@ -87,11 +91,7 @@ These screens are in `docs/PRD.md` but have no page yet. The route file is the U
 | `/workspace/[companySlug]/activity` | 12. Dashboard and alerts (activity page) |
 | `/workspace/[companySlug]/help` | Help and support |
 | `/workspace/[companySlug]/settings/subscription` | Subscription plans |
-| `/portal/dashboard` | 12. Dashboard and alerts (supplier) |
 | `/portal/companies` | Screens to design in Figma (supplier) |
-| `/portal/purchase-orders` | 1. Purchase orders and supplier portal |
-| `/portal/purchase-orders/[purchaseOrderId]` | 1. Purchase orders (accept or decline, delivery date) |
-| `/portal/payments` | 2. Receiving (paid, due, debit notes) |
 | `/portal/help` | Help and support |
 
 - The supplier portal has its own `(portal)` group because one supplier account serves several companies and does not belong to one workspace. The URL says "portal", not the role name.
