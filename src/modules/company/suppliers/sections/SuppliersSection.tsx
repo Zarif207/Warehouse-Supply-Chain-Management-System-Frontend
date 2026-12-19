@@ -17,6 +17,7 @@ import { SuppliersTable } from "./SuppliersTable";
 
 type TSuppliersSectionProps = {
   initialSuppliers: TSupplier[];
+  companySlug: string;
   // Owner and manager add and edit suppliers; staff cannot.
   canEdit: boolean;
 };
@@ -25,7 +26,7 @@ type TSuppliersSectionProps = {
 type TFormTarget = "add" | TSupplier | null;
 
 export function SuppliersSection(props: TSuppliersSectionProps) {
-  const { initialSuppliers, canEdit } = props;
+  const { initialSuppliers, companySlug, canEdit } = props;
   const searchParams = useSearchParams();
   const [suppliers, setSuppliers] = useState(initialSuppliers);
   const [formTarget, setFormTarget] = useState<TFormTarget>(null);
@@ -124,6 +125,7 @@ export function SuppliersSection(props: TSuppliersSectionProps) {
         ) : (
           <SuppliersTable
             suppliers={visible.slice(0, count)}
+            companySlug={companySlug}
             canEdit={canEdit}
             onEdit={setFormTarget}
           />

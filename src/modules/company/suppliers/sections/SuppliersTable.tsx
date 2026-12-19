@@ -1,4 +1,5 @@
 import { MoreHorizontal } from "lucide-react";
+import { Link } from "@/components/navigation/Link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -20,12 +21,13 @@ import type { TSupplier } from "../suppliers.types";
 
 type TSuppliersTableProps = {
   suppliers: TSupplier[];
+  companySlug: string;
   canEdit: boolean;
   onEdit: (supplier: TSupplier) => void;
 };
 
 export function SuppliersTable(props: TSuppliersTableProps) {
-  const { suppliers, canEdit, onEdit } = props;
+  const { suppliers, companySlug, canEdit, onEdit } = props;
 
   return (
     <Table>
@@ -45,7 +47,12 @@ export function SuppliersTable(props: TSuppliersTableProps) {
           <TableRow key={supplier.id}>
             <TableCell>
               <div className="flex flex-col">
-                <span className="text-title-sm">{supplier.name}</span>
+                <Link
+                  href={`/workspace/${companySlug}/suppliers/${supplier.id}`}
+                  className="text-title-sm hover:underline"
+                >
+                  {supplier.name}
+                </Link>
                 <span className="text-body-sm text-muted">
                   {supplier.supplies || "No products listed"}
                   {supplier.usesPortal ? " · portal access on" : ""}
