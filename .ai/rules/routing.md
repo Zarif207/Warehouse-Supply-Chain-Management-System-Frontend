@@ -12,7 +12,7 @@ src/app/
   (company)/workspace/[companySlug]/layout.tsx
     dashboard, employees, warehouses[/[warehouseId]], products, suppliers, customers, purchase-orders,
     receiving[/quality-inspection|/putaway], inventory, sales-orders, picking, packing, dispatch,
-    transfers, stock-adjustments, my-tasks, alerts, reports, ai-assistant, settings (each ends in page.tsx)
+    transfers, stock-adjustments, my-tasks, alerts, reports, ai-assistant, settings[/subscription] (each ends in page.tsx)
 ```
 
 ## URL ownership
@@ -49,6 +49,7 @@ src/app/
 | `/workspace/[companySlug]/reports` |
 | `/workspace/[companySlug]/ai-assistant` |
 | `/workspace/[companySlug]/settings` |
+| `/workspace/[companySlug]/settings/subscription` |
 | `/portal/dashboard` |
 | `/portal/purchase-orders` |
 | `/portal/purchase-orders/[purchaseOrderId]` |
@@ -90,7 +91,6 @@ These screens are in `docs/PRD.md` but have no page yet. The route file is the U
 | `/workspace/[companySlug]/reorder-planner` | 10. Reorder planner |
 | `/workspace/[companySlug]/activity` | 12. Dashboard and alerts (activity page) |
 | `/workspace/[companySlug]/help` | Help and support |
-| `/workspace/[companySlug]/settings/subscription` | Subscription plans |
 | `/portal/companies` | Screens to design in Figma (supplier) |
 | `/portal/help` | Help and support |
 

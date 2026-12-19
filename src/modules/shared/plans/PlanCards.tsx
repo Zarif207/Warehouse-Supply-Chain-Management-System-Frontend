@@ -1,4 +1,5 @@
 import { Check } from "lucide-react";
+import type { ReactNode } from "react";
 import { Link } from "@/components/navigation/Link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -8,12 +9,21 @@ import type { TPublicPlan } from "./plans.types";
 
 type TPlanCardsProps = {
   plans: TPublicPlan[];
-  // Where the "Start free trial" buttons lead.
-  ctaHref: string;
-};
+} & (
+  | {
+      // Public pages: where the "Start free trial" buttons lead.
+      ctaHref: string;
+      renderAction?: never;
+    }
+  | {
+      // The owner's settings: the button that chooses this plan.
+      renderAction: (plan: TPublicPlan) => ReactNode;
+      ctaHref?: never;
+    }
+);
 
 export function PlanCards(props: TPlanCardsProps) {
-  const { plans, ctaHref } = props;
+  const { plans, ctaHref, renderAction } = props;
 
   return (
     <ul className="grid gap-6 md:grid-cols-2">
@@ -38,9 +48,13 @@ export function PlanCards(props: TPlanCardsProps) {
             <span className="text-display-xl">{formatBdt(plan.price)}</span>
             <span className="text-body-sm text-muted">a month, per company</span>
           </p>
-          <Button asChild variant={plan.popular ? "primary" : "secondary"} className="w-full">
-            <Link href={ctaHref}>Start free trial</Link>
-          </Button>
+          {renderAction ? (
+            renderAction(plan)
+          ) : (
+            <Button asChild variant={plan.popular ? "primary" : "secondary"} className="w-full">
+              <Link href={ctaHref}>Start free trial</Link>
+            </Button>
+          )}
           <ul className="flex flex-col gap-3 text-body-md">
             {plan.highlights.map((point) => (
               <li key={point} className="flex items-start gap-3">
