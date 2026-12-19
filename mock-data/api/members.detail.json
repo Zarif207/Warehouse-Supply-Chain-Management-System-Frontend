@@ -1,0 +1,30 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Member loaded",
+  "requestId": "00000000-0000-4000-8000-000000000012",
+  "data": {
+    "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+    "name": "Jamal",
+    "email": "jamal@example.com",
+    "role": "STAFF",
+    "status": "ACTIVE",
+    "canApprovePo": false,
+    "approvalLimitAmount": null,
+    "isSalesRep": false,
+    "canAddShops": false,
+    "warehouses": [
+      {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      }
+    ],
+    "lastActiveAt": "2026-12-19T02:37:00.000Z",
+    "openTasks": 6,
+    "uncollectedCash": "0.00",
+    "invitation": null,
+    "createdAt": "2026-10-18T03:00:00.000Z"
+  }
+}

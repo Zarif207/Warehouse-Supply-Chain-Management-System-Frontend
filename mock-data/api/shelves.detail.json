@@ -1,0 +1,191 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Shelf loaded",
+  "requestId": "00000000-0000-4000-8000-000000000017",
+  "data": {
+    "id": "18d791cd-0d64-4e8c-ba59-48e024ab26c5",
+    "code": "B-03-02",
+    "type": "SHELF",
+    "isActive": true,
+    "lastCountedAt": null,
+    "state": "EXPIRING",
+    "pieces": 1472,
+    "warehouse": {
+      "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+      "name": "Chattogram",
+      "code": "CTG"
+    },
+    "contents": [
+      {
+        "stockBalanceId": "4a0bb5c7-03dc-450a-b9b8-ae939a6f93fe",
+        "product": {
+          "id": "e53db332-6754-4bc6-a798-3e3784c2b28b",
+          "name": "Semolina 500 g",
+          "sku": "SM-500"
+        },
+        "batch": {
+          "id": "f7931ef1-05a7-4e6b-85f9-7e70b28ac5cc",
+          "batchNumber": "SM500-OP1",
+          "expiryDate": "2027-01-05",
+          "status": "ACTIVE"
+        },
+        "shelf": {
+          "id": "18d791cd-0d64-4e8c-ba59-48e024ab26c5",
+          "code": "B-03-02",
+          "type": "SHELF"
+        },
+        "onHand": 146,
+        "reserved": 0
+      },
+      {
+        "stockBalanceId": "57f036af-4651-41a1-8fb9-b1a971395dc7",
+        "product": {
+          "id": "e53db332-6754-4bc6-a798-3e3784c2b28b",
+          "name": "Semolina 500 g",
+          "sku": "SM-500"
+        },
+        "batch": {
+          "id": "9f15f9ca-58b0-428e-9c6b-4cc8885be76f",
+          "batchNumber": "SM500-OP2",
+          "expiryDate": "2027-11-05",
+          "status": "ACTIVE"
+        },
+        "shelf": {
+          "id": "18d791cd-0d64-4e8c-ba59-48e024ab26c5",
+          "code": "B-03-02",
+          "type": "SHELF"
+        },
+        "onHand": 320,
+        "reserved": 0
+      },
+      {
+        "stockBalanceId": "6bed9e43-e42d-417e-8a92-345d04fa03f2",
+        "product": {
+          "id": "e02573a2-d59e-4c89-9cbf-31ca763fb478",
+          "name": "Coconut Hair Oil 200 ml",
+          "sku": "HO-200"
+        },
+        "batch": {
+          "id": "bacb3e5b-6f5e-4802-8b59-ba8b85666d2d",
+          "batchNumber": "HO200-OP1",
+          "expiryDate": "2026-12-28",
+          "status": "ACTIVE"
+        },
+        "shelf": {
+          "id": "18d791cd-0d64-4e8c-ba59-48e024ab26c5",
+          "code": "B-03-02",
+          "type": "SHELF"
+        },
+        "onHand": 226,
+        "reserved": 0
+      },
+      {
+        "stockBalanceId": "50034097-c81c-4eee-9a98-bfe867ef2f32",
+        "product": {
+          "id": "e02573a2-d59e-4c89-9cbf-31ca763fb478",
+          "name": "Coconut Hair Oil 200 ml",
+          "sku": "HO-200"
+        },
+        "batch": {
+          "id": "9a40db03-d2f7-42e4-84bf-3261c6b78c8c",
+          "batchNumber": "HO200-OP2",
+          "expiryDate": "2027-08-21",
+          "status": "ACTIVE"
+        },
+        "shelf": {
+          "id": "18d791cd-0d64-4e8c-ba59-48e024ab26c5",
+          "code": "B-03-02",
+          "type": "SHELF"
+        },
+        "onHand": 312,
+        "reserved": 0
+      },
+      {
+        "stockBalanceId": "d9a691dc-19e7-4131-9c5c-2a42ad8c1d03",
+        "product": {
+          "id": "e02573a2-d59e-4c89-9cbf-31ca763fb478",
+          "name": "Coconut Hair Oil 200 ml",
+          "sku": "HO-200"
+        },
+        "batch": {
+          "id": "e1c7ee4d-e8a5-4152-a97b-f0c6e10a3973",
+          "batchNumber": "HO-2707C",
+          "expiryDate": "2027-07-30",
+          "status": "ACTIVE"
+        },
+        "shelf": {
+          "id": "18d791cd-0d64-4e8c-ba59-48e024ab26c5",
+          "code": "B-03-02",
+          "type": "SHELF"
+        },
+        "onHand": 24,
+        "reserved": 0
+      },
+      {
+        "stockBalanceId": "eff1d160-4d0a-455a-a1d8-d10a43227a30",
+        "product": {
+          "id": "e53db332-6754-4bc6-a798-3e3784c2b28b",
+          "name": "Semolina 500 g",
+          "sku": "SM-500"
+        },
+        "batch": {
+          "id": "74c4c064-587e-4a11-8a34-90c95855ab7c",
+          "batchNumber": "SM-2801H",
+          "expiryDate": "2028-01-07",
+          "status": "ACTIVE"
+        },
+        "shelf": {
+          "id": "18d791cd-0d64-4e8c-ba59-48e024ab26c5",
+          "code": "B-03-02",
+          "type": "SHELF"
+        },
+        "onHand": 180,
+        "reserved": 0
+      },
+      {
+        "stockBalanceId": "2eb345a9-ccd6-4895-9ab2-58de992b67fc",
+        "product": {
+          "id": "e02573a2-d59e-4c89-9cbf-31ca763fb478",
+          "name": "Coconut Hair Oil 200 ml",
+          "sku": "HO-200"
+        },
+        "batch": {
+          "id": "61097319-d3c9-4944-a831-55af28ca07fc",
+          "batchNumber": "HO-2712D",
+          "expiryDate": "2027-12-30",
+          "status": "ACTIVE"
+        },
+        "shelf": {
+          "id": "18d791cd-0d64-4e8c-ba59-48e024ab26c5",
+          "code": "B-03-02",
+          "type": "SHELF"
+        },
+        "onHand": 192,
+        "reserved": 0
+      },
+      {
+        "stockBalanceId": "6b5ce306-c842-4a07-b5e1-0b1460b1f301",
+        "product": {
+          "id": "e53db332-6754-4bc6-a798-3e3784c2b28b",
+          "name": "Semolina 500 g",
+          "sku": "SM-500"
+        },
+        "batch": {
+          "id": "2ae628e5-c016-4ff2-8e9d-764492c59c8b",
+          "batchNumber": "SM-2709H",
+          "expiryDate": "2027-09-29",
+          "status": "ACTIVE"
+        },
+        "shelf": {
+          "id": "18d791cd-0d64-4e8c-ba59-48e024ab26c5",
+          "code": "B-03-02",
+          "type": "SHELF"
+        },
+        "onHand": 72,
+        "reserved": 0
+      }
+    ]
+  }
+}

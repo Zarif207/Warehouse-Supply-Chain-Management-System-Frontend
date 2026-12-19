@@ -1,0 +1,17 @@
+{
+  "endpoint": "POST /api/v1/members/invitations/{id}/cancel",
+  "note": "What happens to the invited member waits for Q4.",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/members/invitations/ce0d04e5-0237-49c1-84a4-744fea5ffa68/cancel",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Invitation cancelled",
+    "requestId": "00000000-0000-4000-8000-000000000116",
+    "data": null
+  }
+}

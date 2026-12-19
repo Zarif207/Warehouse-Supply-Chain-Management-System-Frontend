@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Assistant loaded",
+  "requestId": "00000000-0000-4000-8000-000000000074",
+  "data": {
+    "typedLimitPerDay": 10,
+    "typedUsedToday": 0,
+    "presets": [
+      "SHORTAGES",
+      "OVERDUE_DUES",
+      "EXPIRING_STOCK"
+    ]
+  }
+}

@@ -1,0 +1,413 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Activity loaded",
+  "requestId": "00000000-0000-4000-8000-000000000070",
+  "data": [
+    {
+      "id": "7f761945-533c-4df0-8211-8c43272db845",
+      "actor": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "actorRoleLabel": "Staff · SR",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "action": "sales_order.created",
+      "entityType": "sales_order",
+      "entity": {
+        "id": "7889cacf-4423-44c4-a541-fc285cc7df82",
+        "soNumber": "SO-5607"
+      },
+      "summary": "Entered SO-5607 for Al-Amin Store",
+      "createdAt": "2026-12-19T07:40:00.000Z"
+    },
+    {
+      "id": "1aff298d-5679-4988-bd72-9ee2430bcb63",
+      "actor": {
+        "id": "f3107841-74c7-4e46-8bd9-c67cd41f7275",
+        "name": "Tania"
+      },
+      "actorRoleLabel": "Staff · SR",
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "action": "sales_order.created",
+      "entityType": "sales_order",
+      "entity": {
+        "id": "286320bc-7527-4a7b-8eab-b6f8fb5eb268",
+        "soNumber": "SO-5606"
+      },
+      "summary": "Entered SO-5606 for Lal Dighi Traders",
+      "createdAt": "2026-12-19T07:40:00.000Z"
+    },
+    {
+      "id": "0f908b73-4b94-4b0b-9f59-fe76ecd8294a",
+      "actor": {
+        "id": "f3107841-74c7-4e46-8bd9-c67cd41f7275",
+        "name": "Tania"
+      },
+      "actorRoleLabel": "Staff · SR",
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "action": "payment.recorded",
+      "entityType": "shop_payment",
+      "entityId": "c4e56d21-7482-4a06-9215-b7f7d1aa3a48",
+      "summary": "Recorded a payment from Karnaphuli Store",
+      "createdAt": "2026-12-19T07:31:00.000Z"
+    },
+    {
+      "id": "670d0fb7-51c6-4841-ba33-3ee672321c76",
+      "actor": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "actorRoleLabel": "Staff · SR",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "action": "sales_order.created",
+      "entityType": "sales_order",
+      "entity": {
+        "id": "63f738c4-80d2-4d89-a5e3-3650c3711b63",
+        "soNumber": "SO-5605"
+      },
+      "summary": "Entered SO-5605 for Mayer Doa Store",
+      "createdAt": "2026-12-19T06:13:00.000Z"
+    },
+    {
+      "id": "4569d69f-3d9e-4ef4-87cf-bdbc2c1907b8",
+      "actor": {
+        "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+        "name": "Imran"
+      },
+      "actorRoleLabel": "Manager",
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "action": "stock_count.started",
+      "entityType": "stock_count",
+      "entityId": "24e067ae-31da-4ab1-859a-1970fc74b250",
+      "summary": "Started count CNT-18",
+      "createdAt": "2026-12-19T06:00:00.000Z"
+    },
+    {
+      "id": "33171e14-0981-4514-9d93-aa3052e1f030",
+      "actor": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "actorRoleLabel": "Manager",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "action": "stock_count.started",
+      "entityType": "stock_count",
+      "entityId": "6de9d49e-3edc-411e-8d14-3580e509349d",
+      "summary": "Started count CNT-17",
+      "createdAt": "2026-12-19T06:00:00.000Z"
+    },
+    {
+      "id": "fefdd2ec-25c8-41f7-bf95-576e21abcdb1",
+      "actor": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "actorRoleLabel": "Staff · SR",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "action": "sales_order.created",
+      "entityType": "sales_order",
+      "entity": {
+        "id": "bbab3ba6-3b67-4db4-9e4e-45cab6a681b0",
+        "soNumber": "SO-5604"
+      },
+      "summary": "Entered SO-5604 for Tista Store",
+      "createdAt": "2026-12-19T05:20:00.000Z"
+    },
+    {
+      "id": "6364a6f2-da15-4dfb-8cc9-53c19a9fcd4d",
+      "actor": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "actorRoleLabel": "Staff · SR",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "action": "payment.recorded",
+      "entityType": "shop_payment",
+      "entityId": "6e8f0e3f-d3e2-4f8d-9edc-6ad803c92d95",
+      "summary": "Recorded a payment from Shapla General Store",
+      "createdAt": "2026-12-19T05:00:00.000Z"
+    },
+    {
+      "id": "f11b66b0-d1de-4663-9647-9e665a779792",
+      "actor": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "actorRoleLabel": "Manager",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "action": "purchase_order.created",
+      "entityType": "purchase_order",
+      "entity": {
+        "id": "fab45120-ae6f-4cbf-a29a-f34ac30ad61d",
+        "poNumber": "PO-1071"
+      },
+      "summary": "Created PO-1071 for Golden Grain Mills",
+      "createdAt": "2026-12-19T04:55:00.000Z"
+    },
+    {
+      "id": "628ae35f-f938-40f7-a8cb-ca0cce0cd74d",
+      "actor": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "actorRoleLabel": "Staff",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "action": "goods.received",
+      "entityType": "goods_receipt",
+      "entity": {
+        "id": "e07d1199-e20f-43af-a7a0-c4357c5d3b75",
+        "grnNumber": "GRN-236"
+      },
+      "summary": "Received GRN-236 for PO-1065, 13 damaged",
+      "createdAt": "2026-12-19T04:21:00.000Z"
+    },
+    {
+      "id": "69880b7e-034c-4ebd-bfa6-9879aa41571f",
+      "actor": {
+        "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+        "name": "Imran"
+      },
+      "actorRoleLabel": "Manager",
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "action": "purchase_order.created",
+      "entityType": "purchase_order",
+      "entity": {
+        "id": "1c85cd54-7c01-45c0-83f4-a11bc8f841d3",
+        "poNumber": "PO-1070"
+      },
+      "summary": "Created PO-1070 for Golden Grain Mills",
+      "createdAt": "2026-12-19T04:09:00.000Z"
+    },
+    {
+      "id": "83025343-29d5-40ab-8905-e78c748c68f8",
+      "actor": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "actorRoleLabel": "Staff · SR",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "action": "sales_order.created",
+      "entityType": "sales_order",
+      "entity": {
+        "id": "5c207243-71f0-44b0-b9a2-e65aac2c7d39",
+        "soNumber": "SO-5603"
+      },
+      "summary": "Entered SO-5603 for Purbasha Traders",
+      "createdAt": "2026-12-19T03:37:00.000Z"
+    },
+    {
+      "id": "090c7161-2f93-41cd-9229-3e00b150eaf2",
+      "actor": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "actorRoleLabel": "Staff",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "action": "delivery.dispatched",
+      "entityType": "delivery",
+      "entityId": "6f78f8de-0f4e-4801-81db-aa788844784e",
+      "summary": "SO-5601 left for Friends Grocery",
+      "createdAt": "2026-12-18T10:20:00.000Z"
+    },
+    {
+      "id": "fd250790-b8b4-4dac-9eef-54dd8b9335d9",
+      "actor": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "actorRoleLabel": "Staff",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "action": "delivery.dispatched",
+      "entityType": "delivery",
+      "entityId": "8a26de77-f3df-42a3-8d19-07e063e19c10",
+      "summary": "SO-5599 left for Asha Super Shop",
+      "createdAt": "2026-12-18T09:44:00.000Z"
+    },
+    {
+      "id": "5060be49-4d2e-4f63-91c0-c57afce5d854",
+      "actor": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "actorRoleLabel": "Manager",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "action": "sales_order.confirmed",
+      "entityType": "sales_order",
+      "entity": {
+        "id": "92509476-6a51-416b-ad63-2a835e08b56b",
+        "soNumber": "SO-5602"
+      },
+      "summary": "Confirmed SO-5602",
+      "createdAt": "2026-12-18T08:34:00.000Z"
+    },
+    {
+      "id": "662e9cb8-a1c2-4b12-b357-6f812fc8638a",
+      "actor": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "actorRoleLabel": "Manager",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "action": "sales_order.confirmed",
+      "entityType": "sales_order",
+      "entity": {
+        "id": "7ff3d23d-3362-4d45-95e9-af72c7928691",
+        "soNumber": "SO-5601"
+      },
+      "summary": "Confirmed SO-5601",
+      "createdAt": "2026-12-18T08:30:00.000Z"
+    },
+    {
+      "id": "14ffbb31-a718-4472-a12a-42458fb553ef",
+      "actor": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "actorRoleLabel": "Manager",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "action": "sales_order.confirmed",
+      "entityType": "sales_order",
+      "entity": {
+        "id": "40e6aa0b-33c0-4cb0-bc74-2c55743d1e75",
+        "soNumber": "SO-5600"
+      },
+      "summary": "Confirmed SO-5600",
+      "createdAt": "2026-12-18T08:07:00.000Z"
+    },
+    {
+      "id": "790620eb-d065-4e54-a94f-b1d57348ec84",
+      "actor": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "actorRoleLabel": "Staff",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "action": "delivery.dispatched",
+      "entityType": "delivery",
+      "entityId": "b599ec4e-ff49-46fc-8348-6a9287640751",
+      "summary": "SO-5594 left for Janata Grocery",
+      "createdAt": "2026-12-18T08:03:00.000Z"
+    },
+    {
+      "id": "17cbd44c-df66-4831-8a21-4af355fce5c1",
+      "actor": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "actorRoleLabel": "Manager",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "action": "sales_order.confirmed",
+      "entityType": "sales_order",
+      "entity": {
+        "id": "eda9b06d-2c9f-4491-ae2c-3403e7e16f39",
+        "soNumber": "SO-5599"
+      },
+      "summary": "Confirmed SO-5599",
+      "createdAt": "2026-12-18T07:54:00.000Z"
+    },
+    {
+      "id": "3cd23a2e-d159-4c3e-97fc-2ea9dee350d9",
+      "actor": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "actorRoleLabel": "Manager",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "action": "sales_order.confirmed",
+      "entityType": "sales_order",
+      "entity": {
+        "id": "0fccce7a-3cc9-4741-ba49-c9d4a769b84e",
+        "soNumber": "SO-5597"
+      },
+      "summary": "Confirmed SO-5597",
+      "createdAt": "2026-12-18T07:40:00.000Z"
+    }
+  ],
+  "meta": {
+    "limit": 20,
+    "nextCursor": "opaque-cursor-from-the-server",
+    "hasMore": true
+  }
+}

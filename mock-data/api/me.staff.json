@@ -1,0 +1,42 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Session loaded",
+  "requestId": "00000000-0000-4000-8000-000000000004",
+  "data": {
+    "user": {
+      "id": "9c759f87-0021-4038-837d-7f9d07e1587e",
+      "name": "Jamal",
+      "email": "jamal@example.com",
+      "imageUrl": null,
+      "isPlatformAdmin": false
+    },
+    "memberships": [
+      {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "company": {
+          "id": "3f6a06a9-7e10-452d-af14-963d7eef36d9",
+          "name": "City Traders",
+          "slug": "city-traders"
+        },
+        "role": "STAFF",
+        "permissions": {
+          "canApprovePo": false,
+          "approvalLimitAmount": null,
+          "isSalesRep": false,
+          "canAddShops": false
+        },
+        "warehouses": [
+          {
+            "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+            "name": "Dhaka",
+            "code": "DHK"
+          }
+        ]
+      }
+    ],
+    "supplierCompanies": [],
+    "activeCompanyId": "3f6a06a9-7e10-452d-af14-963d7eef36d9"
+  }
+}

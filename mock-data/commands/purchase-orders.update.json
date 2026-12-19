@@ -1,0 +1,153 @@
+{
+  "endpoint": "PATCH /api/v1/purchase-orders/{id}",
+  "request": {
+    "method": "PATCH",
+    "url": "/api/v1/purchase-orders/1c85cd54-7c01-45c0-83f4-a11bc8f841d3",
+    "body": {
+      "supplierId": "49973bbf-3a1b-4125-8412-4d45e2d809e7",
+      "warehouseId": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+      "requestedDeliveryDate": "2026-12-25",
+      "notes": null,
+      "lines": [
+        {
+          "productId": "ba5754b8-d782-4af9-90ef-d6b8322e836f",
+          "quantityOrdered": 252,
+          "unitBuyingPrice": "56.00"
+        },
+        {
+          "productId": "ac350d62-3538-4612-a106-b6172dc1ab32",
+          "quantityOrdered": 120,
+          "unitBuyingPrice": "58.00"
+        },
+        {
+          "productId": "e53db332-6754-4bc6-a798-3e3784c2b28b",
+          "quantityOrdered": 140,
+          "unitBuyingPrice": "34.00"
+        },
+        {
+          "productId": "2cc53ea0-5de3-4116-945c-7c1a892cd4d7",
+          "quantityOrdered": 176,
+          "unitBuyingPrice": "335.00"
+        }
+      ]
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Purchase order saved",
+    "requestId": "00000000-0000-4000-8000-000000000159",
+    "data": {
+      "id": "1c85cd54-7c01-45c0-83f4-a11bc8f841d3",
+      "poNumber": "PO-1070",
+      "supplier": {
+        "id": "49973bbf-3a1b-4125-8412-4d45e2d809e7",
+        "name": "Golden Grain Mills",
+        "email": "orders@golden-grain-mills.example.com",
+        "phone": "01800001003",
+        "usesPortal": true
+      },
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "status": "DRAFT",
+      "source": "REORDER_PLANNER",
+      "totalAmount": "84792.00",
+      "requestedDeliveryDate": "2026-12-25",
+      "promisedDeliveryDate": null,
+      "acceptedVia": null,
+      "responseRecordedBy": null,
+      "declineReason": null,
+      "createdBy": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "sentAt": null,
+      "respondedAt": null,
+      "closedAt": null,
+      "createdAt": "2026-12-19T04:09:00.000Z",
+      "updatedAt": "2026-12-19T04:09:00.000Z",
+      "lineCount": 4,
+      "piecesOrdered": 688,
+      "paidAmount": "0.00",
+      "lateDays": 0,
+      "notes": null,
+      "supplierNote": null,
+      "items": [
+        {
+          "id": "ed71ca44-b3cc-4a47-ae8c-88f18d07626d",
+          "product": {
+            "id": "ba5754b8-d782-4af9-90ef-d6b8322e836f",
+            "name": "Maida Flour 1 kg",
+            "sku": "MF-1K"
+          },
+          "quantityOrdered": 252,
+          "unitBuyingPrice": "56.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 252,
+          "lineTotal": "14112.00"
+        },
+        {
+          "id": "dc1c606c-5bc4-4660-b690-1de39edadb60",
+          "product": {
+            "id": "ac350d62-3538-4612-a106-b6172dc1ab32",
+            "name": "Flattened Rice 1 kg",
+            "sku": "FR-1K"
+          },
+          "quantityOrdered": 120,
+          "unitBuyingPrice": "58.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 120,
+          "lineTotal": "6960.00"
+        },
+        {
+          "id": "689f8fb6-04e9-4010-acac-84f9f3ce7525",
+          "product": {
+            "id": "e53db332-6754-4bc6-a798-3e3784c2b28b",
+            "name": "Semolina 500 g",
+            "sku": "SM-500"
+          },
+          "quantityOrdered": 140,
+          "unitBuyingPrice": "34.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 140,
+          "lineTotal": "4760.00"
+        },
+        {
+          "id": "1b92afcb-4472-454f-8d70-4a949c60358d",
+          "product": {
+            "id": "2cc53ea0-5de3-4116-945c-7c1a892cd4d7",
+            "name": "Miniket Rice 5 kg",
+            "sku": "MR-5K"
+          },
+          "quantityOrdered": 176,
+          "unitBuyingPrice": "335.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 176,
+          "lineTotal": "58960.00"
+        }
+      ],
+      "receipts": [],
+      "statusHistory": [
+        {
+          "id": "50e360d8-308d-441d-b2dd-83cb0a564067",
+          "fromStatus": null,
+          "toStatus": "DRAFT",
+          "reason": null,
+          "changedBy": {
+            "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+            "name": "Imran"
+          },
+          "changedBySupplierAccountId": null,
+          "createdAt": "2026-12-19T04:09:00.000Z"
+        }
+      ]
+    }
+  }
+}

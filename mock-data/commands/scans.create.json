@@ -1,0 +1,32 @@
+{
+  "endpoint": "POST /api/v1/scans",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/scans",
+    "body": {
+      "clientScanId": "4e2d9785-2cfb-4f85-9018-f942ef0e404e",
+      "contextType": "RECEIVING",
+      "contextId": "5af0147c-2671-4c59-b3a1-3cd84961b61d",
+      "code": "2000000010328",
+      "quantity": 264,
+      "scannedAt": "2026-12-06T04:09:58.000Z"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Scan saved",
+    "requestId": "00000000-0000-4000-8000-000000000141",
+    "data": {
+      "clientScanId": "4e2d9785-2cfb-4f85-9018-f942ef0e404e",
+      "result": "APPLIED",
+      "product": {
+        "id": "792b5821-3829-4807-aa6f-63a6ad95f691",
+        "name": "Laundry Powder 500 g",
+        "sku": "LP-500"
+      },
+      "quantity": 264
+    }
+  }
+}

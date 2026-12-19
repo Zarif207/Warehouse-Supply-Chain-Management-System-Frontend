@@ -1,0 +1,19 @@
+{
+  "endpoint": "POST /api/v1/deliveries/{id}/reissue-code",
+  "note": "Showing a code for manual sharing waits for approval (DM-45). No other response has a code.",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/deliveries/b599ec4e-ff49-46fc-8348-6a9287640751/reissue-code",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "New delivery code created",
+    "requestId": "00000000-0000-4000-8000-000000000190",
+    "data": {
+      "code": "482913"
+    }
+  }
+}

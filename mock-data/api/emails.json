@@ -1,0 +1,302 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Emails loaded",
+  "requestId": "00000000-0000-4000-8000-000000000073",
+  "data": [
+    {
+      "id": "6c4da2c3-334e-4315-892f-3c3caa8eebd8",
+      "kind": "INVOICE",
+      "toEmail": "haque-mart@shops.example.com",
+      "subject": "Invoice copy",
+      "relatedType": "sales_order",
+      "related": {
+        "id": "7889cacf-4423-44c4-a541-fc285cc7df82",
+        "soNumber": "SO-5607"
+      },
+      "status": "QUEUED",
+      "error": null,
+      "resendOfId": null,
+      "sentAt": null,
+      "createdAt": "2026-12-19T07:55:00.000Z"
+    },
+    {
+      "id": "1f107f88-fb3c-4ac2-b08d-611992853a63",
+      "kind": "PAYMENT_RECEIPT",
+      "toEmail": "karnaphuli-store@shops.example.com",
+      "subject": "Payment received",
+      "relatedType": "shop_payment",
+      "relatedId": "c4e56d21-7482-4a06-9215-b7f7d1aa3a48",
+      "status": "SENT",
+      "error": null,
+      "resendOfId": null,
+      "sentAt": "2026-12-19T07:31:00.000Z",
+      "createdAt": "2026-12-19T07:31:00.000Z"
+    },
+    {
+      "id": "ba53b398-f8ce-47a0-8773-286973c36524",
+      "kind": "PAYMENT_RECEIPT",
+      "toEmail": "shapla-general-store@shops.example.com",
+      "subject": "Payment received",
+      "relatedType": "shop_payment",
+      "relatedId": "6e8f0e3f-d3e2-4f8d-9edc-6ad803c92d95",
+      "status": "SENT",
+      "error": null,
+      "resendOfId": null,
+      "sentAt": "2026-12-19T05:00:00.000Z",
+      "createdAt": "2026-12-19T05:00:00.000Z"
+    },
+    {
+      "id": "735d9670-c4ee-4d72-86f6-82fe1ed659f0",
+      "kind": "DELIVERY_CODE",
+      "toEmail": "friends-grocery@shops.example.com",
+      "subject": "Your order SO-5601 is on the way",
+      "relatedType": "delivery",
+      "relatedId": "6f78f8de-0f4e-4801-81db-aa788844784e",
+      "status": "SENT",
+      "error": null,
+      "resendOfId": null,
+      "sentAt": "2026-12-18T10:20:00.000Z",
+      "createdAt": "2026-12-18T10:20:00.000Z"
+    },
+    {
+      "id": "2d66f6b5-2ad2-4fdd-a729-8a7d5faaf4c2",
+      "kind": "INVOICE",
+      "toEmail": "friends-grocery@shops.example.com",
+      "subject": "Invoice INV-5601",
+      "relatedType": "sales_order",
+      "related": {
+        "id": "7ff3d23d-3362-4d45-95e9-af72c7928691",
+        "soNumber": "SO-5601"
+      },
+      "status": "SENT",
+      "error": null,
+      "resendOfId": null,
+      "sentAt": "2026-12-18T10:20:00.000Z",
+      "createdAt": "2026-12-18T10:20:00.000Z"
+    },
+    {
+      "id": "a314a6f3-015d-4199-8192-afc7ebc7f361",
+      "kind": "INVOICE",
+      "toEmail": "asha-super-shop@shops.example.com",
+      "subject": "Invoice INV-5599",
+      "relatedType": "sales_order",
+      "related": {
+        "id": "eda9b06d-2c9f-4491-ae2c-3403e7e16f39",
+        "soNumber": "SO-5599"
+      },
+      "status": "SENT",
+      "error": null,
+      "resendOfId": null,
+      "sentAt": "2026-12-18T09:44:00.000Z",
+      "createdAt": "2026-12-18T09:44:00.000Z"
+    },
+    {
+      "id": "1a4e9782-968c-4f16-b3b0-e755fad630a1",
+      "kind": "DELIVERY_CODE",
+      "toEmail": "asha-super-shop@shops.example.com",
+      "subject": "Your order SO-5599 is on the way",
+      "relatedType": "delivery",
+      "relatedId": "8a26de77-f3df-42a3-8d19-07e063e19c10",
+      "status": "SENT",
+      "error": null,
+      "resendOfId": null,
+      "sentAt": "2026-12-18T09:44:00.000Z",
+      "createdAt": "2026-12-18T09:44:00.000Z"
+    },
+    {
+      "id": "a62a8822-fd21-4288-8b33-f16867258c20",
+      "kind": "DELIVERY_CODE",
+      "toEmail": "janata-grocery@shops.example.com",
+      "subject": "Your order SO-5594 is on the way",
+      "relatedType": "delivery",
+      "relatedId": "b599ec4e-ff49-46fc-8348-6a9287640751",
+      "status": "SENT",
+      "error": null,
+      "resendOfId": null,
+      "sentAt": "2026-12-18T08:03:00.000Z",
+      "createdAt": "2026-12-18T08:03:00.000Z"
+    },
+    {
+      "id": "22acc60b-97f9-4bd9-a37c-cb0a3ee3d9a2",
+      "kind": "INVOICE",
+      "toEmail": "janata-grocery@shops.example.com",
+      "subject": "Invoice INV-5594",
+      "relatedType": "sales_order",
+      "related": {
+        "id": "73b86687-0b8b-48e8-bafa-97dc400939ec",
+        "soNumber": "SO-5594"
+      },
+      "status": "SENT",
+      "error": null,
+      "resendOfId": null,
+      "sentAt": "2026-12-18T08:03:00.000Z",
+      "createdAt": "2026-12-18T08:03:00.000Z"
+    },
+    {
+      "id": "960e502a-64a7-46b4-9abb-1d861029ea48",
+      "kind": "INVOICE",
+      "toEmail": "tista-store@shops.example.com",
+      "subject": "Invoice INV-5589",
+      "relatedType": "sales_order",
+      "related": {
+        "id": "b56c805b-bc8a-4ced-a8c0-2c77ff4b652a",
+        "soNumber": "SO-5589"
+      },
+      "status": "SENT",
+      "error": null,
+      "resendOfId": null,
+      "sentAt": "2026-12-18T04:37:00.000Z",
+      "createdAt": "2026-12-18T04:37:00.000Z"
+    },
+    {
+      "id": "6f6bfcd5-47b8-45ef-8715-46068df1fd5e",
+      "kind": "DELIVERY_CODE",
+      "toEmail": "tista-store@shops.example.com",
+      "subject": "Your order SO-5589 is on the way",
+      "relatedType": "delivery",
+      "relatedId": "57b1d2df-b6bf-4958-bdb7-36180ec40c07",
+      "status": "SENT",
+      "error": null,
+      "resendOfId": null,
+      "sentAt": "2026-12-18T04:37:00.000Z",
+      "createdAt": "2026-12-18T04:37:00.000Z"
+    },
+    {
+      "id": "3cd23533-d739-48a3-98b2-1f2db35ec83a",
+      "kind": "PAYMENT_RECEIPT",
+      "toEmail": "janata-grocery@shops.example.com",
+      "subject": "Payment received",
+      "relatedType": "shop_payment",
+      "relatedId": "f49aecf3-db22-43b0-b95a-268f7b665263",
+      "status": "SENT",
+      "error": null,
+      "resendOfId": null,
+      "sentAt": "2026-12-17T08:15:00.000Z",
+      "createdAt": "2026-12-17T08:15:00.000Z"
+    },
+    {
+      "id": "5fd27982-4303-4cb2-836a-2f348a7beb36",
+      "kind": "DELIVERY_CODE",
+      "toEmail": "janata-grocery@shops.example.com",
+      "subject": "Your order SO-5588 is on the way",
+      "relatedType": "delivery",
+      "relatedId": "aea2f06d-324a-41b0-a32a-bf1bebbe3f24",
+      "status": "SENT",
+      "error": null,
+      "resendOfId": null,
+      "sentAt": "2026-12-17T05:48:00.000Z",
+      "createdAt": "2026-12-17T05:48:00.000Z"
+    },
+    {
+      "id": "33d5e019-4080-44f8-aa8d-5e68fd063c56",
+      "kind": "INVOICE",
+      "toEmail": "janata-grocery@shops.example.com",
+      "subject": "Invoice INV-5588",
+      "relatedType": "sales_order",
+      "related": {
+        "id": "414d7947-6792-4c7b-840a-bb9240eb8d98",
+        "soNumber": "SO-5588"
+      },
+      "status": "SENT",
+      "error": null,
+      "resendOfId": null,
+      "sentAt": "2026-12-17T05:48:00.000Z",
+      "createdAt": "2026-12-17T05:48:00.000Z"
+    },
+    {
+      "id": "f9b0bca3-5878-4cbc-9663-d8feb4ff2f11",
+      "kind": "PAYMENT_RECEIPT",
+      "toEmail": "nodi-variety-store@shops.example.com",
+      "subject": "Payment received",
+      "relatedType": "shop_payment",
+      "relatedId": "9c94c5e1-ff82-4521-894e-8f8a33b3db7b",
+      "status": "SENT",
+      "error": null,
+      "resendOfId": null,
+      "sentAt": "2026-12-17T05:35:00.000Z",
+      "createdAt": "2026-12-17T05:35:00.000Z"
+    },
+    {
+      "id": "afd49e3b-df6e-4723-9693-d0b2fcc6b910",
+      "kind": "PO_SENT",
+      "toEmail": "orders@fresh-foods.example.com",
+      "subject": "Purchase order PO-1067 from City Traders",
+      "relatedType": "purchase_order",
+      "related": {
+        "id": "7080ea63-5bf2-41b6-a248-51726a519962",
+        "poNumber": "PO-1067"
+      },
+      "status": "SENT",
+      "error": null,
+      "resendOfId": null,
+      "sentAt": "2026-12-17T04:52:00.000Z",
+      "createdAt": "2026-12-17T04:52:00.000Z"
+    },
+    {
+      "id": "8ec04d9e-7ac8-47ce-ac42-106609985968",
+      "kind": "INVOICE",
+      "toEmail": "nodi-variety-store@shops.example.com",
+      "subject": "Invoice INV-5587",
+      "relatedType": "sales_order",
+      "related": {
+        "id": "04d3102b-78eb-4e2d-893a-c6deb45edd3b",
+        "soNumber": "SO-5587"
+      },
+      "status": "SENT",
+      "error": null,
+      "resendOfId": null,
+      "sentAt": "2026-12-17T04:29:00.000Z",
+      "createdAt": "2026-12-17T04:29:00.000Z"
+    },
+    {
+      "id": "24c78975-907a-404e-b3e5-c31521e171af",
+      "kind": "DELIVERY_CODE",
+      "toEmail": "nodi-variety-store@shops.example.com",
+      "subject": "Your order SO-5587 is on the way",
+      "relatedType": "delivery",
+      "relatedId": "8f07cce6-0872-4696-9b6f-b9435397daa0",
+      "status": "SENT",
+      "error": null,
+      "resendOfId": null,
+      "sentAt": "2026-12-17T04:29:00.000Z",
+      "createdAt": "2026-12-17T04:29:00.000Z"
+    },
+    {
+      "id": "8ce05541-66d6-4ff8-80cc-895360c67767",
+      "kind": "INVITATION",
+      "toEmail": "mitu@example.com",
+      "subject": "You are invited to join City Traders",
+      "relatedType": "invitation",
+      "related": {
+        "id": "bbab0b49-460e-4fcb-8f20-34565f8b3397",
+        "name": "Mitu"
+      },
+      "status": "SENT",
+      "error": null,
+      "resendOfId": null,
+      "sentAt": "2026-12-17T04:00:00.000Z",
+      "createdAt": "2026-12-17T04:00:00.000Z"
+    },
+    {
+      "id": "a363bb74-0bb9-42d3-a816-faee2459be48",
+      "kind": "PAYMENT_RECEIPT",
+      "toEmail": "shapla-general-store@shops.example.com",
+      "subject": "Payment received",
+      "relatedType": "shop_payment",
+      "relatedId": "2e64f602-0cb5-445a-9baa-56ec0914b4ef",
+      "status": "SENT",
+      "error": null,
+      "resendOfId": null,
+      "sentAt": "2026-12-16T07:37:00.000Z",
+      "createdAt": "2026-12-16T07:37:00.000Z"
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 20,
+    "total": 367,
+    "totalPages": 19
+  }
+}

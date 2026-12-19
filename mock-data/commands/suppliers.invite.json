@@ -1,0 +1,21 @@
+{
+  "endpoint": "POST /api/v1/suppliers/{id}/invitations",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/suppliers/85771224-6c09-4abf-806a-c48e719c0fa4/invitations",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Invitation sent",
+    "requestId": "00000000-0000-4000-8000-000000000152",
+    "data": {
+      "id": "4cfab0b5-92b6-4213-86a3-3a9b2934d361",
+      "status": "PENDING",
+      "email": "orders@lotus-personal-care.example.com",
+      "expiresAt": "2026-12-24T05:00:00.000Z"
+    }
+  }
+}

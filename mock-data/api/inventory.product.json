@@ -1,0 +1,147 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Product stock loaded",
+  "requestId": "00000000-0000-4000-8000-000000000023",
+  "data": {
+    "product": {
+      "id": "40e06ec5-569d-457f-8c93-a5a54da26b39",
+      "name": "UHT Milk 500 ml",
+      "sku": "UM-500"
+    },
+    "warehouses": [
+      {
+        "warehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "onHand": 573,
+        "reserved": 42,
+        "available": 531,
+        "quarantined": 0,
+        "locations": [
+          {
+            "stockBalanceId": "f86a6b80-cad7-498a-b7ac-082d81b8be50",
+            "product": {
+              "id": "40e06ec5-569d-457f-8c93-a5a54da26b39",
+              "name": "UHT Milk 500 ml",
+              "sku": "UM-500"
+            },
+            "batch": {
+              "id": "fdd27a8c-6a2f-4093-b5f1-dcce8d3e5f35",
+              "batchNumber": "UM500-OP1",
+              "expiryDate": "2027-05-12",
+              "status": "ACTIVE"
+            },
+            "shelf": {
+              "id": "73536600-ff2d-4b84-9d90-f41f63e0e3cc",
+              "code": "C-02-01",
+              "type": "SHELF"
+            },
+            "onHand": 357,
+            "reserved": 42
+          },
+          {
+            "stockBalanceId": "2e3ff31a-e050-41fa-8e98-f36d241a844b",
+            "product": {
+              "id": "40e06ec5-569d-457f-8c93-a5a54da26b39",
+              "name": "UHT Milk 500 ml",
+              "sku": "UM-500"
+            },
+            "batch": {
+              "id": "63c9ea03-8310-4048-b674-5f169ccaa862",
+              "batchNumber": "UM-2706A",
+              "expiryDate": "2027-06-14",
+              "status": "ACTIVE"
+            },
+            "shelf": {
+              "id": "73536600-ff2d-4b84-9d90-f41f63e0e3cc",
+              "code": "C-02-01",
+              "type": "SHELF"
+            },
+            "onHand": 86,
+            "reserved": 0
+          },
+          {
+            "stockBalanceId": "0b768448-0607-4ec8-8eb9-ed3cba89b80b",
+            "product": {
+              "id": "40e06ec5-569d-457f-8c93-a5a54da26b39",
+              "name": "UHT Milk 500 ml",
+              "sku": "UM-500"
+            },
+            "batch": {
+              "id": "8ebbf357-f511-479d-9893-a44d9a5660e8",
+              "batchNumber": "UM-2801A",
+              "expiryDate": "2028-01-12",
+              "status": "ACTIVE"
+            },
+            "shelf": {
+              "id": "73536600-ff2d-4b84-9d90-f41f63e0e3cc",
+              "code": "C-02-01",
+              "type": "SHELF"
+            },
+            "onHand": 130,
+            "reserved": 0
+          }
+        ]
+      },
+      {
+        "warehouse": {
+          "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+          "name": "Chattogram",
+          "code": "CTG"
+        },
+        "onHand": 876,
+        "reserved": 0,
+        "available": 876,
+        "quarantined": 0,
+        "locations": [
+          {
+            "stockBalanceId": "db1f0b4f-0972-4792-b287-76efde695128",
+            "product": {
+              "id": "40e06ec5-569d-457f-8c93-a5a54da26b39",
+              "name": "UHT Milk 500 ml",
+              "sku": "UM-500"
+            },
+            "batch": {
+              "id": "fdd27a8c-6a2f-4093-b5f1-dcce8d3e5f35",
+              "batchNumber": "UM500-OP1",
+              "expiryDate": "2027-05-12",
+              "status": "ACTIVE"
+            },
+            "shelf": {
+              "id": "fc3d39e5-0291-44ae-9fd1-8c70877ea714",
+              "code": "A-03-02",
+              "type": "SHELF"
+            },
+            "onHand": 528,
+            "reserved": 0
+          },
+          {
+            "stockBalanceId": "7f89c6c8-bf4a-49dc-a9ce-82b5c5e82223",
+            "product": {
+              "id": "40e06ec5-569d-457f-8c93-a5a54da26b39",
+              "name": "UHT Milk 500 ml",
+              "sku": "UM-500"
+            },
+            "batch": {
+              "id": "8dcea912-8aed-4408-bf0b-9449f786d47f",
+              "batchNumber": "UM-2801G",
+              "expiryDate": "2028-01-30",
+              "status": "ACTIVE"
+            },
+            "shelf": {
+              "id": "fc3d39e5-0291-44ae-9fd1-8c70877ea714",
+              "code": "A-03-02",
+              "type": "SHELF"
+            },
+            "onHand": 348,
+            "reserved": 0
+          }
+        ]
+      }
+    ]
+  }
+}

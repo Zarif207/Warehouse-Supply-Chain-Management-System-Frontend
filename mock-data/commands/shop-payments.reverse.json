@@ -1,0 +1,47 @@
+{
+  "endpoint": "POST /api/v1/shop-payments/{id}/reverse",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/shop-payments/a889a065-e805-4c9f-b27b-2d47f3233d8b/reverse",
+    "body": {
+      "reason": "Entered twice by mistake"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Payment reversed",
+    "requestId": "00000000-0000-4000-8000-000000000175",
+    "data": {
+      "id": "c7461c8a-2393-4411-8a2c-2729d11f1e3f",
+      "shop": {
+        "id": "3aebb635-b88b-43ba-8277-86f18aa9388f",
+        "name": "Rupali Traders"
+      },
+      "amount": "-5000.00",
+      "method": "BKASH",
+      "paidOn": "2026-12-01",
+      "reference": "Wrong amount entered",
+      "deliveryId": null,
+      "receivedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "collectionStatus": "HANDED_IN",
+      "handedInConfirmedBy": null,
+      "handedInAt": null,
+      "reversesPaymentId": "a889a065-e805-4c9f-b27b-2d47f3233d8b",
+      "createdAt": "2026-12-01T07:00:00.000Z",
+      "allocations": [
+        {
+          "salesOrder": {
+            "id": "f23b2f07-2b44-4d3a-9e98-10ba508336fc",
+            "soNumber": "SO-5475"
+          },
+          "amount": "-5000.00"
+        }
+      ]
+    }
+  }
+}

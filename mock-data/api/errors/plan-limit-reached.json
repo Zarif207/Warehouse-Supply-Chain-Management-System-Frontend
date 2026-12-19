@@ -1,0 +1,12 @@
+{
+  "success": false,
+  "statusCode": 409,
+  "code": "PLAN_LIMIT_REACHED",
+  "message": "Your plan allows 5 warehouses.",
+  "requestId": "00000000-0000-4000-8000-000000000103",
+  "data": null,
+  "details": {
+    "limit": 5,
+    "used": 5
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Session loaded",
+  "requestId": "00000000-0000-4000-8000-000000000006",
+  "data": {
+    "user": {
+      "id": "bbb3277b-a5ea-495a-94d6-9768e1afdf35",
+      "name": "Rahim",
+      "email": "orders@fresh-foods.example.com",
+      "imageUrl": null,
+      "isPlatformAdmin": false
+    },
+    "memberships": [],
+    "supplierCompanies": [
+      {
+        "id": "3f6a06a9-7e10-452d-af14-963d7eef36d9",
+        "name": "City Traders"
+      },
+      {
+        "id": "542fcd00-794c-48cd-bb39-b332b73d48d4",
+        "name": "Meghna Distributors"
+      }
+    ],
+    "activeCompanyId": null
+  }
+}

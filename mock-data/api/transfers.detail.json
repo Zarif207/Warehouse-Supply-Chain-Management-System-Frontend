@@ -1,0 +1,100 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Transfer loaded",
+  "requestId": "00000000-0000-4000-8000-000000000058",
+  "data": {
+    "id": "fb480842-f1b2-4904-a82a-d5d95ed78fb2",
+    "transferNumber": "TR-21",
+    "fromWarehouse": {
+      "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+      "name": "Dhaka",
+      "code": "DHK"
+    },
+    "toWarehouse": {
+      "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+      "name": "Chattogram",
+      "code": "CTG"
+    },
+    "status": "RECEIVED_WITH_DIFFERENCE",
+    "source": "MANUAL",
+    "createdBy": {
+      "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+      "name": "Sadia"
+    },
+    "sentBy": {
+      "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+      "name": "Sadia"
+    },
+    "receivedBy": {
+      "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+      "name": "Babul"
+    },
+    "sentAt": "2026-12-05T05:00:00.000Z",
+    "receivedAt": "2026-12-06T09:00:00.000Z",
+    "differenceValue": "50.00",
+    "createdAt": "2026-12-05T04:00:00.000Z",
+    "updatedAt": "2026-12-06T09:00:00.000Z",
+    "items": [
+      {
+        "id": "ddfc0bbf-31d8-4535-ae4b-604a69926839",
+        "product": {
+          "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+          "name": "Mango Juice 250 ml",
+          "sku": "MJ-250"
+        },
+        "batch": {
+          "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+          "batchNumber": "MJ-2412",
+          "expiryDate": "2027-06-30"
+        },
+        "fromShelf": {
+          "id": "54f49a5f-c4d7-4f29-8c0b-4a551e5af90a",
+          "code": "A-01-03",
+          "type": "SHELF"
+        },
+        "quantitySent": 40,
+        "quantityReceivedGood": 38,
+        "quantityReceivedDamaged": 1,
+        "unitCost": "50.00",
+        "quantityMissing": 1
+      }
+    ],
+    "statusHistory": [
+      {
+        "id": "f8693c96-cc02-403b-ac3c-e2b60489b5da",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "reason": null,
+        "changedBy": {
+          "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+          "name": "Sadia"
+        },
+        "createdAt": "2026-12-05T04:00:00.000Z"
+      },
+      {
+        "id": "658b96e9-c4b8-4245-b509-c8ffe679738a",
+        "fromStatus": "DRAFT",
+        "toStatus": "IN_TRANSIT",
+        "reason": null,
+        "changedBy": {
+          "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+          "name": "Sadia"
+        },
+        "createdAt": "2026-12-05T05:00:00.000Z"
+      },
+      {
+        "id": "4203d7da-6787-41c8-848c-30166c2111d0",
+        "fromStatus": "IN_TRANSIT",
+        "toStatus": "RECEIVED_WITH_DIFFERENCE",
+        "reason": null,
+        "changedBy": {
+          "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+          "name": "Babul"
+        },
+        "createdAt": "2026-12-06T09:00:00.000Z"
+      }
+    ]
+  }
+}

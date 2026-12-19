@@ -1,0 +1,11 @@
+{
+  "success": false,
+  "statusCode": 409,
+  "code": "WRONG_CODE",
+  "message": "The delivery code is wrong.",
+  "requestId": "00000000-0000-4000-8000-000000000101",
+  "data": null,
+  "details": {
+    "triesLeft": 3
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "endpoint": "POST /api/v1/stock-counts/{id}/lines/{lineId}/recount",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/stock-counts/aa0e61e8-264b-4b54-b17f-a657c5c7093c/lines/cdea1d93-0d5d-472a-8e25-7a1604652dba/recount",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Recount requested",
+    "requestId": "00000000-0000-4000-8000-000000000205",
+    "data": {
+      "id": "cdea1d93-0d5d-472a-8e25-7a1604652dba",
+      "shelf": {
+        "id": "8439ca44-6602-49eb-b7a0-c095cf923778",
+        "code": "B-04-02",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "396b0a7a-2f8c-4ff2-afd8-376acf7aa3f6",
+        "name": "Coconut Water 330 ml",
+        "sku": "CW-330"
+      },
+      "batch": {
+        "id": "8706fdb6-c516-4db5-b9e4-20a03d0a3143",
+        "batchNumber": "CW330-OP2",
+        "expiryDate": "2027-01-12"
+      },
+      "systemQtyAtStart": 96,
+      "countedQty": 99,
+      "countedBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "difference": 3,
+      "reason": "FOUND",
+      "note": null,
+      "lineStatus": "RECOUNT",
+      "decidedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "decidedAt": "2026-12-11T14:30:00.000Z"
+    }
+  }
+}

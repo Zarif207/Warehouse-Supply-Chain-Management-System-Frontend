@@ -1,0 +1,52 @@
+{
+  "endpoint": "POST /api/v1/invitations/accept",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/invitations/accept",
+    "body": {
+      "token": "token-from-the-email-link"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Invitation accepted",
+    "requestId": "00000000-0000-4000-8000-000000000121",
+    "data": {
+      "user": {
+        "id": "a6443656-c309-46f1-8a45-6337d3b95706",
+        "name": "Nasima",
+        "email": "nasima@example.com",
+        "imageUrl": null,
+        "isPlatformAdmin": false
+      },
+      "memberships": [
+        {
+          "id": "453863a5-b175-43bb-878c-69168069cc62",
+          "company": {
+            "id": "3f6a06a9-7e10-452d-af14-963d7eef36d9",
+            "name": "City Traders",
+            "slug": "city-traders"
+          },
+          "role": "STAFF",
+          "permissions": {
+            "canApprovePo": false,
+            "approvalLimitAmount": null,
+            "isSalesRep": false,
+            "canAddShops": false
+          },
+          "warehouses": [
+            {
+              "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+              "name": "Dhaka",
+              "code": "DHK"
+            }
+          ]
+        }
+      ],
+      "supplierCompanies": [],
+      "activeCompanyId": "3f6a06a9-7e10-452d-af14-963d7eef36d9"
+    }
+  }
+}

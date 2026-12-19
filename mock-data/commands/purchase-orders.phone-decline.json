@@ -1,0 +1,154 @@
+{
+  "endpoint": "POST /api/v1/purchase-orders/{id}/phone-response",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/purchase-orders/434285d2-2b19-41dc-ae32-35f07704ef4a/phone-response",
+    "body": {
+      "accepted": false,
+      "reason": "Out of stock until next month"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Answer recorded",
+    "requestId": "00000000-0000-4000-8000-000000000164",
+    "data": {
+      "id": "434285d2-2b19-41dc-ae32-35f07704ef4a",
+      "poNumber": "PO-1061",
+      "supplier": {
+        "id": "f3c75fbe-0960-4123-bd02-ac6cc0eb8a77",
+        "name": "Fresh Foods",
+        "email": "orders@fresh-foods.example.com",
+        "phone": "01800001001",
+        "usesPortal": true
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "DECLINED",
+      "source": "MANUAL",
+      "totalAmount": "12588.00",
+      "requestedDeliveryDate": "2026-12-15",
+      "promisedDeliveryDate": null,
+      "acceptedVia": null,
+      "responseRecordedBy": null,
+      "declineReason": "Out of stock until next month",
+      "createdBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "approvedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "approvedAt": "2026-12-07T06:08:00.000Z",
+      "sentAt": "2026-12-07T06:08:00.000Z",
+      "respondedAt": "2026-12-08T00:38:00.000Z",
+      "closedAt": null,
+      "createdAt": "2026-12-07T04:38:00.000Z",
+      "updatedAt": "2026-12-08T00:38:00.000Z",
+      "lineCount": 3,
+      "piecesOrdered": 510,
+      "paidAmount": "0.00",
+      "lateDays": 0,
+      "notes": null,
+      "supplierNote": null,
+      "items": [
+        {
+          "id": "db3c2fb2-c710-44ae-b81c-203fc642fc36",
+          "product": {
+            "id": "07b1d20c-cc8c-45f1-8e32-6930cacc82c2",
+            "name": "Lychee Drink 200 ml",
+            "sku": "LD-200"
+          },
+          "quantityOrdered": 150,
+          "unitBuyingPrice": "22.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 150,
+          "lineTotal": "3300.00"
+        },
+        {
+          "id": "af103a7f-00b5-413d-b113-b9c94570b587",
+          "product": {
+            "id": "431689f0-b949-49a3-98ab-d43647871220",
+            "name": "Drinking Water 500 ml",
+            "sku": "DW-500"
+          },
+          "quantityOrdered": 216,
+          "unitBuyingPrice": "11.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 216,
+          "lineTotal": "2376.00"
+        },
+        {
+          "id": "d55646d7-556a-40b4-8a3f-7e8d5c8ff250",
+          "product": {
+            "id": "51da472d-de79-4f41-8beb-6517f64258ff",
+            "name": "Orange Juice 250 ml",
+            "sku": "OJ-250"
+          },
+          "quantityOrdered": 144,
+          "unitBuyingPrice": "48.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 144,
+          "lineTotal": "6912.00"
+        }
+      ],
+      "receipts": [],
+      "statusHistory": [
+        {
+          "id": "a931cd74-de8d-4cb4-97fc-7dce80d152cf",
+          "fromStatus": null,
+          "toStatus": "DRAFT",
+          "reason": null,
+          "changedBy": {
+            "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+            "name": "Sadia"
+          },
+          "changedBySupplierAccountId": null,
+          "createdAt": "2026-12-07T04:38:00.000Z"
+        },
+        {
+          "id": "54d5cd9f-ae31-47a4-b600-5b2a7dfbbce5",
+          "fromStatus": "DRAFT",
+          "toStatus": "WAITING_FOR_APPROVAL",
+          "reason": null,
+          "changedBy": {
+            "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+            "name": "Sadia"
+          },
+          "changedBySupplierAccountId": null,
+          "createdAt": "2026-12-07T04:58:00.000Z"
+        },
+        {
+          "id": "821a01c7-b51b-4427-b47d-f62f6eff84b4",
+          "fromStatus": "WAITING_FOR_APPROVAL",
+          "toStatus": "APPROVED",
+          "reason": null,
+          "changedBy": {
+            "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+            "name": "Sadia"
+          },
+          "changedBySupplierAccountId": null,
+          "createdAt": "2026-12-07T06:08:00.000Z"
+        },
+        {
+          "id": "3abf323a-65e6-41bc-a877-61dd96345d2c",
+          "fromStatus": "APPROVED",
+          "toStatus": "DECLINED",
+          "reason": "Out of stock until next month",
+          "changedBy": null,
+          "changedBySupplierAccountId": "a54c41b2-2e5b-4817-9eb9-f99402e5dc4c",
+          "createdAt": "2026-12-08T00:38:00.000Z"
+        }
+      ]
+    }
+  }
+}

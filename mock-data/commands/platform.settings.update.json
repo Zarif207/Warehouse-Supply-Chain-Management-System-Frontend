@@ -1,0 +1,21 @@
+{
+  "endpoint": "PATCH /api/v1/platform/settings",
+  "request": {
+    "method": "PATCH",
+    "url": "/api/v1/platform/settings",
+    "body": {
+      "aiDailyTypedLimit": 15
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Settings saved",
+    "requestId": "00000000-0000-4000-8000-000000000229",
+    "data": {
+      "trialDays": 30,
+      "aiDailyTypedLimit": 15
+    }
+  }
+}

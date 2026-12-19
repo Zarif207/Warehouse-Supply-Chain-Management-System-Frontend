@@ -1,0 +1,58 @@
+{
+  "endpoint": "POST /api/v1/deliveries/{id}/retry",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/deliveries/57b1d2df-b6bf-4958-bdb7-36180ec40c07/retry",
+    "body": {
+      "assignedToMemberId": "453863a5-b175-43bb-878c-69168069cc62"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Second delivery created",
+    "requestId": "00000000-0000-4000-8000-000000000194",
+    "data": {
+      "id": "5b96cbe7-c26b-4750-9c64-bbbebf54aed0",
+      "salesOrder": {
+        "id": "b56c805b-bc8a-4ced-a8c0-2c77ff4b652a",
+        "soNumber": "SO-5589"
+      },
+      "attemptNo": 2,
+      "assignedTo": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "status": "ASSIGNED",
+      "trackingToken": "S-ZxuGZWVftMn19mxn_CN4Buu3sPFOx8ManfQ6E4UWw",
+      "codeSentAt": null,
+      "wrongCodeCount": 0,
+      "dispatchedAt": null,
+      "completedAt": null,
+      "failureReason": null,
+      "failureOutcome": null,
+      "overrideBy": null,
+      "note": null,
+      "createdAt": "2026-12-18T06:20:00.000Z",
+      "updatedAt": "2026-12-18T06:20:00.000Z",
+      "shop": {
+        "id": "e561d346-c197-41c2-886f-4daf1547f978",
+        "name": "Tista Store",
+        "phone": "01700002017",
+        "email": "tista-store@shops.example.com",
+        "address": "Motijheel Bazar, Dhaka",
+        "area": "Motijheel"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "orderStatus": "PACKED",
+      "pieces": 136,
+      "totalAmount": "8715.00",
+      "codeTriesLeft": 5
+    }
+  }
+}

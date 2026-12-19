@@ -1,0 +1,115 @@
+{
+  "endpoint": "POST /api/v1/deliveries/{id}/override",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/deliveries/5d286874-a3cb-4352-a8fd-1dd17b36e97a/override",
+    "body": {
+      "reason": "Shop phone was off. Delivery confirmed by call.",
+      "lines": [
+        {
+          "salesOrderItemId": "3b422afc-4e79-49e4-b496-3639b801d557",
+          "quantityAccepted": 24
+        },
+        {
+          "salesOrderItemId": "f37d34d6-7892-4a9b-8c14-ae44d487e28e",
+          "quantityAccepted": 4
+        },
+        {
+          "salesOrderItemId": "93503cc3-4b49-4d44-9da8-8af861e28c37",
+          "quantityAccepted": 5
+        },
+        {
+          "salesOrderItemId": "03c86e64-db6f-4093-aecd-75eb1d589ce8",
+          "quantityAccepted": 12
+        },
+        {
+          "salesOrderItemId": "41a610a3-417c-4591-8a45-2bdc1d71daf0",
+          "quantityAccepted": 24
+        },
+        {
+          "salesOrderItemId": "16d4ac0e-1536-4ae0-ae58-671019c02236",
+          "quantityAccepted": 24
+        },
+        {
+          "salesOrderItemId": "2615ce9d-14d8-4cc4-a10a-b31d34c395d7",
+          "quantityAccepted": 12
+        },
+        {
+          "salesOrderItemId": "2d45c5ed-5cd4-47c4-a345-8fe0bcfda266",
+          "quantityAccepted": 12
+        },
+        {
+          "salesOrderItemId": "2e5e060f-0ffa-4aef-a551-fba57fb6b5c9",
+          "quantityAccepted": 11
+        },
+        {
+          "salesOrderItemId": "6db776ad-984e-4d99-97ca-f8c543463345",
+          "quantityAccepted": 24
+        },
+        {
+          "salesOrderItemId": "dddd8c2b-11cc-4fd4-8892-1e6bc19b4493",
+          "quantityAccepted": 4
+        },
+        {
+          "salesOrderItemId": "63874b0f-5c70-44f7-a15d-e817389b00c9",
+          "quantityAccepted": 7
+        },
+        {
+          "salesOrderItemId": "88ae7897-7373-4a5f-8d26-0676438c4f10",
+          "quantityAccepted": 48
+        }
+      ]
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Delivery finished by manager",
+    "requestId": "00000000-0000-4000-8000-000000000192",
+    "data": {
+      "id": "5d286874-a3cb-4352-a8fd-1dd17b36e97a",
+      "salesOrder": {
+        "id": "bfb5a6c3-4d95-4a2e-89b4-8d105a480069",
+        "soNumber": "SO-5499"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+        "name": "Babul"
+      },
+      "status": "DELIVERED",
+      "trackingToken": "oFnV2zbO8jZ2Oeb8OBz3aKKUgMwXKnQicBBqsOUmgz4",
+      "codeSentAt": "2026-11-10T04:36:00.000Z",
+      "wrongCodeCount": 5,
+      "dispatchedAt": "2026-11-10T04:36:00.000Z",
+      "completedAt": "2026-11-10T05:38:00.000Z",
+      "failureReason": null,
+      "failureOutcome": null,
+      "overrideBy": {
+        "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+        "name": "Imran"
+      },
+      "note": "Shop phone was off. Delivery confirmed by call.",
+      "createdAt": "2026-11-09T11:43:00.000Z",
+      "updatedAt": "2026-11-10T05:38:00.000Z",
+      "shop": {
+        "id": "bc524d5b-744a-4c60-9a26-8e33b875b8bb",
+        "name": "Batighar Store",
+        "phone": "01700002030",
+        "email": null,
+        "address": "Bakalia Bazar, Chattogram",
+        "area": "Bakalia"
+      },
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "orderStatus": "DELIVERED",
+      "pieces": 211,
+      "totalAmount": "18168.00",
+      "codeTriesLeft": 0
+    }
+  }
+}

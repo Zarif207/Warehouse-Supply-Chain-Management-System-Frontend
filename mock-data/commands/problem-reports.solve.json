@@ -1,0 +1,49 @@
+{
+  "endpoint": "POST /api/v1/problem-reports/{id}/solve",
+  "note": "The status names wait for Q21.",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/problem-reports/aedb6e00-8012-42a3-8520-e582f817fc9e/solve",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Report solved",
+    "requestId": "00000000-0000-4000-8000-000000000220",
+    "data": {
+      "id": "aedb6e00-8012-42a3-8520-e582f817fc9e",
+      "reportedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "subject": "Wrong shop name on an invoice",
+      "pagePath": "/customers",
+      "status": "CLOSED",
+      "closedAt": "2026-12-16T05:00:00.000Z",
+      "createdAt": "2026-12-15T05:00:00.000Z",
+      "updatedAt": "2026-12-15T05:00:00.000Z",
+      "replies": [
+        {
+          "id": "c24f0a97-d5ec-4986-91b8-317cd4a91ded",
+          "author": {
+            "id": "cc7eaf75-03aa-4e8f-a95a-fab99d09d20f",
+            "name": "Sadia"
+          },
+          "body": "It started this morning.",
+          "createdAt": "2026-12-15T05:00:00.000Z"
+        },
+        {
+          "id": "10ec82c4-a428-46bd-9ef9-d30166b8c66d",
+          "author": {
+            "id": "33c3cbbe-04dd-41c2-8dd8-e04c4f908c80",
+            "name": "Nadia"
+          },
+          "body": "Thanks. Please refresh and try again.",
+          "createdAt": "2026-12-15T08:00:00.000Z"
+        }
+      ]
+    }
+  }
+}

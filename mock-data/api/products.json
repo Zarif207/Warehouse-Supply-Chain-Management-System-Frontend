@@ -1,0 +1,615 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Products loaded",
+  "requestId": "00000000-0000-4000-8000-000000000018",
+  "data": [
+    {
+      "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+      "name": "Mango Juice 250 ml",
+      "sku": "MJ-250",
+      "barcode": "2000000010007",
+      "category": {
+        "id": "c84132c4-cd31-425f-a73a-0feb9b05ec5d",
+        "name": "Beverages"
+      },
+      "mainSupplier": {
+        "id": "f3c75fbe-0960-4123-bd02-ac6cc0eb8a77",
+        "name": "Fresh Foods"
+      },
+      "cartonSize": 24,
+      "cartonLabel": "carton",
+      "buyingPrice": "50.00",
+      "sellingPrice": "70.00",
+      "tracksBatch": true,
+      "reorderPoint": 72,
+      "imagePath": null,
+      "isActive": true,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-10-18T03:00:00.000Z",
+      "stock": {
+        "onHand": 69,
+        "reserved": 0,
+        "available": 0,
+        "quarantined": 3
+      }
+    },
+    {
+      "id": "51da472d-de79-4f41-8beb-6517f64258ff",
+      "name": "Orange Juice 250 ml",
+      "sku": "OJ-250",
+      "barcode": "2000000010014",
+      "category": {
+        "id": "c84132c4-cd31-425f-a73a-0feb9b05ec5d",
+        "name": "Beverages"
+      },
+      "mainSupplier": {
+        "id": "f3c75fbe-0960-4123-bd02-ac6cc0eb8a77",
+        "name": "Fresh Foods"
+      },
+      "cartonSize": 24,
+      "cartonLabel": "carton",
+      "buyingPrice": "48.00",
+      "sellingPrice": "68.00",
+      "tracksBatch": true,
+      "reorderPoint": 72,
+      "imagePath": null,
+      "isActive": true,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-10-18T03:00:00.000Z",
+      "stock": {
+        "onHand": 663,
+        "reserved": 108,
+        "available": 554,
+        "quarantined": 1
+      }
+    },
+    {
+      "id": "07b1d20c-cc8c-45f1-8e32-6930cacc82c2",
+      "name": "Lychee Drink 200 ml",
+      "sku": "LD-200",
+      "barcode": "2000000010021",
+      "category": {
+        "id": "c84132c4-cd31-425f-a73a-0feb9b05ec5d",
+        "name": "Beverages"
+      },
+      "mainSupplier": {
+        "id": "f3c75fbe-0960-4123-bd02-ac6cc0eb8a77",
+        "name": "Fresh Foods"
+      },
+      "cartonSize": 30,
+      "cartonLabel": "carton",
+      "buyingPrice": "22.00",
+      "sellingPrice": "30.00",
+      "tracksBatch": true,
+      "reorderPoint": 90,
+      "imagePath": null,
+      "isActive": true,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-10-18T03:00:00.000Z",
+      "stock": {
+        "onHand": 517,
+        "reserved": 108,
+        "available": 409,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "431689f0-b949-49a3-98ab-d43647871220",
+      "name": "Drinking Water 500 ml",
+      "sku": "DW-500",
+      "barcode": "2000000010038",
+      "category": {
+        "id": "c84132c4-cd31-425f-a73a-0feb9b05ec5d",
+        "name": "Beverages"
+      },
+      "mainSupplier": {
+        "id": "f3c75fbe-0960-4123-bd02-ac6cc0eb8a77",
+        "name": "Fresh Foods"
+      },
+      "cartonSize": 24,
+      "cartonLabel": "carton",
+      "buyingPrice": "11.00",
+      "sellingPrice": "18.00",
+      "tracksBatch": true,
+      "reorderPoint": 72,
+      "imagePath": null,
+      "isActive": true,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-10-18T03:00:00.000Z",
+      "stock": {
+        "onHand": 565,
+        "reserved": 0,
+        "available": 565,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "396b0a7a-2f8c-4ff2-afd8-376acf7aa3f6",
+      "name": "Coconut Water 330 ml",
+      "sku": "CW-330",
+      "barcode": "2000000010045",
+      "category": {
+        "id": "c84132c4-cd31-425f-a73a-0feb9b05ec5d",
+        "name": "Beverages"
+      },
+      "mainSupplier": {
+        "id": "f3c75fbe-0960-4123-bd02-ac6cc0eb8a77",
+        "name": "Fresh Foods"
+      },
+      "cartonSize": 24,
+      "cartonLabel": "carton",
+      "buyingPrice": "62.00",
+      "sellingPrice": "85.00",
+      "tracksBatch": true,
+      "reorderPoint": 72,
+      "imagePath": null,
+      "isActive": true,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-10-18T03:00:00.000Z",
+      "stock": {
+        "onHand": 384,
+        "reserved": 0,
+        "available": 192,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "40e06ec5-569d-457f-8c93-a5a54da26b39",
+      "name": "UHT Milk 500 ml",
+      "sku": "UM-500",
+      "barcode": "2000000010052",
+      "category": {
+        "id": "2d1cc5ce-19e6-432f-80d5-bd15e5daf9c8",
+        "name": "Dairy"
+      },
+      "mainSupplier": {
+        "id": "80359e05-f2fb-4ff6-b7ce-16e827455bf6",
+        "name": "Padma Dairy Supply"
+      },
+      "cartonSize": 12,
+      "cartonLabel": "carton",
+      "buyingPrice": "52.00",
+      "sellingPrice": "62.00",
+      "tracksBatch": true,
+      "reorderPoint": 36,
+      "imagePath": null,
+      "isActive": true,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-10-18T03:00:00.000Z",
+      "stock": {
+        "onHand": 1449,
+        "reserved": 42,
+        "available": 1407,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "07724f19-76eb-47ba-9685-bdaa280b2fbb",
+      "name": "Milk Powder 500 g",
+      "sku": "MP-500",
+      "barcode": "2000000010069",
+      "category": {
+        "id": "2d1cc5ce-19e6-432f-80d5-bd15e5daf9c8",
+        "name": "Dairy"
+      },
+      "mainSupplier": {
+        "id": "80359e05-f2fb-4ff6-b7ce-16e827455bf6",
+        "name": "Padma Dairy Supply"
+      },
+      "cartonSize": 12,
+      "cartonLabel": "carton",
+      "buyingPrice": "360.00",
+      "sellingPrice": "415.00",
+      "tracksBatch": true,
+      "reorderPoint": 36,
+      "imagePath": null,
+      "isActive": true,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-10-18T03:00:00.000Z",
+      "stock": {
+        "onHand": 1838,
+        "reserved": 24,
+        "available": 1814,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "df46d3fb-cbd3-4edf-8376-13bc723e5288",
+      "name": "Sweet Yogurt Cup 100 g",
+      "sku": "SY-100",
+      "barcode": "2000000010076",
+      "category": {
+        "id": "2d1cc5ce-19e6-432f-80d5-bd15e5daf9c8",
+        "name": "Dairy"
+      },
+      "mainSupplier": {
+        "id": "80359e05-f2fb-4ff6-b7ce-16e827455bf6",
+        "name": "Padma Dairy Supply"
+      },
+      "cartonSize": 24,
+      "cartonLabel": "carton",
+      "buyingPrice": "28.00",
+      "sellingPrice": "38.00",
+      "tracksBatch": true,
+      "reorderPoint": 72,
+      "imagePath": null,
+      "isActive": true,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-10-18T03:00:00.000Z",
+      "stock": {
+        "onHand": 1122,
+        "reserved": 72,
+        "available": 1050,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "7a4a7073-b408-44eb-9892-9a14bb602450",
+      "name": "Butter 200 g",
+      "sku": "BT-200",
+      "barcode": "2000000010083",
+      "category": {
+        "id": "2d1cc5ce-19e6-432f-80d5-bd15e5daf9c8",
+        "name": "Dairy"
+      },
+      "mainSupplier": {
+        "id": "80359e05-f2fb-4ff6-b7ce-16e827455bf6",
+        "name": "Padma Dairy Supply"
+      },
+      "cartonSize": 20,
+      "cartonLabel": "carton",
+      "buyingPrice": "215.00",
+      "sellingPrice": "255.00",
+      "tracksBatch": true,
+      "reorderPoint": 60,
+      "imagePath": null,
+      "isActive": true,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-10-18T03:00:00.000Z",
+      "stock": {
+        "onHand": 1706,
+        "reserved": 10,
+        "available": 1696,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "67cb1ac6-4ed0-425a-93ac-f6efbe67a626",
+      "name": "Condensed Milk 390 g",
+      "sku": "CM-390",
+      "barcode": "2000000010090",
+      "category": {
+        "id": "2d1cc5ce-19e6-432f-80d5-bd15e5daf9c8",
+        "name": "Dairy"
+      },
+      "mainSupplier": {
+        "id": "80359e05-f2fb-4ff6-b7ce-16e827455bf6",
+        "name": "Padma Dairy Supply"
+      },
+      "cartonSize": 24,
+      "cartonLabel": "carton",
+      "buyingPrice": "78.00",
+      "sellingPrice": "95.00",
+      "tracksBatch": true,
+      "reorderPoint": 72,
+      "imagePath": null,
+      "isActive": true,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-10-18T03:00:00.000Z",
+      "stock": {
+        "onHand": 1326,
+        "reserved": 36,
+        "available": 1290,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "5ce5c0ba-ae08-4286-802b-f5c53b4b8234",
+      "name": "Chocolate Milk 200 ml",
+      "sku": "CH-200",
+      "barcode": "2000000010106",
+      "category": {
+        "id": "2d1cc5ce-19e6-432f-80d5-bd15e5daf9c8",
+        "name": "Dairy"
+      },
+      "mainSupplier": {
+        "id": "80359e05-f2fb-4ff6-b7ce-16e827455bf6",
+        "name": "Padma Dairy Supply"
+      },
+      "cartonSize": 24,
+      "cartonLabel": "carton",
+      "buyingPrice": "33.00",
+      "sellingPrice": "45.00",
+      "tracksBatch": true,
+      "reorderPoint": 72,
+      "imagePath": null,
+      "isActive": true,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-10-18T03:00:00.000Z",
+      "stock": {
+        "onHand": 1114,
+        "reserved": 108,
+        "available": 1006,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "2cc53ea0-5de3-4116-945c-7c1a892cd4d7",
+      "name": "Miniket Rice 5 kg",
+      "sku": "MR-5K",
+      "barcode": "2000000010113",
+      "category": {
+        "id": "a611b71a-a49e-4154-ac64-89b22cec8d15",
+        "name": "Rice and flour"
+      },
+      "mainSupplier": {
+        "id": "49973bbf-3a1b-4125-8412-4d45e2d809e7",
+        "name": "Golden Grain Mills"
+      },
+      "cartonSize": 4,
+      "cartonLabel": "carton",
+      "buyingPrice": "335.00",
+      "sellingPrice": "385.00",
+      "tracksBatch": false,
+      "reorderPoint": 12,
+      "imagePath": null,
+      "isActive": true,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-10-18T03:00:00.000Z",
+      "stock": {
+        "onHand": 1542,
+        "reserved": 5,
+        "available": 1537,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "22cc2913-9dcb-4952-b02e-c18068432722",
+      "name": "Chinigura Rice 1 kg",
+      "sku": "CR-1K",
+      "barcode": "2000000010120",
+      "category": {
+        "id": "a611b71a-a49e-4154-ac64-89b22cec8d15",
+        "name": "Rice and flour"
+      },
+      "mainSupplier": {
+        "id": "49973bbf-3a1b-4125-8412-4d45e2d809e7",
+        "name": "Golden Grain Mills"
+      },
+      "cartonSize": 10,
+      "cartonLabel": "carton",
+      "buyingPrice": "118.00",
+      "sellingPrice": "145.00",
+      "tracksBatch": false,
+      "reorderPoint": 30,
+      "imagePath": null,
+      "isActive": true,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-10-18T03:00:00.000Z",
+      "stock": {
+        "onHand": 1663,
+        "reserved": 15,
+        "available": 1648,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "a77484c4-f539-414f-b8df-4d67d0ce16df",
+      "name": "Atta Flour 2 kg",
+      "sku": "AF-2K",
+      "barcode": "2000000010137",
+      "category": {
+        "id": "a611b71a-a49e-4154-ac64-89b22cec8d15",
+        "name": "Rice and flour"
+      },
+      "mainSupplier": {
+        "id": "49973bbf-3a1b-4125-8412-4d45e2d809e7",
+        "name": "Golden Grain Mills"
+      },
+      "cartonSize": 6,
+      "cartonLabel": "carton",
+      "buyingPrice": "92.00",
+      "sellingPrice": "112.00",
+      "tracksBatch": true,
+      "reorderPoint": 18,
+      "imagePath": null,
+      "isActive": true,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-10-18T03:00:00.000Z",
+      "stock": {
+        "onHand": 1573,
+        "reserved": 11,
+        "available": 1562,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "ba5754b8-d782-4af9-90ef-d6b8322e836f",
+      "name": "Maida Flour 1 kg",
+      "sku": "MF-1K",
+      "barcode": "2000000010144",
+      "category": {
+        "id": "a611b71a-a49e-4154-ac64-89b22cec8d15",
+        "name": "Rice and flour"
+      },
+      "mainSupplier": {
+        "id": "49973bbf-3a1b-4125-8412-4d45e2d809e7",
+        "name": "Golden Grain Mills"
+      },
+      "cartonSize": 12,
+      "cartonLabel": "carton",
+      "buyingPrice": "56.00",
+      "sellingPrice": "70.00",
+      "tracksBatch": true,
+      "reorderPoint": 36,
+      "imagePath": null,
+      "isActive": true,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-10-18T03:00:00.000Z",
+      "stock": {
+        "onHand": 1008,
+        "reserved": 48,
+        "available": 960,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "e53db332-6754-4bc6-a798-3e3784c2b28b",
+      "name": "Semolina 500 g",
+      "sku": "SM-500",
+      "barcode": "2000000010151",
+      "category": {
+        "id": "a611b71a-a49e-4154-ac64-89b22cec8d15",
+        "name": "Rice and flour"
+      },
+      "mainSupplier": {
+        "id": "49973bbf-3a1b-4125-8412-4d45e2d809e7",
+        "name": "Golden Grain Mills"
+      },
+      "cartonSize": 20,
+      "cartonLabel": "carton",
+      "buyingPrice": "34.00",
+      "sellingPrice": "44.00",
+      "tracksBatch": true,
+      "reorderPoint": 60,
+      "imagePath": null,
+      "isActive": true,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-10-18T03:00:00.000Z",
+      "stock": {
+        "onHand": 1156,
+        "reserved": 36,
+        "available": 1118,
+        "quarantined": 2
+      }
+    },
+    {
+      "id": "ac350d62-3538-4612-a106-b6172dc1ab32",
+      "name": "Flattened Rice 1 kg",
+      "sku": "FR-1K",
+      "barcode": "2000000010168",
+      "category": {
+        "id": "a611b71a-a49e-4154-ac64-89b22cec8d15",
+        "name": "Rice and flour"
+      },
+      "mainSupplier": {
+        "id": "49973bbf-3a1b-4125-8412-4d45e2d809e7",
+        "name": "Golden Grain Mills"
+      },
+      "cartonSize": 10,
+      "cartonLabel": "carton",
+      "buyingPrice": "58.00",
+      "sellingPrice": "75.00",
+      "tracksBatch": false,
+      "reorderPoint": 30,
+      "imagePath": null,
+      "isActive": true,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-10-18T03:00:00.000Z",
+      "stock": {
+        "onHand": 1128,
+        "reserved": 72,
+        "available": 1056,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "6d424ecb-3f0b-44e5-b403-3d8fb9be59df",
+      "name": "Soybean Oil 1 L",
+      "sku": "SO-1L",
+      "barcode": "2000000010175",
+      "category": {
+        "id": "564835f7-cc65-472e-9f40-0aa067201e74",
+        "name": "Oil and spices"
+      },
+      "mainSupplier": {
+        "id": "abf12dcd-5fdf-4a9a-8cd5-9a4c587fdeb4",
+        "name": "Delta Oil and Spice"
+      },
+      "cartonSize": 12,
+      "cartonLabel": "carton",
+      "buyingPrice": "162.00",
+      "sellingPrice": "180.00",
+      "tracksBatch": true,
+      "reorderPoint": 36,
+      "imagePath": null,
+      "isActive": true,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-10-18T03:00:00.000Z",
+      "stock": {
+        "onHand": 1460,
+        "reserved": 10,
+        "available": 1450,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "97abb8f0-1b06-48eb-8c4f-ce355d9df2c2",
+      "name": "Mustard Oil 500 ml",
+      "sku": "MO-500",
+      "barcode": "2000000010182",
+      "category": {
+        "id": "564835f7-cc65-472e-9f40-0aa067201e74",
+        "name": "Oil and spices"
+      },
+      "mainSupplier": {
+        "id": "abf12dcd-5fdf-4a9a-8cd5-9a4c587fdeb4",
+        "name": "Delta Oil and Spice"
+      },
+      "cartonSize": 12,
+      "cartonLabel": "carton",
+      "buyingPrice": "118.00",
+      "sellingPrice": "140.00",
+      "tracksBatch": true,
+      "reorderPoint": 36,
+      "imagePath": null,
+      "isActive": true,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-10-18T03:00:00.000Z",
+      "stock": {
+        "onHand": 2247,
+        "reserved": 16,
+        "available": 2231,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "fe515301-e67f-4776-84b5-4aa5ce901c3f",
+      "name": "Turmeric Powder 200 g",
+      "sku": "TP-200",
+      "barcode": "2000000010199",
+      "category": {
+        "id": "564835f7-cc65-472e-9f40-0aa067201e74",
+        "name": "Oil and spices"
+      },
+      "mainSupplier": {
+        "id": "abf12dcd-5fdf-4a9a-8cd5-9a4c587fdeb4",
+        "name": "Delta Oil and Spice"
+      },
+      "cartonSize": 24,
+      "cartonLabel": "carton",
+      "buyingPrice": "62.00",
+      "sellingPrice": "80.00",
+      "tracksBatch": true,
+      "reorderPoint": 72,
+      "imagePath": null,
+      "isActive": true,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-10-18T03:00:00.000Z",
+      "stock": {
+        "onHand": 1747,
+        "reserved": 0,
+        "available": 1747,
+        "quarantined": 0
+      }
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 20,
+    "total": 50,
+    "totalPages": 3
+  }
+}

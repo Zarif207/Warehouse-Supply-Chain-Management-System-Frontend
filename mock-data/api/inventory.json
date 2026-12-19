@@ -1,0 +1,395 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Inventory loaded",
+  "requestId": "00000000-0000-4000-8000-000000000022",
+  "data": [
+    {
+      "product": {
+        "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+        "name": "Mango Juice 250 ml",
+        "sku": "MJ-250"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "onHand": 30,
+      "reserved": 0,
+      "available": 0,
+      "quarantined": 2,
+      "nextExpiryDate": null,
+      "isExpiringSoon": false,
+      "isLow": true
+    },
+    {
+      "product": {
+        "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+        "name": "Mango Juice 250 ml",
+        "sku": "MJ-250"
+      },
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "onHand": 39,
+      "reserved": 0,
+      "available": 0,
+      "quarantined": 1,
+      "nextExpiryDate": null,
+      "isExpiringSoon": false,
+      "isLow": true
+    },
+    {
+      "product": {
+        "id": "51da472d-de79-4f41-8beb-6517f64258ff",
+        "name": "Orange Juice 250 ml",
+        "sku": "OJ-250"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "onHand": 297,
+      "reserved": 108,
+      "available": 188,
+      "quarantined": 1,
+      "nextExpiryDate": "2027-07-29",
+      "isExpiringSoon": false,
+      "isLow": false
+    },
+    {
+      "product": {
+        "id": "51da472d-de79-4f41-8beb-6517f64258ff",
+        "name": "Orange Juice 250 ml",
+        "sku": "OJ-250"
+      },
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "onHand": 366,
+      "reserved": 0,
+      "available": 366,
+      "quarantined": 0,
+      "nextExpiryDate": "2027-07-29",
+      "isExpiringSoon": false,
+      "isLow": false
+    },
+    {
+      "product": {
+        "id": "07b1d20c-cc8c-45f1-8e32-6930cacc82c2",
+        "name": "Lychee Drink 200 ml",
+        "sku": "LD-200"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "onHand": 283,
+      "reserved": 108,
+      "available": 175,
+      "quarantined": 0,
+      "nextExpiryDate": "2027-04-20",
+      "isExpiringSoon": false,
+      "isLow": false
+    },
+    {
+      "product": {
+        "id": "07b1d20c-cc8c-45f1-8e32-6930cacc82c2",
+        "name": "Lychee Drink 200 ml",
+        "sku": "LD-200"
+      },
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "onHand": 234,
+      "reserved": 0,
+      "available": 234,
+      "quarantined": 0,
+      "nextExpiryDate": "2027-04-20",
+      "isExpiringSoon": false,
+      "isLow": false
+    },
+    {
+      "product": {
+        "id": "431689f0-b949-49a3-98ab-d43647871220",
+        "name": "Drinking Water 500 ml",
+        "sku": "DW-500"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "onHand": 193,
+      "reserved": 0,
+      "available": 193,
+      "quarantined": 0,
+      "nextExpiryDate": "2027-07-24",
+      "isExpiringSoon": false,
+      "isLow": false
+    },
+    {
+      "product": {
+        "id": "431689f0-b949-49a3-98ab-d43647871220",
+        "name": "Drinking Water 500 ml",
+        "sku": "DW-500"
+      },
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "onHand": 372,
+      "reserved": 0,
+      "available": 372,
+      "quarantined": 0,
+      "nextExpiryDate": "2027-01-07",
+      "isExpiringSoon": true,
+      "isLow": false
+    },
+    {
+      "product": {
+        "id": "396b0a7a-2f8c-4ff2-afd8-376acf7aa3f6",
+        "name": "Coconut Water 330 ml",
+        "sku": "CW-330"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "onHand": 192,
+      "reserved": 0,
+      "available": 96,
+      "quarantined": 0,
+      "nextExpiryDate": "2027-01-12",
+      "isExpiringSoon": true,
+      "isLow": false
+    },
+    {
+      "product": {
+        "id": "396b0a7a-2f8c-4ff2-afd8-376acf7aa3f6",
+        "name": "Coconut Water 330 ml",
+        "sku": "CW-330"
+      },
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "onHand": 192,
+      "reserved": 0,
+      "available": 96,
+      "quarantined": 0,
+      "nextExpiryDate": "2027-01-12",
+      "isExpiringSoon": true,
+      "isLow": false
+    },
+    {
+      "product": {
+        "id": "40e06ec5-569d-457f-8c93-a5a54da26b39",
+        "name": "UHT Milk 500 ml",
+        "sku": "UM-500"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "onHand": 573,
+      "reserved": 42,
+      "available": 531,
+      "quarantined": 0,
+      "nextExpiryDate": "2027-05-12",
+      "isExpiringSoon": false,
+      "isLow": false
+    },
+    {
+      "product": {
+        "id": "40e06ec5-569d-457f-8c93-a5a54da26b39",
+        "name": "UHT Milk 500 ml",
+        "sku": "UM-500"
+      },
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "onHand": 876,
+      "reserved": 0,
+      "available": 876,
+      "quarantined": 0,
+      "nextExpiryDate": "2027-05-12",
+      "isExpiringSoon": false,
+      "isLow": false
+    },
+    {
+      "product": {
+        "id": "07724f19-76eb-47ba-9685-bdaa280b2fbb",
+        "name": "Milk Powder 500 g",
+        "sku": "MP-500"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "onHand": 756,
+      "reserved": 24,
+      "available": 732,
+      "quarantined": 0,
+      "nextExpiryDate": "2027-01-14",
+      "isExpiringSoon": true,
+      "isLow": false
+    },
+    {
+      "product": {
+        "id": "07724f19-76eb-47ba-9685-bdaa280b2fbb",
+        "name": "Milk Powder 500 g",
+        "sku": "MP-500"
+      },
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "onHand": 1082,
+      "reserved": 0,
+      "available": 1082,
+      "quarantined": 0,
+      "nextExpiryDate": "2027-01-14",
+      "isExpiringSoon": true,
+      "isLow": false
+    },
+    {
+      "product": {
+        "id": "df46d3fb-cbd3-4edf-8376-13bc723e5288",
+        "name": "Sweet Yogurt Cup 100 g",
+        "sku": "SY-100"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "onHand": 450,
+      "reserved": 72,
+      "available": 378,
+      "quarantined": 0,
+      "nextExpiryDate": "2027-06-02",
+      "isExpiringSoon": false,
+      "isLow": false
+    },
+    {
+      "product": {
+        "id": "df46d3fb-cbd3-4edf-8376-13bc723e5288",
+        "name": "Sweet Yogurt Cup 100 g",
+        "sku": "SY-100"
+      },
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "onHand": 672,
+      "reserved": 0,
+      "available": 672,
+      "quarantined": 0,
+      "nextExpiryDate": "2027-01-23",
+      "isExpiringSoon": false,
+      "isLow": false
+    },
+    {
+      "product": {
+        "id": "7a4a7073-b408-44eb-9892-9a14bb602450",
+        "name": "Butter 200 g",
+        "sku": "BT-200"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "onHand": 713,
+      "reserved": 10,
+      "available": 703,
+      "quarantined": 0,
+      "nextExpiryDate": "2027-02-05",
+      "isExpiringSoon": false,
+      "isLow": false
+    },
+    {
+      "product": {
+        "id": "7a4a7073-b408-44eb-9892-9a14bb602450",
+        "name": "Butter 200 g",
+        "sku": "BT-200"
+      },
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "onHand": 993,
+      "reserved": 0,
+      "available": 993,
+      "quarantined": 0,
+      "nextExpiryDate": "2027-08-01",
+      "isExpiringSoon": false,
+      "isLow": false
+    },
+    {
+      "product": {
+        "id": "67cb1ac6-4ed0-425a-93ac-f6efbe67a626",
+        "name": "Condensed Milk 390 g",
+        "sku": "CM-390"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "onHand": 472,
+      "reserved": 36,
+      "available": 436,
+      "quarantined": 0,
+      "nextExpiryDate": "2027-07-26",
+      "isExpiringSoon": false,
+      "isLow": false
+    },
+    {
+      "product": {
+        "id": "67cb1ac6-4ed0-425a-93ac-f6efbe67a626",
+        "name": "Condensed Milk 390 g",
+        "sku": "CM-390"
+      },
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "onHand": 854,
+      "reserved": 0,
+      "available": 854,
+      "quarantined": 0,
+      "nextExpiryDate": "2027-01-02",
+      "isExpiringSoon": true,
+      "isLow": false
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 20,
+    "total": 100,
+    "totalPages": 5
+  }
+}

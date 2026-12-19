@@ -1,0 +1,60 @@
+{
+  "endpoint": "POST /api/v1/deliveries/{id}/fail",
+  "note": "The order status after a failed delivery waits for Q20.",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/deliveries/843c0f41-5a02-41be-b5b5-653cc6b59079/fail",
+    "body": {
+      "reason": "SHOP_CLOSED",
+      "note": "Could not hand over the goods"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Failed delivery recorded",
+    "requestId": "00000000-0000-4000-8000-000000000193",
+    "data": {
+      "id": "843c0f41-5a02-41be-b5b5-653cc6b59079",
+      "salesOrder": {
+        "id": "f0c6d1a0-964f-4531-8b39-e63ceb78d684",
+        "soNumber": "SO-5466"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "status": "FAILED",
+      "trackingToken": "SAV3mnR2t3K5uUsN-at48Egohd6c-wYBaOSU_6wC_B4",
+      "codeSentAt": "2026-10-28T05:35:00.000Z",
+      "wrongCodeCount": 0,
+      "dispatchedAt": "2026-10-28T05:35:00.000Z",
+      "completedAt": "2026-10-28T06:35:00.000Z",
+      "failureReason": "SHOP_CLOSED",
+      "failureOutcome": "RETRY",
+      "overrideBy": null,
+      "note": "Could not hand over the goods",
+      "createdAt": "2026-10-27T07:29:00.000Z",
+      "updatedAt": "2026-10-28T06:35:00.000Z",
+      "shop": {
+        "id": "e561d346-c197-41c2-886f-4daf1547f978",
+        "name": "Tista Store",
+        "phone": "01700002017",
+        "email": "tista-store@shops.example.com",
+        "address": "Motijheel Bazar, Dhaka",
+        "area": "Motijheel"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "orderStatus": "DELIVERED",
+      "pieces": 69,
+      "totalAmount": "4912.00",
+      "codeTriesLeft": 5
+    }
+  }
+}

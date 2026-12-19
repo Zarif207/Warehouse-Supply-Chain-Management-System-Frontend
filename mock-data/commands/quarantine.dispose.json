@@ -1,0 +1,52 @@
+{
+  "endpoint": "POST /api/v1/quarantine/{id}/decisions",
+  "note": "The id is the stock balance id. See point 4 in docs/api.",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/quarantine/08ccbcd4-1146-4ec7-9f2a-33206bacedca/decisions",
+    "body": {
+      "sourceType": "SHOP_RETURN",
+      "sourceId": "0fd945b0-4d98-4a39-ab99-45a5d094cef5",
+      "quantity": 2,
+      "disposition": "DISPOSE"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Decision saved",
+    "requestId": "00000000-0000-4000-8000-000000000147",
+    "data": {
+      "id": "32c20350-5d2f-470d-a8fc-1877333b4cd3",
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "product": {
+        "id": "205c7195-9935-4bf6-b9da-34fdb06d65f3",
+        "name": "Instant Noodles 62 g",
+        "sku": "IN-62"
+      },
+      "batch": {
+        "id": "9472241b-3f7d-494f-a541-fb1e071d7039",
+        "batchNumber": "IN62-OP1",
+        "expiryDate": "2026-12-29"
+      },
+      "sourceType": "SHOP_RETURN",
+      "sourceId": "0fd945b0-4d98-4a39-ab99-45a5d094cef5",
+      "quantity": 2,
+      "disposition": "DISPOSE",
+      "targetShelf": null,
+      "unitCost": "15.00",
+      "debitNote": null,
+      "decidedBy": {
+        "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+        "name": "Imran"
+      },
+      "note": null,
+      "createdAt": "2026-12-12T10:33:00.000Z"
+    }
+  }
+}

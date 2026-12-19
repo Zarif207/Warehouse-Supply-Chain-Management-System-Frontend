@@ -1,0 +1,59 @@
+{
+  "endpoint": "POST /api/v1/pick-lines/{id}/pick",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/pick-lines/038be3e6-4369-4110-a1be-1e06cd112d94/pick",
+    "body": {
+      "clientScanId": "00000000-0000-4000-9000-000000000011",
+      "code": "2000000010250",
+      "quantity": 12
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Pieces picked",
+    "requestId": "00000000-0000-4000-8000-000000000186",
+    "data": {
+      "id": "038be3e6-4369-4110-a1be-1e06cd112d94",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "771c2c0a-34da-4e0a-b062-33edd5e3305a",
+        "code": "A-02-01",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "c5844a21-05ba-4af4-af08-3094aac11822",
+        "name": "Potato Chips 25 g",
+        "sku": "PC-25",
+        "barcode": "2000000010250"
+      },
+      "batch": {
+        "id": "0c231395-2677-417f-8b78-c9a8b42ce883",
+        "batchNumber": "PC25-OP1",
+        "expiryDate": "2027-12-22"
+      },
+      "quantity": 12,
+      "pickedQuantity": 12,
+      "pickedAt": "2026-12-19T08:00:00.000Z",
+      "salesOrder": {
+        "id": "92509476-6a51-416b-ad63-2a835e08b56b",
+        "soNumber": "SO-5602",
+        "status": "PICKING"
+      },
+      "shop": {
+        "id": "2b43ddf3-cb2a-4653-b718-73f1b2b41a3a",
+        "name": "Shuvo Departmental"
+      },
+      "assignedTo": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      }
+    }
+  }
+}

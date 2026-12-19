@@ -1,0 +1,233 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Opening dues loaded",
+  "requestId": "00000000-0000-4000-8000-000000000209",
+  "data": [
+    {
+      "id": "faad2e0d-7fae-4897-a889-7f1581748393",
+      "partyType": "SUPPLIER",
+      "shop": null,
+      "supplier": {
+        "id": "80359e05-f2fb-4ff6-b7ce-16e827455bf6",
+        "name": "Padma Dairy Supply"
+      },
+      "amount": "18000.00",
+      "asOfDate": "2026-10-20",
+      "enteredBy": {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "name": "Shakil"
+      },
+      "createdAt": "2026-10-20T04:00:00.000Z"
+    },
+    {
+      "id": "131d90a2-80a5-447b-901d-d33f2780a201",
+      "partyType": "SUPPLIER",
+      "shop": null,
+      "supplier": {
+        "id": "49973bbf-3a1b-4125-8412-4d45e2d809e7",
+        "name": "Golden Grain Mills"
+      },
+      "amount": "25500.00",
+      "asOfDate": "2026-10-20",
+      "enteredBy": {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "name": "Shakil"
+      },
+      "createdAt": "2026-10-20T04:00:00.000Z"
+    },
+    {
+      "id": "85d5628b-46b7-403a-b9e4-74cca4a307e0",
+      "partyType": "SUPPLIER",
+      "shop": null,
+      "supplier": {
+        "id": "abf12dcd-5fdf-4a9a-8cd5-9a4c587fdeb4",
+        "name": "Delta Oil and Spice"
+      },
+      "amount": "33000.00",
+      "asOfDate": "2026-10-20",
+      "enteredBy": {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "name": "Shakil"
+      },
+      "createdAt": "2026-10-20T04:00:00.000Z"
+    },
+    {
+      "id": "3c4236f9-d4c0-4e86-a86e-22a29c9a717c",
+      "partyType": "SHOP",
+      "shop": {
+        "id": "4c57232e-7c2c-4cd8-808b-599a3b223a0c",
+        "name": "Bhai Bhai Store"
+      },
+      "supplier": null,
+      "amount": "7000.00",
+      "asOfDate": "2026-10-20",
+      "enteredBy": {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "name": "Shakil"
+      },
+      "createdAt": "2026-10-20T09:00:00.000Z"
+    },
+    {
+      "id": "9ffc8259-34ca-48ad-b2eb-a21b515a8232",
+      "partyType": "SHOP",
+      "shop": {
+        "id": "56b1a10e-f42c-488e-a598-1dfa1471716e",
+        "name": "Shapla General Store"
+      },
+      "supplier": null,
+      "amount": "7500.00",
+      "asOfDate": "2026-10-20",
+      "enteredBy": {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "name": "Shakil"
+      },
+      "createdAt": "2026-10-20T09:00:00.000Z"
+    },
+    {
+      "id": "4782d43b-2f10-4109-b7ea-ad15cc9776e1",
+      "partyType": "SHOP",
+      "shop": {
+        "id": "ef3713c5-eabd-4a32-8457-4bcdc9d77fe3",
+        "name": "Nodi Variety Store"
+      },
+      "supplier": null,
+      "amount": "3750.00",
+      "asOfDate": "2026-10-20",
+      "enteredBy": {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "name": "Shakil"
+      },
+      "createdAt": "2026-10-20T09:00:00.000Z"
+    },
+    {
+      "id": "17dd9c5b-46c0-41a5-96f1-dcbd486130f3",
+      "partyType": "SHOP",
+      "shop": {
+        "id": "1f7555ac-e45c-4e11-b1aa-99cd4f1dbb67",
+        "name": "Haque Mart"
+      },
+      "supplier": null,
+      "amount": "7250.00",
+      "asOfDate": "2026-10-20",
+      "enteredBy": {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "name": "Shakil"
+      },
+      "createdAt": "2026-10-20T09:00:00.000Z"
+    },
+    {
+      "id": "f489b08a-f561-41f3-a422-c088d8a9f75b",
+      "partyType": "SHOP",
+      "shop": {
+        "id": "6f36c4a5-cf1f-44ea-8907-9d2980fba5f4",
+        "name": "Ma Babar Doa Store"
+      },
+      "supplier": null,
+      "amount": "11250.00",
+      "asOfDate": "2026-10-20",
+      "enteredBy": {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "name": "Shakil"
+      },
+      "createdAt": "2026-10-20T09:00:00.000Z"
+    },
+    {
+      "id": "3591ec1d-a32e-4cbd-87ff-26f71809e067",
+      "partyType": "SHOP",
+      "shop": {
+        "id": "2b43ddf3-cb2a-4653-b718-73f1b2b41a3a",
+        "name": "Shuvo Departmental"
+      },
+      "supplier": null,
+      "amount": "4250.00",
+      "asOfDate": "2026-10-20",
+      "enteredBy": {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "name": "Shakil"
+      },
+      "createdAt": "2026-10-20T09:00:00.000Z"
+    },
+    {
+      "id": "f9e41121-f477-4171-8d93-4db9f32a84d2",
+      "partyType": "SHOP",
+      "shop": {
+        "id": "02c23c21-9440-4c8d-be6a-50a74421ecda",
+        "name": "Rongdhonu Store"
+      },
+      "supplier": null,
+      "amount": "12500.00",
+      "asOfDate": "2026-10-20",
+      "enteredBy": {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "name": "Shakil"
+      },
+      "createdAt": "2026-10-20T09:00:00.000Z"
+    },
+    {
+      "id": "3964474c-c5dd-49c4-8cd9-044413d71e12",
+      "partyType": "SHOP",
+      "shop": {
+        "id": "f0e4c18b-8830-47c3-b912-4987729c1408",
+        "name": "Karnaphuli Store"
+      },
+      "supplier": null,
+      "amount": "15000.00",
+      "asOfDate": "2026-10-20",
+      "enteredBy": {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "name": "Shakil"
+      },
+      "createdAt": "2026-10-20T09:00:00.000Z"
+    },
+    {
+      "id": "53a21561-9f43-4fce-a677-513f5748c67b",
+      "partyType": "SHOP",
+      "shop": {
+        "id": "c98c4952-ab80-47de-a3e2-c1b53edabd5e",
+        "name": "Pahartali Store"
+      },
+      "supplier": null,
+      "amount": "3250.00",
+      "asOfDate": "2026-10-20",
+      "enteredBy": {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "name": "Shakil"
+      },
+      "createdAt": "2026-10-20T09:00:00.000Z"
+    },
+    {
+      "id": "be7a85be-e957-4ac8-b841-caa6a2b339e3",
+      "partyType": "SHOP",
+      "shop": {
+        "id": "3282ef45-5ba5-4ebd-85b5-8943dae74d40",
+        "name": "Nasirabad Store"
+      },
+      "supplier": null,
+      "amount": "8500.00",
+      "asOfDate": "2026-10-20",
+      "enteredBy": {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "name": "Shakil"
+      },
+      "createdAt": "2026-10-20T09:00:00.000Z"
+    },
+    {
+      "id": "160cbe25-d23f-4c41-b8d4-33d5e12f0f1b",
+      "partyType": "SHOP",
+      "shop": {
+        "id": "b3d6964d-4b3b-47be-8cd5-16dba2cfe36a",
+        "name": "Oxygen Corner Shop"
+      },
+      "supplier": null,
+      "amount": "4250.00",
+      "asOfDate": "2026-10-20",
+      "enteredBy": {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "name": "Shakil"
+      },
+      "createdAt": "2026-10-20T09:00:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "endpoint": "POST /api/v1/portal/purchase-orders/{id}/accept",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/portal/purchase-orders/2e955632-8829-4ac1-9f91-b02650e20bc8/accept",
+    "body": {
+      "promisedDeliveryDate": "2026-12-19"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Order accepted",
+    "requestId": "00000000-0000-4000-8000-000000000223",
+    "data": {
+      "id": "2e955632-8829-4ac1-9f91-b02650e20bc8",
+      "poNumber": "PO-1066",
+      "status": "ACCEPTED",
+      "totalAmount": "16308.00",
+      "requestedDeliveryDate": "2026-12-23",
+      "promisedDeliveryDate": "2026-12-19",
+      "declineReason": null,
+      "sentAt": "2026-12-15T07:44:00.000Z",
+      "deliverTo": {
+        "name": "Dhaka",
+        "address": "Plot 12, Tejgaon Industrial Area, Dhaka"
+      },
+      "notes": null,
+      "items": [
+        {
+          "id": "bad4f1c3-4592-4295-9fb5-07df454465a4",
+          "product": {
+            "id": "431689f0-b949-49a3-98ab-d43647871220",
+            "name": "Drinking Water 500 ml",
+            "sku": "DW-500"
+          },
+          "quantityOrdered": 240,
+          "unitBuyingPrice": "11.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 240,
+          "lineTotal": "2640.00"
+        },
+        {
+          "id": "ae0a2cb1-31f6-48eb-a313-3bf2dc2f5a42",
+          "product": {
+            "id": "07b1d20c-cc8c-45f1-8e32-6930cacc82c2",
+            "name": "Lychee Drink 200 ml",
+            "sku": "LD-200"
+          },
+          "quantityOrdered": 150,
+          "unitBuyingPrice": "22.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 150,
+          "lineTotal": "3300.00"
+        },
+        {
+          "id": "e728a3cb-656c-4528-8cb1-b5b905357b29",
+          "product": {
+            "id": "51da472d-de79-4f41-8beb-6517f64258ff",
+            "name": "Orange Juice 250 ml",
+            "sku": "OJ-250"
+          },
+          "quantityOrdered": 216,
+          "unitBuyingPrice": "48.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 216,
+          "lineTotal": "10368.00"
+        }
+      ],
+      "receipts": []
+    }
+  }
+}

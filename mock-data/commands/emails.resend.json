@@ -1,0 +1,31 @@
+{
+  "endpoint": "POST /api/v1/emails/{id}/resend",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/emails/2e8c84b0-76b5-4208-8fb6-f1641140436f/resend",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Email queued again",
+    "requestId": "00000000-0000-4000-8000-000000000214",
+    "data": {
+      "id": "00000000-0000-4000-9000-000000000012",
+      "kind": "INVOICE",
+      "toEmail": "bhai-bhai-store@shops.example.com",
+      "subject": "Invoice copy",
+      "relatedType": "sales_order",
+      "related": {
+        "id": "dab4c1d6-7b1c-4735-ac3e-0ac82211a57e",
+        "soNumber": "SO-5454"
+      },
+      "status": "QUEUED",
+      "error": null,
+      "resendOfId": "2e8c84b0-76b5-4208-8fb6-f1641140436f",
+      "sentAt": null,
+      "createdAt": "2026-12-19T08:00:00.000Z"
+    }
+  }
+}

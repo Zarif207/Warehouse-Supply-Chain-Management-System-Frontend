@@ -1,0 +1,38 @@
+{
+  "endpoint": "POST /api/v1/supplier-payments/{id}/reverse",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/supplier-payments/458c5f23-f02b-4b24-9c47-42be8905b34c/reverse",
+    "body": {
+      "reason": "Entered twice by mistake"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Payment reversed",
+    "requestId": "00000000-0000-4000-8000-000000000156",
+    "data": {
+      "id": "00000000-0000-4000-9000-000000000009",
+      "supplier": {
+        "id": "a0e7b815-a60d-436f-b3db-0ba1259d4243",
+        "name": "Meghna Home Care"
+      },
+      "purchaseOrder": {
+        "id": "05d04791-6248-4c7f-9586-2cca943a3864",
+        "poNumber": "PO-1051"
+      },
+      "amount": "-43976.00",
+      "method": "BANK_TRANSFER",
+      "paidOn": "2026-12-19",
+      "reference": "TRX162639",
+      "reversesPaymentId": "458c5f23-f02b-4b24-9c47-42be8905b34c",
+      "recordedBy": {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "name": "Shakil"
+      },
+      "createdAt": "2026-12-19T08:00:00.000Z"
+    }
+  }
+}

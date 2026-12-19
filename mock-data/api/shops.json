@@ -1,0 +1,623 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Shops loaded",
+  "requestId": "00000000-0000-4000-8000-000000000039",
+  "data": [
+    {
+      "id": "4c57232e-7c2c-4cd8-808b-599a3b223a0c",
+      "name": "Bhai Bhai Store",
+      "contactPerson": "Abdul Malek",
+      "phone": "01700002001",
+      "email": "bhai-bhai-store@shops.example.com",
+      "area": "Mirpur",
+      "address": "Mirpur Bazar, Dhaka",
+      "homeWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "assignedSr": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "creditLimit": "15000.00",
+      "paymentTermsDays": 7,
+      "addedBy": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "isActive": true,
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-11-30T06:50:00.000Z",
+      "due": "0.00",
+      "balance": "0.00",
+      "oldestUnpaidDays": null,
+      "isOverdue": false
+    },
+    {
+      "id": "3aebb635-b88b-43ba-8277-86f18aa9388f",
+      "name": "Rupali Traders",
+      "contactPerson": "Shirin",
+      "phone": "01700002002",
+      "email": "rupali-traders@shops.example.com",
+      "area": "Mohammadpur",
+      "address": "Mohammadpur Bazar, Dhaka",
+      "homeWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "assignedSr": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "creditLimit": "15000.00",
+      "paymentTermsDays": 30,
+      "addedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "isActive": true,
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-12-02T04:27:00.000Z",
+      "due": "0.00",
+      "balance": "0.00",
+      "oldestUnpaidDays": null,
+      "isOverdue": false
+    },
+    {
+      "id": "3a4d6158-288a-446d-b5d5-ce61824507c5",
+      "name": "New Madina Store",
+      "contactPerson": "Jahangir",
+      "phone": "01700002003",
+      "email": "new-madina-store@shops.example.com",
+      "area": "Uttara",
+      "address": "Uttara Bazar, Dhaka",
+      "homeWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "assignedSr": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "creditLimit": "30000.00",
+      "paymentTermsDays": 30,
+      "addedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "isActive": true,
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-12-14T06:00:00.000Z",
+      "due": "0.00",
+      "balance": "2000.00",
+      "oldestUnpaidDays": null,
+      "isOverdue": false
+    },
+    {
+      "id": "56b1a10e-f42c-488e-a598-1dfa1471716e",
+      "name": "Shapla General Store",
+      "contactPerson": "Moriom",
+      "phone": "01700002004",
+      "email": "shapla-general-store@shops.example.com",
+      "area": "Dhanmondi",
+      "address": "Dhanmondi Bazar, Dhaka",
+      "homeWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "assignedSr": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "creditLimit": "30000.00",
+      "paymentTermsDays": 7,
+      "addedBy": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "isActive": true,
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-12-19T05:00:00.000Z",
+      "due": "15408.00",
+      "balance": "0.00",
+      "oldestUnpaidDays": 3,
+      "isOverdue": false
+    },
+    {
+      "id": "44cec4fc-0176-4187-8d02-ab2c189088f8",
+      "name": "Janata Grocery",
+      "contactPerson": "Selim",
+      "phone": "01700002005",
+      "email": "janata-grocery@shops.example.com",
+      "area": "Badda",
+      "address": "Badda Bazar, Dhaka",
+      "homeWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "assignedSr": null,
+      "creditLimit": "60000.00",
+      "paymentTermsDays": 15,
+      "addedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "isActive": true,
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-12-17T08:15:00.000Z",
+      "due": "28463.00",
+      "balance": "0.00",
+      "oldestUnpaidDays": 19,
+      "isOverdue": true
+    },
+    {
+      "id": "220af259-5e60-411c-8649-b5adf034ddbf",
+      "name": "Al-Amin Store",
+      "contactPerson": "Rokeya",
+      "phone": "01700002006",
+      "email": null,
+      "area": "Rampura",
+      "address": "Rampura Bazar, Dhaka",
+      "homeWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "assignedSr": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "creditLimit": "30000.00",
+      "paymentTermsDays": 15,
+      "addedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "isActive": true,
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-12-12T08:22:00.000Z",
+      "due": "9259.00",
+      "balance": "0.00",
+      "oldestUnpaidDays": 7,
+      "isOverdue": false
+    },
+    {
+      "id": "ef3713c5-eabd-4a32-8457-4bcdc9d77fe3",
+      "name": "Nodi Variety Store",
+      "contactPerson": "Bashir",
+      "phone": "01700002007",
+      "email": "nodi-variety-store@shops.example.com",
+      "area": "Khilgaon",
+      "address": "Khilgaon Bazar, Dhaka",
+      "homeWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "assignedSr": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "creditLimit": "30000.00",
+      "paymentTermsDays": 30,
+      "addedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "isActive": true,
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-12-17T05:35:00.000Z",
+      "due": "0.00",
+      "balance": "0.00",
+      "oldestUnpaidDays": null,
+      "isOverdue": false
+    },
+    {
+      "id": "b36c9986-8274-4ff9-992c-dadefcb26e6b",
+      "name": "Bismillah Enterprise",
+      "contactPerson": "Parvin",
+      "phone": "01700002008",
+      "email": "bismillah-enterprise@shops.example.com",
+      "area": "Jatrabari",
+      "address": "Jatrabari Bazar, Dhaka",
+      "homeWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "assignedSr": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "creditLimit": "30000.00",
+      "paymentTermsDays": 15,
+      "addedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "isActive": true,
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-12-13T06:32:00.000Z",
+      "due": "13090.00",
+      "balance": "0.00",
+      "oldestUnpaidDays": 6,
+      "isOverdue": false
+    },
+    {
+      "id": "f3196109-b7e2-4a40-9570-4ba3707b9639",
+      "name": "Sonar Bangla Store",
+      "contactPerson": "Liton",
+      "phone": "01700002009",
+      "email": "sonar-bangla-store@shops.example.com",
+      "area": "Tejgaon",
+      "address": "Tejgaon Bazar, Dhaka",
+      "homeWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "assignedSr": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "creditLimit": "15000.00",
+      "paymentTermsDays": 15,
+      "addedBy": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "isActive": true,
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-11-25T06:29:00.000Z",
+      "due": "4932.00",
+      "balance": "0.00",
+      "oldestUnpaidDays": 24,
+      "isOverdue": true
+    },
+    {
+      "id": "1f7555ac-e45c-4e11-b1aa-99cd4f1dbb67",
+      "name": "Haque Mart",
+      "contactPerson": "Hasina",
+      "phone": "01700002010",
+      "email": "haque-mart@shops.example.com",
+      "area": "Banani",
+      "address": "Banani Bazar, Dhaka",
+      "homeWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "assignedSr": null,
+      "creditLimit": "60000.00",
+      "paymentTermsDays": 7,
+      "addedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "isActive": true,
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-12-15T08:39:00.000Z",
+      "due": "35841.00",
+      "balance": "0.00",
+      "oldestUnpaidDays": 10,
+      "isOverdue": true
+    },
+    {
+      "id": "abe07ae5-89b4-43df-80de-8c6c25614ec0",
+      "name": "Green Corner Shop",
+      "contactPerson": "Monir",
+      "phone": "01700002011",
+      "email": "green-corner-shop@shops.example.com",
+      "area": "Gulshan",
+      "address": "Gulshan Bazar, Dhaka",
+      "homeWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "assignedSr": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "creditLimit": "15000.00",
+      "paymentTermsDays": 15,
+      "addedBy": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "isActive": true,
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-12-12T07:16:00.000Z",
+      "due": "0.00",
+      "balance": "0.00",
+      "oldestUnpaidDays": 21,
+      "isOverdue": true
+    },
+    {
+      "id": "e0bdaa4e-0418-4380-aa56-5e81ef34a8fb",
+      "name": "Monihar Store",
+      "contactPerson": "Kohinoor",
+      "phone": "01700002012",
+      "email": null,
+      "area": "Lalbagh",
+      "address": "Lalbagh Bazar, Dhaka",
+      "homeWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "assignedSr": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "creditLimit": "30000.00",
+      "paymentTermsDays": 7,
+      "addedBy": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "isActive": true,
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-12-12T07:22:00.000Z",
+      "due": "12617.00",
+      "balance": "0.00",
+      "oldestUnpaidDays": 7,
+      "isOverdue": false
+    },
+    {
+      "id": "6f36c4a5-cf1f-44ea-8907-9d2980fba5f4",
+      "name": "Ma Babar Doa Store",
+      "contactPerson": "Faruk",
+      "phone": "01700002013",
+      "email": "ma-babar-doa-store@shops.example.com",
+      "area": "Shyamoli",
+      "address": "Shyamoli Bazar, Dhaka",
+      "homeWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "assignedSr": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "creditLimit": "15000.00",
+      "paymentTermsDays": 7,
+      "addedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "isActive": true,
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-10-20T09:00:00.000Z",
+      "due": "11250.00",
+      "balance": "0.00",
+      "oldestUnpaidDays": null,
+      "isOverdue": false
+    },
+    {
+      "id": "03d7a788-c7dd-443e-aee0-b1e02571cb10",
+      "name": "Friends Grocery",
+      "contactPerson": "Nazma",
+      "phone": "01700002014",
+      "email": "friends-grocery@shops.example.com",
+      "area": "Malibagh",
+      "address": "Malibagh Bazar, Dhaka",
+      "homeWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "assignedSr": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "creditLimit": "60000.00",
+      "paymentTermsDays": 15,
+      "addedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "isActive": true,
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-11-27T07:49:00.000Z",
+      "due": "9027.00",
+      "balance": "0.00",
+      "oldestUnpaidDays": 22,
+      "isOverdue": true
+    },
+    {
+      "id": "ce8e59b3-ddc2-4a67-93a6-41eba641f4ee",
+      "name": "Bhorer Alo Store",
+      "contactPerson": "Sohel",
+      "phone": "01700002015",
+      "email": "bhorer-alo-store@shops.example.com",
+      "area": "Savar",
+      "address": "Savar Bazar, Dhaka",
+      "homeWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "assignedSr": null,
+      "creditLimit": "30000.00",
+      "paymentTermsDays": 15,
+      "addedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "isActive": true,
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-11-14T07:23:00.000Z",
+      "due": "0.00",
+      "balance": "0.00",
+      "oldestUnpaidDays": null,
+      "isOverdue": false
+    },
+    {
+      "id": "2b43ddf3-cb2a-4653-b718-73f1b2b41a3a",
+      "name": "Shuvo Departmental",
+      "contactPerson": "Taslima",
+      "phone": "01700002016",
+      "email": "shuvo-departmental@shops.example.com",
+      "area": "Farmgate",
+      "address": "Farmgate Bazar, Dhaka",
+      "homeWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "assignedSr": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "creditLimit": "60000.00",
+      "paymentTermsDays": 15,
+      "addedBy": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "isActive": true,
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-11-27T07:53:00.000Z",
+      "due": "0.00",
+      "balance": "0.00",
+      "oldestUnpaidDays": 36,
+      "isOverdue": true
+    },
+    {
+      "id": "e561d346-c197-41c2-886f-4daf1547f978",
+      "name": "Tista Store",
+      "contactPerson": "Rubel",
+      "phone": "01700002017",
+      "email": "tista-store@shops.example.com",
+      "area": "Motijheel",
+      "address": "Motijheel Bazar, Dhaka",
+      "homeWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "assignedSr": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "creditLimit": "15000.00",
+      "paymentTermsDays": 15,
+      "addedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "isActive": true,
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-12-07T07:00:00.000Z",
+      "due": "0.00",
+      "balance": "0.00",
+      "oldestUnpaidDays": 47,
+      "isOverdue": true
+    },
+    {
+      "id": "14053de5-e827-4449-81e6-5c5edd573875",
+      "name": "Purbasha Traders",
+      "contactPerson": "Amena",
+      "phone": "01700002018",
+      "email": null,
+      "area": "Keraniganj",
+      "address": "Keraniganj Bazar, Dhaka",
+      "homeWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "assignedSr": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "creditLimit": "60000.00",
+      "paymentTermsDays": 7,
+      "addedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "isActive": true,
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-11-08T05:49:00.000Z",
+      "due": "0.00",
+      "balance": "0.00",
+      "oldestUnpaidDays": null,
+      "isOverdue": false
+    },
+    {
+      "id": "02c23c21-9440-4c8d-be6a-50a74421ecda",
+      "name": "Rongdhonu Store",
+      "contactPerson": "Delwar",
+      "phone": "01700002019",
+      "email": "rongdhonu-store@shops.example.com",
+      "area": "Mugda",
+      "address": "Mugda Bazar, Dhaka",
+      "homeWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "assignedSr": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "creditLimit": "30000.00",
+      "paymentTermsDays": 30,
+      "addedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "isActive": true,
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-12-06T07:13:00.000Z",
+      "due": "20231.00",
+      "balance": "0.00",
+      "oldestUnpaidDays": 13,
+      "isOverdue": false
+    },
+    {
+      "id": "0498a159-1ed0-467c-ab06-c25730d456fd",
+      "name": "Asha Super Shop",
+      "contactPerson": "Beauty",
+      "phone": "01700002020",
+      "email": "asha-super-shop@shops.example.com",
+      "area": "Bashundhara",
+      "address": "Bashundhara Bazar, Dhaka",
+      "homeWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "assignedSr": null,
+      "creditLimit": "15000.00",
+      "paymentTermsDays": 7,
+      "addedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "isActive": true,
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-12-12T07:16:00.000Z",
+      "due": "0.00",
+      "balance": "0.00",
+      "oldestUnpaidDays": null,
+      "isOverdue": false
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 20,
+    "total": 35,
+    "totalPages": 2
+  }
+}

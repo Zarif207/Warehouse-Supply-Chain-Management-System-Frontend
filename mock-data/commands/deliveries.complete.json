@@ -1,0 +1,74 @@
+{
+  "endpoint": "POST /api/v1/deliveries/{id}/complete",
+  "note": "The Idempotency-Key header waits for Q15.",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/deliveries/394efe06-88dd-4946-a2cd-adc5f12304e6/complete",
+    "headers": {
+      "Idempotency-Key": "one-uuid-per-form-kept-when-retrying"
+    },
+    "body": {
+      "code": "482913",
+      "lines": [
+        {
+          "salesOrderItemId": "ddb1e3d6-adee-4b7c-8027-ebc1cb3276e1",
+          "quantityAccepted": 18,
+          "returnReason": "DAMAGED"
+        }
+      ],
+      "payment": {
+        "amount": "1000.00",
+        "method": "CASH",
+        "reference": null
+      }
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Delivery completed",
+    "requestId": "00000000-0000-4000-8000-000000000191",
+    "data": {
+      "id": "394efe06-88dd-4946-a2cd-adc5f12304e6",
+      "salesOrder": {
+        "id": "65c78f23-047c-4b36-8e03-b031de8b2aa0",
+        "soNumber": "SO-5531"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "status": "PARTLY_DELIVERED",
+      "trackingToken": "FyeWlHi0wqqzR9zvJH0n2sc2lrGtlYSAvhEmKncgOA8",
+      "codeSentAt": "2026-11-24T04:30:00.000Z",
+      "wrongCodeCount": 0,
+      "dispatchedAt": "2026-11-24T04:30:00.000Z",
+      "completedAt": "2026-11-24T07:00:00.000Z",
+      "failureReason": null,
+      "failureOutcome": null,
+      "overrideBy": null,
+      "note": "Some pieces came back with the rider",
+      "createdAt": "2026-11-23T08:00:00.000Z",
+      "updatedAt": "2026-11-24T07:00:00.000Z",
+      "shop": {
+        "id": "480245af-f64f-4d95-84bf-37e2fcc15e07",
+        "name": "Karim Store",
+        "phone": "01711000000",
+        "email": "karim-store@shops.example.com",
+        "address": "Mirpur Bazar, Dhaka",
+        "area": "Mirpur"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "orderStatus": "PARTLY_DELIVERED",
+      "pieces": 20,
+      "totalAmount": "1260.00",
+      "codeTriesLeft": 5
+    }
+  }
+}

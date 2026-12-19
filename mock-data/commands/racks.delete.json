@@ -1,0 +1,16 @@
+{
+  "endpoint": "DELETE /api/v1/racks/{id}",
+  "request": {
+    "method": "DELETE",
+    "url": "/api/v1/racks/00000000-0000-4000-9000-000000000003",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Rack removed",
+    "requestId": "00000000-0000-4000-8000-000000000132",
+    "data": null
+  }
+}

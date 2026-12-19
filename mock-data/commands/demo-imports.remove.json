@@ -1,0 +1,31 @@
+{
+  "endpoint": "POST /api/v1/demo-imports/{id}/remove",
+  "note": "Sample rows used by real orders wait for Q28.",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/demo-imports/3cc45f7b-a58d-469f-8077-c454b8482115/remove",
+    "body": {
+      "confirm": true
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Sample data removed",
+    "requestId": "00000000-0000-4000-8000-000000000233",
+    "data": {
+      "id": "3cc45f7b-a58d-469f-8077-c454b8482115",
+      "kind": "DEMO_DATA",
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "removedAt": "2026-12-19T08:00:00.000Z",
+      "removed": {
+        "products": 20,
+        "suppliers": 3,
+        "shops": 10,
+        "purchaseOrders": 19,
+        "salesOrders": 36
+      }
+    }
+  }
+}

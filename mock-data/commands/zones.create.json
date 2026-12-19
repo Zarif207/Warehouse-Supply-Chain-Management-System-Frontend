@@ -1,0 +1,23 @@
+{
+  "endpoint": "POST /api/v1/warehouses/{id}/zones",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/warehouses/3b064f7c-3020-4c30-8302-ee41a527235d/zones",
+    "body": {
+      "name": "Cold room"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Zone added",
+    "requestId": "00000000-0000-4000-8000-000000000125",
+    "data": {
+      "id": "00000000-0000-4000-9000-000000000002",
+      "name": "Cold room",
+      "sortOrder": 4,
+      "racks": []
+    }
+  }
+}

@@ -1,0 +1,779 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Pick list loaded",
+  "requestId": "00000000-0000-4000-8000-000000000047",
+  "data": [
+    {
+      "id": "2993589c-36e2-41a1-b76a-b4506ba3b6f7",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "771c2c0a-34da-4e0a-b062-33edd5e3305a",
+        "code": "A-02-01",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "c5844a21-05ba-4af4-af08-3094aac11822",
+        "name": "Potato Chips 25 g",
+        "sku": "PC-25",
+        "barcode": "2000000010250"
+      },
+      "batch": {
+        "id": "0c231395-2677-417f-8b78-c9a8b42ce883",
+        "batchNumber": "PC25-OP1",
+        "expiryDate": "2027-12-22"
+      },
+      "quantity": 12,
+      "pickedQuantity": 0,
+      "pickedAt": null,
+      "salesOrder": {
+        "id": "c6983596-e083-46c0-b5f0-cf4070bd73be",
+        "soNumber": "SO-5595",
+        "status": "CONFIRMED"
+      },
+      "shop": {
+        "id": "220af259-5e60-411c-8649-b5adf034ddbf",
+        "name": "Al-Amin Store"
+      },
+      "assignedTo": null
+    },
+    {
+      "id": "038be3e6-4369-4110-a1be-1e06cd112d94",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "771c2c0a-34da-4e0a-b062-33edd5e3305a",
+        "code": "A-02-01",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "c5844a21-05ba-4af4-af08-3094aac11822",
+        "name": "Potato Chips 25 g",
+        "sku": "PC-25",
+        "barcode": "2000000010250"
+      },
+      "batch": {
+        "id": "0c231395-2677-417f-8b78-c9a8b42ce883",
+        "batchNumber": "PC25-OP1",
+        "expiryDate": "2027-12-22"
+      },
+      "quantity": 12,
+      "pickedQuantity": 12,
+      "pickedAt": "2026-12-18T09:04:00.000Z",
+      "salesOrder": {
+        "id": "92509476-6a51-416b-ad63-2a835e08b56b",
+        "soNumber": "SO-5602",
+        "status": "PICKING"
+      },
+      "shop": {
+        "id": "2b43ddf3-cb2a-4653-b718-73f1b2b41a3a",
+        "name": "Shuvo Departmental"
+      },
+      "assignedTo": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      }
+    },
+    {
+      "id": "7960c88a-0674-4e1c-8ee1-4f641fcbfe94",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "02ab6a4f-8d49-4cee-97a6-ca585feb8d6f",
+        "code": "A-02-03",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "a77484c4-f539-414f-b8df-4d67d0ce16df",
+        "name": "Atta Flour 2 kg",
+        "sku": "AF-2K",
+        "barcode": "2000000010137"
+      },
+      "batch": {
+        "id": "ddde7622-7b1d-4061-ab64-aa1bb0912a3d",
+        "batchNumber": "AF2K-OP1",
+        "expiryDate": "2027-09-01"
+      },
+      "quantity": 2,
+      "pickedQuantity": 0,
+      "pickedAt": null,
+      "salesOrder": {
+        "id": "a9d257fe-f8df-4dfe-8635-65dddaa5a4f1",
+        "soNumber": "SO-5593",
+        "status": "CONFIRMED"
+      },
+      "shop": {
+        "id": "6f36c4a5-cf1f-44ea-8907-9d2980fba5f4",
+        "name": "Ma Babar Doa Store"
+      },
+      "assignedTo": null
+    },
+    {
+      "id": "1234714b-8ec0-46de-98cd-d2373785aab7",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "02ab6a4f-8d49-4cee-97a6-ca585feb8d6f",
+        "code": "A-02-03",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "a77484c4-f539-414f-b8df-4d67d0ce16df",
+        "name": "Atta Flour 2 kg",
+        "sku": "AF-2K",
+        "barcode": "2000000010137"
+      },
+      "batch": {
+        "id": "ddde7622-7b1d-4061-ab64-aa1bb0912a3d",
+        "batchNumber": "AF2K-OP1",
+        "expiryDate": "2027-09-01"
+      },
+      "quantity": 5,
+      "pickedQuantity": 0,
+      "pickedAt": null,
+      "salesOrder": {
+        "id": "92509476-6a51-416b-ad63-2a835e08b56b",
+        "soNumber": "SO-5602",
+        "status": "PICKING"
+      },
+      "shop": {
+        "id": "2b43ddf3-cb2a-4653-b718-73f1b2b41a3a",
+        "name": "Shuvo Departmental"
+      },
+      "assignedTo": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      }
+    },
+    {
+      "id": "b0cacc5b-38a5-4e83-b5c2-f3f0e26ea5f2",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "d768793e-1ca7-46e4-99d8-55825e5963fc",
+        "code": "A-02-04",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "df46d3fb-cbd3-4edf-8376-13bc723e5288",
+        "name": "Sweet Yogurt Cup 100 g",
+        "sku": "SY-100",
+        "barcode": "2000000010076"
+      },
+      "batch": {
+        "id": "3d3a3997-1eaa-49b3-b1b5-0aa02d7244ae",
+        "batchNumber": "SY100-OP1",
+        "expiryDate": "2027-06-02"
+      },
+      "quantity": 12,
+      "pickedQuantity": 0,
+      "pickedAt": null,
+      "salesOrder": {
+        "id": "5d396241-5e20-4d5b-a8e2-5ae86e65138d",
+        "soNumber": "SO-5590",
+        "status": "CONFIRMED"
+      },
+      "shop": {
+        "id": "03d7a788-c7dd-443e-aee0-b1e02571cb10",
+        "name": "Friends Grocery"
+      },
+      "assignedTo": null
+    },
+    {
+      "id": "a2a00c51-7561-44ff-8991-809ffc5aea22",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "d768793e-1ca7-46e4-99d8-55825e5963fc",
+        "code": "A-02-04",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "df46d3fb-cbd3-4edf-8376-13bc723e5288",
+        "name": "Sweet Yogurt Cup 100 g",
+        "sku": "SY-100",
+        "barcode": "2000000010076"
+      },
+      "batch": {
+        "id": "3d3a3997-1eaa-49b3-b1b5-0aa02d7244ae",
+        "batchNumber": "SY100-OP1",
+        "expiryDate": "2027-06-02"
+      },
+      "quantity": 12,
+      "pickedQuantity": 0,
+      "pickedAt": null,
+      "salesOrder": {
+        "id": "92509476-6a51-416b-ad63-2a835e08b56b",
+        "soNumber": "SO-5602",
+        "status": "PICKING"
+      },
+      "shop": {
+        "id": "2b43ddf3-cb2a-4653-b718-73f1b2b41a3a",
+        "name": "Shuvo Departmental"
+      },
+      "assignedTo": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      }
+    },
+    {
+      "id": "36b19082-3454-4b23-8f5c-a8507217cb6a",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "f643b1a1-ff8e-4022-b6e0-88c68781e970",
+        "code": "A-03-01",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "51da472d-de79-4f41-8beb-6517f64258ff",
+        "name": "Orange Juice 250 ml",
+        "sku": "OJ-250",
+        "barcode": "2000000010014"
+      },
+      "batch": {
+        "id": "150d3dbe-b58e-4ddf-ad83-3ce23d87fdd1",
+        "batchNumber": "OJ250-OP1",
+        "expiryDate": "2027-07-29"
+      },
+      "quantity": 24,
+      "pickedQuantity": 0,
+      "pickedAt": null,
+      "salesOrder": {
+        "id": "d3c466e9-4954-4b46-9b38-9b9377130b60",
+        "soNumber": "SO-5592",
+        "status": "PICKING"
+      },
+      "shop": {
+        "id": "ce8e59b3-ddc2-4a67-93a6-41eba641f4ee",
+        "name": "Bhorer Alo Store"
+      },
+      "assignedTo": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      }
+    },
+    {
+      "id": "1c7dd510-5f99-4522-928e-33c45895afad",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "f643b1a1-ff8e-4022-b6e0-88c68781e970",
+        "code": "A-03-01",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "51da472d-de79-4f41-8beb-6517f64258ff",
+        "name": "Orange Juice 250 ml",
+        "sku": "OJ-250",
+        "barcode": "2000000010014"
+      },
+      "batch": {
+        "id": "150d3dbe-b58e-4ddf-ad83-3ce23d87fdd1",
+        "batchNumber": "OJ250-OP1",
+        "expiryDate": "2027-07-29"
+      },
+      "quantity": 24,
+      "pickedQuantity": 0,
+      "pickedAt": null,
+      "salesOrder": {
+        "id": "389678b2-745c-428e-ad94-2e01aaab047e",
+        "soNumber": "SO-5591",
+        "status": "PICKING"
+      },
+      "shop": {
+        "id": "b36c9986-8274-4ff9-992c-dadefcb26e6b",
+        "name": "Bismillah Enterprise"
+      },
+      "assignedTo": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      }
+    },
+    {
+      "id": "15659c8e-26b7-4c2a-b5c4-0138a61f7b7a",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "f643b1a1-ff8e-4022-b6e0-88c68781e970",
+        "code": "A-03-01",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "51da472d-de79-4f41-8beb-6517f64258ff",
+        "name": "Orange Juice 250 ml",
+        "sku": "OJ-250",
+        "barcode": "2000000010014"
+      },
+      "batch": {
+        "id": "150d3dbe-b58e-4ddf-ad83-3ce23d87fdd1",
+        "batchNumber": "OJ250-OP1",
+        "expiryDate": "2027-07-29"
+      },
+      "quantity": 12,
+      "pickedQuantity": 0,
+      "pickedAt": null,
+      "salesOrder": {
+        "id": "c6983596-e083-46c0-b5f0-cf4070bd73be",
+        "soNumber": "SO-5595",
+        "status": "CONFIRMED"
+      },
+      "shop": {
+        "id": "220af259-5e60-411c-8649-b5adf034ddbf",
+        "name": "Al-Amin Store"
+      },
+      "assignedTo": null
+    },
+    {
+      "id": "7480087a-e832-482b-8412-2b7374d9f6af",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "d66412f5-55c3-46d2-8dee-56e94cd877dc",
+        "code": "A-03-02",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "5d43ed3d-51e8-41f1-908d-6c2c97816d5a",
+        "name": "Steel Scrubber",
+        "sku": "SS-01",
+        "barcode": null
+      },
+      "batch": null,
+      "quantity": 12,
+      "pickedQuantity": 12,
+      "pickedAt": "2026-12-18T04:53:00.000Z",
+      "salesOrder": {
+        "id": "d3c466e9-4954-4b46-9b38-9b9377130b60",
+        "soNumber": "SO-5592",
+        "status": "PICKING"
+      },
+      "shop": {
+        "id": "ce8e59b3-ddc2-4a67-93a6-41eba641f4ee",
+        "name": "Bhorer Alo Store"
+      },
+      "assignedTo": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      }
+    },
+    {
+      "id": "a2a41c2a-7691-42d3-90a4-adf04eae94e8",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "d66412f5-55c3-46d2-8dee-56e94cd877dc",
+        "code": "A-03-02",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "5d43ed3d-51e8-41f1-908d-6c2c97816d5a",
+        "name": "Steel Scrubber",
+        "sku": "SS-01",
+        "barcode": null
+      },
+      "batch": null,
+      "quantity": 12,
+      "pickedQuantity": 12,
+      "pickedAt": "2026-12-18T06:03:00.000Z",
+      "salesOrder": {
+        "id": "389678b2-745c-428e-ad94-2e01aaab047e",
+        "soNumber": "SO-5591",
+        "status": "PICKING"
+      },
+      "shop": {
+        "id": "b36c9986-8274-4ff9-992c-dadefcb26e6b",
+        "name": "Bismillah Enterprise"
+      },
+      "assignedTo": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      }
+    },
+    {
+      "id": "6ede8227-103c-4cef-b81e-85d5f16cdd25",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "d66412f5-55c3-46d2-8dee-56e94cd877dc",
+        "code": "A-03-02",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "5d43ed3d-51e8-41f1-908d-6c2c97816d5a",
+        "name": "Steel Scrubber",
+        "sku": "SS-01",
+        "barcode": null
+      },
+      "batch": null,
+      "quantity": 24,
+      "pickedQuantity": 24,
+      "pickedAt": "2026-12-18T09:04:00.000Z",
+      "salesOrder": {
+        "id": "92509476-6a51-416b-ad63-2a835e08b56b",
+        "soNumber": "SO-5602",
+        "status": "PICKING"
+      },
+      "shop": {
+        "id": "2b43ddf3-cb2a-4653-b718-73f1b2b41a3a",
+        "name": "Shuvo Departmental"
+      },
+      "assignedTo": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      }
+    },
+    {
+      "id": "20419a59-c8c9-4ac6-acbe-a431de998bd1",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "b2b2d4ef-9640-4311-8077-95c0feca4119",
+        "code": "A-03-04",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "ba551014-7255-4d19-968a-e0d3d5d15601",
+        "name": "Chanachur 150 g",
+        "sku": "CN-150",
+        "barcode": "2000000010267"
+      },
+      "batch": {
+        "id": "b04d1297-6ab3-43c0-886b-318fea0b91f3",
+        "batchNumber": "CN150-OP1",
+        "expiryDate": "2027-07-15"
+      },
+      "quantity": 12,
+      "pickedQuantity": 0,
+      "pickedAt": null,
+      "salesOrder": {
+        "id": "c6983596-e083-46c0-b5f0-cf4070bd73be",
+        "soNumber": "SO-5595",
+        "status": "CONFIRMED"
+      },
+      "shop": {
+        "id": "220af259-5e60-411c-8649-b5adf034ddbf",
+        "name": "Al-Amin Store"
+      },
+      "assignedTo": null
+    },
+    {
+      "id": "1d658df1-2d70-49c3-98ea-75b03e4cb9d0",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "608924c3-ac5d-43a3-a0d8-78658a5dd726",
+        "code": "A-04-01",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "c2bf7e59-d2d0-4fc7-99bf-75bb43384a16",
+        "name": "Chilli Powder 200 g",
+        "sku": "CP-200",
+        "barcode": "2000000010205"
+      },
+      "batch": {
+        "id": "e26b99bc-9795-422f-867a-cdc96c2f0dc8",
+        "batchNumber": "CP-2712E",
+        "expiryDate": "2027-12-30"
+      },
+      "quantity": 10,
+      "pickedQuantity": 0,
+      "pickedAt": null,
+      "salesOrder": {
+        "id": "5d396241-5e20-4d5b-a8e2-5ae86e65138d",
+        "soNumber": "SO-5590",
+        "status": "CONFIRMED"
+      },
+      "shop": {
+        "id": "03d7a788-c7dd-443e-aee0-b1e02571cb10",
+        "name": "Friends Grocery"
+      },
+      "assignedTo": null
+    },
+    {
+      "id": "6b25af9e-803c-428c-9f4d-5c4f0f3519d2",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "608924c3-ac5d-43a3-a0d8-78658a5dd726",
+        "code": "A-04-01",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "c2bf7e59-d2d0-4fc7-99bf-75bb43384a16",
+        "name": "Chilli Powder 200 g",
+        "sku": "CP-200",
+        "barcode": "2000000010205"
+      },
+      "batch": {
+        "id": "e26b99bc-9795-422f-867a-cdc96c2f0dc8",
+        "batchNumber": "CP-2712E",
+        "expiryDate": "2027-12-30"
+      },
+      "quantity": 3,
+      "pickedQuantity": 0,
+      "pickedAt": null,
+      "salesOrder": {
+        "id": "c6983596-e083-46c0-b5f0-cf4070bd73be",
+        "soNumber": "SO-5595",
+        "status": "CONFIRMED"
+      },
+      "shop": {
+        "id": "220af259-5e60-411c-8649-b5adf034ddbf",
+        "name": "Al-Amin Store"
+      },
+      "assignedTo": null
+    },
+    {
+      "id": "2ef6ccd8-ebb4-4126-bcfa-f1183f714886",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "af8df805-b397-42b8-ad62-f20ec1c5b8d2",
+        "code": "A-04-02",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "ba5754b8-d782-4af9-90ef-d6b8322e836f",
+        "name": "Maida Flour 1 kg",
+        "sku": "MF-1K",
+        "barcode": "2000000010144"
+      },
+      "batch": {
+        "id": "c615aeb1-5ccc-4226-8a09-87a2c7fa1ee7",
+        "batchNumber": "MF1K-OP1",
+        "expiryDate": "2028-01-10"
+      },
+      "quantity": 12,
+      "pickedQuantity": 12,
+      "pickedAt": "2026-12-18T04:53:00.000Z",
+      "salesOrder": {
+        "id": "d3c466e9-4954-4b46-9b38-9b9377130b60",
+        "soNumber": "SO-5592",
+        "status": "PICKING"
+      },
+      "shop": {
+        "id": "ce8e59b3-ddc2-4a67-93a6-41eba641f4ee",
+        "name": "Bhorer Alo Store"
+      },
+      "assignedTo": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      }
+    },
+    {
+      "id": "d0a55392-cc77-4cee-8097-55a90fa75c35",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "af8df805-b397-42b8-ad62-f20ec1c5b8d2",
+        "code": "A-04-02",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "ba5754b8-d782-4af9-90ef-d6b8322e836f",
+        "name": "Maida Flour 1 kg",
+        "sku": "MF-1K",
+        "barcode": "2000000010144"
+      },
+      "batch": {
+        "id": "c615aeb1-5ccc-4226-8a09-87a2c7fa1ee7",
+        "batchNumber": "MF1K-OP1",
+        "expiryDate": "2028-01-10"
+      },
+      "quantity": 12,
+      "pickedQuantity": 0,
+      "pickedAt": null,
+      "salesOrder": {
+        "id": "389678b2-745c-428e-ad94-2e01aaab047e",
+        "soNumber": "SO-5591",
+        "status": "PICKING"
+      },
+      "shop": {
+        "id": "b36c9986-8274-4ff9-992c-dadefcb26e6b",
+        "name": "Bismillah Enterprise"
+      },
+      "assignedTo": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      }
+    },
+    {
+      "id": "bb489c38-8156-4c1d-9d28-982b20c11d9e",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "af8df805-b397-42b8-ad62-f20ec1c5b8d2",
+        "code": "A-04-02",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "ba5754b8-d782-4af9-90ef-d6b8322e836f",
+        "name": "Maida Flour 1 kg",
+        "sku": "MF-1K",
+        "barcode": "2000000010144"
+      },
+      "batch": {
+        "id": "c615aeb1-5ccc-4226-8a09-87a2c7fa1ee7",
+        "batchNumber": "MF1K-OP1",
+        "expiryDate": "2028-01-10"
+      },
+      "quantity": 12,
+      "pickedQuantity": 0,
+      "pickedAt": null,
+      "salesOrder": {
+        "id": "c6983596-e083-46c0-b5f0-cf4070bd73be",
+        "soNumber": "SO-5595",
+        "status": "CONFIRMED"
+      },
+      "shop": {
+        "id": "220af259-5e60-411c-8649-b5adf034ddbf",
+        "name": "Al-Amin Store"
+      },
+      "assignedTo": null
+    },
+    {
+      "id": "4869109c-b896-4cc5-9d2b-ac9b4fc4bc90",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "8a10f2b0-8ca4-4f6b-9752-cee3af5bf613",
+        "code": "A-04-03",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "7a4a7073-b408-44eb-9892-9a14bb602450",
+        "name": "Butter 200 g",
+        "sku": "BT-200",
+        "barcode": "2000000010083"
+      },
+      "batch": {
+        "id": "5cc0dda7-8579-4d01-b8b2-f191cc8177be",
+        "batchNumber": "BT-2702B",
+        "expiryDate": "2027-02-05"
+      },
+      "quantity": 3,
+      "pickedQuantity": 3,
+      "pickedAt": "2026-12-18T04:53:00.000Z",
+      "salesOrder": {
+        "id": "d3c466e9-4954-4b46-9b38-9b9377130b60",
+        "soNumber": "SO-5592",
+        "status": "PICKING"
+      },
+      "shop": {
+        "id": "ce8e59b3-ddc2-4a67-93a6-41eba641f4ee",
+        "name": "Bhorer Alo Store"
+      },
+      "assignedTo": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      }
+    },
+    {
+      "id": "1075d9a8-a5f2-4238-8e77-9955e5240d05",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "8a10f2b0-8ca4-4f6b-9752-cee3af5bf613",
+        "code": "A-04-03",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "7a4a7073-b408-44eb-9892-9a14bb602450",
+        "name": "Butter 200 g",
+        "sku": "BT-200",
+        "barcode": "2000000010083"
+      },
+      "batch": {
+        "id": "5cc0dda7-8579-4d01-b8b2-f191cc8177be",
+        "batchNumber": "BT-2702B",
+        "expiryDate": "2027-02-05"
+      },
+      "quantity": 7,
+      "pickedQuantity": 7,
+      "pickedAt": "2026-12-18T09:04:00.000Z",
+      "salesOrder": {
+        "id": "92509476-6a51-416b-ad63-2a835e08b56b",
+        "soNumber": "SO-5602",
+        "status": "PICKING"
+      },
+      "shop": {
+        "id": "2b43ddf3-cb2a-4653-b718-73f1b2b41a3a",
+        "name": "Shuvo Departmental"
+      },
+      "assignedTo": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      }
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 20,
+    "total": 67,
+    "totalPages": 4
+  }
+}

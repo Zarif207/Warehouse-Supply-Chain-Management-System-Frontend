@@ -1,0 +1,774 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Invoices loaded",
+  "requestId": "00000000-0000-4000-8000-000000000055",
+  "data": [
+    {
+      "id": "0a244816-a4ff-4129-9b9e-15b920db013c",
+      "invoiceNumber": "INV-5601",
+      "revisionNo": 1,
+      "isCurrent": true,
+      "salesOrder": {
+        "id": "7ff3d23d-3362-4d45-95e9-af72c7928691",
+        "soNumber": "SO-5601"
+      },
+      "revisionReason": null,
+      "shopName": "Friends Grocery",
+      "shopPhone": "01700002014",
+      "shopAddress": "Malibagh Bazar, Dhaka",
+      "companyName": "City Traders",
+      "companyAddress": "House 24, Road 7, Mirpur, Dhaka",
+      "companyPhone": "01700000001",
+      "companyEmail": "accounts@city-traders.example.com",
+      "subtotalAmount": "10984.00",
+      "discountAmount": "0.00",
+      "totalAmount": "10984.00",
+      "paidAmount": "0.00",
+      "previousDueAmount": "9027.00",
+      "paymentTermsDays": 15,
+      "createdAt": "2026-12-18T09:50:00.000Z",
+      "dueAmount": "10984.00",
+      "enteredBy": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "deliveredBy": null,
+      "lineCount": 8
+    },
+    {
+      "id": "4d16d931-7743-41dd-8752-44cb6a03b63d",
+      "invoiceNumber": "INV-5600",
+      "revisionNo": 1,
+      "isCurrent": true,
+      "salesOrder": {
+        "id": "40e6aa0b-33c0-4cb0-bc74-2c55743d1e75",
+        "soNumber": "SO-5600"
+      },
+      "revisionReason": null,
+      "shopName": "Asha Super Shop",
+      "shopPhone": "01700002020",
+      "shopAddress": "Bashundhara Bazar, Dhaka",
+      "companyName": "City Traders",
+      "companyAddress": "House 24, Road 7, Mirpur, Dhaka",
+      "companyPhone": "01700000001",
+      "companyEmail": "accounts@city-traders.example.com",
+      "subtotalAmount": "14187.00",
+      "discountAmount": "0.00",
+      "totalAmount": "14187.00",
+      "paidAmount": "0.00",
+      "previousDueAmount": "0.00",
+      "paymentTermsDays": 7,
+      "createdAt": "2026-12-18T09:27:00.000Z",
+      "dueAmount": "14187.00",
+      "enteredBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "deliveredBy": null,
+      "lineCount": 17
+    },
+    {
+      "id": "4b3e893a-83d6-4d72-9b50-56fc1dcddeee",
+      "invoiceNumber": "INV-5599",
+      "revisionNo": 1,
+      "isCurrent": true,
+      "salesOrder": {
+        "id": "eda9b06d-2c9f-4491-ae2c-3403e7e16f39",
+        "soNumber": "SO-5599"
+      },
+      "revisionReason": null,
+      "shopName": "Asha Super Shop",
+      "shopPhone": "01700002020",
+      "shopAddress": "Bashundhara Bazar, Dhaka",
+      "companyName": "City Traders",
+      "companyAddress": "House 24, Road 7, Mirpur, Dhaka",
+      "companyPhone": "01700000001",
+      "companyEmail": "accounts@city-traders.example.com",
+      "subtotalAmount": "10261.00",
+      "discountAmount": "0.00",
+      "totalAmount": "10261.00",
+      "paidAmount": "0.00",
+      "previousDueAmount": "0.00",
+      "paymentTermsDays": 7,
+      "createdAt": "2026-12-18T09:14:00.000Z",
+      "dueAmount": "10261.00",
+      "enteredBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "deliveredBy": null,
+      "lineCount": 17
+    },
+    {
+      "id": "a626e828-4f64-4d7a-a0d6-a6b3c401d2bc",
+      "invoiceNumber": "INV-5597",
+      "revisionNo": 1,
+      "isCurrent": true,
+      "salesOrder": {
+        "id": "0fccce7a-3cc9-4741-ba49-c9d4a769b84e",
+        "soNumber": "SO-5597"
+      },
+      "revisionReason": null,
+      "shopName": "Bhai Bhai Store",
+      "shopPhone": "01700002001",
+      "shopAddress": "Mirpur Bazar, Dhaka",
+      "companyName": "City Traders",
+      "companyAddress": "House 24, Road 7, Mirpur, Dhaka",
+      "companyPhone": "01700000001",
+      "companyEmail": "accounts@city-traders.example.com",
+      "subtotalAmount": "13156.00",
+      "discountAmount": "0.00",
+      "totalAmount": "13156.00",
+      "paidAmount": "0.00",
+      "previousDueAmount": "0.00",
+      "paymentTermsDays": 7,
+      "createdAt": "2026-12-18T09:00:00.000Z",
+      "dueAmount": "13156.00",
+      "enteredBy": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "deliveredBy": null,
+      "lineCount": 18
+    },
+    {
+      "id": "a99c830e-b482-4d40-b2db-703b88687800",
+      "invoiceNumber": "INV-5598",
+      "revisionNo": 1,
+      "isCurrent": true,
+      "salesOrder": {
+        "id": "77772fa7-25b7-4346-83a3-d17fcd125b62",
+        "soNumber": "SO-5598"
+      },
+      "revisionReason": null,
+      "shopName": "Al-Amin Store",
+      "shopPhone": "01700002006",
+      "shopAddress": "Rampura Bazar, Dhaka",
+      "companyName": "City Traders",
+      "companyAddress": "House 24, Road 7, Mirpur, Dhaka",
+      "companyPhone": "01700000001",
+      "companyEmail": "accounts@city-traders.example.com",
+      "subtotalAmount": "18390.00",
+      "discountAmount": "0.00",
+      "totalAmount": "18390.00",
+      "paidAmount": "0.00",
+      "previousDueAmount": "9259.00",
+      "paymentTermsDays": 15,
+      "createdAt": "2026-12-18T07:45:00.000Z",
+      "dueAmount": "18390.00",
+      "enteredBy": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "deliveredBy": null,
+      "lineCount": 17
+    },
+    {
+      "id": "aefc1d74-a120-4fce-8d33-5b39dddbe59e",
+      "invoiceNumber": "INV-5594",
+      "revisionNo": 1,
+      "isCurrent": true,
+      "salesOrder": {
+        "id": "73b86687-0b8b-48e8-bafa-97dc400939ec",
+        "soNumber": "SO-5594"
+      },
+      "revisionReason": null,
+      "shopName": "Janata Grocery",
+      "shopPhone": "01700002005",
+      "shopAddress": "Badda Bazar, Dhaka",
+      "companyName": "City Traders",
+      "companyAddress": "House 24, Road 7, Mirpur, Dhaka",
+      "companyPhone": "01700000001",
+      "companyEmail": "accounts@city-traders.example.com",
+      "subtotalAmount": "7803.00",
+      "discountAmount": "0.00",
+      "totalAmount": "7803.00",
+      "paidAmount": "0.00",
+      "previousDueAmount": "28463.00",
+      "paymentTermsDays": 15,
+      "createdAt": "2026-12-18T07:33:00.000Z",
+      "dueAmount": "7803.00",
+      "enteredBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "deliveredBy": null,
+      "lineCount": 9
+    },
+    {
+      "id": "3e7c4055-c00a-4789-b35b-f7b655e46d85",
+      "invoiceNumber": "INV-5589",
+      "revisionNo": 1,
+      "isCurrent": true,
+      "salesOrder": {
+        "id": "b56c805b-bc8a-4ced-a8c0-2c77ff4b652a",
+        "soNumber": "SO-5589"
+      },
+      "revisionReason": null,
+      "shopName": "Tista Store",
+      "shopPhone": "01700002017",
+      "shopAddress": "Motijheel Bazar, Dhaka",
+      "companyName": "City Traders",
+      "companyAddress": "House 24, Road 7, Mirpur, Dhaka",
+      "companyPhone": "01700000001",
+      "companyEmail": "accounts@city-traders.example.com",
+      "subtotalAmount": "8715.00",
+      "discountAmount": "0.00",
+      "totalAmount": "8715.00",
+      "paidAmount": "0.00",
+      "previousDueAmount": "0.00",
+      "paymentTermsDays": 15,
+      "createdAt": "2026-12-18T04:07:00.000Z",
+      "dueAmount": "8715.00",
+      "enteredBy": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "deliveredBy": null,
+      "lineCount": 14
+    },
+    {
+      "id": "445be318-338f-47a2-8c9b-f04582e84410",
+      "invoiceNumber": "INV-5588",
+      "revisionNo": 1,
+      "isCurrent": true,
+      "salesOrder": {
+        "id": "414d7947-6792-4c7b-840a-bb9240eb8d98",
+        "soNumber": "SO-5588"
+      },
+      "revisionReason": null,
+      "shopName": "Janata Grocery",
+      "shopPhone": "01700002005",
+      "shopAddress": "Badda Bazar, Dhaka",
+      "companyName": "City Traders",
+      "companyAddress": "House 24, Road 7, Mirpur, Dhaka",
+      "companyPhone": "01700000001",
+      "companyEmail": "accounts@city-traders.example.com",
+      "subtotalAmount": "8449.00",
+      "discountAmount": "0.00",
+      "totalAmount": "8449.00",
+      "paidAmount": "0.00",
+      "previousDueAmount": "24014.00",
+      "paymentTermsDays": 15,
+      "createdAt": "2026-12-17T05:18:00.000Z",
+      "dueAmount": "8449.00",
+      "enteredBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "deliveredBy": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "lineCount": 8
+    },
+    {
+      "id": "83a19613-5f74-40bd-b62b-534c5f625497",
+      "invoiceNumber": "INV-5587",
+      "revisionNo": 1,
+      "isCurrent": true,
+      "salesOrder": {
+        "id": "04d3102b-78eb-4e2d-893a-c6deb45edd3b",
+        "soNumber": "SO-5587"
+      },
+      "revisionReason": null,
+      "shopName": "Nodi Variety Store",
+      "shopPhone": "01700002007",
+      "shopAddress": "Khilgaon Bazar, Dhaka",
+      "companyName": "City Traders",
+      "companyAddress": "House 24, Road 7, Mirpur, Dhaka",
+      "companyPhone": "01700000001",
+      "companyEmail": "accounts@city-traders.example.com",
+      "subtotalAmount": "14255.00",
+      "discountAmount": "0.00",
+      "totalAmount": "14255.00",
+      "paidAmount": "0.00",
+      "previousDueAmount": "0.00",
+      "paymentTermsDays": 30,
+      "createdAt": "2026-12-17T03:59:00.000Z",
+      "dueAmount": "14255.00",
+      "enteredBy": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "deliveredBy": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "lineCount": 15
+    },
+    {
+      "id": "98c0e320-af37-42c3-88bd-1c28422e510d",
+      "invoiceNumber": "INV-5586",
+      "revisionNo": 2,
+      "isCurrent": true,
+      "salesOrder": {
+        "id": "20e77cf5-acf0-4137-a46e-3f8e9d62924b",
+        "soNumber": "SO-5586"
+      },
+      "revisionReason": "Revised at delivery",
+      "shopName": "Shapla General Store",
+      "shopPhone": "01700002004",
+      "shopAddress": "Dhanmondi Bazar, Dhaka",
+      "companyName": "City Traders",
+      "companyAddress": "House 24, Road 7, Mirpur, Dhaka",
+      "companyPhone": "01700000001",
+      "companyEmail": "accounts@city-traders.example.com",
+      "subtotalAmount": "14959.00",
+      "discountAmount": "0.00",
+      "totalAmount": "14959.00",
+      "paidAmount": "7000.00",
+      "previousDueAmount": "10449.00",
+      "paymentTermsDays": 7,
+      "createdAt": "2026-12-16T07:37:00.000Z",
+      "dueAmount": "7959.00",
+      "enteredBy": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "deliveredBy": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "lineCount": 17
+    },
+    {
+      "id": "9c7f36c1-4a4b-4d43-b10f-15c17edac782",
+      "invoiceNumber": "INV-5585",
+      "revisionNo": 1,
+      "isCurrent": true,
+      "salesOrder": {
+        "id": "7f541c1b-ea7f-4bb3-9076-dd6489a1cc4b",
+        "soNumber": "SO-5585"
+      },
+      "revisionReason": null,
+      "shopName": "Shapla General Store",
+      "shopPhone": "01700002004",
+      "shopAddress": "Dhanmondi Bazar, Dhaka",
+      "companyName": "City Traders",
+      "companyAddress": "House 24, Road 7, Mirpur, Dhaka",
+      "companyPhone": "01700000001",
+      "companyEmail": "accounts@city-traders.example.com",
+      "subtotalAmount": "20449.00",
+      "discountAmount": "0.00",
+      "totalAmount": "20449.00",
+      "paidAmount": "0.00",
+      "previousDueAmount": "0.00",
+      "paymentTermsDays": 7,
+      "createdAt": "2026-12-16T04:09:00.000Z",
+      "dueAmount": "20449.00",
+      "enteredBy": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "deliveredBy": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "lineCount": 15
+    },
+    {
+      "id": "411972a5-742f-437a-af84-db82924bcba6",
+      "invoiceNumber": "INV-5582",
+      "revisionNo": 1,
+      "isCurrent": true,
+      "salesOrder": {
+        "id": "4500cffb-e9cb-477f-9a6b-bcdc245d4abf",
+        "soNumber": "SO-5582"
+      },
+      "revisionReason": null,
+      "shopName": "Haque Mart",
+      "shopPhone": "01700002010",
+      "shopAddress": "Banani Bazar, Dhaka",
+      "companyName": "City Traders",
+      "companyAddress": "House 24, Road 7, Mirpur, Dhaka",
+      "companyPhone": "01700000001",
+      "companyEmail": "accounts@city-traders.example.com",
+      "subtotalAmount": "18712.00",
+      "discountAmount": "0.00",
+      "totalAmount": "18712.00",
+      "paidAmount": "0.00",
+      "previousDueAmount": "17129.00",
+      "paymentTermsDays": 7,
+      "createdAt": "2026-12-15T04:50:00.000Z",
+      "dueAmount": "18712.00",
+      "enteredBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "deliveredBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "lineCount": 18
+    },
+    {
+      "id": "d95147b3-8cd6-408d-8ade-97ecadebc999",
+      "invoiceNumber": "INV-5584",
+      "revisionNo": 1,
+      "isCurrent": true,
+      "salesOrder": {
+        "id": "b19a8460-dd19-44a6-8336-f11e9341a296",
+        "soNumber": "SO-5584"
+      },
+      "revisionReason": null,
+      "shopName": "Foy's Lake Store",
+      "shopPhone": "01700002032",
+      "shopAddress": "Khulshi Bazar, Chattogram",
+      "companyName": "City Traders",
+      "companyAddress": "House 24, Road 7, Mirpur, Dhaka",
+      "companyPhone": "01700000001",
+      "companyEmail": "accounts@city-traders.example.com",
+      "subtotalAmount": "13311.00",
+      "discountAmount": "100.00",
+      "totalAmount": "13211.00",
+      "paidAmount": "0.00",
+      "previousDueAmount": "0.00",
+      "paymentTermsDays": 15,
+      "createdAt": "2026-12-15T04:31:00.000Z",
+      "dueAmount": "13211.00",
+      "enteredBy": {
+        "id": "f3107841-74c7-4e46-8bd9-c67cd41f7275",
+        "name": "Tania"
+      },
+      "confirmedBy": {
+        "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+        "name": "Imran"
+      },
+      "deliveredBy": {
+        "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+        "name": "Babul"
+      },
+      "lineCount": 11
+    },
+    {
+      "id": "0056bfdd-d803-459c-b183-70c661bb91fa",
+      "invoiceNumber": "INV-5583",
+      "revisionNo": 1,
+      "isCurrent": true,
+      "salesOrder": {
+        "id": "1e661ebd-fde1-40b2-9ff5-236db0f70f63",
+        "soNumber": "SO-5583"
+      },
+      "revisionReason": null,
+      "shopName": "Batighar Store",
+      "shopPhone": "01700002030",
+      "shopAddress": "Bakalia Bazar, Chattogram",
+      "companyName": "City Traders",
+      "companyAddress": "House 24, Road 7, Mirpur, Dhaka",
+      "companyPhone": "01700000001",
+      "companyEmail": "accounts@city-traders.example.com",
+      "subtotalAmount": "14479.00",
+      "discountAmount": "0.00",
+      "totalAmount": "14479.00",
+      "paidAmount": "0.00",
+      "previousDueAmount": "0.00",
+      "paymentTermsDays": 7,
+      "createdAt": "2026-12-15T04:13:00.000Z",
+      "dueAmount": "14479.00",
+      "enteredBy": {
+        "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+        "name": "Imran"
+      },
+      "confirmedBy": {
+        "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+        "name": "Imran"
+      },
+      "deliveredBy": {
+        "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+        "name": "Babul"
+      },
+      "lineCount": 13
+    },
+    {
+      "id": "999fcb45-876e-453f-b471-6d5097b541fb",
+      "invoiceNumber": "INV-5581",
+      "revisionNo": 1,
+      "isCurrent": true,
+      "salesOrder": {
+        "id": "f47ef7b5-295c-4288-951b-ec822a3ab33b",
+        "soNumber": "SO-5581"
+      },
+      "revisionReason": null,
+      "shopName": "Mayer Doa Store",
+      "shopPhone": "01700002021",
+      "shopAddress": "Azimpur Bazar, Dhaka",
+      "companyName": "City Traders",
+      "companyAddress": "House 24, Road 7, Mirpur, Dhaka",
+      "companyPhone": "01700000001",
+      "companyEmail": "accounts@city-traders.example.com",
+      "subtotalAmount": "6110.00",
+      "discountAmount": "0.00",
+      "totalAmount": "6110.00",
+      "paidAmount": "0.00",
+      "previousDueAmount": "20364.00",
+      "paymentTermsDays": 7,
+      "createdAt": "2026-12-14T04:49:00.000Z",
+      "dueAmount": "6110.00",
+      "enteredBy": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "deliveredBy": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "lineCount": 10
+    },
+    {
+      "id": "cafddb88-f106-4b2c-8b4f-805a1fe5a147",
+      "invoiceNumber": "INV-5578",
+      "revisionNo": 1,
+      "isCurrent": true,
+      "salesOrder": {
+        "id": "124079a8-ade8-48e6-9674-0c41b512f2e3",
+        "soNumber": "SO-5578"
+      },
+      "revisionReason": null,
+      "shopName": "New Madina Store",
+      "shopPhone": "01700002003",
+      "shopAddress": "Uttara Bazar, Dhaka",
+      "companyName": "City Traders",
+      "companyAddress": "House 24, Road 7, Mirpur, Dhaka",
+      "companyPhone": "01700000001",
+      "companyEmail": "accounts@city-traders.example.com",
+      "subtotalAmount": "11711.00",
+      "discountAmount": "585.55",
+      "totalAmount": "11125.45",
+      "paidAmount": "0.00",
+      "previousDueAmount": "9322.00",
+      "paymentTermsDays": 30,
+      "createdAt": "2026-12-13T04:20:00.000Z",
+      "dueAmount": "11125.45",
+      "enteredBy": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "deliveredBy": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "lineCount": 11
+    },
+    {
+      "id": "32d9acb8-cf35-48a4-be6a-c9f96d3a1a02",
+      "invoiceNumber": "INV-5579",
+      "revisionNo": 1,
+      "isCurrent": true,
+      "salesOrder": {
+        "id": "12d118e3-fa39-4458-820d-2fc717a5929d",
+        "soNumber": "SO-5579"
+      },
+      "revisionReason": null,
+      "shopName": "Bismillah Enterprise",
+      "shopPhone": "01700002008",
+      "shopAddress": "Jatrabari Bazar, Dhaka",
+      "companyName": "City Traders",
+      "companyAddress": "House 24, Road 7, Mirpur, Dhaka",
+      "companyPhone": "01700000001",
+      "companyEmail": "accounts@city-traders.example.com",
+      "subtotalAmount": "13090.00",
+      "discountAmount": "0.00",
+      "totalAmount": "13090.00",
+      "paidAmount": "0.00",
+      "previousDueAmount": "0.00",
+      "paymentTermsDays": 15,
+      "createdAt": "2026-12-13T03:56:00.000Z",
+      "dueAmount": "13090.00",
+      "enteredBy": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "deliveredBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "lineCount": 16
+    },
+    {
+      "id": "96ae9b16-65ba-4379-96b7-98a1944ec846",
+      "invoiceNumber": "INV-5577",
+      "revisionNo": 2,
+      "isCurrent": true,
+      "salesOrder": {
+        "id": "e416cd39-d102-4ffb-a94a-5c68df6f49d8",
+        "soNumber": "SO-5577"
+      },
+      "revisionReason": "Revised at delivery",
+      "shopName": "Monihar Store",
+      "shopPhone": "01700002012",
+      "shopAddress": "Lalbagh Bazar, Dhaka",
+      "companyName": "City Traders",
+      "companyAddress": "House 24, Road 7, Mirpur, Dhaka",
+      "companyPhone": "01700000001",
+      "companyEmail": "accounts@city-traders.example.com",
+      "subtotalAmount": "12617.00",
+      "discountAmount": "0.00",
+      "totalAmount": "12617.00",
+      "paidAmount": "0.00",
+      "previousDueAmount": "0.00",
+      "paymentTermsDays": 7,
+      "createdAt": "2026-12-12T07:22:00.000Z",
+      "dueAmount": "12617.00",
+      "enteredBy": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "deliveredBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "lineCount": 13
+    },
+    {
+      "id": "4b7665e4-12da-42b8-af4e-46eb32c9dd7f",
+      "invoiceNumber": "INV-5576",
+      "revisionNo": 1,
+      "isCurrent": true,
+      "salesOrder": {
+        "id": "37c03fd3-9273-4e43-9ff3-c9e8f205d4df",
+        "soNumber": "SO-5576"
+      },
+      "revisionReason": null,
+      "shopName": "Al-Amin Store",
+      "shopPhone": "01700002006",
+      "shopAddress": "Rampura Bazar, Dhaka",
+      "companyName": "City Traders",
+      "companyAddress": "House 24, Road 7, Mirpur, Dhaka",
+      "companyPhone": "01700000001",
+      "companyEmail": "accounts@city-traders.example.com",
+      "subtotalAmount": "9259.00",
+      "discountAmount": "0.00",
+      "totalAmount": "9259.00",
+      "paidAmount": "0.00",
+      "previousDueAmount": "0.00",
+      "paymentTermsDays": 15,
+      "createdAt": "2026-12-12T05:19:00.000Z",
+      "dueAmount": "9259.00",
+      "enteredBy": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "deliveredBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "lineCount": 10
+    },
+    {
+      "id": "e8b5325b-7ad3-4ebc-ba4d-16f1f32aed45",
+      "invoiceNumber": "INV-5575",
+      "revisionNo": 1,
+      "isCurrent": true,
+      "salesOrder": {
+        "id": "c69209f4-1a20-4ec7-a972-a1c13611db5f",
+        "soNumber": "SO-5575"
+      },
+      "revisionReason": null,
+      "shopName": "Oxygen Corner Shop",
+      "shopPhone": "01700002031",
+      "shopAddress": "Oxygen Bazar, Chattogram",
+      "companyName": "City Traders",
+      "companyAddress": "House 24, Road 7, Mirpur, Dhaka",
+      "companyPhone": "01700000001",
+      "companyEmail": "accounts@city-traders.example.com",
+      "subtotalAmount": "20875.00",
+      "discountAmount": "0.00",
+      "totalAmount": "20875.00",
+      "paidAmount": "0.00",
+      "previousDueAmount": "0.00",
+      "paymentTermsDays": 15,
+      "createdAt": "2026-12-12T04:25:00.000Z",
+      "dueAmount": "20875.00",
+      "enteredBy": {
+        "id": "f3107841-74c7-4e46-8bd9-c67cd41f7275",
+        "name": "Tania"
+      },
+      "confirmedBy": {
+        "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+        "name": "Imran"
+      },
+      "deliveredBy": {
+        "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+        "name": "Babul"
+      },
+      "lineCount": 17
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 20,
+    "total": 131,
+    "totalPages": 7
+  }
+}

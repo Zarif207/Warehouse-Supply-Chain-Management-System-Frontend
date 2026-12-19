@@ -1,0 +1,718 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Stock movements loaded",
+  "requestId": "00000000-0000-4000-8000-000000000024",
+  "data": [
+    {
+      "id": "8222dec5-118a-46cf-b573-f0c380456b67",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "8020fc04-4811-4917-9e58-b24d1c11ed28",
+        "code": "RCV",
+        "type": "RECEIVING"
+      },
+      "product": {
+        "id": "e02573a2-d59e-4c89-9cbf-31ca763fb478",
+        "name": "Coconut Hair Oil 200 ml",
+        "sku": "HO-200"
+      },
+      "batch": {
+        "id": "5379c3b2-c8de-4e42-8d0d-baa6b631de6f",
+        "batchNumber": "HO-2712E",
+        "expiryDate": "2027-12-30"
+      },
+      "movementType": "RECEIVE",
+      "quantityDelta": 203,
+      "unitCost": "108.00",
+      "movementGroupId": null,
+      "referenceType": "GOODS_RECEIPT",
+      "referenceId": "e07d1199-e20f-43af-a7a0-c4357c5d3b75",
+      "reason": null,
+      "createdBy": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "createdAt": "2026-12-19T04:21:00.000Z",
+      "referenceNumber": "GRN-236"
+    },
+    {
+      "id": "25977a82-3fc8-4190-b36b-0e735f69a70d",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "8020fc04-4811-4917-9e58-b24d1c11ed28",
+        "code": "RCV",
+        "type": "RECEIVING"
+      },
+      "product": {
+        "id": "6d7facf7-44b3-4c64-b5d4-d328eab29ec2",
+        "name": "Shampoo 180 ml",
+        "sku": "SH-180"
+      },
+      "batch": {
+        "id": "0a45e316-3623-4f77-a4c5-85faf034d0da",
+        "batchNumber": "SH-2707H",
+        "expiryDate": "2027-07-12"
+      },
+      "movementType": "RECEIVE",
+      "quantityDelta": 192,
+      "unitCost": "148.00",
+      "movementGroupId": null,
+      "referenceType": "GOODS_RECEIPT",
+      "referenceId": "e07d1199-e20f-43af-a7a0-c4357c5d3b75",
+      "reason": null,
+      "createdBy": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "createdAt": "2026-12-19T04:21:00.000Z",
+      "referenceNumber": "GRN-236"
+    },
+    {
+      "id": "15859d89-1ae3-4fe2-9bb7-600b8f5badce",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "c5b1360f-11bd-48ab-a4b5-777c69f5a257",
+        "code": "Q-01",
+        "type": "QUARANTINE"
+      },
+      "product": {
+        "id": "e02573a2-d59e-4c89-9cbf-31ca763fb478",
+        "name": "Coconut Hair Oil 200 ml",
+        "sku": "HO-200"
+      },
+      "batch": {
+        "id": "5379c3b2-c8de-4e42-8d0d-baa6b631de6f",
+        "batchNumber": "HO-2712E",
+        "expiryDate": "2027-12-30"
+      },
+      "movementType": "RECEIVE",
+      "quantityDelta": 13,
+      "unitCost": "108.00",
+      "movementGroupId": null,
+      "referenceType": "GOODS_RECEIPT",
+      "referenceId": "e07d1199-e20f-43af-a7a0-c4357c5d3b75",
+      "reason": null,
+      "createdBy": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "createdAt": "2026-12-19T04:21:00.000Z",
+      "referenceNumber": "GRN-236"
+    },
+    {
+      "id": "0c78ef14-9772-49fe-a227-6371ca16f10d",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "8020fc04-4811-4917-9e58-b24d1c11ed28",
+        "code": "RCV",
+        "type": "RECEIVING"
+      },
+      "product": {
+        "id": "2867180a-da0a-4d17-bc87-11e08673ff59",
+        "name": "Beauty Soap 100 g",
+        "sku": "BS-100"
+      },
+      "batch": {
+        "id": "c9d0193d-118d-4aeb-98b1-a6fcbea30dfc",
+        "batchNumber": "BS-2801H",
+        "expiryDate": "2028-01-21"
+      },
+      "movementType": "RECEIVE",
+      "quantityDelta": 288,
+      "unitCost": "42.00",
+      "movementGroupId": null,
+      "referenceType": "GOODS_RECEIPT",
+      "referenceId": "e07d1199-e20f-43af-a7a0-c4357c5d3b75",
+      "reason": null,
+      "createdBy": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "createdAt": "2026-12-19T04:21:00.000Z",
+      "referenceNumber": "GRN-236"
+    },
+    {
+      "id": "08e2e71e-bbd2-4b9c-af27-1dd10ec95688",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "8020fc04-4811-4917-9e58-b24d1c11ed28",
+        "code": "RCV",
+        "type": "RECEIVING"
+      },
+      "product": {
+        "id": "0493228d-1dc1-4be6-90a8-a2b15c8bdde5",
+        "name": "Hand Wash 200 ml",
+        "sku": "HW-200"
+      },
+      "batch": {
+        "id": "14bd72bc-545d-4c4c-adca-dc14af961adf",
+        "batchNumber": "HW-2712A",
+        "expiryDate": "2027-12-20"
+      },
+      "movementType": "RECEIVE",
+      "quantityDelta": 240,
+      "unitCost": "64.00",
+      "movementGroupId": null,
+      "referenceType": "GOODS_RECEIPT",
+      "referenceId": "e07d1199-e20f-43af-a7a0-c4357c5d3b75",
+      "reason": null,
+      "createdBy": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "createdAt": "2026-12-19T04:21:00.000Z",
+      "referenceNumber": "GRN-236"
+    },
+    {
+      "id": "f717ca78-b4f8-4a50-bde1-b22f14b8ad61",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "73536600-ff2d-4b84-9d90-f41f63e0e3cc",
+        "code": "C-02-01",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "7765a45d-5c7a-4527-999e-b93d2a758fbc",
+        "name": "Ball Pen Blue, box of 12",
+        "sku": "BP-12"
+      },
+      "batch": null,
+      "movementType": "DISPATCH",
+      "quantityDelta": -24,
+      "unitCost": "54.00",
+      "movementGroupId": null,
+      "referenceType": "SALES_ORDER",
+      "referenceId": "7ff3d23d-3362-4d45-95e9-af72c7928691",
+      "reason": null,
+      "createdBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "createdAt": "2026-12-18T10:20:00.000Z",
+      "referenceNumber": "SO-5601"
+    },
+    {
+      "id": "f4d2dbf6-808d-4028-9452-aab341f53df0",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "c737f367-40e3-4091-a39a-4ee157679cb1",
+        "code": "B-02-03",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "431689f0-b949-49a3-98ab-d43647871220",
+        "name": "Drinking Water 500 ml",
+        "sku": "DW-500"
+      },
+      "batch": {
+        "id": "c96ac7e4-25ce-478b-99c7-d5f580efe1a8",
+        "batchNumber": "DW500-OP2",
+        "expiryDate": "2027-07-24"
+      },
+      "movementType": "DISPATCH",
+      "quantityDelta": -12,
+      "unitCost": "11.00",
+      "movementGroupId": null,
+      "referenceType": "SALES_ORDER",
+      "referenceId": "7ff3d23d-3362-4d45-95e9-af72c7928691",
+      "reason": null,
+      "createdBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "createdAt": "2026-12-18T10:20:00.000Z",
+      "referenceNumber": "SO-5601"
+    },
+    {
+      "id": "e0ff8a6a-d621-4902-8d13-04b01e5550cb",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "8439ca44-6602-49eb-b7a0-c095cf923778",
+        "code": "B-04-02",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "c416b1e6-923b-4b83-80fe-30f9abd2b3a6",
+        "name": "Exercise Book 120 pages",
+        "sku": "EB-120"
+      },
+      "batch": null,
+      "movementType": "DISPATCH",
+      "quantityDelta": -12,
+      "unitCost": "32.00",
+      "movementGroupId": null,
+      "referenceType": "SALES_ORDER",
+      "referenceId": "7ff3d23d-3362-4d45-95e9-af72c7928691",
+      "reason": null,
+      "createdBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "createdAt": "2026-12-18T10:20:00.000Z",
+      "referenceNumber": "SO-5601"
+    },
+    {
+      "id": "be2d7cf3-6b22-4cd5-9ad2-967b133ee5e9",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "63dacb60-dbb9-4d66-b534-a0f087fcc3e9",
+        "code": "C-04-03",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "2867180a-da0a-4d17-bc87-11e08673ff59",
+        "name": "Beauty Soap 100 g",
+        "sku": "BS-100"
+      },
+      "batch": {
+        "id": "086f5b25-6caf-4f1b-a90a-34306c4a0e3c",
+        "batchNumber": "BS100-OP2",
+        "expiryDate": "2027-06-13"
+      },
+      "movementType": "DISPATCH",
+      "quantityDelta": -48,
+      "unitCost": "42.00",
+      "movementGroupId": null,
+      "referenceType": "SALES_ORDER",
+      "referenceId": "7ff3d23d-3362-4d45-95e9-af72c7928691",
+      "reason": null,
+      "createdBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "createdAt": "2026-12-18T10:20:00.000Z",
+      "referenceNumber": "SO-5601"
+    },
+    {
+      "id": "aa667d5c-6dee-4b14-865a-85f3dacd577d",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "9dad33d4-0524-4246-84ab-694b72d74ea8",
+        "code": "A-04-04",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "7e4823f3-e880-4055-b5ef-b8ef730a99d4",
+        "name": "Black Tea 400 g",
+        "sku": "BT-400"
+      },
+      "batch": {
+        "id": "fd680552-8c7d-4613-8d59-b4a714628ad2",
+        "batchNumber": "BT400-OP1",
+        "expiryDate": "2027-01-01"
+      },
+      "movementType": "DISPATCH",
+      "quantityDelta": -3,
+      "unitCost": "178.00",
+      "movementGroupId": null,
+      "referenceType": "SALES_ORDER",
+      "referenceId": "7ff3d23d-3362-4d45-95e9-af72c7928691",
+      "reason": null,
+      "createdBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "createdAt": "2026-12-18T10:20:00.000Z",
+      "referenceNumber": "SO-5601"
+    },
+    {
+      "id": "7ba35cbe-a685-4a43-9612-31eea3e188ce",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "ac4a9bf6-5397-43df-8368-3bc04e4ab5c3",
+        "code": "B-04-01",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "5ce5c0ba-ae08-4286-802b-f5c53b4b8234",
+        "name": "Chocolate Milk 200 ml",
+        "sku": "CH-200"
+      },
+      "batch": {
+        "id": "8cb758b3-086b-49ee-8480-3001ab66f7f6",
+        "batchNumber": "CH200-OP1",
+        "expiryDate": "2027-12-31"
+      },
+      "movementType": "DISPATCH",
+      "quantityDelta": -48,
+      "unitCost": "33.00",
+      "movementGroupId": null,
+      "referenceType": "SALES_ORDER",
+      "referenceId": "7ff3d23d-3362-4d45-95e9-af72c7928691",
+      "reason": null,
+      "createdBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "createdAt": "2026-12-18T10:20:00.000Z",
+      "referenceNumber": "SO-5601"
+    },
+    {
+      "id": "507a9c91-00ee-4177-b606-8ff79f85fe8d",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "54216033-ad23-4d0e-b51a-97c37a148502",
+        "code": "B-03-01",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "e741cf73-d86c-440a-bde9-80b444208d4c",
+        "name": "Dishwash Liquid 500 ml",
+        "sku": "DL-500"
+      },
+      "batch": null,
+      "movementType": "DISPATCH",
+      "quantityDelta": -7,
+      "unitCost": "92.00",
+      "movementGroupId": null,
+      "referenceType": "SALES_ORDER",
+      "referenceId": "7ff3d23d-3362-4d45-95e9-af72c7928691",
+      "reason": null,
+      "createdBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "createdAt": "2026-12-18T10:20:00.000Z",
+      "referenceNumber": "SO-5601"
+    },
+    {
+      "id": "45888927-b85f-42bc-9564-d41dcd18e51c",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "5e59f85e-c907-4828-af04-5c1f2524f3e3",
+        "code": "B-01-04",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "29e3dfb8-d9cb-4713-ae3e-9ed2bc0c4986",
+        "name": "Cumin Powder 100 g",
+        "sku": "CU-100"
+      },
+      "batch": {
+        "id": "9b44d3a0-95f9-4dff-8d8e-df219dd9b5c2",
+        "batchNumber": "CU-2711C",
+        "expiryDate": "2027-11-20"
+      },
+      "movementType": "DISPATCH",
+      "quantityDelta": -24,
+      "unitCost": "74.00",
+      "movementGroupId": null,
+      "referenceType": "SALES_ORDER",
+      "referenceId": "7ff3d23d-3362-4d45-95e9-af72c7928691",
+      "reason": null,
+      "createdBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "createdAt": "2026-12-18T10:20:00.000Z",
+      "referenceNumber": "SO-5601"
+    },
+    {
+      "id": "f6c328e9-7004-43fa-bc94-1d0cde96fa64",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "d424d33c-9935-41c9-9fed-fea4951c7a3d",
+        "code": "A-01-01",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "0493228d-1dc1-4be6-90a8-a2b15c8bdde5",
+        "name": "Hand Wash 200 ml",
+        "sku": "HW-200"
+      },
+      "batch": {
+        "id": "85c2d93d-14d3-46f2-9afe-6ddf5d24d8a3",
+        "batchNumber": "HW-2707H",
+        "expiryDate": "2027-07-12"
+      },
+      "movementType": "DISPATCH",
+      "quantityDelta": -12,
+      "unitCost": "64.00",
+      "movementGroupId": null,
+      "referenceType": "SALES_ORDER",
+      "referenceId": "eda9b06d-2c9f-4491-ae2c-3403e7e16f39",
+      "reason": null,
+      "createdBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "createdAt": "2026-12-18T09:44:00.000Z",
+      "referenceNumber": "SO-5599"
+    },
+    {
+      "id": "d55dc4f8-7bc9-407c-9292-f0b5cd833b41",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "022a29fa-defe-43ea-a8de-4bbbbf266bc2",
+        "code": "C-02-02",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "e02573a2-d59e-4c89-9cbf-31ca763fb478",
+        "name": "Coconut Hair Oil 200 ml",
+        "sku": "HO-200"
+      },
+      "batch": {
+        "id": "bacb3e5b-6f5e-4802-8b59-ba8b85666d2d",
+        "batchNumber": "HO200-OP1",
+        "expiryDate": "2026-12-28"
+      },
+      "movementType": "DISPATCH",
+      "quantityDelta": -2,
+      "unitCost": "108.00",
+      "movementGroupId": null,
+      "referenceType": "SALES_ORDER",
+      "referenceId": "eda9b06d-2c9f-4491-ae2c-3403e7e16f39",
+      "reason": null,
+      "createdBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "createdAt": "2026-12-18T09:44:00.000Z",
+      "referenceNumber": "SO-5599"
+    },
+    {
+      "id": "d4f45173-26f0-479b-9a02-53431bcbc284",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "239da022-6ce0-4083-bf17-ee9443c17706",
+        "code": "B-02-02",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "67cb1ac6-4ed0-425a-93ac-f6efbe67a626",
+        "name": "Condensed Milk 390 g",
+        "sku": "CM-390"
+      },
+      "batch": {
+        "id": "945e1011-c337-4cd3-9e33-f547c2461cce",
+        "batchNumber": "CM390-OP2",
+        "expiryDate": "2027-07-26"
+      },
+      "movementType": "DISPATCH",
+      "quantityDelta": -12,
+      "unitCost": "78.00",
+      "movementGroupId": null,
+      "referenceType": "SALES_ORDER",
+      "referenceId": "eda9b06d-2c9f-4491-ae2c-3403e7e16f39",
+      "reason": null,
+      "createdBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "createdAt": "2026-12-18T09:44:00.000Z",
+      "referenceNumber": "SO-5599"
+    },
+    {
+      "id": "cd1e58c7-14d3-476b-8153-8d62c714b90b",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "8f793dc7-5879-4c16-84ad-3f889fa942e4",
+        "code": "B-02-01",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "e53db332-6754-4bc6-a798-3e3784c2b28b",
+        "name": "Semolina 500 g",
+        "sku": "SM-500"
+      },
+      "batch": {
+        "id": "2ae628e5-c016-4ff2-8e9d-764492c59c8b",
+        "batchNumber": "SM-2709H",
+        "expiryDate": "2027-09-29"
+      },
+      "movementType": "DISPATCH",
+      "quantityDelta": -24,
+      "unitCost": "34.00",
+      "movementGroupId": null,
+      "referenceType": "SALES_ORDER",
+      "referenceId": "eda9b06d-2c9f-4491-ae2c-3403e7e16f39",
+      "reason": null,
+      "createdBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "createdAt": "2026-12-18T09:44:00.000Z",
+      "referenceNumber": "SO-5599"
+    },
+    {
+      "id": "c234477e-7eb9-4b06-97a4-fcac211dac80",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "2ef074bd-1d1b-4d1f-a426-978df2ca4d0b",
+        "code": "C-03-03",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "22cc2913-9dcb-4952-b02e-c18068432722",
+        "name": "Chinigura Rice 1 kg",
+        "sku": "CR-1K"
+      },
+      "batch": null,
+      "movementType": "DISPATCH",
+      "quantityDelta": -5,
+      "unitCost": "118.00",
+      "movementGroupId": null,
+      "referenceType": "SALES_ORDER",
+      "referenceId": "eda9b06d-2c9f-4491-ae2c-3403e7e16f39",
+      "reason": null,
+      "createdBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "createdAt": "2026-12-18T09:44:00.000Z",
+      "referenceNumber": "SO-5599"
+    },
+    {
+      "id": "abccaa1a-50ab-4c62-8e7f-d95fff1325af",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "608924c3-ac5d-43a3-a0d8-78658a5dd726",
+        "code": "A-04-01",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "c2bf7e59-d2d0-4fc7-99bf-75bb43384a16",
+        "name": "Chilli Powder 200 g",
+        "sku": "CP-200"
+      },
+      "batch": {
+        "id": "e26b99bc-9795-422f-867a-cdc96c2f0dc8",
+        "batchNumber": "CP-2712E",
+        "expiryDate": "2027-12-30"
+      },
+      "movementType": "DISPATCH",
+      "quantityDelta": -5,
+      "unitCost": "88.00",
+      "movementGroupId": null,
+      "referenceType": "SALES_ORDER",
+      "referenceId": "eda9b06d-2c9f-4491-ae2c-3403e7e16f39",
+      "reason": null,
+      "createdBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "createdAt": "2026-12-18T09:44:00.000Z",
+      "referenceNumber": "SO-5599"
+    },
+    {
+      "id": "ab42b679-6de9-42fd-a70a-b18a1cdbcb44",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "shelf": {
+        "id": "c737f367-40e3-4091-a39a-4ee157679cb1",
+        "code": "B-02-03",
+        "type": "SHELF"
+      },
+      "product": {
+        "id": "ddd1fb9f-9525-43ce-b543-e842b0148f30",
+        "name": "Green Tea 40 bags",
+        "sku": "GT-40"
+      },
+      "batch": {
+        "id": "93b840ac-960b-4004-afb2-1c1169c56828",
+        "batchNumber": "GT40-OP1",
+        "expiryDate": "2027-11-15"
+      },
+      "movementType": "DISPATCH",
+      "quantityDelta": -6,
+      "unitCost": "138.00",
+      "movementGroupId": null,
+      "referenceType": "SALES_ORDER",
+      "referenceId": "eda9b06d-2c9f-4491-ae2c-3403e7e16f39",
+      "reason": null,
+      "createdBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "createdAt": "2026-12-18T09:44:00.000Z",
+      "referenceNumber": "SO-5599"
+    }
+  ],
+  "meta": {
+    "limit": 20,
+    "nextCursor": "opaque-cursor-from-the-server",
+    "hasMore": true
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "success": false,
+  "statusCode": 409,
+  "code": "LOCATION_NOT_EMPTY",
+  "message": "This shelf still holds stock.",
+  "requestId": "00000000-0000-4000-8000-000000000105",
+  "data": null
+}

@@ -1,0 +1,234 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Purchase orders loaded",
+  "requestId": "00000000-0000-4000-8000-000000000079",
+  "data": [
+    {
+      "id": "7080ea63-5bf2-41b6-a248-51726a519962",
+      "poNumber": "PO-1067",
+      "status": "APPROVED",
+      "totalAmount": "13248.00",
+      "requestedDeliveryDate": "2026-12-25",
+      "promisedDeliveryDate": null,
+      "declineReason": null,
+      "sentAt": "2026-12-17T04:52:00.000Z",
+      "deliverTo": {
+        "name": "Dhaka",
+        "address": "Plot 12, Tejgaon Industrial Area, Dhaka"
+      },
+      "notes": null,
+      "items": [
+        {
+          "id": "0cc50856-3169-4a57-af56-e25570a5d8a5",
+          "product": {
+            "id": "431689f0-b949-49a3-98ab-d43647871220",
+            "name": "Drinking Water 500 ml",
+            "sku": "DW-500"
+          },
+          "quantityOrdered": 216,
+          "unitBuyingPrice": "11.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 216,
+          "lineTotal": "2376.00"
+        },
+        {
+          "id": "2e96b1e2-beb1-4529-a95b-acf5171b76b2",
+          "product": {
+            "id": "51da472d-de79-4f41-8beb-6517f64258ff",
+            "name": "Orange Juice 250 ml",
+            "sku": "OJ-250"
+          },
+          "quantityOrdered": 144,
+          "unitBuyingPrice": "48.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 144,
+          "lineTotal": "6912.00"
+        },
+        {
+          "id": "04063644-4847-4ed5-a2ab-1b8380523d3b",
+          "product": {
+            "id": "07b1d20c-cc8c-45f1-8e32-6930cacc82c2",
+            "name": "Lychee Drink 200 ml",
+            "sku": "LD-200"
+          },
+          "quantityOrdered": 180,
+          "unitBuyingPrice": "22.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 180,
+          "lineTotal": "3960.00"
+        }
+      ],
+      "receipts": []
+    },
+    {
+      "id": "2e955632-8829-4ac1-9f91-b02650e20bc8",
+      "poNumber": "PO-1066",
+      "status": "ACCEPTED",
+      "totalAmount": "16308.00",
+      "requestedDeliveryDate": "2026-12-23",
+      "promisedDeliveryDate": "2026-12-19",
+      "declineReason": null,
+      "sentAt": "2026-12-15T07:44:00.000Z",
+      "deliverTo": {
+        "name": "Dhaka",
+        "address": "Plot 12, Tejgaon Industrial Area, Dhaka"
+      },
+      "notes": null,
+      "items": [
+        {
+          "id": "bad4f1c3-4592-4295-9fb5-07df454465a4",
+          "product": {
+            "id": "431689f0-b949-49a3-98ab-d43647871220",
+            "name": "Drinking Water 500 ml",
+            "sku": "DW-500"
+          },
+          "quantityOrdered": 240,
+          "unitBuyingPrice": "11.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 240,
+          "lineTotal": "2640.00"
+        },
+        {
+          "id": "ae0a2cb1-31f6-48eb-a313-3bf2dc2f5a42",
+          "product": {
+            "id": "07b1d20c-cc8c-45f1-8e32-6930cacc82c2",
+            "name": "Lychee Drink 200 ml",
+            "sku": "LD-200"
+          },
+          "quantityOrdered": 150,
+          "unitBuyingPrice": "22.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 150,
+          "lineTotal": "3300.00"
+        },
+        {
+          "id": "e728a3cb-656c-4528-8cb1-b5b905357b29",
+          "product": {
+            "id": "51da472d-de79-4f41-8beb-6517f64258ff",
+            "name": "Orange Juice 250 ml",
+            "sku": "OJ-250"
+          },
+          "quantityOrdered": 216,
+          "unitBuyingPrice": "48.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 216,
+          "lineTotal": "10368.00"
+        }
+      ],
+      "receipts": []
+    },
+    {
+      "id": "434285d2-2b19-41dc-ae32-35f07704ef4a",
+      "poNumber": "PO-1061",
+      "status": "DECLINED",
+      "totalAmount": "12588.00",
+      "requestedDeliveryDate": "2026-12-15",
+      "promisedDeliveryDate": null,
+      "declineReason": "Out of stock until next month",
+      "sentAt": "2026-12-07T06:08:00.000Z",
+      "deliverTo": {
+        "name": "Dhaka",
+        "address": "Plot 12, Tejgaon Industrial Area, Dhaka"
+      },
+      "notes": null,
+      "items": [
+        {
+          "id": "db3c2fb2-c710-44ae-b81c-203fc642fc36",
+          "product": {
+            "id": "07b1d20c-cc8c-45f1-8e32-6930cacc82c2",
+            "name": "Lychee Drink 200 ml",
+            "sku": "LD-200"
+          },
+          "quantityOrdered": 150,
+          "unitBuyingPrice": "22.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 150,
+          "lineTotal": "3300.00"
+        },
+        {
+          "id": "af103a7f-00b5-413d-b113-b9c94570b587",
+          "product": {
+            "id": "431689f0-b949-49a3-98ab-d43647871220",
+            "name": "Drinking Water 500 ml",
+            "sku": "DW-500"
+          },
+          "quantityOrdered": 216,
+          "unitBuyingPrice": "11.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 216,
+          "lineTotal": "2376.00"
+        },
+        {
+          "id": "d55646d7-556a-40b4-8a3f-7e8d5c8ff250",
+          "product": {
+            "id": "51da472d-de79-4f41-8beb-6517f64258ff",
+            "name": "Orange Juice 250 ml",
+            "sku": "OJ-250"
+          },
+          "quantityOrdered": 144,
+          "unitBuyingPrice": "48.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 144,
+          "lineTotal": "6912.00"
+        }
+      ],
+      "receipts": []
+    },
+    {
+      "id": "5ed1cc4c-b7bd-45a7-96b7-82a59953c155",
+      "poNumber": "PO-1046",
+      "status": "RECEIVED",
+      "totalAmount": "5000.00",
+      "requestedDeliveryDate": "2026-11-21",
+      "promisedDeliveryDate": "2026-11-21",
+      "declineReason": null,
+      "sentAt": "2026-11-14T04:40:00.000Z",
+      "deliverTo": {
+        "name": "Dhaka",
+        "address": "Plot 12, Tejgaon Industrial Area, Dhaka"
+      },
+      "notes": null,
+      "items": [
+        {
+          "id": "74f2361c-4529-4349-b727-447124b91381",
+          "product": {
+            "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+            "name": "Mango Juice 250 ml",
+            "sku": "MJ-250"
+          },
+          "quantityOrdered": 100,
+          "unitBuyingPrice": "50.00",
+          "quantityGood": 90,
+          "quantityDamaged": 10,
+          "quantityOutstanding": 0,
+          "lineTotal": "5000.00"
+        }
+      ],
+      "receipts": [
+        {
+          "grnNumber": "GRN-220",
+          "receivedAt": "2026-11-21T05:00:00.000Z",
+          "quantityGood": 90,
+          "quantityDamaged": 10
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 20,
+    "total": 4,
+    "totalPages": 1
+  }
+}

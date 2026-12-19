@@ -1,0 +1,293 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Members loaded",
+  "requestId": "00000000-0000-4000-8000-000000000011",
+  "data": [
+    {
+      "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+      "name": "Shakil",
+      "email": "shakil@example.com",
+      "role": "OWNER",
+      "status": "ACTIVE",
+      "canApprovePo": false,
+      "approvalLimitAmount": null,
+      "isSalesRep": false,
+      "canAddShops": false,
+      "warehouses": [],
+      "lastActiveAt": "2026-12-18T23:21:00.000Z",
+      "openTasks": 0,
+      "uncollectedCash": "0.00",
+      "invitation": null,
+      "createdAt": "2026-10-18T03:00:00.000Z"
+    },
+    {
+      "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+      "name": "Sadia",
+      "email": "sadia@example.com",
+      "role": "MANAGER",
+      "status": "ACTIVE",
+      "canApprovePo": true,
+      "approvalLimitAmount": "50000.00",
+      "isSalesRep": false,
+      "canAddShops": false,
+      "warehouses": [
+        {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        }
+      ],
+      "lastActiveAt": "2026-12-19T03:59:00.000Z",
+      "openTasks": 0,
+      "uncollectedCash": "0.00",
+      "invitation": null,
+      "createdAt": "2026-10-18T03:00:00.000Z"
+    },
+    {
+      "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+      "name": "Imran",
+      "email": "imran@example.com",
+      "role": "MANAGER",
+      "status": "ACTIVE",
+      "canApprovePo": false,
+      "approvalLimitAmount": null,
+      "isSalesRep": false,
+      "canAddShops": false,
+      "warehouses": [
+        {
+          "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+          "name": "Chattogram",
+          "code": "CTG"
+        }
+      ],
+      "lastActiveAt": "2026-12-19T04:32:00.000Z",
+      "openTasks": 0,
+      "uncollectedCash": "0.00",
+      "invitation": null,
+      "createdAt": "2026-10-18T03:00:00.000Z"
+    },
+    {
+      "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+      "name": "Jamal",
+      "email": "jamal@example.com",
+      "role": "STAFF",
+      "status": "ACTIVE",
+      "canApprovePo": false,
+      "approvalLimitAmount": null,
+      "isSalesRep": false,
+      "canAddShops": false,
+      "warehouses": [
+        {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        }
+      ],
+      "lastActiveAt": "2026-12-19T02:37:00.000Z",
+      "openTasks": 6,
+      "uncollectedCash": "0.00",
+      "invitation": null,
+      "createdAt": "2026-10-18T03:00:00.000Z"
+    },
+    {
+      "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+      "name": "Rafi",
+      "email": "rafi@example.com",
+      "role": "STAFF",
+      "status": "ACTIVE",
+      "canApprovePo": false,
+      "approvalLimitAmount": null,
+      "isSalesRep": true,
+      "canAddShops": true,
+      "warehouses": [
+        {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        }
+      ],
+      "lastActiveAt": "2026-12-19T06:03:00.000Z",
+      "openTasks": 0,
+      "uncollectedCash": "3000.00",
+      "invitation": null,
+      "createdAt": "2026-10-18T03:00:00.000Z"
+    },
+    {
+      "id": "453863a5-b175-43bb-878c-69168069cc62",
+      "name": "Nasima",
+      "email": "nasima@example.com",
+      "role": "STAFF",
+      "status": "ACTIVE",
+      "canApprovePo": false,
+      "approvalLimitAmount": null,
+      "isSalesRep": false,
+      "canAddShops": false,
+      "warehouses": [
+        {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        }
+      ],
+      "lastActiveAt": "2026-12-18T22:06:00.000Z",
+      "openTasks": 5,
+      "uncollectedCash": "0.00",
+      "invitation": null,
+      "createdAt": "2026-10-18T03:00:00.000Z"
+    },
+    {
+      "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+      "name": "Lima",
+      "email": "lima@example.com",
+      "role": "STAFF",
+      "status": "ACTIVE",
+      "canApprovePo": false,
+      "approvalLimitAmount": null,
+      "isSalesRep": true,
+      "canAddShops": false,
+      "warehouses": [
+        {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        }
+      ],
+      "lastActiveAt": "2026-12-19T07:13:00.000Z",
+      "openTasks": 0,
+      "uncollectedCash": "0.00",
+      "invitation": null,
+      "createdAt": "2026-10-18T03:00:00.000Z"
+    },
+    {
+      "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+      "name": "Babul",
+      "email": "babul@example.com",
+      "role": "STAFF",
+      "status": "ACTIVE",
+      "canApprovePo": false,
+      "approvalLimitAmount": null,
+      "isSalesRep": false,
+      "canAddShops": false,
+      "warehouses": [
+        {
+          "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+          "name": "Chattogram",
+          "code": "CTG"
+        }
+      ],
+      "lastActiveAt": "2026-12-19T04:41:00.000Z",
+      "openTasks": 1,
+      "uncollectedCash": "0.00",
+      "invitation": null,
+      "createdAt": "2026-10-18T03:00:00.000Z"
+    },
+    {
+      "id": "f3107841-74c7-4e46-8bd9-c67cd41f7275",
+      "name": "Tania",
+      "email": "tania@example.com",
+      "role": "STAFF",
+      "status": "ACTIVE",
+      "canApprovePo": false,
+      "approvalLimitAmount": null,
+      "isSalesRep": true,
+      "canAddShops": true,
+      "warehouses": [
+        {
+          "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+          "name": "Chattogram",
+          "code": "CTG"
+        }
+      ],
+      "lastActiveAt": "2026-12-19T04:27:00.000Z",
+      "openTasks": 0,
+      "uncollectedCash": "0.00",
+      "invitation": null,
+      "createdAt": "2026-10-18T03:00:00.000Z"
+    },
+    {
+      "id": "762319ab-9559-4319-b039-22fef1cac324",
+      "name": "Habib",
+      "email": "habib@example.com",
+      "role": "STAFF",
+      "status": "INACTIVE",
+      "canApprovePo": false,
+      "approvalLimitAmount": null,
+      "isSalesRep": false,
+      "canAddShops": false,
+      "warehouses": [
+        {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        }
+      ],
+      "lastActiveAt": "2026-12-19T06:09:00.000Z",
+      "openTasks": 0,
+      "uncollectedCash": "0.00",
+      "invitation": null,
+      "createdAt": "2026-10-18T03:00:00.000Z"
+    },
+    {
+      "id": "bbab0b49-460e-4fcb-8f20-34565f8b3397",
+      "name": "Mitu",
+      "email": "mitu@example.com",
+      "role": "STAFF",
+      "status": "INVITED",
+      "canApprovePo": false,
+      "approvalLimitAmount": null,
+      "isSalesRep": false,
+      "canAddShops": false,
+      "warehouses": [
+        {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        }
+      ],
+      "lastActiveAt": null,
+      "openTasks": 0,
+      "uncollectedCash": "0.00",
+      "invitation": {
+        "id": "ce0d04e5-0237-49c1-84a4-744fea5ffa68",
+        "status": "PENDING",
+        "expiresAt": "2026-12-24T04:00:00.000Z"
+      },
+      "createdAt": "2026-10-18T03:00:00.000Z"
+    },
+    {
+      "id": "e5fed13f-0d2a-43ca-aa3d-915264f531d5",
+      "name": "Kajol",
+      "email": "kajol@example.com",
+      "role": "STAFF",
+      "status": "INVITED",
+      "canApprovePo": false,
+      "approvalLimitAmount": null,
+      "isSalesRep": false,
+      "canAddShops": false,
+      "warehouses": [
+        {
+          "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+          "name": "Chattogram",
+          "code": "CTG"
+        }
+      ],
+      "lastActiveAt": null,
+      "openTasks": 0,
+      "uncollectedCash": "0.00",
+      "invitation": {
+        "id": "beb6da91-6cfc-4d71-b52f-74e796bd286b",
+        "status": "EXPIRED",
+        "expiresAt": "2026-12-14T04:00:00.000Z"
+      },
+      "createdAt": "2026-10-18T03:00:00.000Z"
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 20,
+    "total": 12,
+    "totalPages": 1
+  }
+}

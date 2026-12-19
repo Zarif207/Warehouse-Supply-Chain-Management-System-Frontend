@@ -1,0 +1,579 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Batch journey loaded",
+  "requestId": "00000000-0000-4000-8000-000000000026",
+  "data": {
+    "batch": {
+      "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+      "product": {
+        "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+        "name": "Mango Juice 250 ml",
+        "sku": "MJ-250"
+      },
+      "batchNumber": "MJ-2412",
+      "expiryDate": "2027-06-30",
+      "supplier": {
+        "id": "f3c75fbe-0960-4123-bd02-ac6cc0eb8a77",
+        "name": "Fresh Foods"
+      },
+      "firstGoodsReceipt": {
+        "id": "f79bd661-41c5-4ffd-8cc8-fdc93b10d002",
+        "grnNumber": "GRN-220"
+      },
+      "status": "BLOCKED",
+      "blockedAt": "2026-12-09T04:00:00.000Z",
+      "blockedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "blockReason": "Quality alert from the supplier",
+      "createdAt": "2026-11-21T05:00:00.000Z",
+      "updatedAt": "2026-12-09T04:00:00.000Z",
+      "isExpired": false,
+      "isExpiringSoon": false,
+      "stock": {
+        "onHand": 69,
+        "reserved": 0,
+        "available": 0,
+        "quarantined": 3
+      }
+    },
+    "statusHistory": [
+      {
+        "id": "e6330af8-80e4-4334-93ba-511ba92a12a5",
+        "fromStatus": "ACTIVE",
+        "toStatus": "BLOCKED",
+        "reason": "Quality alert from the supplier",
+        "changedBy": {
+          "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+          "name": "Sadia"
+        },
+        "releasedReservationCount": 1,
+        "createdAt": "2026-12-09T04:00:00.000Z"
+      }
+    ],
+    "movements": [
+      {
+        "id": "27eecf54-daa9-4966-886c-d075964bae8c",
+        "warehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "shelf": {
+          "id": "8020fc04-4811-4917-9e58-b24d1c11ed28",
+          "code": "RCV",
+          "type": "RECEIVING"
+        },
+        "product": {
+          "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+          "name": "Mango Juice 250 ml",
+          "sku": "MJ-250"
+        },
+        "batch": {
+          "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+          "batchNumber": "MJ-2412",
+          "expiryDate": "2027-06-30"
+        },
+        "movementType": "RECEIVE",
+        "quantityDelta": 90,
+        "unitCost": "50.00",
+        "movementGroupId": null,
+        "referenceType": "GOODS_RECEIPT",
+        "referenceId": "f79bd661-41c5-4ffd-8cc8-fdc93b10d002",
+        "reason": null,
+        "createdBy": {
+          "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+          "name": "Jamal"
+        },
+        "createdAt": "2026-11-21T05:00:00.000Z",
+        "referenceNumber": "GRN-220"
+      },
+      {
+        "id": "7bced068-62fd-4b94-a91e-18fd7e3f282d",
+        "warehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "shelf": {
+          "id": "c5b1360f-11bd-48ab-a4b5-777c69f5a257",
+          "code": "Q-01",
+          "type": "QUARANTINE"
+        },
+        "product": {
+          "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+          "name": "Mango Juice 250 ml",
+          "sku": "MJ-250"
+        },
+        "batch": {
+          "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+          "batchNumber": "MJ-2412",
+          "expiryDate": "2027-06-30"
+        },
+        "movementType": "RECEIVE",
+        "quantityDelta": 10,
+        "unitCost": "50.00",
+        "movementGroupId": null,
+        "referenceType": "GOODS_RECEIPT",
+        "referenceId": "f79bd661-41c5-4ffd-8cc8-fdc93b10d002",
+        "reason": null,
+        "createdBy": {
+          "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+          "name": "Jamal"
+        },
+        "createdAt": "2026-11-21T05:00:00.000Z",
+        "referenceNumber": "GRN-220"
+      },
+      {
+        "id": "e05b4eea-4784-4b67-a5f1-fd853a1cfd40",
+        "warehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "shelf": {
+          "id": "8020fc04-4811-4917-9e58-b24d1c11ed28",
+          "code": "RCV",
+          "type": "RECEIVING"
+        },
+        "product": {
+          "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+          "name": "Mango Juice 250 ml",
+          "sku": "MJ-250"
+        },
+        "batch": {
+          "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+          "batchNumber": "MJ-2412",
+          "expiryDate": "2027-06-30"
+        },
+        "movementType": "PUTAWAY",
+        "quantityDelta": -90,
+        "unitCost": "50.00",
+        "movementGroupId": "982fb93e-745b-48eb-b771-807fa5add884",
+        "referenceType": "GOODS_RECEIPT",
+        "referenceId": "f79bd661-41c5-4ffd-8cc8-fdc93b10d002",
+        "reason": null,
+        "createdBy": {
+          "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+          "name": "Jamal"
+        },
+        "createdAt": "2026-11-21T06:00:00.000Z",
+        "referenceNumber": "GRN-220"
+      },
+      {
+        "id": "cb8a04aa-ad48-435a-b417-5b50dea61c31",
+        "warehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "shelf": {
+          "id": "54f49a5f-c4d7-4f29-8c0b-4a551e5af90a",
+          "code": "A-01-03",
+          "type": "SHELF"
+        },
+        "product": {
+          "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+          "name": "Mango Juice 250 ml",
+          "sku": "MJ-250"
+        },
+        "batch": {
+          "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+          "batchNumber": "MJ-2412",
+          "expiryDate": "2027-06-30"
+        },
+        "movementType": "PUTAWAY",
+        "quantityDelta": 90,
+        "unitCost": "50.00",
+        "movementGroupId": "982fb93e-745b-48eb-b771-807fa5add884",
+        "referenceType": "GOODS_RECEIPT",
+        "referenceId": "f79bd661-41c5-4ffd-8cc8-fdc93b10d002",
+        "reason": null,
+        "createdBy": {
+          "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+          "name": "Jamal"
+        },
+        "createdAt": "2026-11-21T06:00:00.000Z",
+        "referenceNumber": "GRN-220"
+      },
+      {
+        "id": "ed2477e4-0ec0-4029-b7cd-18046390bec2",
+        "warehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "shelf": {
+          "id": "c5b1360f-11bd-48ab-a4b5-777c69f5a257",
+          "code": "Q-01",
+          "type": "QUARANTINE"
+        },
+        "product": {
+          "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+          "name": "Mango Juice 250 ml",
+          "sku": "MJ-250"
+        },
+        "batch": {
+          "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+          "batchNumber": "MJ-2412",
+          "expiryDate": "2027-06-30"
+        },
+        "movementType": "RETURN_TO_SUPPLIER",
+        "quantityDelta": -10,
+        "unitCost": "50.00",
+        "movementGroupId": null,
+        "referenceType": "QUARANTINE_DECISION",
+        "referenceId": "a261ea6e-4db4-4983-a032-bb354de3ad63",
+        "reason": null,
+        "createdBy": {
+          "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+          "name": "Sadia"
+        },
+        "createdAt": "2026-11-22T05:00:00.000Z",
+        "referenceNumber": null
+      },
+      {
+        "id": "a4aad51b-0251-4bb2-b20a-1bee503b0108",
+        "warehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "shelf": {
+          "id": "54f49a5f-c4d7-4f29-8c0b-4a551e5af90a",
+          "code": "A-01-03",
+          "type": "SHELF"
+        },
+        "product": {
+          "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+          "name": "Mango Juice 250 ml",
+          "sku": "MJ-250"
+        },
+        "batch": {
+          "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+          "batchNumber": "MJ-2412",
+          "expiryDate": "2027-06-30"
+        },
+        "movementType": "DISPATCH",
+        "quantityDelta": -20,
+        "unitCost": "50.00",
+        "movementGroupId": null,
+        "referenceType": "SALES_ORDER",
+        "referenceId": "65c78f23-047c-4b36-8e03-b031de8b2aa0",
+        "reason": null,
+        "createdBy": {
+          "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+          "name": "Jamal"
+        },
+        "createdAt": "2026-11-24T04:30:00.000Z",
+        "referenceNumber": "SO-5531"
+      },
+      {
+        "id": "822ec9f6-99f6-497a-8c09-842cbc6ec277",
+        "warehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "shelf": {
+          "id": "c5b1360f-11bd-48ab-a4b5-777c69f5a257",
+          "code": "Q-01",
+          "type": "QUARANTINE"
+        },
+        "product": {
+          "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+          "name": "Mango Juice 250 ml",
+          "sku": "MJ-250"
+        },
+        "batch": {
+          "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+          "batchNumber": "MJ-2412",
+          "expiryDate": "2027-06-30"
+        },
+        "movementType": "RETURN_IN",
+        "quantityDelta": 2,
+        "unitCost": "50.00",
+        "movementGroupId": null,
+        "referenceType": "SHOP_RETURN",
+        "referenceId": "5c2f1902-434b-4502-9ad0-18696e617c2a",
+        "reason": null,
+        "createdBy": {
+          "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+          "name": "Jamal"
+        },
+        "createdAt": "2026-11-24T07:00:00.000Z",
+        "referenceNumber": "RET-34"
+      },
+      {
+        "id": "db4204af-46eb-4bd6-850a-42d1655b8a35",
+        "warehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "shelf": {
+          "id": "54f49a5f-c4d7-4f29-8c0b-4a551e5af90a",
+          "code": "A-01-03",
+          "type": "SHELF"
+        },
+        "product": {
+          "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+          "name": "Mango Juice 250 ml",
+          "sku": "MJ-250"
+        },
+        "batch": {
+          "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+          "batchNumber": "MJ-2412",
+          "expiryDate": "2027-06-30"
+        },
+        "movementType": "TRANSFER_OUT",
+        "quantityDelta": -40,
+        "unitCost": "50.00",
+        "movementGroupId": null,
+        "referenceType": "TRANSFER",
+        "referenceId": "fb480842-f1b2-4904-a82a-d5d95ed78fb2",
+        "reason": null,
+        "createdBy": {
+          "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+          "name": "Sadia"
+        },
+        "createdAt": "2026-12-05T05:00:00.000Z",
+        "referenceNumber": "TR-21"
+      },
+      {
+        "id": "4cf65ef1-1b94-42a8-aaa1-5158adf90d59",
+        "warehouse": {
+          "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+          "name": "Chattogram",
+          "code": "CTG"
+        },
+        "shelf": {
+          "id": "5cb84358-c7f2-453d-b87e-aef016edd8c8",
+          "code": "A-01-03",
+          "type": "SHELF"
+        },
+        "product": {
+          "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+          "name": "Mango Juice 250 ml",
+          "sku": "MJ-250"
+        },
+        "batch": {
+          "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+          "batchNumber": "MJ-2412",
+          "expiryDate": "2027-06-30"
+        },
+        "movementType": "TRANSFER_IN",
+        "quantityDelta": 38,
+        "unitCost": "50.00",
+        "movementGroupId": null,
+        "referenceType": "TRANSFER",
+        "referenceId": "fb480842-f1b2-4904-a82a-d5d95ed78fb2",
+        "reason": null,
+        "createdBy": {
+          "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+          "name": "Babul"
+        },
+        "createdAt": "2026-12-06T09:00:00.000Z",
+        "referenceNumber": "TR-21"
+      },
+      {
+        "id": "ca8950c3-96ef-4331-89d3-5f8e548de465",
+        "warehouse": {
+          "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+          "name": "Chattogram",
+          "code": "CTG"
+        },
+        "shelf": {
+          "id": "57a8a85a-e181-43e1-953b-86574f9754be",
+          "code": "Q-01",
+          "type": "QUARANTINE"
+        },
+        "product": {
+          "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+          "name": "Mango Juice 250 ml",
+          "sku": "MJ-250"
+        },
+        "batch": {
+          "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+          "batchNumber": "MJ-2412",
+          "expiryDate": "2027-06-30"
+        },
+        "movementType": "TRANSFER_IN",
+        "quantityDelta": 1,
+        "unitCost": "50.00",
+        "movementGroupId": null,
+        "referenceType": "TRANSFER",
+        "referenceId": "fb480842-f1b2-4904-a82a-d5d95ed78fb2",
+        "reason": null,
+        "createdBy": {
+          "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+          "name": "Babul"
+        },
+        "createdAt": "2026-12-06T09:00:00.000Z",
+        "referenceNumber": "TR-21"
+      },
+      {
+        "id": "319c8ce8-8b40-4baa-b7b1-4de3ac9d8a28",
+        "warehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "shelf": {
+          "id": "54f49a5f-c4d7-4f29-8c0b-4a551e5af90a",
+          "code": "A-01-03",
+          "type": "SHELF"
+        },
+        "product": {
+          "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+          "name": "Mango Juice 250 ml",
+          "sku": "MJ-250"
+        },
+        "batch": {
+          "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+          "batchNumber": "MJ-2412",
+          "expiryDate": "2027-06-30"
+        },
+        "movementType": "COUNT_ADJUSTMENT",
+        "quantityDelta": -2,
+        "unitCost": "50.00",
+        "movementGroupId": null,
+        "referenceType": "STOCK_COUNT",
+        "referenceId": "43bc9dfd-f3e5-4ce2-ad16-8327fa78d37e",
+        "reason": "LOST",
+        "createdBy": {
+          "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+          "name": "Sadia"
+        },
+        "createdAt": "2026-12-07T11:30:00.000Z",
+        "referenceNumber": "CNT-14"
+      }
+    ],
+    "locations": [
+      {
+        "warehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "stockBalanceId": "f48fe326-cdbc-421a-92a3-8c83cf1d5b02",
+        "product": {
+          "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+          "name": "Mango Juice 250 ml",
+          "sku": "MJ-250"
+        },
+        "batch": {
+          "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+          "batchNumber": "MJ-2412",
+          "expiryDate": "2027-06-30",
+          "status": "BLOCKED"
+        },
+        "shelf": {
+          "id": "c5b1360f-11bd-48ab-a4b5-777c69f5a257",
+          "code": "Q-01",
+          "type": "QUARANTINE"
+        },
+        "onHand": 2,
+        "reserved": 0
+      },
+      {
+        "warehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "stockBalanceId": "c069ebc3-3f7e-4621-b71a-09678c8df67f",
+        "product": {
+          "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+          "name": "Mango Juice 250 ml",
+          "sku": "MJ-250"
+        },
+        "batch": {
+          "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+          "batchNumber": "MJ-2412",
+          "expiryDate": "2027-06-30",
+          "status": "BLOCKED"
+        },
+        "shelf": {
+          "id": "54f49a5f-c4d7-4f29-8c0b-4a551e5af90a",
+          "code": "A-01-03",
+          "type": "SHELF"
+        },
+        "onHand": 28,
+        "reserved": 0
+      },
+      {
+        "warehouse": {
+          "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+          "name": "Chattogram",
+          "code": "CTG"
+        },
+        "stockBalanceId": "826c5590-752b-4d80-9f1e-e8abf8e480a4",
+        "product": {
+          "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+          "name": "Mango Juice 250 ml",
+          "sku": "MJ-250"
+        },
+        "batch": {
+          "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+          "batchNumber": "MJ-2412",
+          "expiryDate": "2027-06-30",
+          "status": "BLOCKED"
+        },
+        "shelf": {
+          "id": "5cb84358-c7f2-453d-b87e-aef016edd8c8",
+          "code": "A-01-03",
+          "type": "SHELF"
+        },
+        "onHand": 38,
+        "reserved": 0
+      },
+      {
+        "warehouse": {
+          "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+          "name": "Chattogram",
+          "code": "CTG"
+        },
+        "stockBalanceId": "0c036f16-734e-4151-8bde-a4034ac37bbb",
+        "product": {
+          "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+          "name": "Mango Juice 250 ml",
+          "sku": "MJ-250"
+        },
+        "batch": {
+          "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+          "batchNumber": "MJ-2412",
+          "expiryDate": "2027-06-30",
+          "status": "BLOCKED"
+        },
+        "shelf": {
+          "id": "57a8a85a-e181-43e1-953b-86574f9754be",
+          "code": "Q-01",
+          "type": "QUARANTINE"
+        },
+        "onHand": 1,
+        "reserved": 0
+      }
+    ],
+    "recipients": [
+      {
+        "shop": {
+          "id": "480245af-f64f-4d95-84bf-37e2fcc15e07",
+          "name": "Karim Store",
+          "phone": "01711000000",
+          "email": "karim-store@shops.example.com"
+        },
+        "salesOrder": {
+          "id": "65c78f23-047c-4b36-8e03-b031de8b2aa0",
+          "soNumber": "SO-5531"
+        },
+        "quantitySent": 20,
+        "quantityReturned": 2,
+        "quantityKept": 18
+      }
+    ]
+  }
+}

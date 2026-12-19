@@ -1,0 +1,75 @@
+{
+  "endpoint": "POST /api/v1/batches/{id}/block",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/batches/e6ee7b01-f280-40ac-9076-0312f1881df9/block",
+    "body": {
+      "reason": "Quality alert from the supplier"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Batch blocked",
+    "requestId": "00000000-0000-4000-8000-000000000143",
+    "data": {
+      "batch": {
+        "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+        "product": {
+          "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+          "name": "Mango Juice 250 ml",
+          "sku": "MJ-250"
+        },
+        "batchNumber": "MJ-2412",
+        "expiryDate": "2027-06-30",
+        "supplier": {
+          "id": "f3c75fbe-0960-4123-bd02-ac6cc0eb8a77",
+          "name": "Fresh Foods"
+        },
+        "firstGoodsReceipt": {
+          "id": "f79bd661-41c5-4ffd-8cc8-fdc93b10d002",
+          "grnNumber": "GRN-220"
+        },
+        "status": "BLOCKED",
+        "blockedAt": "2026-12-09T04:00:00.000Z",
+        "blockedBy": {
+          "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+          "name": "Sadia"
+        },
+        "blockReason": "Quality alert from the supplier",
+        "createdAt": "2026-11-21T05:00:00.000Z",
+        "updatedAt": "2026-12-09T04:00:00.000Z",
+        "isExpired": false,
+        "isExpiringSoon": false,
+        "stock": {
+          "onHand": 69,
+          "reserved": 0,
+          "available": 0,
+          "quarantined": 3
+        }
+      },
+      "shortOrders": [
+        {
+          "id": "aab9afde-11d1-47c0-ae37-6a40f66c8f60",
+          "soNumber": "SO-5540",
+          "shop": {
+            "id": "4c57232e-7c2c-4cd8-808b-599a3b223a0c",
+            "name": "Bhai Bhai Store"
+          },
+          "lines": [
+            {
+              "product": {
+                "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+                "name": "Mango Juice 250 ml",
+                "sku": "MJ-250"
+              },
+              "quantityOrdered": 10,
+              "quantityShort": 10
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "endpoint": "POST /api/v1/batches/{id}/recalls",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/batches/e6ee7b01-f280-40ac-9076-0312f1881df9/recalls",
+    "body": {
+      "message": "Please stop selling this batch and keep it aside for us."
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Recall sent",
+    "requestId": "00000000-0000-4000-8000-000000000145",
+    "data": {
+      "emailed": [
+        {
+          "id": "480245af-f64f-4d95-84bf-37e2fcc15e07",
+          "name": "Karim Store",
+          "phone": "01711000000",
+          "email": "karim-store@shops.example.com"
+        }
+      ],
+      "callByPhone": []
+    }
+  }
+}

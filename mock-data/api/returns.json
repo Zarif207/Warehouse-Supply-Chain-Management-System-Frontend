@@ -1,0 +1,1299 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Returns loaded",
+  "requestId": "00000000-0000-4000-8000-000000000051",
+  "data": [
+    {
+      "id": "a3c43017-8fce-458c-9b3b-2313dd955bcc",
+      "returnNumber": "RET-44",
+      "shop": {
+        "id": "56b1a10e-f42c-488e-a598-1dfa1471716e",
+        "name": "Shapla General Store"
+      },
+      "salesOrder": {
+        "id": "20e77cf5-acf0-4137-a46e-3f8e9d62924b",
+        "soNumber": "SO-5586"
+      },
+      "deliveryId": "2d8bf3a9-a6db-424a-8b1d-77a0d67d8b9f",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "IN_QUARANTINE",
+      "creditAmount": "68.00",
+      "recordedBy": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "createdAt": "2026-12-16T07:37:00.000Z",
+      "updatedAt": "2026-12-16T07:37:00.000Z",
+      "atDelivery": true,
+      "items": [
+        {
+          "id": "682f4e16-1a89-4792-8a80-042887baf029",
+          "salesOrderItemId": "f0a997c4-69c0-42b8-b849-efd5eb66ec5b",
+          "product": {
+            "id": "51da472d-de79-4f41-8beb-6517f64258ff",
+            "name": "Orange Juice 250 ml",
+            "sku": "OJ-250"
+          },
+          "batch": {
+            "id": "150d3dbe-b58e-4ddf-ad83-3ce23d87fdd1",
+            "batchNumber": "OJ250-OP1",
+            "expiryDate": "2027-07-29"
+          },
+          "quantity": 1,
+          "reason": "WRONG_PRODUCT",
+          "unitPrice": "68.00",
+          "decision": null
+        }
+      ]
+    },
+    {
+      "id": "62ca94fa-27de-4b0b-88c4-5c23d6c50122",
+      "returnNumber": "RET-43",
+      "shop": {
+        "id": "e0bdaa4e-0418-4380-aa56-5e81ef34a8fb",
+        "name": "Monihar Store"
+      },
+      "salesOrder": {
+        "id": "e416cd39-d102-4ffb-a94a-5c68df6f49d8",
+        "soNumber": "SO-5577"
+      },
+      "deliveryId": "44432221-f089-4023-b48b-572c4a967d9b",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "IN_QUARANTINE",
+      "creditAmount": "170.00",
+      "recordedBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "createdAt": "2026-12-12T07:22:00.000Z",
+      "updatedAt": "2026-12-12T07:22:00.000Z",
+      "atDelivery": true,
+      "items": [
+        {
+          "id": "3dbd515c-6df3-487b-be32-85a296c0f95d",
+          "salesOrderItemId": "ff17b19c-2647-4d31-896b-6648c26e482f",
+          "product": {
+            "id": "0493228d-1dc1-4be6-90a8-a2b15c8bdde5",
+            "name": "Hand Wash 200 ml",
+            "sku": "HW-200"
+          },
+          "batch": {
+            "id": "85c2d93d-14d3-46f2-9afe-6ddf5d24d8a3",
+            "batchNumber": "HW-2707H",
+            "expiryDate": "2027-07-12"
+          },
+          "quantity": 1,
+          "reason": "NOT_WANTED",
+          "unitPrice": "82.00",
+          "decision": null
+        },
+        {
+          "id": "2a0d332c-ff1e-4159-82e6-c1cd2995009a",
+          "salesOrderItemId": "de132819-509f-471d-b719-546c0501cd87",
+          "product": {
+            "id": "e53db332-6754-4bc6-a798-3e3784c2b28b",
+            "name": "Semolina 500 g",
+            "sku": "SM-500"
+          },
+          "batch": {
+            "id": "9f15f9ca-58b0-428e-9c6b-4cc8885be76f",
+            "batchNumber": "SM500-OP2",
+            "expiryDate": "2027-11-05"
+          },
+          "quantity": 2,
+          "reason": "WRONG_PRODUCT",
+          "unitPrice": "44.00",
+          "decision": null
+        }
+      ]
+    },
+    {
+      "id": "0fd945b0-4d98-4a39-ab99-45a5d094cef5",
+      "returnNumber": "RET-42",
+      "shop": {
+        "id": "3e1d89ea-bf3d-4790-8a85-1a4d8fd4a813",
+        "name": "Halda Traders"
+      },
+      "salesOrder": {
+        "id": "2bf1e868-f657-453c-9d2f-13faeec3fbaa",
+        "soNumber": "SO-5567"
+      },
+      "deliveryId": null,
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "status": "DECIDED",
+      "creditAmount": "40.00",
+      "recordedBy": {
+        "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+        "name": "Imran"
+      },
+      "createdAt": "2026-12-11T08:33:00.000Z",
+      "updatedAt": "2026-12-12T10:33:00.000Z",
+      "atDelivery": false,
+      "items": [
+        {
+          "id": "d3d1e526-255e-4983-a459-89891c321f73",
+          "salesOrderItemId": "58f0a062-74d0-44b1-9e45-8ad2edb2f7ab",
+          "product": {
+            "id": "205c7195-9935-4bf6-b9da-34fdb06d65f3",
+            "name": "Instant Noodles 62 g",
+            "sku": "IN-62"
+          },
+          "batch": {
+            "id": "9472241b-3f7d-494f-a541-fb1e071d7039",
+            "batchNumber": "IN62-OP1",
+            "expiryDate": "2026-12-29"
+          },
+          "quantity": 2,
+          "reason": "EXPIRED",
+          "unitPrice": "20.00",
+          "decision": {
+            "id": "32c20350-5d2f-470d-a8fc-1877333b4cd3",
+            "disposition": "DISPOSE",
+            "targetShelf": null,
+            "decidedBy": {
+              "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+              "name": "Imran"
+            },
+            "decidedAt": "2026-12-12T10:33:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a901f01b-67fa-4002-8eaf-21095865ee21",
+      "returnNumber": "RET-41",
+      "shop": {
+        "id": "1f7555ac-e45c-4e11-b1aa-99cd4f1dbb67",
+        "name": "Haque Mart"
+      },
+      "salesOrder": {
+        "id": "94be853a-da9c-4123-b3eb-bf555f53b145",
+        "soNumber": "SO-5568"
+      },
+      "deliveryId": "4f2dd8da-bb09-4715-a997-de4ed4c69c60",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "DECIDED",
+      "creditAmount": "72.00",
+      "recordedBy": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "createdAt": "2026-12-09T06:51:00.000Z",
+      "updatedAt": "2026-12-10T20:51:00.000Z",
+      "atDelivery": true,
+      "items": [
+        {
+          "id": "699fe0c8-ec5d-4c85-93c6-5c0721f5a370",
+          "salesOrderItemId": "4bf9ad35-0994-4281-996e-9ce1ffab2882",
+          "product": {
+            "id": "7765a45d-5c7a-4527-999e-b93d2a758fbc",
+            "name": "Ball Pen Blue, box of 12",
+            "sku": "BP-12"
+          },
+          "batch": null,
+          "quantity": 1,
+          "reason": "DAMAGED",
+          "unitPrice": "72.00",
+          "decision": {
+            "id": "a1c0365a-92ec-488b-b31f-215c809a3a37",
+            "disposition": "DISPOSE",
+            "targetShelf": null,
+            "decidedBy": {
+              "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+              "name": "Sadia"
+            },
+            "decidedAt": "2026-12-10T20:51:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "88f92297-825b-4f37-ba8a-9eed23203f7a",
+      "returnNumber": "RET-40",
+      "shop": {
+        "id": "3e1d89ea-bf3d-4790-8a85-1a4d8fd4a813",
+        "name": "Halda Traders"
+      },
+      "salesOrder": {
+        "id": "958c7398-4a98-452b-ac16-be6ac3e06bc8",
+        "soNumber": "SO-5559"
+      },
+      "deliveryId": "ea755438-0a78-4186-ac8e-c25b65230545",
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "status": "DECIDED",
+      "creditAmount": "265.00",
+      "recordedBy": {
+        "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+        "name": "Babul"
+      },
+      "createdAt": "2026-12-05T05:45:00.000Z",
+      "updatedAt": "2026-12-06T00:45:00.000Z",
+      "atDelivery": true,
+      "items": [
+        {
+          "id": "0878a68d-ddea-497b-a909-c360d528671a",
+          "salesOrderItemId": "f12e1eb5-c19c-44d9-a694-dadf97aeb56e",
+          "product": {
+            "id": "47bb8c65-9adc-4d9b-9d2f-810011ee5e1f",
+            "name": "Toast Biscuit 300 g",
+            "sku": "TB-300"
+          },
+          "batch": {
+            "id": "f6220a93-77da-4b87-8df8-b2cc5685bdc4",
+            "batchNumber": "TB300-OP1",
+            "expiryDate": "2027-01-10"
+          },
+          "quantity": 1,
+          "reason": "EXPIRED",
+          "unitPrice": "75.00",
+          "decision": {
+            "id": "ca44e6ee-c4a6-465a-942a-44976cc349f3",
+            "disposition": "DISPOSE",
+            "targetShelf": null,
+            "decidedBy": {
+              "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+              "name": "Imran"
+            },
+            "decidedAt": "2026-12-06T00:45:00.000Z"
+          }
+        },
+        {
+          "id": "7ac22e8d-3c99-4273-8448-569942b9156d",
+          "salesOrderItemId": "fe5fac9d-3b9e-460c-849e-058856cce78c",
+          "product": {
+            "id": "29e3dfb8-d9cb-4713-ae3e-9ed2bc0c4986",
+            "name": "Cumin Powder 100 g",
+            "sku": "CU-100"
+          },
+          "batch": {
+            "id": "d2b1d964-c79f-4042-a949-14f5103840f3",
+            "batchNumber": "CU100-OP1",
+            "expiryDate": "2026-12-31"
+          },
+          "quantity": 2,
+          "reason": "DAMAGED",
+          "unitPrice": "95.00",
+          "decision": {
+            "id": "a91ba73a-09af-463f-88be-8c84b696992d",
+            "disposition": "RETURN_TO_SUPPLIER",
+            "targetShelf": null,
+            "decidedBy": {
+              "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+              "name": "Imran"
+            },
+            "decidedAt": "2026-12-06T00:45:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "4d4f3673-2d57-4527-82c8-285cb6396b4e",
+      "returnNumber": "RET-39",
+      "shop": {
+        "id": "44cec4fc-0176-4187-8d02-ab2c189088f8",
+        "name": "Janata Grocery"
+      },
+      "salesOrder": {
+        "id": "465b2a82-17c1-40b5-aa87-553f91ece2a7",
+        "soNumber": "SO-5547"
+      },
+      "deliveryId": null,
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "DECIDED",
+      "creditAmount": "80.00",
+      "recordedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "createdAt": "2026-12-03T06:47:00.000Z",
+      "updatedAt": "2026-12-04T08:47:00.000Z",
+      "atDelivery": false,
+      "items": [
+        {
+          "id": "f4ad8b0e-b173-4abc-815a-9842e06f93f7",
+          "salesOrderItemId": "5cbea2be-059d-47e6-ba6d-90b6473b8e84",
+          "product": {
+            "id": "08e0406c-62b6-41c8-8f4b-2d6dc0429a5c",
+            "name": "Iodised Salt 1 kg",
+            "sku": "IS-1K"
+          },
+          "batch": null,
+          "quantity": 2,
+          "reason": "WRONG_PRODUCT",
+          "unitPrice": "40.00",
+          "decision": {
+            "id": "aa47dbe3-95d5-42a9-aaa5-a352b3d66026",
+            "disposition": "PUT_BACK",
+            "targetShelf": {
+              "id": "d62e5b7e-f046-4dc8-ab57-2c1255ac8ec5",
+              "code": "B-03-03",
+              "type": "SHELF"
+            },
+            "decidedBy": {
+              "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+              "name": "Sadia"
+            },
+            "decidedAt": "2026-12-04T08:47:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ef3a3cc2-5954-415f-8197-ab9b64266948",
+      "returnNumber": "RET-38",
+      "shop": {
+        "id": "9ea9365a-805a-40db-a916-4b230fafa631",
+        "name": "Mayer Doa Store"
+      },
+      "salesOrder": {
+        "id": "ac25684b-5f63-405a-92ca-4932b4cc0666",
+        "soNumber": "SO-5550"
+      },
+      "deliveryId": "a364a40c-9498-47f2-af5a-4b450d845e1a",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "DECIDED",
+      "creditAmount": "106.00",
+      "recordedBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "createdAt": "2026-12-01T06:14:00.000Z",
+      "updatedAt": "2026-12-02T17:14:00.000Z",
+      "atDelivery": true,
+      "items": [
+        {
+          "id": "0825def4-8440-4397-a5a0-b29c643b4d06",
+          "salesOrderItemId": "1c20c39b-9a91-4b31-9bf0-5a49eba07553",
+          "product": {
+            "id": "08e0406c-62b6-41c8-8f4b-2d6dc0429a5c",
+            "name": "Iodised Salt 1 kg",
+            "sku": "IS-1K"
+          },
+          "batch": null,
+          "quantity": 1,
+          "reason": "WRONG_PRODUCT",
+          "unitPrice": "40.00",
+          "decision": {
+            "id": "6f774085-5be0-43a8-a2f6-f796c21fb60b",
+            "disposition": "PUT_BACK",
+            "targetShelf": {
+              "id": "d62e5b7e-f046-4dc8-ab57-2c1255ac8ec5",
+              "code": "B-03-03",
+              "type": "SHELF"
+            },
+            "decidedBy": {
+              "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+              "name": "Sadia"
+            },
+            "decidedAt": "2026-12-02T17:14:00.000Z"
+          }
+        },
+        {
+          "id": "d3d54972-43d9-44ac-a9ae-47c6c6c3c4a9",
+          "salesOrderItemId": "cc066f07-be1c-4382-8161-46423cfc1306",
+          "product": {
+            "id": "55f9b964-908a-4a95-b5b0-b3a12fff97f1",
+            "name": "Cream Wafer 45 g",
+            "sku": "WF-45"
+          },
+          "batch": {
+            "id": "faf5878f-70ac-4ad8-80a1-ca19defb87d1",
+            "batchNumber": "WF45-OP1",
+            "expiryDate": "2028-01-23"
+          },
+          "quantity": 3,
+          "reason": "EXPIRED",
+          "unitPrice": "22.00",
+          "decision": {
+            "id": "6ba5180e-46bc-475f-a2cb-4f0122ffc9d2",
+            "disposition": "DISPOSE",
+            "targetShelf": null,
+            "decidedBy": {
+              "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+              "name": "Sadia"
+            },
+            "decidedAt": "2026-12-02T17:14:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f90b0b7f-6f12-4386-b5e0-3769804487c0",
+      "returnNumber": "RET-37",
+      "shop": {
+        "id": "03d7a788-c7dd-443e-aee0-b1e02571cb10",
+        "name": "Friends Grocery"
+      },
+      "salesOrder": {
+        "id": "933049b1-ec70-4f22-a57a-a89b068063dd",
+        "soNumber": "SO-5541"
+      },
+      "deliveryId": "9c8ae7c3-e4cc-492b-9c9d-15f562788bbb",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "DECIDED",
+      "creditAmount": "205.00",
+      "recordedBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "createdAt": "2026-11-27T07:49:00.000Z",
+      "updatedAt": "2026-11-28T17:49:00.000Z",
+      "atDelivery": true,
+      "items": [
+        {
+          "id": "46715837-a036-4343-8cf8-25699d2fcd9b",
+          "salesOrderItemId": "8a9a0ac1-6757-4239-8c93-1a49f4fc761a",
+          "product": {
+            "id": "2867180a-da0a-4d17-bc87-11e08673ff59",
+            "name": "Beauty Soap 100 g",
+            "sku": "BS-100"
+          },
+          "batch": {
+            "id": "99892e50-45d6-42ae-a7f3-6e72dd046d47",
+            "batchNumber": "BS100-OP1",
+            "expiryDate": "2027-01-14"
+          },
+          "quantity": 2,
+          "reason": "NOT_WANTED",
+          "unitPrice": "55.00",
+          "decision": {
+            "id": "18f9d3ad-8e14-40e3-b714-d8a86f19b84e",
+            "disposition": "PUT_BACK",
+            "targetShelf": {
+              "id": "4a61f2df-ef64-4b08-8d0e-7c11f575d4bc",
+              "code": "B-01-01",
+              "type": "SHELF"
+            },
+            "decidedBy": {
+              "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+              "name": "Sadia"
+            },
+            "decidedAt": "2026-11-28T17:49:00.000Z"
+          }
+        },
+        {
+          "id": "be99f5d3-97ea-4691-8f32-e8d24214e1ea",
+          "salesOrderItemId": "b0eee62e-69f9-4eb3-a519-d60b1a612a4e",
+          "product": {
+            "id": "67cb1ac6-4ed0-425a-93ac-f6efbe67a626",
+            "name": "Condensed Milk 390 g",
+            "sku": "CM-390"
+          },
+          "batch": {
+            "id": "4f30f56d-8878-4700-a4a3-d006b114acbc",
+            "batchNumber": "CM390-OP1",
+            "expiryDate": "2027-01-02"
+          },
+          "quantity": 1,
+          "reason": "WRONG_PRODUCT",
+          "unitPrice": "95.00",
+          "decision": {
+            "id": "3a13db08-d94a-4878-b492-0134bc373efd",
+            "disposition": "PUT_BACK",
+            "targetShelf": {
+              "id": "239da022-6ce0-4083-bf17-ee9443c17706",
+              "code": "B-02-02",
+              "type": "SHELF"
+            },
+            "decidedBy": {
+              "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+              "name": "Sadia"
+            },
+            "decidedAt": "2026-11-28T17:49:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b1a7bec1-0d1f-4454-a091-e8bd6290dfca",
+      "returnNumber": "RET-36",
+      "shop": {
+        "id": "3a4d6158-288a-446d-b5d5-ce61824507c5",
+        "name": "New Madina Store"
+      },
+      "salesOrder": {
+        "id": "e9b9ffb6-6229-4382-bc97-99c922230d47",
+        "soNumber": "SO-5530"
+      },
+      "deliveryId": "396192ed-067e-4fd1-b908-f23da7706046",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "DECIDED",
+      "creditAmount": "50.00",
+      "recordedBy": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "createdAt": "2026-11-24T07:26:00.000Z",
+      "updatedAt": "2026-11-25T15:26:00.000Z",
+      "atDelivery": true,
+      "items": [
+        {
+          "id": "5a769e29-70b4-4ec9-80b7-a390ddd6ea36",
+          "salesOrderItemId": "06a9094f-e4e6-4847-80bd-180a286800c0",
+          "product": {
+            "id": "f92b5789-e0f9-4a2f-b187-8bb9c40ef26a",
+            "name": "Plain Cake 60 g",
+            "sku": "CK-60"
+          },
+          "batch": {
+            "id": "88943f7f-8597-49c8-b8cc-40b87574db23",
+            "batchNumber": "CK60-OP1",
+            "expiryDate": "2027-06-15"
+          },
+          "quantity": 1,
+          "reason": "DAMAGED",
+          "unitPrice": "20.00",
+          "decision": {
+            "id": "d1fd1554-08a4-4e79-9039-d2608a19d6b0",
+            "disposition": "RETURN_TO_SUPPLIER",
+            "targetShelf": null,
+            "decidedBy": {
+              "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+              "name": "Sadia"
+            },
+            "decidedAt": "2026-11-25T15:26:00.000Z"
+          }
+        },
+        {
+          "id": "c19974dc-7ecd-4f14-841c-13c62238d3b2",
+          "salesOrderItemId": "4194b185-27d7-44ea-b0be-8bd7ffb91d6f",
+          "product": {
+            "id": "07b1d20c-cc8c-45f1-8e32-6930cacc82c2",
+            "name": "Lychee Drink 200 ml",
+            "sku": "LD-200"
+          },
+          "batch": {
+            "id": "49064f9a-5d10-4e3f-9d5a-65f468a57b66",
+            "batchNumber": "LD200-OP1",
+            "expiryDate": "2027-04-20"
+          },
+          "quantity": 1,
+          "reason": "NOT_WANTED",
+          "unitPrice": "30.00",
+          "decision": {
+            "id": "80a90619-8928-4541-9b29-855e21db6193",
+            "disposition": "PUT_BACK",
+            "targetShelf": {
+              "id": "9dad33d4-0524-4246-84ab-694b72d74ea8",
+              "code": "A-04-04",
+              "type": "SHELF"
+            },
+            "decidedBy": {
+              "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+              "name": "Sadia"
+            },
+            "decidedAt": "2026-11-25T15:26:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "df3aaca8-0993-43ef-865d-e6d942061525",
+      "returnNumber": "RET-35",
+      "shop": {
+        "id": "abe07ae5-89b4-43df-80de-8c6c25614ec0",
+        "name": "Green Corner Shop"
+      },
+      "salesOrder": {
+        "id": "d5db01d0-3ff7-460e-ae21-04a2dac0c707",
+        "soNumber": "SO-5525"
+      },
+      "deliveryId": null,
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "DECIDED",
+      "creditAmount": "110.00",
+      "recordedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "createdAt": "2026-11-24T07:16:00.000Z",
+      "updatedAt": "2026-11-25T09:16:00.000Z",
+      "atDelivery": false,
+      "items": [
+        {
+          "id": "392ff2cc-b2da-446b-82fe-f30fbf803f74",
+          "salesOrderItemId": "dfdabb2b-94db-4cfb-8dd8-f878fee91b11",
+          "product": {
+            "id": "2867180a-da0a-4d17-bc87-11e08673ff59",
+            "name": "Beauty Soap 100 g",
+            "sku": "BS-100"
+          },
+          "batch": {
+            "id": "99892e50-45d6-42ae-a7f3-6e72dd046d47",
+            "batchNumber": "BS100-OP1",
+            "expiryDate": "2027-01-14"
+          },
+          "quantity": 2,
+          "reason": "NOT_WANTED",
+          "unitPrice": "55.00",
+          "decision": {
+            "id": "20017d68-f85b-4189-bd4a-7a4c2924bd6a",
+            "disposition": "PUT_BACK",
+            "targetShelf": {
+              "id": "4a61f2df-ef64-4b08-8d0e-7c11f575d4bc",
+              "code": "B-01-01",
+              "type": "SHELF"
+            },
+            "decidedBy": {
+              "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+              "name": "Sadia"
+            },
+            "decidedAt": "2026-11-25T09:16:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "5c2f1902-434b-4502-9ad0-18696e617c2a",
+      "returnNumber": "RET-34",
+      "shop": {
+        "id": "480245af-f64f-4d95-84bf-37e2fcc15e07",
+        "name": "Karim Store"
+      },
+      "salesOrder": {
+        "id": "65c78f23-047c-4b36-8e03-b031de8b2aa0",
+        "soNumber": "SO-5531"
+      },
+      "deliveryId": "394efe06-88dd-4946-a2cd-adc5f12304e6",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "IN_QUARANTINE",
+      "creditAmount": "140.00",
+      "recordedBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "createdAt": "2026-11-24T07:00:00.000Z",
+      "updatedAt": "2026-11-24T07:00:00.000Z",
+      "atDelivery": true,
+      "items": [
+        {
+          "id": "e8284716-39ba-437b-9993-b4cbfe2ef372",
+          "salesOrderItemId": "ddb1e3d6-adee-4b7c-8027-ebc1cb3276e1",
+          "product": {
+            "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+            "name": "Mango Juice 250 ml",
+            "sku": "MJ-250"
+          },
+          "batch": {
+            "id": "e6ee7b01-f280-40ac-9076-0312f1881df9",
+            "batchNumber": "MJ-2412",
+            "expiryDate": "2027-06-30"
+          },
+          "quantity": 2,
+          "reason": "DAMAGED",
+          "unitPrice": "70.00",
+          "decision": null
+        }
+      ]
+    },
+    {
+      "id": "9ca9ff76-714b-4979-8f1b-5a80ad7a8fc3",
+      "returnNumber": "RET-33",
+      "shop": {
+        "id": "0498a159-1ed0-467c-ab06-c25730d456fd",
+        "name": "Asha Super Shop"
+      },
+      "salesOrder": {
+        "id": "4257770c-0178-456c-bbb2-f6ddaf60ef0c",
+        "soNumber": "SO-5521"
+      },
+      "deliveryId": "ec2c9f56-d800-4321-9175-d783f1e4219c",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "DECIDED",
+      "creditAmount": "60.00",
+      "recordedBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "createdAt": "2026-11-20T06:46:00.000Z",
+      "updatedAt": "2026-11-21T03:46:00.000Z",
+      "atDelivery": true,
+      "items": [
+        {
+          "id": "e823ba6a-076a-4a68-9690-f3b7fa055d8d",
+          "salesOrderItemId": "addff726-a4c4-4507-8730-98562c79056c",
+          "product": {
+            "id": "f92b5789-e0f9-4a2f-b187-8bb9c40ef26a",
+            "name": "Plain Cake 60 g",
+            "sku": "CK-60"
+          },
+          "batch": {
+            "id": "88943f7f-8597-49c8-b8cc-40b87574db23",
+            "batchNumber": "CK60-OP1",
+            "expiryDate": "2027-06-15"
+          },
+          "quantity": 3,
+          "reason": "EXPIRED",
+          "unitPrice": "20.00",
+          "decision": {
+            "id": "d73b63db-1c4e-4685-8638-0fd63567e8a2",
+            "disposition": "DISPOSE",
+            "targetShelf": null,
+            "decidedBy": {
+              "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+              "name": "Sadia"
+            },
+            "decidedAt": "2026-11-21T03:46:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "37bfc589-fb90-42c6-b38c-45a793cf9058",
+      "returnNumber": "RET-32",
+      "shop": {
+        "id": "2b43ddf3-cb2a-4653-b718-73f1b2b41a3a",
+        "name": "Shuvo Departmental"
+      },
+      "salesOrder": {
+        "id": "3fa33d37-b818-41cf-b394-52e41a1c80dc",
+        "soNumber": "SO-5505"
+      },
+      "deliveryId": null,
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "DECIDED",
+      "creditAmount": "40.00",
+      "recordedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "createdAt": "2026-11-16T07:53:00.000Z",
+      "updatedAt": "2026-11-17T09:53:00.000Z",
+      "atDelivery": false,
+      "items": [
+        {
+          "id": "907847f0-431c-4884-97ee-dea45dd5c9fc",
+          "salesOrderItemId": "ccb2274e-e2a8-4ab1-9eeb-f9bf6b8fc78d",
+          "product": {
+            "id": "f92b5789-e0f9-4a2f-b187-8bb9c40ef26a",
+            "name": "Plain Cake 60 g",
+            "sku": "CK-60"
+          },
+          "batch": {
+            "id": "88943f7f-8597-49c8-b8cc-40b87574db23",
+            "batchNumber": "CK60-OP1",
+            "expiryDate": "2027-06-15"
+          },
+          "quantity": 2,
+          "reason": "DAMAGED",
+          "unitPrice": "20.00",
+          "decision": {
+            "id": "0bc3bf3b-8222-4c71-b91a-d511a1ef062a",
+            "disposition": "RETURN_TO_SUPPLIER",
+            "targetShelf": null,
+            "decidedBy": {
+              "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+              "name": "Sadia"
+            },
+            "decidedAt": "2026-11-17T09:53:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "4a4ac31c-fcf1-4da1-840d-4066c2438dd5",
+      "returnNumber": "RET-31",
+      "shop": {
+        "id": "44cec4fc-0176-4187-8d02-ab2c189088f8",
+        "name": "Janata Grocery"
+      },
+      "salesOrder": {
+        "id": "bc8037b0-25ed-44ef-bfc1-38874ee9be3f",
+        "soNumber": "SO-5503"
+      },
+      "deliveryId": "dfbdfb6d-72f5-46a6-a778-6aaf38b5023c",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "DECIDED",
+      "creditAmount": "555.00",
+      "recordedBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "createdAt": "2026-11-12T06:29:00.000Z",
+      "updatedAt": "2026-11-13T04:29:00.000Z",
+      "atDelivery": true,
+      "items": [
+        {
+          "id": "feecfeef-c3bc-492c-857d-9e174294b0f4",
+          "salesOrderItemId": "c39cb8b3-e12a-4f68-9fad-9ec0127e05d5",
+          "product": {
+            "id": "67cb1ac6-4ed0-425a-93ac-f6efbe67a626",
+            "name": "Condensed Milk 390 g",
+            "sku": "CM-390"
+          },
+          "batch": {
+            "id": "4f30f56d-8878-4700-a4a3-d006b114acbc",
+            "batchNumber": "CM390-OP1",
+            "expiryDate": "2027-01-02"
+          },
+          "quantity": 3,
+          "reason": "NOT_WANTED",
+          "unitPrice": "95.00",
+          "decision": {
+            "id": "18b5b5c6-aee1-44e3-917f-06c8b27b09d4",
+            "disposition": "PUT_BACK",
+            "targetShelf": {
+              "id": "239da022-6ce0-4083-bf17-ee9443c17706",
+              "code": "B-02-02",
+              "type": "SHELF"
+            },
+            "decidedBy": {
+              "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+              "name": "Sadia"
+            },
+            "decidedAt": "2026-11-13T04:29:00.000Z"
+          }
+        },
+        {
+          "id": "a4bec394-cd79-4e31-b918-8b4a8283c4a5",
+          "salesOrderItemId": "3b87a387-b70c-4108-828c-41596145a9ca",
+          "product": {
+            "id": "e02573a2-d59e-4c89-9cbf-31ca763fb478",
+            "name": "Coconut Hair Oil 200 ml",
+            "sku": "HO-200"
+          },
+          "batch": {
+            "id": "bacb3e5b-6f5e-4802-8b59-ba8b85666d2d",
+            "batchNumber": "HO200-OP1",
+            "expiryDate": "2026-12-28"
+          },
+          "quantity": 2,
+          "reason": "WRONG_PRODUCT",
+          "unitPrice": "135.00",
+          "decision": {
+            "id": "606ffc86-3bec-4b73-8269-3e8492dc6759",
+            "disposition": "PUT_BACK",
+            "targetShelf": {
+              "id": "022a29fa-defe-43ea-a8de-4bbbbf266bc2",
+              "code": "C-02-02",
+              "type": "SHELF"
+            },
+            "decidedBy": {
+              "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+              "name": "Sadia"
+            },
+            "decidedAt": "2026-11-13T04:29:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "337aee54-737b-44ed-b50c-fabc88fd52dd",
+      "returnNumber": "RET-30",
+      "shop": {
+        "id": "02c23c21-9440-4c8d-be6a-50a74421ecda",
+        "name": "Rongdhonu Store"
+      },
+      "salesOrder": {
+        "id": "fd90aa06-a0e8-483d-9d7b-12491cf577ab",
+        "soNumber": "SO-5494"
+      },
+      "deliveryId": "5bbc067c-8fda-46b5-93d2-5c4ec04572da",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "DECIDED",
+      "creditAmount": "84.00",
+      "recordedBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "createdAt": "2026-11-08T06:38:00.000Z",
+      "updatedAt": "2026-11-09T09:38:00.000Z",
+      "atDelivery": true,
+      "items": [
+        {
+          "id": "572dd1c5-9d2a-4ac0-813e-348e1552a4d5",
+          "salesOrderItemId": "f7e14977-5778-4720-8b5f-05bb7a5b6e77",
+          "product": {
+            "id": "f92b5789-e0f9-4a2f-b187-8bb9c40ef26a",
+            "name": "Plain Cake 60 g",
+            "sku": "CK-60"
+          },
+          "batch": {
+            "id": "88943f7f-8597-49c8-b8cc-40b87574db23",
+            "batchNumber": "CK60-OP1",
+            "expiryDate": "2027-06-15"
+          },
+          "quantity": 3,
+          "reason": "DAMAGED",
+          "unitPrice": "20.00",
+          "decision": {
+            "id": "6a62b6fb-5fb9-4e28-aa52-c5b499957b27",
+            "disposition": "RETURN_TO_SUPPLIER",
+            "targetShelf": null,
+            "decidedBy": {
+              "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+              "name": "Sadia"
+            },
+            "decidedAt": "2026-11-09T09:38:00.000Z"
+          }
+        },
+        {
+          "id": "e5516b82-7d33-43af-8f6c-42374853b5ae",
+          "salesOrderItemId": "e1adb936-c7c3-4642-9bc0-f6e9cfa2ed55",
+          "product": {
+            "id": "af7eb6e6-0816-4429-9e5a-96df3522366a",
+            "name": "Peanut Pack 35 g",
+            "sku": "PN-35"
+          },
+          "batch": {
+            "id": "329a9ce3-19bb-440e-85be-9b210208126e",
+            "batchNumber": "PN-2705B",
+            "expiryDate": "2027-05-01"
+          },
+          "quantity": 2,
+          "reason": "NOT_WANTED",
+          "unitPrice": "12.00",
+          "decision": {
+            "id": "7f40d6dc-1b46-41e8-aaf7-850a03862169",
+            "disposition": "PUT_BACK",
+            "targetShelf": {
+              "id": "c99e7cd3-464d-4be6-8960-6356affb89ae",
+              "code": "A-01-04",
+              "type": "SHELF"
+            },
+            "decidedBy": {
+              "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+              "name": "Sadia"
+            },
+            "decidedAt": "2026-11-09T09:38:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ff28551b-f3f3-4842-a891-3cd061c222f2",
+      "returnNumber": "RET-29",
+      "shop": {
+        "id": "f3196109-b7e2-4a40-9570-4ba3707b9639",
+        "name": "Sonar Bangla Store"
+      },
+      "salesOrder": {
+        "id": "5c05f2e1-59db-4036-904d-78d35d9ba48d",
+        "soNumber": "SO-5476"
+      },
+      "deliveryId": "88c394d7-8228-4df0-98f9-bf0a33605480",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "DECIDED",
+      "creditAmount": "54.00",
+      "recordedBy": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "createdAt": "2026-11-01T06:11:00.000Z",
+      "updatedAt": "2026-11-02T10:11:00.000Z",
+      "atDelivery": true,
+      "items": [
+        {
+          "id": "9acac1eb-1c58-4985-9cdc-b4a6d1196012",
+          "salesOrderItemId": "9c3c8027-4505-436e-b71e-905426f3752b",
+          "product": {
+            "id": "431689f0-b949-49a3-98ab-d43647871220",
+            "name": "Drinking Water 500 ml",
+            "sku": "DW-500"
+          },
+          "batch": {
+            "id": "45533c5b-684e-4b1c-879d-2a476e2589ce",
+            "batchNumber": "DW500-OP1",
+            "expiryDate": "2027-01-07"
+          },
+          "quantity": 3,
+          "reason": "WRONG_PRODUCT",
+          "unitPrice": "18.00",
+          "decision": {
+            "id": "6a381344-1009-4136-964c-7d490b2b66b8",
+            "disposition": "PUT_BACK",
+            "targetShelf": {
+              "id": "c737f367-40e3-4091-a39a-4ee157679cb1",
+              "code": "B-02-03",
+              "type": "SHELF"
+            },
+            "decidedBy": {
+              "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+              "name": "Sadia"
+            },
+            "decidedAt": "2026-11-02T10:11:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d4abb34a-1a85-405d-918f-dabfec990e53",
+      "returnNumber": "RET-28",
+      "shop": {
+        "id": "e561d346-c197-41c2-886f-4daf1547f978",
+        "name": "Tista Store"
+      },
+      "salesOrder": {
+        "id": "13ad11a4-6972-4daa-91ee-4a969a7a51c7",
+        "soNumber": "SO-5465"
+      },
+      "deliveryId": null,
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "DECIDED",
+      "creditAmount": "136.00",
+      "recordedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "createdAt": "2026-10-30T07:58:00.000Z",
+      "updatedAt": "2026-10-31T09:58:00.000Z",
+      "atDelivery": false,
+      "items": [
+        {
+          "id": "14bf8ae5-60d8-4ee6-b015-dec3b8c50809",
+          "salesOrderItemId": "8b9ab8e0-f4c7-4e30-9e5e-18c5bca99dac",
+          "product": {
+            "id": "51da472d-de79-4f41-8beb-6517f64258ff",
+            "name": "Orange Juice 250 ml",
+            "sku": "OJ-250"
+          },
+          "batch": {
+            "id": "150d3dbe-b58e-4ddf-ad83-3ce23d87fdd1",
+            "batchNumber": "OJ250-OP1",
+            "expiryDate": "2027-07-29"
+          },
+          "quantity": 2,
+          "reason": "WRONG_PRODUCT",
+          "unitPrice": "68.00",
+          "decision": {
+            "id": "8571b1ef-6235-4e41-8b73-ea52d603d7d8",
+            "disposition": "PUT_BACK",
+            "targetShelf": {
+              "id": "f643b1a1-ff8e-4022-b6e0-88c68781e970",
+              "code": "A-03-01",
+              "type": "SHELF"
+            },
+            "decidedBy": {
+              "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+              "name": "Sadia"
+            },
+            "decidedAt": "2026-10-31T09:58:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "55fed0db-015b-4d30-8c65-1ec0557f69e6",
+      "returnNumber": "RET-27",
+      "shop": {
+        "id": "b3d6964d-4b3b-47be-8cd5-16dba2cfe36a",
+        "name": "Oxygen Corner Shop"
+      },
+      "salesOrder": {
+        "id": "973f251d-911a-40a0-80d1-d8043aa685b1",
+        "soNumber": "SO-5467"
+      },
+      "deliveryId": "6ef75b35-24bc-40e1-b5c7-5a428c208c66",
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "status": "DECIDED",
+      "creditAmount": "420.00",
+      "recordedBy": {
+        "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+        "name": "Babul"
+      },
+      "createdAt": "2026-10-28T06:47:00.000Z",
+      "updatedAt": "2026-10-29T16:47:00.000Z",
+      "atDelivery": true,
+      "items": [
+        {
+          "id": "8410e4fb-2c61-482c-b29c-cbb0b31c4586",
+          "salesOrderItemId": "32cbf588-3174-4928-b7e3-8b99d5df0a25",
+          "product": {
+            "id": "7e4823f3-e880-4055-b5ef-b8ef730a99d4",
+            "name": "Black Tea 400 g",
+            "sku": "BT-400"
+          },
+          "batch": {
+            "id": "fd680552-8c7d-4613-8d59-b4a714628ad2",
+            "batchNumber": "BT400-OP1",
+            "expiryDate": "2027-01-01"
+          },
+          "quantity": 2,
+          "reason": "NOT_WANTED",
+          "unitPrice": "210.00",
+          "decision": {
+            "id": "600b3d4e-bee2-439e-a16a-4ee5f37ed854",
+            "disposition": "PUT_BACK",
+            "targetShelf": {
+              "id": "db17668d-3cad-4e72-86bd-5e07506bf487",
+              "code": "B-01-04",
+              "type": "SHELF"
+            },
+            "decidedBy": {
+              "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+              "name": "Imran"
+            },
+            "decidedAt": "2026-10-29T16:47:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "47c6c434-02e4-46da-9698-18cf827e1207",
+      "returnNumber": "RET-26",
+      "shop": {
+        "id": "ce8e59b3-ddc2-4a67-93a6-41eba641f4ee",
+        "name": "Bhorer Alo Store"
+      },
+      "salesOrder": {
+        "id": "39c1047e-77a4-49e3-8d26-1ef00e87c109",
+        "soNumber": "SO-5458"
+      },
+      "deliveryId": "93f2ac34-8dab-4156-8c77-b6d9470f732b",
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "DECIDED",
+      "creditAmount": "789.00",
+      "recordedBy": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "createdAt": "2026-10-24T07:23:00.000Z",
+      "updatedAt": "2026-10-25T04:23:00.000Z",
+      "atDelivery": true,
+      "items": [
+        {
+          "id": "f4990b02-31fe-402e-af5e-04c2d4a1de35",
+          "salesOrderItemId": "c978fa18-2cf5-42a2-8ed6-a714fb1a6aa8",
+          "product": {
+            "id": "7a4a7073-b408-44eb-9892-9a14bb602450",
+            "name": "Butter 200 g",
+            "sku": "BT-200"
+          },
+          "batch": {
+            "id": "21fd683a-a624-4e0a-8b18-6417883ba990",
+            "batchNumber": "BT200-OP1",
+            "expiryDate": "2027-12-04"
+          },
+          "quantity": 3,
+          "reason": "DAMAGED",
+          "unitPrice": "255.00",
+          "decision": {
+            "id": "686c47f7-5f88-47e1-ad9d-5516aa91eb80",
+            "disposition": "DISPOSE",
+            "targetShelf": null,
+            "decidedBy": {
+              "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+              "name": "Sadia"
+            },
+            "decidedAt": "2026-10-25T04:23:00.000Z"
+          }
+        },
+        {
+          "id": "f7b5adfe-557b-4aeb-b2a6-6e717168de73",
+          "salesOrderItemId": "8d9dadae-bca0-4f9e-8529-5b2207fd64bc",
+          "product": {
+            "id": "af7eb6e6-0816-4429-9e5a-96df3522366a",
+            "name": "Peanut Pack 35 g",
+            "sku": "PN-35"
+          },
+          "batch": {
+            "id": "f37ac0cc-9c73-4d87-a784-72b3f12c688a",
+            "batchNumber": "PN35-OP1",
+            "expiryDate": "2027-08-09"
+          },
+          "quantity": 2,
+          "reason": "NOT_WANTED",
+          "unitPrice": "12.00",
+          "decision": {
+            "id": "6a1f8163-2a05-48e2-bab8-a29b17cad6e5",
+            "disposition": "PUT_BACK",
+            "targetShelf": {
+              "id": "c99e7cd3-464d-4be6-8960-6356affb89ae",
+              "code": "A-01-04",
+              "type": "SHELF"
+            },
+            "decidedBy": {
+              "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+              "name": "Sadia"
+            },
+            "decidedAt": "2026-10-25T04:23:00.000Z"
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 20,
+    "total": 19,
+    "totalPages": 1
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Notifications loaded",
+  "requestId": "00000000-0000-4000-8000-000000000071",
+  "data": [
+    {
+      "id": "f22221f0-e2d1-46a3-90ee-32d923b274f2",
+      "kind": "CREDIT_OVERRIDE_NEEDED",
+      "title": "Ma Babar Doa Store is over its credit limit",
+      "linkPath": "/sales-orders/a9d257fe-f8df-4dfe-8635-65dddaa5a4f1",
+      "readAt": null,
+      "createdAt": "2026-12-18T05:13:00.000Z"
+    },
+    {
+      "id": "6e29f3e2-df16-4b58-b16a-32c4727393f9",
+      "kind": "COUNT_APPROVAL_NEEDED",
+      "title": "CNT-16 is ready to check",
+      "linkPath": "/stock-adjustments/6fd40e0f-abc9-4592-9ded-20631bcfb18c",
+      "readAt": null,
+      "createdAt": "2026-12-17T14:00:00.000Z"
+    },
+    {
+      "id": "8d8a6145-fe1f-434f-a3ae-7d49888b92bc",
+      "kind": "PO_APPROVED",
+      "title": "PO-1067 was approved",
+      "linkPath": "/purchase-orders/7080ea63-5bf2-41b6-a248-51726a519962",
+      "readAt": "2026-12-17T06:52:00.000Z",
+      "createdAt": "2026-12-17T04:52:00.000Z"
+    },
+    {
+      "id": "9435bcbe-319f-4f3b-8455-504384382f79",
+      "kind": "PO_DATE_CHANGED",
+      "title": "A supplier changed a delivery date",
+      "linkPath": "/purchase-orders",
+      "readAt": "2026-12-16T08:00:00.000Z",
+      "createdAt": "2026-12-16T06:00:00.000Z"
+    },
+    {
+      "id": "3457e885-5795-4f28-9796-4f526c309699",
+      "kind": "SYSTEM",
+      "title": "Your plan renews next month",
+      "linkPath": "/settings",
+      "readAt": "2026-12-16T08:00:00.000Z",
+      "createdAt": "2026-12-16T06:00:00.000Z"
+    },
+    {
+      "id": "717734e2-b29f-4616-a615-a91f2f419e6f",
+      "kind": "PO_RESPONDED",
+      "title": "Fresh Foods accepted PO-1066",
+      "linkPath": "/purchase-orders/2e955632-8829-4ac1-9f91-b02650e20bc8",
+      "readAt": "2026-12-15T12:14:00.000Z",
+      "createdAt": "2026-12-15T10:14:00.000Z"
+    },
+    {
+      "id": "9623e502-5513-489d-8edd-82aa9a991d57",
+      "kind": "PO_RESPONDED",
+      "title": "Lotus Personal Care accepted PO-1065",
+      "linkPath": "/purchase-orders/2a44a61d-8875-498d-8eb0-8fc7b9e58e1e",
+      "readAt": "2026-12-15T11:55:00.000Z",
+      "createdAt": "2026-12-15T09:55:00.000Z"
+    },
+    {
+      "id": "e3c771ec-8065-40f6-8e21-02b53bb8e9f6",
+      "kind": "PO_APPROVED",
+      "title": "PO-1066 was approved",
+      "linkPath": "/purchase-orders/2e955632-8829-4ac1-9f91-b02650e20bc8",
+      "readAt": "2026-12-15T09:44:00.000Z",
+      "createdAt": "2026-12-15T07:44:00.000Z"
+    },
+    {
+      "id": "e70c6a3f-db8d-443f-8116-c7d2103db25d",
+      "kind": "PO_APPROVED",
+      "title": "PO-1065 was approved",
+      "linkPath": "/purchase-orders/2a44a61d-8875-498d-8eb0-8fc7b9e58e1e",
+      "readAt": "2026-12-15T09:25:00.000Z",
+      "createdAt": "2026-12-15T07:25:00.000Z"
+    },
+    {
+      "id": "436ab167-2754-408c-a7db-1d7ad3d0c7a9",
+      "kind": "PROBLEM_REPLY",
+      "title": "Reply: Wrong shop name on an invoice",
+      "linkPath": "/help",
+      "readAt": "2026-12-15T07:00:00.000Z",
+      "createdAt": "2026-12-15T05:00:00.000Z"
+    },
+    {
+      "id": "2795dab4-6580-4e12-95f7-4fa02e8c931b",
+      "kind": "PROBLEM_REPLY",
+      "title": "Reply: Cannot scan in the cold room",
+      "linkPath": "/help",
+      "readAt": "2026-12-15T07:00:00.000Z",
+      "createdAt": "2026-12-15T05:00:00.000Z"
+    },
+    {
+      "id": "40365849-f82c-4da4-8a5a-856777948a36",
+      "kind": "TRANSFER_ARRIVED",
+      "title": "TR-23 is on its way",
+      "linkPath": "/transfers/bfa183f0-f42d-48ee-bed9-30444fea4244",
+      "readAt": "2026-12-14T08:58:00.000Z",
+      "createdAt": "2026-12-14T06:58:00.000Z"
+    },
+    {
+      "id": "efbe8219-a155-428b-8ff4-16373857bf01",
+      "kind": "PO_RESPONDED",
+      "title": "Bengal Tea and Stationery accepted PO-1064",
+      "linkPath": "/purchase-orders/ef17d293-b93c-4bdd-ae6a-479aa7988d11",
+      "readAt": "2026-12-13T09:50:00.000Z",
+      "createdAt": "2026-12-13T07:50:00.000Z"
+    },
+    {
+      "id": "655bc3fa-8fba-405d-9002-57067201e649",
+      "kind": "PO_APPROVED",
+      "title": "PO-1064 was approved",
+      "linkPath": "/purchase-orders/ef17d293-b93c-4bdd-ae6a-479aa7988d11",
+      "readAt": "2026-12-13T07:20:00.000Z",
+      "createdAt": "2026-12-13T05:20:00.000Z"
+    },
+    {
+      "id": "4ee22c78-bcd2-4849-9ace-19f3edf14e7a",
+      "kind": "PO_RESPONDED",
+      "title": "Golden Grain Mills accepted PO-1063",
+      "linkPath": "/purchase-orders/2b73c733-13f4-4e7f-9a61-b6bc09ecd934",
+      "readAt": "2026-12-12T12:11:00.000Z",
+      "createdAt": "2026-12-12T10:11:00.000Z"
+    },
+    {
+      "id": "3644d97f-08a4-4a7a-8406-80be404e0134",
+      "kind": "PO_APPROVED",
+      "title": "PO-1063 was approved",
+      "linkPath": "/purchase-orders/2b73c733-13f4-4e7f-9a61-b6bc09ecd934",
+      "readAt": "2026-12-12T09:41:00.000Z",
+      "createdAt": "2026-12-12T07:41:00.000Z"
+    },
+    {
+      "id": "82090bbc-29ae-497f-b5dd-26943c9e5a57",
+      "kind": "COUNT_APPROVAL_NEEDED",
+      "title": "CNT-15 is ready to check",
+      "linkPath": "/stock-adjustments/aa0e61e8-264b-4b54-b17f-a657c5c7093c",
+      "readAt": "2026-12-11T16:00:00.000Z",
+      "createdAt": "2026-12-11T14:00:00.000Z"
+    },
+    {
+      "id": "34412190-01d1-4ba2-ad3c-5b33bae7d3cf",
+      "kind": "CREDIT_OVERRIDE_NEEDED",
+      "title": "Asha Super Shop is over its credit limit",
+      "linkPath": "/sales-orders/34e07bc0-3cde-4640-80e3-743c0243ebde",
+      "readAt": "2026-12-10T15:04:00.000Z",
+      "createdAt": "2026-12-10T13:04:00.000Z"
+    },
+    {
+      "id": "60d3a130-dd7d-4617-b114-c6afbe3f0be7",
+      "kind": "PO_APPROVED",
+      "title": "PO-1062 was approved",
+      "linkPath": "/purchase-orders/c09375d4-06b8-471a-9a98-c9646722c827",
+      "readAt": "2026-12-09T10:21:00.000Z",
+      "createdAt": "2026-12-09T08:21:00.000Z"
+    },
+    {
+      "id": "a54160d0-d081-41be-860e-e7cd968c88b9",
+      "kind": "PO_RESPONDED",
+      "title": "Fresh Foods declined PO-1061",
+      "linkPath": "/purchase-orders/434285d2-2b19-41dc-ae32-35f07704ef4a",
+      "readAt": "2026-12-08T02:38:00.000Z",
+      "createdAt": "2026-12-08T00:38:00.000Z"
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 20,
+    "total": 65,
+    "totalPages": 4
+  }
+}

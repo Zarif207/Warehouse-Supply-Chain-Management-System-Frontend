@@ -1,0 +1,101 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Shop payments loaded",
+  "requestId": "00000000-0000-4000-8000-000000000042",
+  "data": {
+    "shop": {
+      "id": "480245af-f64f-4d95-84bf-37e2fcc15e07",
+      "name": "Karim Store",
+      "creditLimit": "10000.00",
+      "paymentTermsDays": 15
+    },
+    "due": "0.00",
+    "balance": "0.00",
+    "openingDue": "0.00",
+    "bills": [
+      {
+        "id": "65c78f23-047c-4b36-8e03-b031de8b2aa0",
+        "soNumber": "SO-5531",
+        "deliveredAt": "2026-11-24T07:00:00.000Z",
+        "dueDate": "2026-12-09",
+        "totalAmount": "1260.00",
+        "amountPaid": "1260.00",
+        "paymentStatus": "PAID",
+        "isOverdue": false,
+        "createdAt": "2026-11-23T05:00:00.000Z"
+      }
+    ],
+    "payments": [
+      {
+        "id": "def33302-f613-4d0c-9ea4-4508842580db",
+        "amount": "260.00",
+        "method": "BKASH",
+        "paidOn": "2026-12-04",
+        "reference": "TX98390533",
+        "deliveryId": null,
+        "receivedBy": {
+          "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+          "name": "Rafi"
+        },
+        "collectionStatus": "HANDED_IN",
+        "handedInConfirmedBy": null,
+        "handedInAt": null,
+        "reversesPaymentId": null,
+        "createdAt": "2026-12-04T10:00:00.000Z",
+        "allocations": [
+          {
+            "salesOrder": {
+              "id": "65c78f23-047c-4b36-8e03-b031de8b2aa0",
+              "soNumber": "SO-5531"
+            },
+            "amount": "260.00"
+          }
+        ]
+      },
+      {
+        "id": "6b587b2f-4b52-4975-beb3-547ed86db993",
+        "amount": "1000.00",
+        "method": "CASH",
+        "paidOn": "2026-11-24",
+        "reference": null,
+        "deliveryId": "394efe06-88dd-4946-a2cd-adc5f12304e6",
+        "receivedBy": {
+          "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+          "name": "Jamal"
+        },
+        "collectionStatus": "HANDED_IN",
+        "handedInConfirmedBy": {
+          "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+          "name": "Sadia"
+        },
+        "handedInAt": "2026-11-24T11:00:00.000Z",
+        "reversesPaymentId": null,
+        "createdAt": "2026-11-24T07:00:00.000Z",
+        "allocations": [
+          {
+            "salesOrder": {
+              "id": "65c78f23-047c-4b36-8e03-b031de8b2aa0",
+              "soNumber": "SO-5531"
+            },
+            "amount": "1000.00"
+          }
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "id": "5c2f1902-434b-4502-9ad0-18696e617c2a",
+        "returnNumber": "RET-34",
+        "salesOrder": {
+          "id": "65c78f23-047c-4b36-8e03-b031de8b2aa0",
+          "soNumber": "SO-5531"
+        },
+        "creditAmount": "140.00",
+        "atDelivery": true,
+        "createdAt": "2026-11-24T07:00:00.000Z"
+      }
+    ]
+  }
+}

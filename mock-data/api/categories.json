@@ -1,0 +1,49 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Categories loaded",
+  "requestId": "00000000-0000-4000-8000-000000000021",
+  "data": [
+    {
+      "id": "c84132c4-cd31-425f-a73a-0feb9b05ec5d",
+      "name": "Beverages",
+      "productCount": 5
+    },
+    {
+      "id": "2d1cc5ce-19e6-432f-80d5-bd15e5daf9c8",
+      "name": "Dairy",
+      "productCount": 6
+    },
+    {
+      "id": "a611b71a-a49e-4154-ac64-89b22cec8d15",
+      "name": "Rice and flour",
+      "productCount": 6
+    },
+    {
+      "id": "564835f7-cc65-472e-9f40-0aa067201e74",
+      "name": "Oil and spices",
+      "productCount": 7
+    },
+    {
+      "id": "e3f9c7c1-e075-4c1a-a8af-f1d34dff8406",
+      "name": "Snacks",
+      "productCount": 8
+    },
+    {
+      "id": "a29ecd56-9706-40ed-96d7-4a47804c83fb",
+      "name": "Home care",
+      "productCount": 7
+    },
+    {
+      "id": "f7ffcd21-2284-4156-9da6-74f0cdaad73d",
+      "name": "Personal care",
+      "productCount": 6
+    },
+    {
+      "id": "6fff26e2-6ecc-4480-a223-208cde4d1bbe",
+      "name": "Tea and stationery",
+      "productCount": 5
+    }
+  ]
+}
