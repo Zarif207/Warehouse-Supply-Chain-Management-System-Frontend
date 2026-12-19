@@ -1,10 +1,13 @@
 "use client";
 
 import { PackageCheck } from "lucide-react";
+import { useParams } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import { EmptyState } from "@/components/EmptyState";
+import { Link } from "@/components/navigation/Link";
 import { PageHeader } from "@/components/PageHeader";
+import { Button } from "@/components/ui/button";
 import { summarizeReceipt, toCount } from "../receiving-calc";
 import type { TArrival, TLineDraft } from "../receiving.types";
 import { ArrivalQueue } from "./ArrivalQueue";
@@ -16,6 +19,7 @@ type TReceivingSectionProps = {
 
 export function ReceivingSection(props: TReceivingSectionProps) {
   const { initialArrivals } = props;
+  const { companySlug } = useParams<{ companySlug: string }>();
   const [arrivals, setArrivals] = useState(initialArrivals);
   const [selectedId, setSelectedId] = useState(initialArrivals[0]?.id ?? "");
   const [receiptCount, setReceiptCount] = useState(0);
@@ -45,9 +49,14 @@ export function ReceivingSection(props: TReceivingSectionProps) {
         title="Receiving"
         description="Check every delivery before it reaches a shelf."
         actions={
-          <p className="text-body-sm text-muted">
-            {arrivals.length} waiting{lateCount > 0 ? ` · ${lateCount} late` : ""}
-          </p>
+          <>
+            <p className="text-body-sm text-muted">
+              {arrivals.length} waiting{lateCount > 0 ? ` · ${lateCount} late` : ""}
+            </p>
+            <Button variant="secondary" size="sm" asChild>
+              <Link href={`/workspace/${companySlug}/receiving/putaway`}>Putaway</Link>
+            </Button>
+          </>
         }
       />
       {selected ? (
