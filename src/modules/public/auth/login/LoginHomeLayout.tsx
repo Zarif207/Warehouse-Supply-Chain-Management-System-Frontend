@@ -1,10 +1,10 @@
-import { AuthLayout } from "@/modules/public/auth/components/AuthLayout";
+import { AuthSplitLayout } from "@/modules/public/auth/components/AuthSplitLayout";
 import { LoginSection } from "@/modules/public/auth/login/sections/LoginSection";
 
 export function LoginHomeLayout() {
   return (
-    <AuthLayout>
+    <AuthSplitLayout>
       <LoginSection />
-    </AuthLayout>
+    </AuthSplitLayout>
   );
 }

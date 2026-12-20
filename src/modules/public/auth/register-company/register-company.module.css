@@ -1,0 +1,553 @@
+/*
+ * Create-organization / onboarding design (reference: Onboarding.dc.html,
+ * "Step 2 of 4 — Set up your first warehouse").
+ * Values are transcribed from the reference inline styles so the page matches
+ * it exactly; colours that already exist as theme tokens in globals.css are
+ * referenced through those variables (the reference reds are the project's
+ * error / error-strong / error-soft tokens, same as the sign-in redesign).
+ * Scoped as a CSS module so nothing here leaks into the rest of the app.
+ * The company-account step (Back) reuses the same shell, card, inputs and
+ * buttons so both steps share one visual language.
+ */
+
+.root {
+  min-height: 100vh;
+  background: var(--color-surface-soft);
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  display: flex;
+  flex-direction: column;
+  /* Reference uses the browser default; Tailwind preflight sets 1.5. */
+  line-height: normal;
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  padding: 18px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: var(--color-canvas);
+  border-bottom: 1px solid var(--color-hairline);
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--color-ink);
+}
+
+.brandMark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--color-error);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brandName {
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.help {
+  color: var(--color-muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+.helpButton {
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-error-strong);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.helpButton:hover {
+  color: var(--color-ink);
+}
+
+/* ---------- Layout ---------- */
+
+.content {
+  flex: 1;
+  padding: 40px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  justify-content: center;
+  align-items: flex-start;
+  box-sizing: border-box;
+}
+
+/* ---------- Setup steps ---------- */
+
+.steps {
+  flex: 0 1 260px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.step {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.stepActive {
+  background: var(--color-canvas);
+  border: 1px solid var(--color-error-soft);
+}
+
+.stepBadge {
+  width: 28px;
+  height: 28px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.stepBadgeDone {
+  background: var(--color-success);
+  color: var(--color-canvas);
+}
+
+.stepBadgeActive {
+  background: var(--color-error);
+  color: var(--color-canvas);
+}
+
+.stepBadgeUpcoming {
+  border: 1.5px solid var(--color-border-strong);
+  color: var(--color-muted);
+}
+
+.stepText {
+  display: flex;
+  flex-direction: column;
+}
+
+.stepTitle {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.stepDescription {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+/* ---------- Card ---------- */
+
+.card {
+  flex: 1 1 560px;
+  max-width: 760px;
+  min-width: 0;
+  /* Reference card is content-box: 760px of content plus 32px padding. */
+  box-sizing: content-box;
+  background: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: 14px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.chip {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 99px;
+  white-space: nowrap;
+  display: inline-block;
+  /* Reference "info" chip colours; no theme token exists for these. */
+  color: #1e40af;
+  background: #eff6ff;
+}
+
+.title {
+  margin: 12px 0 0;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  color: var(--color-muted);
+  font-size: 14px;
+  margin: 6px 0 0;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* ---------- Form ---------- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.spanFull {
+  grid-column: 1 / -1;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-body);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--color-ink);
+  background: var(--color-canvas);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 3px var(--color-error-ring);
+}
+
+.inputInvalid {
+  border-color: var(--color-error);
+}
+
+.fieldError {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-error-strong);
+}
+
+.fieldHint {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.passwordWrap {
+  position: relative;
+  display: flex;
+}
+
+.passwordInput {
+  padding-right: 64px;
+}
+
+.passwordToggle {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-error-strong);
+  background: none;
+  border: 0;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+
+.passwordToggle:hover {
+  color: var(--color-ink);
+}
+
+/* ---------- Shelf layout preview ---------- */
+
+.shelfSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.shelfPreview {
+  background: var(--color-surface-soft);
+  border: 1px dashed var(--color-error-soft);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+}
+
+.zoneGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 44px);
+  gap: 6px;
+}
+
+.zoneTile {
+  height: 44px;
+  border-radius: 8px;
+  background: var(--color-error-soft);
+  color: var(--color-error-strong);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zoneTileFirst {
+  background: var(--color-error);
+  color: var(--color-canvas);
+}
+
+.shelfSummary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.shelfCount {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.shelfCodes {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.shelfCodes strong {
+  color: var(--color-ink);
+}
+
+/* ---------- Checkbox boxes (quarantine / demo data) ---------- */
+
+.checkboxBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--color-hairline);
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.checkboxBoxInteractive {
+  cursor: pointer;
+}
+
+.checkboxBoxInteractive:hover {
+  background: var(--color-surface-soft);
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  /* Reference keeps the browser-default checkbox side margins. */
+  margin: 2px 3px 0 4px;
+  accent-color: var(--color-error);
+  flex-shrink: 0;
+}
+
+.checkboxText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.checkboxTitle {
+  font-weight: 600;
+}
+
+.checkboxDescription {
+  color: var(--color-muted);
+}
+
+/* ---------- Feedback ---------- */
+
+.feedback {
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 14px;
+  /* Reference "info" colours; no theme token exists for these. */
+  color: #1e40af;
+  background: #eff6ff;
+}
+
+.feedbackError {
+  color: var(--color-error-strong);
+  background: var(--color-error-soft);
+}
+
+.feedback p {
+  margin: 0;
+}
+
+/* ---------- Footer actions ---------- */
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-hairline-soft);
+}
+
+.footerActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  background: var(--color-canvas);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-body);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--color-surface-soft);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.buttonPrimary {
+  background: var(--color-error);
+  border-color: var(--color-error);
+  color: var(--color-canvas);
+}
+
+.buttonPrimary:hover:not(:disabled) {
+  background: var(--color-error-strong);
+  border-color: var(--color-error-strong);
+}
+
+/* ---------- Company-account step extras ---------- */
+
+.trialBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border: 1px dashed var(--color-error-soft);
+  border-radius: 12px;
+  background: var(--color-surface-soft);
+  font-size: 14px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--color-hairline-soft);
+}
+
+.googleButton {
+  width: 100%;
+}
+
+.signInLine {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.signInLink {
+  font-weight: 600;
+  color: var(--color-error-strong);
+  text-decoration: none;
+}
+
+.signInLink:hover {
+  color: var(--color-ink);
+}
+
+/* ---------- Small screens ----------
+ * The reference layout already wraps (steps above the card) and keeps the
+ * 2/3-column field grids, so only the page gutters shrink here to give the
+ * card more room on phones without changing the desktop design. */
+
+@media (max-width: 640px) {
+  .header {
+    padding: 18px 20px;
+  }
+
+  .content {
+    padding: 28px 20px 40px;
+  }
+
+  .card {
+    padding: 24px 20px;
+  }
+}
