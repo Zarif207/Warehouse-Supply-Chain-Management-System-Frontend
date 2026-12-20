@@ -1,9 +1,11 @@
-import { Suspense } from "react";
+"use client";
+
+import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatBdt } from "@/lib/formatNumber";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { getOrderTotal, isOnOrder } from "./purchase-order-status";
 import { demoPurchaseOrders } from "./purchase-orders.demo";
 import { PurchaseOrdersSection } from "./sections/PurchaseOrdersSection";
@@ -22,10 +24,10 @@ export function PurchaseOrdersHomeLayout(props: TPurchaseOrdersHomeLayoutProps) 
   );
 }
 
-async function PurchaseOrdersContent(props: TPurchaseOrdersHomeLayoutProps) {
+function PurchaseOrdersContent(props: TPurchaseOrdersHomeLayoutProps) {
   const { params } = props;
-  const { companySlug } = await params;
-  const { role } = placeholderSession;
+  const { companySlug } = use(params);
+  const { role } = useWorkspaceSession();
 
   // Staff open accepted orders from their task list when goods arrive; the list is for owner and manager.
   if (role === "staff") {

@@ -1,5 +1,5 @@
 import { formatDate } from "@/lib/formatDate";
-import type { TPlanUsage } from "@/modules/company/workspace-shell/workspace-session";
+import type { TPlanUsage } from "@/modules/company/workspace-shell/plan-usage.demo";
 import type { TPublicPlan } from "@/modules/shared/plans/plans.types";
 import type { TSubscription, TSubscriptionStatus } from "../settings.types";
 

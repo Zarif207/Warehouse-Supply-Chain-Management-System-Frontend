@@ -1,11 +1,13 @@
+"use client";
+
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
 import { Link } from "@/components/navigation/Link";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getShopLedger } from "@/modules/company/shops/shop-ledger";
 import { getDemoShop } from "@/modules/company/shops/shops.demo";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { demoCollectors } from "./payments.demo";
 import { RecordPaymentSection } from "./sections/RecordPaymentSection";
 
@@ -23,11 +25,11 @@ export function RecordPaymentHomeLayout(props: TRecordPaymentHomeLayoutProps) {
   );
 }
 
-async function PaymentContent(props: TRecordPaymentHomeLayoutProps) {
+function PaymentContent(props: TRecordPaymentHomeLayoutProps) {
   const { params } = props;
-  const { companySlug, shopId } = await params;
+  const { companySlug, shopId } = use(params);
   const base = `/workspace/${companySlug}`;
-  const { role, permissions, userName } = placeholderSession;
+  const { role, permissions, userName } = useWorkspaceSession();
 
   // The owner, a manager and an SR record payments. Other staff cannot.
   const canRecord = role !== "staff" || permissions.includes("take-sales-orders");

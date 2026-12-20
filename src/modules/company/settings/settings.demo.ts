@@ -1,4 +1,3 @@
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
 import {
   defaultExpiringSoonDays,
   type TApprovalLimit,
@@ -9,7 +8,7 @@ import {
 // DEMO DATA: no backend contract exists for settings yet. Replace with a module service and hook
 // (see .ai/rules/api.md). Never use it in production.
 export const demoCompanyDetails: TCompanyDetails = {
-  name: placeholderSession.companies[0].name,
+  name: "City Traders",
   address: "House 24, Road 7, Mirpur",
   city: "Dhaka",
   phone: "01700000001",

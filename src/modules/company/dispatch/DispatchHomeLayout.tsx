@@ -1,9 +1,11 @@
-import { Suspense } from "react";
+"use client";
+
+import { Suspense, use } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { Link } from "@/components/navigation/Link";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { demoDeliveries, demoDispatchStaff } from "./dispatch.demo";
 import { DispatchSection } from "./sections/DispatchSection";
 
@@ -21,10 +23,10 @@ export function DispatchHomeLayout(props: TDispatchHomeLayoutProps) {
   );
 }
 
-async function DispatchContent(props: TDispatchHomeLayoutProps) {
+function DispatchContent(props: TDispatchHomeLayoutProps) {
   const { params } = props;
-  const { companySlug } = await params;
-  const { role } = placeholderSession;
+  const { companySlug } = use(params);
+  const { role } = useWorkspaceSession();
 
   // Staff complete deliveries with the code; only a manager or the owner assigns, dispatches and overrides.
   return (

@@ -1,8 +1,10 @@
-import { Suspense } from "react";
+"use client";
+
+import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { demoReturns } from "./returns.demo";
 import { ReturnsSection } from "./sections/ReturnsSection";
 
@@ -20,10 +22,10 @@ export function ReturnsHomeLayout(props: TReturnsHomeLayoutProps) {
   );
 }
 
-async function ReturnsContent(props: TReturnsHomeLayoutProps) {
+function ReturnsContent(props: TReturnsHomeLayoutProps) {
   const { params } = props;
-  const { companySlug } = await params;
-  const { role } = placeholderSession;
+  const { companySlug } = use(params);
+  const { role } = useWorkspaceSession();
 
   // A manager checks returned pieces, so staff do not see this page.
   if (role === "staff") {

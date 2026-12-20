@@ -1,11 +1,13 @@
+"use client";
+
 import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
 import { Link } from "@/components/navigation/Link";
 import { Skeleton } from "@/components/ui/skeleton";
 import { demoPurchaseOrders } from "@/modules/company/purchase-orders/purchase-orders.demo";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { SupplierDetailsSection } from "./sections/SupplierDetailsSection";
 import { getSupplierLedger } from "./supplier-ledger.demo";
 import { getDemoSupplier } from "./suppliers.demo";
@@ -24,11 +26,11 @@ export function SupplierDetailsHomeLayout(props: TSupplierDetailsHomeLayoutProps
   );
 }
 
-async function DetailsContent(props: TSupplierDetailsHomeLayoutProps) {
+function DetailsContent(props: TSupplierDetailsHomeLayoutProps) {
   const { params } = props;
-  const { companySlug, supplierId } = await params;
+  const { companySlug, supplierId } = use(params);
   const base = `/workspace/${companySlug}`;
-  const { role, userName } = placeholderSession;
+  const { role, userName } = useWorkspaceSession();
 
   // Suppliers and what is owed to them are for the owner and managers.
   if (role === "staff") {

@@ -1,4 +1,4 @@
-import type { TPlanUsage } from "./workspace-session";
+import type { TPlanUsage } from "./plan-usage.demo";
 
 type TPlanUsageCardProps = {
   usage: TPlanUsage;

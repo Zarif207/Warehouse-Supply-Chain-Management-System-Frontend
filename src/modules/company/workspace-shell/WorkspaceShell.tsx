@@ -1,3 +1,5 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { Suspense } from "react";
 import { Logo } from "@/components/Logo";
@@ -5,7 +7,8 @@ import { SidebarNavSkeleton } from "@/components/navigation/SidebarNavSkeleton";
 import { PlanUsageCard } from "./PlanUsageCard";
 import { WorkspaceNav } from "./WorkspaceNav";
 import { WorkspaceTopbar } from "./WorkspaceTopbar";
-import { placeholderSession } from "./workspace-session";
+import { placeholderPlanUsage } from "./plan-usage.demo";
+import { useWorkspaceSession } from "./WorkspaceSessionProvider";
 
 type TWorkspaceShellProps = {
   children: ReactNode;
@@ -13,7 +16,8 @@ type TWorkspaceShellProps = {
 
 export function WorkspaceShell(props: TWorkspaceShellProps) {
   const { children } = props;
-  const { userName, role, permissions, companies, planUsage } = placeholderSession;
+  const { userName, role, permissions, companies } = useWorkspaceSession();
+  const planUsage = placeholderPlanUsage;
 
   return (
     <div className="flex min-h-svh bg-surface-soft">

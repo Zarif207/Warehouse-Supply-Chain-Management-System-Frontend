@@ -1,11 +1,13 @@
+"use client";
+
 import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
 import { Link } from "@/components/navigation/Link";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { WarehouseStructureSection } from "./sections/WarehouseStructureSection";
 import { getDemoWarehouse } from "./warehouses.demo";
 
@@ -23,11 +25,11 @@ export function WarehouseDetailsHomeLayout(props: TWarehouseDetailsHomeLayoutPro
   );
 }
 
-async function DetailsContent(props: TWarehouseDetailsHomeLayoutProps) {
+function DetailsContent(props: TWarehouseDetailsHomeLayoutProps) {
   const { params } = props;
-  const { companySlug, warehouseId } = await params;
+  const { companySlug, warehouseId } = use(params);
   const base = `/workspace/${companySlug}`;
-  const { role } = placeholderSession;
+  const { role } = useWorkspaceSession();
 
   // The owner works in every warehouse; a manager only in assigned ones. Staff use the map instead.
   if (role === "staff") {

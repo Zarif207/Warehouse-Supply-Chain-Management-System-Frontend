@@ -1,8 +1,10 @@
-import { Suspense } from "react";
+"use client";
+
+import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { demoPublicPlans } from "@/modules/shared/plans/plans.demo";
 import { ApprovalLimitsSection } from "./sections/ApprovalLimitsSection";
 import { CompanyDetailsSection } from "./sections/CompanyDetailsSection";
@@ -36,13 +38,14 @@ export function SettingsHomeLayout(props: TSettingsHomeLayoutProps) {
   );
 }
 
-async function SettingsContent(props: TSettingsHomeLayoutProps) {
+function SettingsContent(props: TSettingsHomeLayoutProps) {
   const { params } = props;
-  const { companySlug } = await params;
+  const { companySlug } = use(params);
+  const { role } = useWorkspaceSession();
   const base = `/workspace/${companySlug}`;
 
   // Company settings belong to the owner (PRD roles table). The backend enforces this too.
-  if (placeholderSession.role !== "owner") {
+  if (role !== "owner") {
     return <AccessDenied backHref={`${base}/dashboard`} />;
   }
 

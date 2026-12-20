@@ -16,7 +16,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { formatDate } from "@/lib/formatDate";
-import { getInitials } from "@/modules/company/workspace-shell/workspace-session";
+import { getInitials } from "@/modules/company/workspace-shell/workspace-labels";
 import { describeRole } from "../employee-access";
 import type { TEmployee, TWarehouseOption } from "../employees.types";
 

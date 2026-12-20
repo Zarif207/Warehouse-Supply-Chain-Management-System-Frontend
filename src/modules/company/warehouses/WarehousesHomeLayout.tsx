@@ -1,8 +1,11 @@
-import { Suspense } from "react";
+"use client";
+
+import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
+import { placeholderPlanUsage } from "@/modules/company/workspace-shell/plan-usage.demo";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { countShelves, countUsedShelves } from "./warehouse-structure";
 import { WarehousesSection } from "./sections/WarehousesSection";
 import { demoWarehouses } from "./warehouses.demo";
@@ -24,14 +27,15 @@ export function WarehousesHomeLayout(props: TWarehousesHomeLayoutProps) {
   );
 }
 
-async function WarehousesContent(props: TWarehousesHomeLayoutProps) {
+function WarehousesContent(props: TWarehousesHomeLayoutProps) {
   const { params } = props;
-  const { companySlug } = await params;
-  const { planUsage } = placeholderSession;
+  const { companySlug } = use(params);
+  const { role } = useWorkspaceSession();
+  const planUsage = placeholderPlanUsage;
   const base = `/workspace/${companySlug}`;
 
   // Only the owner creates and manages warehouses (PRD roles table). The backend enforces this too.
-  if (placeholderSession.role !== "owner") {
+  if (role !== "owner") {
     return <AccessDenied backHref={`${base}/dashboard`} />;
   }
 

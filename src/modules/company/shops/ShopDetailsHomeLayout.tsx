@@ -1,10 +1,12 @@
+"use client";
+
 import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
 import { Link } from "@/components/navigation/Link";
 import { Skeleton } from "@/components/ui/skeleton";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { ShopDetailsSection } from "./sections/ShopDetailsSection";
 import { getShopLedger } from "./shop-ledger";
 import { demoShops, getDemoShop } from "./shops.demo";
@@ -23,11 +25,11 @@ export function ShopDetailsHomeLayout(props: TShopDetailsHomeLayoutProps) {
   );
 }
 
-async function DetailsContent(props: TShopDetailsHomeLayoutProps) {
+function DetailsContent(props: TShopDetailsHomeLayoutProps) {
   const { params } = props;
-  const { companySlug, shopId } = await params;
+  const { companySlug, shopId } = use(params);
   const base = `/workspace/${companySlug}`;
-  const { role, permissions } = placeholderSession;
+  const { role, permissions } = useWorkspaceSession();
 
   const canView = role !== "staff" || permissions.includes("take-sales-orders");
   if (!canView) {

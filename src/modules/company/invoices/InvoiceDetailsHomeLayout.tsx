@@ -1,9 +1,11 @@
+"use client";
+
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
 import { Link } from "@/components/navigation/Link";
 import { Skeleton } from "@/components/ui/skeleton";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { demoInvoiceCompany, getDemoInvoice } from "./invoices.demo";
 import { InvoiceDetailsSection } from "./sections/InvoiceDetailsSection";
 
@@ -21,11 +23,11 @@ export function InvoiceDetailsHomeLayout(props: TInvoiceDetailsHomeLayoutProps) 
   );
 }
 
-async function InvoiceContent(props: TInvoiceDetailsHomeLayoutProps) {
+function InvoiceContent(props: TInvoiceDetailsHomeLayoutProps) {
   const { params } = props;
-  const { companySlug, invoiceId } = await params;
+  const { companySlug, invoiceId } = use(params);
   const base = `/workspace/${companySlug}`;
-  const { role, permissions } = placeholderSession;
+  const { role, permissions } = useWorkspaceSession();
 
   const canView = role !== "staff" || permissions.includes("take-sales-orders");
   if (!canView) {

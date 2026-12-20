@@ -1,13 +1,15 @@
+"use client";
+
 import { Suspense } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { demoProducts, demoQuarantine } from "./products.demo";
 import { ProductsSection } from "./sections/ProductsSection";
 import { ProductsSummary } from "./sections/ProductsSummary";
 
 export function ProductsHomeLayout() {
-  const { role } = placeholderSession;
+  const { role } = useWorkspaceSession();
 
   return (
     <div className="flex flex-col gap-8">

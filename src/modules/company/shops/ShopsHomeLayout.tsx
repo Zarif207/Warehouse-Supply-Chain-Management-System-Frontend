@@ -1,7 +1,9 @@
-import { Suspense } from "react";
+"use client";
+
+import { Suspense, use } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { ShopsSection } from "./sections/ShopsSection";
 import { ShopsSummary } from "./sections/ShopsSummary";
 import { demoShops } from "./shops.demo";
@@ -20,10 +22,10 @@ export function ShopsHomeLayout(props: TShopsHomeLayoutProps) {
   );
 }
 
-async function ShopsContent(props: TShopsHomeLayoutProps) {
+function ShopsContent(props: TShopsHomeLayoutProps) {
   const { params } = props;
-  const { companySlug } = await params;
-  const { role, permissions } = placeholderSession;
+  const { companySlug } = use(params);
+  const { role, permissions } = useWorkspaceSession();
   const isManagement = role !== "staff";
   const canAdd = isManagement || permissions.includes("take-sales-orders");
 

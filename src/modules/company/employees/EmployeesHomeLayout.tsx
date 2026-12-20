@@ -1,8 +1,11 @@
-import { Suspense } from "react";
+"use client";
+
+import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
+import { placeholderPlanUsage } from "@/modules/company/workspace-shell/plan-usage.demo";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { demoEmployees, demoWarehouseOptions } from "./employees.demo";
 import { RolePermissionsSection } from "./sections/RolePermissionsSection";
 import { EmployeesSection } from "./sections/EmployeesSection";
@@ -24,13 +27,14 @@ export function EmployeesHomeLayout(props: TEmployeesHomeLayoutProps) {
   );
 }
 
-async function EmployeesContent(props: TEmployeesHomeLayoutProps) {
+function EmployeesContent(props: TEmployeesHomeLayoutProps) {
   const { params } = props;
-  const { companySlug } = await params;
+  const { companySlug } = use(params);
+  const { role } = useWorkspaceSession();
 
   // Only the owner invites employees, sets permissions and makes accounts inactive (PRD roles table).
   // The backend enforces this too; this only shapes the screen.
-  if (placeholderSession.role !== "owner") {
+  if (role !== "owner") {
     return <AccessDenied backHref={`/workspace/${companySlug}/dashboard`} />;
   }
 
@@ -44,7 +48,7 @@ async function EmployeesContent(props: TEmployeesHomeLayoutProps) {
 
 function describeUsers() {
   const used = demoEmployees.filter((employee) => employee.status !== "inactive").length;
-  return `${used} of ${placeholderSession.planUsage.usersLimit} users · suppliers don't count`;
+  return `${used} of ${placeholderPlanUsage.usersLimit} users · suppliers don't count`;
 }
 
 function EmployeesSkeleton() {

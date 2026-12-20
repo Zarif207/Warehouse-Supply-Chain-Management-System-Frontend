@@ -1,7 +1,9 @@
+"use client";
+
 import { Suspense } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { TransfersSection } from "./sections/TransfersSection";
 import {
   demoTransferShelves,
@@ -12,7 +14,7 @@ import {
 } from "./transfers.demo";
 
 export function TransfersHomeLayout() {
-  const { role, userName } = placeholderSession;
+  const { role, userName } = useWorkspaceSession();
 
   return (
     <Suspense fallback={<TransfersSkeleton />}>

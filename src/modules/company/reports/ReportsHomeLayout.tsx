@@ -1,8 +1,10 @@
-import { Suspense } from "react";
+"use client";
+
+import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { getDemoReports } from "./reports.demo";
 import { ReportsSection } from "./sections/ReportsSection";
 
@@ -20,17 +22,18 @@ export function ReportsHomeLayout(props: TReportsHomeLayoutProps) {
   );
 }
 
-async function ReportsContent(props: TReportsHomeLayoutProps) {
+function ReportsContent(props: TReportsHomeLayoutProps) {
   const { params } = props;
-  const { companySlug } = await params;
+  const { companySlug } = use(params);
+  const { role } = useWorkspaceSession();
   const base = `/workspace/${companySlug}`;
 
   // Owner and managers read reports; staff do not. The backend enforces this too.
-  if (placeholderSession.role === "staff") {
+  if (role === "staff") {
     return <AccessDenied backHref={`${base}/dashboard`} />;
   }
 
-  return <ReportsSection data={getDemoReports(placeholderSession.role)} base={base} />;
+  return <ReportsSection data={getDemoReports(role)} base={base} />;
 }
 
 // The header sits in the section because it holds the period filter. This skeleton keeps the same

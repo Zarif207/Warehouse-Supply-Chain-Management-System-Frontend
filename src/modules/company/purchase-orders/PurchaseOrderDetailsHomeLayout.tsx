@@ -1,10 +1,12 @@
+"use client";
+
 import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
 import { Link } from "@/components/navigation/Link";
 import { Skeleton } from "@/components/ui/skeleton";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { demoManagerApprovalLimit, getDemoPurchaseOrder } from "./purchase-orders.demo";
 import { PurchaseOrderDetailsSection } from "./sections/PurchaseOrderDetailsSection";
 
@@ -22,11 +24,11 @@ export function PurchaseOrderDetailsHomeLayout(props: TPurchaseOrderDetailsHomeL
   );
 }
 
-async function DetailsContent(props: TPurchaseOrderDetailsHomeLayoutProps) {
+function DetailsContent(props: TPurchaseOrderDetailsHomeLayoutProps) {
   const { params } = props;
-  const { companySlug, purchaseOrderId } = await params;
+  const { companySlug, purchaseOrderId } = use(params);
   const base = `/workspace/${companySlug}`;
-  const { role } = placeholderSession;
+  const { role } = useWorkspaceSession();
 
   if (role === "staff") {
     return <AccessDenied backHref={`${base}/dashboard`} />;

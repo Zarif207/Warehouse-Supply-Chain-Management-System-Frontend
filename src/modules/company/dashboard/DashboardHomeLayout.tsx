@@ -1,9 +1,11 @@
-import { Suspense } from "react";
+"use client";
+
+import { Suspense, use } from "react";
 import { Link } from "@/components/navigation/Link";
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
 import type { TWorkspaceRole } from "@/modules/company/workspace-shell/workspace-nav";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { getDemoDashboard } from "./dashboard.demo";
 import { DashboardSkeleton } from "./DashboardSkeleton";
 import { ApprovalsSection } from "./sections/ApprovalsSection";
@@ -20,7 +22,7 @@ type TDashboardHomeLayoutProps = {
 
 export function DashboardHomeLayout(props: TDashboardHomeLayoutProps) {
   const { params } = props;
-  const { role, userName } = placeholderSession;
+  const { role, userName } = useWorkspaceSession();
 
   return (
     <Suspense fallback={<DashboardSkeleton />}>
@@ -35,9 +37,9 @@ type TDashboardContentProps = {
   userName: string;
 };
 
-async function DashboardContent(props: TDashboardContentProps) {
+function DashboardContent(props: TDashboardContentProps) {
   const { params, role, userName } = props;
-  const { companySlug } = await params;
+  const { companySlug } = use(params);
   const base = `/workspace/${companySlug}`;
   const data = getDemoDashboard(role);
 

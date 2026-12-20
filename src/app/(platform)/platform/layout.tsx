@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SessionGuard } from "@/modules/shared/session/SessionGuard";
 import { QueryProvider } from "@/modules/shared/query-provider/QueryProvider";
 import { PlatformShell } from "@/modules/platform/platform-shell/PlatformShell";
 
@@ -10,7 +11,9 @@ export default function PlatformLayout(props: PlatformLayoutProps) {
   const { children } = props;
   return (
     <QueryProvider>
-      <PlatformShell>{children}</PlatformShell>
+      <SessionGuard area="platform">
+        <PlatformShell>{children}</PlatformShell>
+      </SessionGuard>
     </QueryProvider>
   );
 }

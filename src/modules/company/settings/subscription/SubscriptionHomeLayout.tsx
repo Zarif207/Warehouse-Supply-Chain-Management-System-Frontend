@@ -1,8 +1,11 @@
-import { Suspense } from "react";
+"use client";
+
+import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
+import { placeholderPlanUsage } from "@/modules/company/workspace-shell/plan-usage.demo";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { demoPublicPlans } from "@/modules/shared/plans/plans.demo";
 import { SettingsNav } from "../sections/SettingsNav";
 import { demoSubscription } from "../settings.demo";
@@ -28,13 +31,14 @@ export function SubscriptionHomeLayout(props: TSubscriptionHomeLayoutProps) {
   );
 }
 
-async function SubscriptionContent(props: TSubscriptionHomeLayoutProps) {
+function SubscriptionContent(props: TSubscriptionHomeLayoutProps) {
   const { params } = props;
-  const { companySlug } = await params;
+  const { companySlug } = use(params);
+  const { role } = useWorkspaceSession();
   const base = `/workspace/${companySlug}`;
 
   // Only the owner changes the plan (PRD roles table). The backend enforces this too.
-  if (placeholderSession.role !== "owner") {
+  if (role !== "owner") {
     return <AccessDenied backHref={`${base}/dashboard`} />;
   }
 
@@ -45,7 +49,7 @@ async function SubscriptionContent(props: TSubscriptionHomeLayoutProps) {
         <SubscriptionSection
           initialSubscription={demoSubscription}
           plans={demoPublicPlans}
-          usage={placeholderSession.planUsage}
+          usage={placeholderPlanUsage}
         />
       </div>
     </div>

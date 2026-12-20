@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import type { TPlanUsage } from "@/modules/company/workspace-shell/workspace-session";
+import type { TPlanUsage } from "@/modules/company/workspace-shell/plan-usage.demo";
 import { PlanCards } from "@/modules/shared/plans/PlanCards";
 import type { TPublicPlan } from "@/modules/shared/plans/plans.types";
 import type { TSubscription } from "../../settings.types";

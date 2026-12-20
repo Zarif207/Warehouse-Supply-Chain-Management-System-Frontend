@@ -6,7 +6,7 @@ import { Link } from "@/components/navigation/Link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatBdt } from "@/lib/formatNumber";
-import { getInitials } from "@/modules/company/workspace-shell/workspace-session";
+import { getInitials } from "@/modules/company/workspace-shell/workspace-labels";
 import type { TPurchaseOrder } from "@/modules/company/purchase-orders/purchase-orders.types";
 import { getDebitTotal, getGoodValue } from "../supplier-balance";
 import type {

@@ -1,7 +1,9 @@
-import { Suspense } from "react";
+"use client";
+
+import { Suspense, use } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { SuppliersSection } from "./sections/SuppliersSection";
 import { demoSuppliers } from "./suppliers.demo";
 
@@ -19,10 +21,10 @@ export function SuppliersHomeLayout(props: TSuppliersHomeLayoutProps) {
   );
 }
 
-async function SuppliersContent(props: TSuppliersHomeLayoutProps) {
+function SuppliersContent(props: TSuppliersHomeLayoutProps) {
   const { params } = props;
-  const { companySlug } = await params;
-  const { role } = placeholderSession;
+  const { companySlug } = use(params);
+  const { role } = useWorkspaceSession();
 
   return (
     <div className="flex flex-col gap-8">

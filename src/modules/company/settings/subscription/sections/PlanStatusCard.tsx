@@ -2,7 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/cn";
 import { formatBdt } from "@/lib/formatNumber";
-import type { TPlanUsage } from "@/modules/company/workspace-shell/workspace-session";
+import type { TPlanUsage } from "@/modules/company/workspace-shell/plan-usage.demo";
 import type { TPublicPlan } from "@/modules/shared/plans/plans.types";
 import type { TSubscription } from "../../settings.types";
 import { describeEnd, subscriptionLabels } from "../subscription-status";
