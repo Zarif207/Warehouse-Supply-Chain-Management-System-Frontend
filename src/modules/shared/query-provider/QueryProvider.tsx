@@ -11,6 +11,7 @@ import {
 import { useParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
+import { sessionKey } from "@/configs/api_keys";
 import { isApiError } from "@/lib/apiError";
 
 const MAX_READ_RETRIES = 2;
@@ -23,20 +24,29 @@ function goToLogin(client: TQueryClient) {
 }
 
 function makeQueryClient() {
-  // 401 -> clear the cache and go to login; 409 -> show the backend message and refetch the record.
-  // 403, 404 and 422 are shown by the screen or form that made the request.
-  const handleError = (error: unknown) => {
+  // 401 (read or write) -> clear the cache and go to login, unless the query opted out.
+  // 409 on a write -> show the backend message and refetch the record. A read never refetches on 409:
+  // the refetch would fail the same way and loop. 403, 404 and 422 are shown by the screen or form.
+  const handleError = (
+    error: unknown,
+    options: { isMutation: boolean; meta?: Record<string, unknown> },
+  ) => {
     if (!isApiError(error)) return;
-    if (error.kind === "unauthenticated") goToLogin(client);
-    if (error.kind === "conflict") {
+    if (error.kind === "unauthenticated" && !options.meta?.skipAuthRedirect) goToLogin(client);
+    if (error.kind === "conflict" && options.isMutation) {
       toast.error(error.message);
       void client.invalidateQueries();
     }
   };
 
   const client: TQueryClient = new QueryClient({
-    queryCache: new QueryCache({ onError: handleError }),
-    mutationCache: new MutationCache({ onError: handleError }),
+    queryCache: new QueryCache({
+      onError: (error, query) => handleError(error, { isMutation: false, meta: query.meta }),
+    }),
+    mutationCache: new MutationCache({
+      onError: (error, _variables, _context, mutation) =>
+        handleError(error, { isMutation: true, meta: mutation.meta }),
+    }),
     defaultOptions: {
       queries: {
         staleTime: 30_000,
@@ -70,7 +80,8 @@ function TenantCacheGuard() {
 
   useEffect(() => {
     if (previous.current !== companySlug) {
-      queryClient.clear();
+      // Keep the session: it is the same user, only the company changed.
+      queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== sessionKey[0] });
       previous.current = companySlug;
     }
   }, [companySlug, queryClient]);

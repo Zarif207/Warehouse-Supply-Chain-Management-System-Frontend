@@ -19,3 +19,6 @@ export function createApiKeys(scope: TApiKeyScope) {
       [...root, resource, ...parts] as const,
   };
 }
+
+// The session is read before the active company is known, so its key has no tenant part.
+export const sessionKey = ["session", "me"] as const;
