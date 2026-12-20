@@ -18,6 +18,7 @@ import { ShopsTable } from "./ShopsTable";
 
 type TShopsSectionProps = {
   initialShops: TShop[];
+  companySlug: string;
   // Owner, manager and an SR (staff with the sales permission) can add shops.
   canAdd: boolean;
   // Only the owner and managers can edit a shop or set its credit terms.
@@ -28,7 +29,7 @@ type TShopsSectionProps = {
 type TFormTarget = "add" | TShop | null;
 
 export function ShopsSection(props: TShopsSectionProps) {
-  const { initialShops, canAdd, canEdit } = props;
+  const { initialShops, companySlug, canAdd, canEdit } = props;
   const searchParams = useSearchParams();
   const [shops, setShops] = useState(initialShops);
   const [formTarget, setFormTarget] = useState<TFormTarget>(null);
@@ -106,7 +107,7 @@ export function ShopsSection(props: TShopsSectionProps) {
         Showing {visible.length} of {shops.length} shops
       </p>
 
-      <div className="rounded-md border border-hairline bg-canvas">
+      <div className="overflow-x-auto rounded-md border border-hairline bg-canvas">
         {visible.length === 0 ? (
           <EmptyState
             icon={SearchX}
@@ -119,7 +120,12 @@ export function ShopsSection(props: TShopsSectionProps) {
             }
           />
         ) : (
-          <ShopsTable shops={visible.slice(0, count)} canEdit={canEdit} onEdit={setFormTarget} />
+          <ShopsTable
+            shops={visible.slice(0, count)}
+            companySlug={companySlug}
+            canEdit={canEdit}
+            onEdit={setFormTarget}
+          />
         )}
         <InfiniteScrollFooter
           shown={Math.min(count, visible.length)}

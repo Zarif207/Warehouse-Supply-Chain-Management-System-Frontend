@@ -6,7 +6,23 @@ import { ShopsSection } from "./sections/ShopsSection";
 import { ShopsSummary } from "./sections/ShopsSummary";
 import { demoShops } from "./shops.demo";
 
-export function ShopsHomeLayout() {
+type TShopsHomeLayoutProps = {
+  params: Promise<{ companySlug: string }>;
+};
+
+export function ShopsHomeLayout(props: TShopsHomeLayoutProps) {
+  const { params } = props;
+
+  return (
+    <Suspense fallback={<ShopsSkeleton />}>
+      <ShopsContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ShopsContent(props: TShopsHomeLayoutProps) {
+  const { params } = props;
+  const { companySlug } = await params;
   const { role, permissions } = placeholderSession;
   const isManagement = role !== "staff";
   const canAdd = isManagement || permissions.includes("take-sales-orders");
@@ -18,9 +34,12 @@ export function ShopsHomeLayout() {
         description="Money that shops still have to pay. Orders can be delivered and still unpaid."
       />
       <ShopsSummary shops={demoShops} />
-      <Suspense fallback={<ShopsSkeleton />}>
-        <ShopsSection initialShops={demoShops} canAdd={canAdd} canEdit={isManagement} />
-      </Suspense>
+      <ShopsSection
+        initialShops={demoShops}
+        companySlug={companySlug}
+        canAdd={canAdd}
+        canEdit={isManagement}
+      />
     </div>
   );
 }

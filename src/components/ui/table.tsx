@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 export function Table(props: ComponentProps<"table">) {
   const { className, ...rest } = props;
   return (
-    <div className="w-full overflow-x-auto">
+    <div className="relative w-full overflow-x-auto">
       <table className={cn("w-full text-left text-body-sm", className)} {...rest} />
     </div>
   );

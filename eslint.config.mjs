@@ -13,6 +13,9 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     ".ai/**",
+    // Static assets served as-is (e.g. the vendored warehouse 3D bundle),
+    // not application source code.
+    "public/**",
   ]),
 ]);
 

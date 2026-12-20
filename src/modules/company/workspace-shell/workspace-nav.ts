@@ -4,6 +4,7 @@ import {
   Boxes,
   ClipboardCheck,
   ClipboardList,
+  FileText,
   LayoutDashboard,
   ListChecks,
   type LucideIcon,
@@ -14,6 +15,7 @@ import {
   Sparkles,
   Store,
   Truck,
+  Undo2,
   Users,
   Warehouse,
 } from "lucide-react";
@@ -78,12 +80,20 @@ export const workspaceNav: TWorkspaceNavGroup[] = [
       },
       { label: "Pick, pack & deliver", segment: "picking", icon: ClipboardCheck, roles: ALL },
       {
+        label: "Invoices",
+        segment: "invoices",
+        icon: FileText,
+        roles: ["owner", "manager", "staff"],
+        staffPermission: "take-sales-orders",
+      },
+      {
         label: "Shops & dues",
         segment: "customers",
         icon: Store,
         roles: ["owner", "manager", "staff"],
         staffPermission: "take-sales-orders",
       },
+      { label: "Returns", segment: "returns", icon: Undo2, roles: MANAGEMENT },
     ],
   },
   {
