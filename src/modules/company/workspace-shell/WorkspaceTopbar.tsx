@@ -15,7 +15,7 @@ type TWorkspaceTopbarProps = {
   companies: TWorkspaceCompany[];
 };
 
-// Layout follows docs/design Topbar. The Help button joins when the help center is built.
+// Layout follows docs/design Topbar.
 export function WorkspaceTopbar(props: TWorkspaceTopbarProps) {
   const { userName, role, permissions, companies } = props;
 

@@ -58,7 +58,7 @@ The canvas groups artboards into pages (see `artboards/canvas.json`). "Planned" 
 | `Features.dc.html`, `Solutions.dc.html`, `Contact.dc.html` | `/features`, `/solutions`, `/contact` (planned) |
 | `Pricing.dc.html` | `/pricing` |
 | `Login.dc.html` | `/login` (includes the 4 demo login buttons) |
-| `Onboarding.dc.html` | `/workspace/[companySlug]/onboarding` (planned) |
+| `Onboarding.dc.html` | `/workspace/[companySlug]/onboarding` |
 | `SiteNav.dc.html`, `SiteFooter.dc.html`, `MegaMenu.dc.html` | public layout parts |
 
 ### Company workspace — route group `(company)/workspace/[companySlug]`, modules `modules/company/<domain>/`
@@ -86,7 +86,7 @@ The canvas groups artboards into pages (see `artboards/canvas.json`). "Planned" 
 | `StockCount.dc.html` | `stock-adjustments` |
 | `Ledger.dc.html` | `inventory/movements` (planned) |
 | `Batch.dc.html` | `batches/[batchId]` (planned) |
-| `Activity.dc.html` | `activity` (planned) |
+| `Activity.dc.html` | `activity` |
 | `Reports.dc.html` | `reports` |
 | `Settings.dc.html` | `settings` and `employees` (owner only) |
 

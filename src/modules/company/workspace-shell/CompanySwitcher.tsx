@@ -26,7 +26,7 @@ export function CompanySwitcher(props: TCompanySwitcherProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="secondary" size="sm" className="max-w-56 justify-between">
+        <Button variant="secondary" size="sm" className="max-w-56 min-w-0 shrink justify-between">
           {active && (
             <span
               className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-micro text-on-primary"
