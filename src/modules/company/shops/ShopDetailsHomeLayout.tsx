@@ -4,12 +4,14 @@ import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
+import { ErrorState } from "@/components/ErrorState";
 import { Link } from "@/components/navigation/Link";
 import { Skeleton } from "@/components/ui/skeleton";
+import { isApiError } from "@/lib/apiError";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { ShopDetailsSection } from "./sections/ShopDetailsSection";
 import { getShopLedger } from "./shop-ledger";
-import { demoShops, getDemoShop } from "./shops.demo";
+import { useShop } from "./services/shops.service.hooks";
 
 type TShopDetailsHomeLayoutProps = {
   params: Promise<{ companySlug: string; shopId: string }>;
@@ -29,15 +31,25 @@ function DetailsContent(props: TShopDetailsHomeLayoutProps) {
   const { params } = props;
   const { companySlug, shopId } = use(params);
   const base = `/workspace/${companySlug}`;
-  const { role, permissions } = useWorkspaceSession();
+  const { role, permissions, membership } = useWorkspaceSession();
 
   const canView = role !== "staff" || permissions.includes("take-sales-orders");
+  // The hook runs for every role; `enabled` is not needed because the backend answers 403 anyway.
+  const shopQuery = useShop(shopId);
+
   if (!canView) {
     return <AccessDenied backHref={`${base}/dashboard`} />;
   }
-
-  const shop = getDemoShop(shopId);
-  if (!shop) notFound();
+  if (shopQuery.isPending) return <DetailsSkeleton />;
+  if (shopQuery.isError) {
+    const error = shopQuery.error;
+    if (isApiError(error) && error.kind === "not-found") notFound();
+    if (isApiError(error) && error.kind === "forbidden") {
+      return <AccessDenied backHref={`${base}/dashboard`} />;
+    }
+    return <ErrorState message={error.message} onRetry={() => shopQuery.refetch()} />;
+  }
+  const shop = shopQuery.data;
 
   return (
     <div className="flex flex-col gap-6">
@@ -49,12 +61,12 @@ function DetailsContent(props: TShopDetailsHomeLayoutProps) {
         Shops and dues
       </Link>
       <ShopDetailsSection
-        initialShop={shop}
+        shop={shop}
         ledger={getShopLedger(shop)}
         companySlug={companySlug}
         // Only the owner and managers change the credit terms of a shop.
         canEdit={role !== "staff"}
-        otherPhones={demoShops.filter((item) => item.id !== shop.id).map((item) => item.phone)}
+        warehouses={membership.warehouses}
       />
     </div>
   );

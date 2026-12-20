@@ -19,16 +19,16 @@
 
 ## 4. Customers (shops)
 
-- [ ] 4.1 Rewrite `shops.types.ts` from `shops.json` and `shops.detail.json`
-- [ ] 4.2 Add service + hooks (list, detail, create, update, credit terms)
-- [ ] 4.3 Update customers list and `[shopId]` page; remove `shops.demo.ts`
+- [x] 4.1 Rewrite `shops.types.ts` from `shops.json` and `shops.detail.json`
+- [x] 4.2 Add service + hooks (list, detail, create, update, credit terms)
+- [x] 4.3 Update customers list and `[shopId]` page; remove `shops.demo.ts`
 
 ## 5. Data-mapping fixes
 
 - [ ] 5.1 Product form: `sku` (empty means generated) and `barcode` fields (DM-43)
 - [ ] 5.2 Opening stock lines get a unit cost column (F16)
-- [ ] 5.3 Shop due shown from one signed `balanceDue` (DM-47)
-- [ ] 5.4 Add-shop action checks `canAddShops` (F6)
+- [x] 5.3 Shop due shown from one signed `balanceDue` (DM-47)
+- [x] 5.4 Add-shop action checks `canAddShops` (F6)
 - [ ] 5.5 Supplier payment methods follow `payment_method`; remove `Cheque` unless the backend team adds it
 
 ## 6. Checks

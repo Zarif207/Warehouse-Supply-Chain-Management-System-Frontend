@@ -3,10 +3,12 @@
 import { notFound } from "next/navigation";
 import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
+import { ErrorState } from "@/components/ErrorState";
 import { Link } from "@/components/navigation/Link";
 import { Skeleton } from "@/components/ui/skeleton";
+import { isApiError } from "@/lib/apiError";
 import { getShopLedger } from "@/modules/company/shops/shop-ledger";
-import { getDemoShop } from "@/modules/company/shops/shops.demo";
+import { useShop } from "@/modules/company/shops/services/shops.service.hooks";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { demoCollectors } from "./payments.demo";
 import { RecordPaymentSection } from "./sections/RecordPaymentSection";
@@ -33,12 +35,20 @@ function PaymentContent(props: TRecordPaymentHomeLayoutProps) {
 
   // The owner, a manager and an SR record payments. Other staff cannot.
   const canRecord = role !== "staff" || permissions.includes("take-sales-orders");
+  const shopQuery = useShop(shopId);
   if (!canRecord) {
     return <AccessDenied backHref={`${base}/dashboard`} />;
   }
-
-  const shop = getDemoShop(shopId);
-  if (!shop) notFound();
+  if (shopQuery.isPending) return <PaymentSkeleton />;
+  if (shopQuery.isError) {
+    const error = shopQuery.error;
+    if (isApiError(error) && error.kind === "not-found") notFound();
+    if (isApiError(error) && error.kind === "forbidden") {
+      return <AccessDenied backHref={`${base}/dashboard`} />;
+    }
+    return <ErrorState message={error.message} onRetry={() => shopQuery.refetch()} />;
+  }
+  const shop = shopQuery.data;
 
   return (
     <div className="flex flex-col gap-6">
