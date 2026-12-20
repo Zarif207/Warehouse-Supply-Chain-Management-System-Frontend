@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { QueryProvider } from "@/modules/shared/query-provider/QueryProvider";
 import { WorkspaceShell } from "@/modules/company/workspace-shell/WorkspaceShell";
 
 type CompanyWorkspaceLayoutProps = {
@@ -7,5 +8,9 @@ type CompanyWorkspaceLayoutProps = {
 
 export default function CompanyWorkspaceLayout(props: CompanyWorkspaceLayoutProps) {
   const { children } = props;
-  return <WorkspaceShell>{children}</WorkspaceShell>;
+  return (
+    <QueryProvider>
+      <WorkspaceShell>{children}</WorkspaceShell>
+    </QueryProvider>
+  );
 }

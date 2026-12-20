@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { QueryProvider } from "@/modules/shared/query-provider/QueryProvider";
 import { PlatformShell } from "@/modules/platform/platform-shell/PlatformShell";
 
 type PlatformLayoutProps = {
@@ -7,5 +8,9 @@ type PlatformLayoutProps = {
 
 export default function PlatformLayout(props: PlatformLayoutProps) {
   const { children } = props;
-  return <PlatformShell>{children}</PlatformShell>;
+  return (
+    <QueryProvider>
+      <PlatformShell>{children}</PlatformShell>
+    </QueryProvider>
+  );
 }
