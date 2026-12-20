@@ -12,7 +12,9 @@ src/app/
   (company)/workspace/[companySlug]/layout.tsx
     dashboard, employees, warehouses[/[warehouseId]], products, suppliers, customers, purchase-orders,
     receiving[/quality-inspection|/putaway], inventory, sales-orders, picking, packing, dispatch,
-    transfers, stock-adjustments, my-tasks, alerts, reports, ai-assistant, settings[/subscription] (each ends in page.tsx)
+    transfers, stock-adjustments, my-tasks, alerts, reports, ai-assistant, settings[/subscription],
+    opening-balances, activity, help (each ends in page.tsx)
+  (setup)/workspace/[companySlug]/onboarding/page.tsx
 ```
 
 ## URL ownership
@@ -50,6 +52,10 @@ src/app/
 | `/workspace/[companySlug]/ai-assistant` |
 | `/workspace/[companySlug]/settings` |
 | `/workspace/[companySlug]/settings/subscription` |
+| `/workspace/[companySlug]/opening-balances` |
+| `/workspace/[companySlug]/activity` |
+| `/workspace/[companySlug]/help` |
+| `/workspace/[companySlug]/onboarding` |
 | `/portal/dashboard` |
 | `/portal/purchase-orders` |
 | `/portal/purchase-orders/[purchaseOrderId]` |
@@ -70,8 +76,6 @@ These screens are in `docs/PRD.md` but have no page yet. The route file is the U
 | `/reset-password` | Emails (password reset) |
 | `/platform/problem-reports` | Help and support |
 | `/platform/system-health` | Screens to design in Figma |
-| `/workspace/[companySlug]/onboarding` | Registration and free trial (company details, demo data question) |
-| `/workspace/[companySlug]/opening-balances` | Opening stock and opening dues |
 | `/workspace/[companySlug]/suppliers/[supplierId]` | 2. Receiving (amount owed, payments, debit notes) |
 | `/workspace/[companySlug]/customers/[customerId]` | 4. Shop payments and dues (due, credit limit, history) |
 | `/workspace/[companySlug]/purchase-orders/[purchaseOrderId]` | 1. Purchase orders and supplier portal (approval, status, cancel or close) |
@@ -89,12 +93,11 @@ These screens are in `docs/PRD.md` but have no page yet. The route file is the U
 | `/workspace/[companySlug]/warehouses/[warehouseId]/map` | 9. Warehouse map |
 | `/workspace/[companySlug]/scan` | 8. Barcode scanning by phone (offline queue) |
 | `/workspace/[companySlug]/reorder-planner` | 10. Reorder planner |
-| `/workspace/[companySlug]/activity` | 12. Dashboard and alerts (activity page) |
-| `/workspace/[companySlug]/help` | Help and support |
 | `/portal/companies` | Screens to design in Figma (supplier) |
 | `/portal/help` | Help and support |
 
 - The supplier portal has its own `(portal)` group because one supplier account serves several companies and does not belong to one workspace. The URL says "portal", not the role name.
+- Onboarding sits in its own `(setup)` group, so the first steps open without the workspace sidebar while the URL stays under the company. Guard it like `(company)` when authentication lands.
 - SR screens reuse company routes and never get SR-named routes: my orders = `sales-orders` (own orders only), new order = `sales-orders/new`, my shops = `customers`, record a payment = `payments`.
 - PRD names that map to existing routes: shops = `customers`, stock counts = `stock-adjustments`, deliver = `dispatch`, today's tasks = `my-tasks`, employees and permissions = `employees`.
 - Demo login is four buttons on `/login`, not a route. Supplier price list routes wait for the team's decision.
