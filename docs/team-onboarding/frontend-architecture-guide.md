@@ -158,7 +158,7 @@ route page
 | API | Thin per-module services; central client/config; preserve backend response/error shape | `apiClient`, `apiError`, mock adapter and `src/configs/` exist; no feature services yet |
 | Validation | Zod schema outside the form component | Zod is a dependency (client and env); no form schemas yet |
 | Authentication | Transport is undecided; isolate it in the future API client. Backend permissions are authoritative | Login is text only; no auth flow or route guards |
-| Multi-tenancy | Company slug selects a route, never authorizes. Tenant cache keys include authenticated company ID and role; clear cache on logout/company switch | Dynamic slug routes exist; `QueryProvider` and `createApiKeys` exist, but there is still no session resolver (the cache clears on a slug change until login lands) |
+| Multi-tenancy | Company slug selects a route, never authorizes. Tenant cache keys include authenticated company ID and role; clear cache on logout/company switch | Dynamic slug routes exist; `QueryProvider` and `createApiKeys` exist, and `WorkspaceSessionProvider` resolves the session from `/me` |
 | Caching | TanStack Query for browser data; do not share tenant data across keys or full route prefetches | TanStack Query is in `package.json` with `QueryProvider` in the three layouts; no query hooks exist yet |
 | Errors | Keep failures local to their section, preserve backend messages, separate empty from error UI | No route/section error-boundary files yet; `apiClient` throws a typed `ApiError` (status, code, issues, details, requestId) |
 | Loading | Use route `loading.tsx` and data-area loading UI when feature behavior needs them | No `loading.tsx` files yet |
