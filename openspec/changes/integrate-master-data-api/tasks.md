@@ -13,9 +13,9 @@
 
 ## 3. Suppliers
 
-- [ ] 3.1 Rewrite `suppliers.types.ts` from `suppliers.json`, `suppliers.detail.json`, `suppliers.payables.json`
-- [ ] 3.2 Add service + hooks (list, detail, payables with cursor, create, update, invite, record payment with Idempotency-Key)
-- [ ] 3.3 Update suppliers list and `[supplierId]` page; remove `suppliers.demo.ts` and `supplier-ledger.demo.ts`
+- [x] 3.1 Rewrite `suppliers.types.ts` from `suppliers.json`, `suppliers.detail.json`, `suppliers.payables.json`
+- [x] 3.2 Add service + hooks (list, detail, payables with cursor, create, update, invite, record payment with Idempotency-Key)
+- [x] 3.3 Update suppliers list and `[supplierId]` page; remove `suppliers.demo.ts` and `supplier-ledger.demo.ts`
 
 ## 4. Customers (shops)
 
@@ -29,7 +29,7 @@
 - [ ] 5.2 Opening stock lines get a unit cost column (F16)
 - [x] 5.3 Shop due shown from one signed `balanceDue` (DM-47)
 - [x] 5.4 Add-shop action checks `canAddShops` (F6)
-- [ ] 5.5 Supplier payment methods follow `payment_method`; remove `Cheque` unless the backend team adds it
+- [x] 5.5 Supplier payment methods follow `payment_method`; remove `Cheque` unless the backend team adds it
 
 ## 6. Checks
 

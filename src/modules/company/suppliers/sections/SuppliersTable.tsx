@@ -16,7 +16,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { formatBdt } from "@/lib/formatNumber";
+import { addMoney, compareMoney, formatMoney } from "@/lib/money";
 import type { TSupplier } from "../suppliers.types";
 
 type TSuppliersTableProps = {
@@ -54,23 +54,26 @@ export function SuppliersTable(props: TSuppliersTableProps) {
                   {supplier.name}
                 </Link>
                 <span className="text-body-sm text-muted">
-                  {supplier.supplies || "No products listed"}
-                  {supplier.usesPortal ? " · portal access on" : ""}
+                  {supplier.productCount === 0
+                    ? "No products listed"
+                    : `${supplier.productCount} products`}
+                  {supplier.portalStatus === "ACTIVE" ? " · portal access on" : ""}
+                  {supplier.portalStatus === "INVITED" ? " · invited to the portal" : ""}
                 </span>
               </div>
             </TableCell>
             <TableCell className="text-right tabular-nums whitespace-nowrap">
-              {formatBdt(supplier.owed)}
+              {formatMoney(addMoney(supplier.due, supplier.totalPaid))}
             </TableCell>
             <TableCell className="text-right tabular-nums whitespace-nowrap">
-              {formatBdt(supplier.paid)}
+              {formatMoney(supplier.totalPaid)}
             </TableCell>
             <TableCell className="text-right">
-              {supplier.payable === 0 ? (
+              {compareMoney(supplier.due, "0") <= 0 ? (
                 <Badge variant="neutral">Paid</Badge>
               ) : (
                 <span className="tabular-nums whitespace-nowrap text-error-strong">
-                  {formatBdt(supplier.payable)}
+                  {formatMoney(supplier.due)}
                 </span>
               )}
             </TableCell>

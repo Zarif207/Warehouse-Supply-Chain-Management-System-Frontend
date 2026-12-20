@@ -5,7 +5,6 @@ import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { SuppliersSection } from "./sections/SuppliersSection";
-import { demoSuppliers } from "./suppliers.demo";
 
 type TSuppliersHomeLayoutProps = {
   params: Promise<{ companySlug: string }>;
@@ -30,13 +29,9 @@ function SuppliersContent(props: TSuppliersHomeLayoutProps) {
     <div className="flex flex-col gap-8">
       <PageHeader
         title="Suppliers"
-        description={`${demoSuppliers.length} suppliers · you owe only for good pieces received, minus debit notes and payments`}
+        description="You owe only for good pieces received, minus debit notes and payments"
       />
-      <SuppliersSection
-        initialSuppliers={demoSuppliers}
-        companySlug={companySlug}
-        canEdit={role !== "staff"}
-      />
+      <SuppliersSection companySlug={companySlug} canEdit={role !== "staff"} />
     </div>
   );
 }

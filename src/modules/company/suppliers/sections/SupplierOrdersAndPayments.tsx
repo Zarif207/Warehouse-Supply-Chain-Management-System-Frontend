@@ -4,7 +4,8 @@ import { formatBdt } from "@/lib/formatNumber";
 import { getOrderTotal } from "@/modules/company/purchase-orders/purchase-order-status";
 import { PurchaseOrderStatusBadge } from "@/modules/company/purchase-orders/sections/PurchaseOrderStatusBadge";
 import type { TPurchaseOrder } from "@/modules/company/purchase-orders/purchase-orders.types";
-import type { TSupplierPayment } from "../suppliers.types";
+import { formatMoney } from "@/lib/money";
+import { type TSupplierPayment, paymentMethodLabels } from "../suppliers.types";
 
 type TSupplierOrdersAndPaymentsProps = {
   orders: TPurchaseOrder[];
@@ -64,11 +65,13 @@ export function SupplierOrdersAndPayments(props: TSupplierOrdersAndPaymentsProps
               >
                 <span className="flex min-w-0 flex-col">
                   <span>
-                    {formatDate(payment.date)} · {payment.method} · by {payment.recordedBy}
+                    {formatDate(payment.paidOn)} · {paymentMethodLabels[payment.method]} · by{" "}
+                    {payment.recordedBy.name}
+                    {payment.reversesPaymentId ? " · reversal" : ""}
                   </span>
-                  {payment.note && <span className="text-muted">{payment.note}</span>}
+                  {payment.reference && <span className="text-muted">{payment.reference}</span>}
                 </span>
-                <strong className="tabular-nums">{formatBdt(payment.amount)}</strong>
+                <strong className="tabular-nums">{formatMoney(payment.amount)}</strong>
               </li>
             ))}
           </ul>

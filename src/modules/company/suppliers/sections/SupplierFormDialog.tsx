@@ -1,7 +1,6 @@
 import { type FormEvent, useState } from "react";
 import { TextField } from "@/components/TextField";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
   DialogContent,
@@ -10,20 +9,22 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Label } from "@/components/ui/label";
-import { isEmail, isPhone } from "@/lib/validation";
+import { isEmail, isPhone, isWholeNumberAtLeast } from "@/lib/validation";
 import type { TSupplier, TSupplierFormValues } from "../suppliers.types";
 
 type TSupplierFormDialogProps = {
   open: boolean;
   // The supplier being edited, or null when adding a new one.
   supplier: TSupplier | null;
+  saving: boolean;
+  // Field messages from the backend (422), keyed like the form fields.
+  serverErrors: Record<string, string>;
   onSave: (values: TSupplierFormValues) => void;
   onClose: () => void;
 };
 
 export function SupplierFormDialog(props: TSupplierFormDialogProps) {
-  const { open, supplier, onSave, onClose } = props;
+  const { open, supplier, saving, serverErrors, onSave, onClose } = props;
 
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
@@ -35,28 +36,40 @@ export function SupplierFormDialog(props: TSupplierFormDialogProps) {
             order.
           </DialogDescription>
         </DialogHeader>
-        <SupplierForm supplier={supplier} onSave={onSave} onCancel={onClose} />
+        <SupplierForm
+          supplier={supplier}
+          saving={saving}
+          serverErrors={serverErrors}
+          onSave={onSave}
+          onCancel={onClose}
+        />
       </DialogContent>
     </Dialog>
   );
 }
 
-type TDraft = TSupplierFormValues;
+// The number fields are typed as text, then checked and turned into numbers on save.
+type TDraft = Omit<TSupplierFormValues, "leadTimeDays" | "paymentTermsDays"> & {
+  leadTimeDays: string;
+  paymentTermsDays: string;
+};
 type TErrors = Partial<Record<keyof TDraft, string>>;
 
 type TSupplierFormProps = {
   supplier: TSupplier | null;
+  saving: boolean;
+  serverErrors: Record<string, string>;
   onSave: (values: TSupplierFormValues) => void;
   onCancel: () => void;
 };
 
 // The form lives inside the dialog content, so it starts fresh every time the dialog opens.
 function SupplierForm(props: TSupplierFormProps) {
-  const { supplier, onSave, onCancel } = props;
+  const { supplier, saving, serverErrors, onSave, onCancel } = props;
   const [draft, setDraft] = useState<TDraft>(() => toDraft(supplier));
   const [errors, setErrors] = useState<TErrors>({});
 
-  const setField = (field: keyof TDraft, value: string | boolean) =>
+  const setField = (field: keyof TDraft, value: string) =>
     setDraft((current) => ({ ...current, [field]: value }));
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -70,11 +83,13 @@ function SupplierForm(props: TSupplierFormProps) {
       phone: draft.phone.trim(),
       email: draft.email.trim(),
       address: draft.address.trim(),
-      usesPortal: draft.usesPortal,
+      leadTimeDays: Number(draft.leadTimeDays),
+      paymentTermsDays: Number(draft.paymentTermsDays),
     });
   };
 
-  const text = (name: Exclude<keyof TDraft, "usesPortal">) => draft[name];
+  const text = (name: keyof TDraft) => draft[name];
+  const fieldError = (name: keyof TDraft) => errors[name] ?? serverErrors[name];
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
@@ -83,7 +98,7 @@ function SupplierForm(props: TSupplierFormProps) {
         name="name"
         label="Business name"
         value={text("name")}
-        error={errors.name}
+        error={fieldError("name")}
         onChange={setField}
       />
       <div className="grid gap-4 sm:grid-cols-2">
@@ -92,7 +107,7 @@ function SupplierForm(props: TSupplierFormProps) {
           name="contactPerson"
           label="Contact person"
           value={text("contactPerson")}
-          error={errors.contactPerson}
+          error={fieldError("contactPerson")}
           onChange={setField}
         />
         <TextField
@@ -101,7 +116,7 @@ function SupplierForm(props: TSupplierFormProps) {
           type="tel"
           label="Phone"
           value={text("phone")}
-          error={errors.phone}
+          error={fieldError("phone")}
           onChange={setField}
         />
       </div>
@@ -111,10 +126,8 @@ function SupplierForm(props: TSupplierFormProps) {
         type="email"
         label="Email"
         value={text("email")}
-        error={errors.email}
-        hint={
-          draft.usesPortal ? "Needed so the supplier can be invited to the portal." : "Optional."
-        }
+        error={fieldError("email")}
+        hint="Needed to invite the supplier to the portal. Otherwise optional."
         onChange={setField}
       />
       <TextField
@@ -122,29 +135,37 @@ function SupplierForm(props: TSupplierFormProps) {
         name="address"
         label="Address (optional)"
         value={text("address")}
+        error={fieldError("address")}
         onChange={setField}
       />
-      <div className="flex items-start gap-3">
-        <Checkbox
-          id="supplier-usesPortal"
-          checked={draft.usesPortal}
-          onChange={(event) => setField("usesPortal", event.target.checked)}
-          className="mt-0.5"
+      <div className="grid gap-4 sm:grid-cols-2">
+        <TextField
+          idPrefix="supplier"
+          name="leadTimeDays"
+          type="number"
+          label="Delivery days"
+          value={text("leadTimeDays")}
+          error={fieldError("leadTimeDays")}
+          hint="Used by the reorder planner."
+          onChange={setField}
         />
-        <div className="flex flex-col">
-          <Label htmlFor="supplier-usesPortal" className="text-body-md text-ink">
-            Supplier logs in to answer orders
-          </Label>
-          <span className="text-body-sm text-muted">
-            Turn this off for a supplier who answers by phone.
-          </span>
-        </div>
+        <TextField
+          idPrefix="supplier"
+          name="paymentTermsDays"
+          type="number"
+          label="Payment days"
+          value={text("paymentTermsDays")}
+          error={fieldError("paymentTermsDays")}
+          onChange={setField}
+        />
       </div>
       <DialogFooter>
         <Button variant="secondary" onClick={onCancel}>
           Cancel
         </Button>
-        <Button type="submit">{supplier ? "Save changes" : "Add supplier"}</Button>
+        <Button type="submit" disabled={saving}>
+          {supplier ? "Save changes" : "Add supplier"}
+        </Button>
       </DialogFooter>
     </form>
   );
@@ -157,7 +178,8 @@ function toDraft(supplier: TSupplier | null): TDraft {
     phone: supplier?.phone ?? "",
     email: supplier?.email ?? "",
     address: supplier?.address ?? "",
-    usesPortal: supplier?.usesPortal ?? false,
+    leadTimeDays: String(supplier?.leadTimeDays ?? 7),
+    paymentTermsDays: String(supplier?.paymentTermsDays ?? 15),
   };
 }
 
@@ -166,10 +188,10 @@ function validate(draft: TDraft) {
   if (!draft.name.trim()) errors.name = "Enter the business name.";
   if (!draft.contactPerson.trim()) errors.contactPerson = "Enter a contact person.";
   if (!isPhone(draft.phone)) errors.phone = "Enter a valid phone number.";
-  if (draft.usesPortal && !draft.email.trim()) {
-    errors.email = "Enter an email so the supplier can log in.";
-  } else if (draft.email.trim() && !isEmail(draft.email)) {
-    errors.email = "Enter a valid email address.";
+  if (draft.email.trim() && !isEmail(draft.email)) errors.email = "Enter a valid email address.";
+  if (!isWholeNumberAtLeast(draft.leadTimeDays, 0)) errors.leadTimeDays = "Enter days, 0 or more.";
+  if (!isWholeNumberAtLeast(draft.paymentTermsDays, 0)) {
+    errors.paymentTermsDays = "Enter days, 0 or more.";
   }
   return errors;
 }

@@ -4,13 +4,14 @@ import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
+import { ErrorState } from "@/components/ErrorState";
 import { Link } from "@/components/navigation/Link";
 import { Skeleton } from "@/components/ui/skeleton";
+import { isApiError } from "@/lib/apiError";
 import { demoPurchaseOrders } from "@/modules/company/purchase-orders/purchase-orders.demo";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { SupplierDetailsSection } from "./sections/SupplierDetailsSection";
-import { getSupplierLedger } from "./supplier-ledger.demo";
-import { getDemoSupplier } from "./suppliers.demo";
+import { useSupplier, useSupplierPayables } from "./services/suppliers.service.hooks";
 
 type TSupplierDetailsHomeLayoutProps = {
   params: Promise<{ companySlug: string; supplierId: string }>;
@@ -30,15 +31,29 @@ function DetailsContent(props: TSupplierDetailsHomeLayoutProps) {
   const { params } = props;
   const { companySlug, supplierId } = use(params);
   const base = `/workspace/${companySlug}`;
-  const { role, userName } = useWorkspaceSession();
+  const { role } = useWorkspaceSession();
+  const supplierQuery = useSupplier(supplierId);
+  const payablesQuery = useSupplierPayables(supplierId);
 
   // Suppliers and what is owed to them are for the owner and managers.
   if (role === "staff") {
     return <AccessDenied backHref={`${base}/dashboard`} />;
   }
-
-  const supplier = getDemoSupplier(supplierId);
-  if (!supplier) notFound();
+  const failed = supplierQuery.isError
+    ? supplierQuery
+    : payablesQuery.isError
+      ? payablesQuery
+      : null;
+  if (failed?.error) {
+    const error = failed.error;
+    if (isApiError(error) && error.kind === "not-found") notFound();
+    if (isApiError(error) && error.kind === "forbidden") {
+      return <AccessDenied backHref={`${base}/dashboard`} />;
+    }
+    return <ErrorState message={error.message} onRetry={() => failed.refetch()} />;
+  }
+  if (!supplierQuery.data || !payablesQuery.data) return <DetailsSkeleton />;
+  const supplier = supplierQuery.data;
 
   return (
     <div className="flex flex-col gap-6">
@@ -50,11 +65,10 @@ function DetailsContent(props: TSupplierDetailsHomeLayoutProps) {
         Suppliers
       </Link>
       <SupplierDetailsSection
-        initialSupplier={supplier}
-        ledger={getSupplierLedger(supplier)}
+        supplier={supplier}
+        payables={payablesQuery.data}
         orders={demoPurchaseOrders.filter((order) => order.supplierName === supplier.name)}
         companySlug={companySlug}
-        recordedBy={userName}
       />
     </div>
   );

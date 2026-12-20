@@ -1,3 +1,4 @@
+import { Badge } from "@/components/ui/badge";
 import {
   Table,
   TableBody,
@@ -6,18 +7,17 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Badge } from "@/components/ui/badge";
 import { formatDate } from "@/lib/formatDate";
-import { formatBdt, formatCount } from "@/lib/formatNumber";
-import type { TSupplierDebitNote, TSupplierDelivery } from "../suppliers.types";
+import { formatMoney } from "@/lib/money";
+import type { TSupplierDebitNote, TSupplierReceipt } from "../suppliers.types";
 
 type TSupplierDeliveriesProps = {
-  deliveries: TSupplierDelivery[];
+  receipts: TSupplierReceipt[];
   debitNotes: TSupplierDebitNote[];
 };
 
 export function SupplierDeliveries(props: TSupplierDeliveriesProps) {
-  const { deliveries, debitNotes } = props;
+  const { receipts, debitNotes } = props;
 
   return (
     <section className="flex flex-col gap-3" aria-labelledby="deliveries-heading">
@@ -25,32 +25,28 @@ export function SupplierDeliveries(props: TSupplierDeliveriesProps) {
         Deliveries
       </h2>
       <div className="rounded-md border border-hairline bg-canvas">
-        {deliveries.length === 0 ? (
+        {receipts.length === 0 ? (
           <p className="p-6 text-body-sm text-muted">Nothing has been received yet.</p>
         ) : (
           <Table>
             <TableHeader>
               <TableRow>
                 <TableHead>Delivery</TableHead>
+                <TableHead>Order</TableHead>
                 <TableHead>Date</TableHead>
-                <TableHead className="text-right">Good</TableHead>
-                <TableHead className="text-right">Damaged</TableHead>
-                <TableHead className="text-right">Missing</TableHead>
+                <TableHead className="text-right">Good pieces value</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {deliveries.map((delivery) => (
-                <TableRow key={delivery.id}>
-                  <TableCell>{delivery.receiptNumber}</TableCell>
-                  <TableCell className="whitespace-nowrap">{formatDate(delivery.date)}</TableCell>
-                  <TableCell className="text-right tabular-nums">
-                    {formatCount(delivery.good)}
+              {receipts.map((receipt) => (
+                <TableRow key={receipt.id}>
+                  <TableCell>{receipt.grnNumber}</TableCell>
+                  <TableCell>{receipt.purchaseOrder.poNumber}</TableCell>
+                  <TableCell className="whitespace-nowrap">
+                    {formatDate(receipt.receivedAt.slice(0, 10))}
                   </TableCell>
                   <TableCell className="text-right tabular-nums">
-                    {formatCount(delivery.damaged)}
-                  </TableCell>
-                  <TableCell className="text-right tabular-nums">
-                    {formatCount(delivery.missing)}
+                    {formatMoney(receipt.goodValue)}
                   </TableCell>
                 </TableRow>
               ))}
@@ -64,10 +60,11 @@ export function SupplierDeliveries(props: TSupplierDeliveriesProps) {
           className="flex flex-col gap-2 rounded-md border border-hairline bg-surface-soft p-4 text-body-sm sm:flex-row sm:items-center sm:justify-between"
         >
           <span>
-            <strong>{note.number}</strong> · Debit note · {note.text} · {formatBdt(note.amount)}
+            <strong>{note.dnNumber}</strong> · Debit note · {note.reason} ·{" "}
+            {formatMoney(note.amount)}
           </span>
-          <Badge variant={note.seenBySupplier ? "neutral" : "outline"}>
-            {note.seenBySupplier ? "Seen by supplier" : "Not seen yet"}
+          <Badge variant={note.seenBySupplierAt ? "neutral" : "outline"}>
+            {note.seenBySupplierAt ? "Seen by supplier" : "Not seen yet"}
           </Badge>
         </div>
       ))}
