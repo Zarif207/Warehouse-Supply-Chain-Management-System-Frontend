@@ -2,13 +2,15 @@
 
 import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
+import { ErrorState } from "@/components/ErrorState";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
+import { isApiError } from "@/lib/apiError";
+import { formatCount } from "@/lib/formatNumber";
 import { placeholderPlanUsage } from "@/modules/company/workspace-shell/plan-usage.demo";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
-import { countShelves, countUsedShelves } from "./warehouse-structure";
 import { WarehousesSection } from "./sections/WarehousesSection";
-import { demoWarehouses } from "./warehouses.demo";
+import { useWarehouses } from "./services/warehouses.service.hooks";
 
 type TWarehousesHomeLayoutProps = {
   params: Promise<{ companySlug: string }>;
@@ -18,12 +20,9 @@ export function WarehousesHomeLayout(props: TWarehousesHomeLayoutProps) {
   const { params } = props;
 
   return (
-    <div className="flex flex-col gap-8">
-      <PageHeader title="Warehouses" description={describeTotals()} />
-      <Suspense fallback={<WarehousesSkeleton />}>
-        <WarehousesContent params={params} />
-      </Suspense>
-    </div>
+    <Suspense fallback={<WarehousesSkeleton />}>
+      <WarehousesContent params={params} />
+    </Suspense>
   );
 }
 
@@ -31,6 +30,7 @@ function WarehousesContent(props: TWarehousesHomeLayoutProps) {
   const { params } = props;
   const { companySlug } = use(params);
   const { role } = useWorkspaceSession();
+  const warehousesQuery = useWarehouses();
   const planUsage = placeholderPlanUsage;
   const base = `/workspace/${companySlug}`;
 
@@ -38,31 +38,45 @@ function WarehousesContent(props: TWarehousesHomeLayoutProps) {
   if (role !== "owner") {
     return <AccessDenied backHref={`${base}/dashboard`} />;
   }
+  if (warehousesQuery.isPending) return <WarehousesSkeleton />;
+  if (warehousesQuery.isError) {
+    const error = warehousesQuery.error;
+    if (isApiError(error) && error.kind === "forbidden") {
+      return <AccessDenied backHref={`${base}/dashboard`} />;
+    }
+    return <ErrorState message={error.message} onRetry={() => warehousesQuery.refetch()} />;
+  }
+
+  const warehouses = warehousesQuery.data;
+  const total = warehouses.reduce((sum, warehouse) => sum + warehouse.shelvesTotal, 0);
+  const used = warehouses.reduce((sum, warehouse) => sum + warehouse.shelvesUsed, 0);
+  const share = total === 0 ? 0 : Math.round((used / total) * 100);
 
   return (
-    <WarehousesSection
-      initialWarehouses={demoWarehouses}
-      base={base}
-      planName={planUsage.planName}
-      warehousesLimit={planUsage.warehousesLimit}
-    />
+    <div className="flex flex-col gap-8">
+      <PageHeader
+        title="Warehouses"
+        description={`${warehouses.length} warehouses · ${formatCount(total)} shelves · ${share}% of shelves in use`}
+      />
+      <WarehousesSection
+        warehouses={warehouses}
+        base={base}
+        planName={planUsage.planName}
+        warehousesLimit={planUsage.warehousesLimit}
+      />
+    </div>
   );
-}
-
-function describeTotals() {
-  const zones = demoWarehouses.flatMap((warehouse) => warehouse.zones);
-  const total = countShelves(zones).total;
-  const used = countUsedShelves(zones);
-  const share = total === 0 ? 0 : Math.round((used / total) * 100);
-  return `${demoWarehouses.length} warehouses · ${total} shelves · ${share}% of shelves in use`;
 }
 
 function WarehousesSkeleton() {
   return (
-    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" aria-hidden="true">
-      <Skeleton className="h-56 w-full" />
-      <Skeleton className="h-56 w-full" />
-      <Skeleton className="h-56 w-full" />
+    <div className="flex flex-col gap-8" aria-hidden="true">
+      <Skeleton className="h-16 w-full" />
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <Skeleton className="h-56 w-full" />
+        <Skeleton className="h-56 w-full" />
+        <Skeleton className="h-56 w-full" />
+      </div>
     </div>
   );
 }

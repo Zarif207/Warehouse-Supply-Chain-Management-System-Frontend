@@ -40,13 +40,14 @@ function DialogShell(props: TDialogShellProps) {
 
 type TAddZoneDialogProps = {
   open: boolean;
-  existingNames: string[];
+  saving: boolean;
+  serverError?: string;
   onSave: (name: string) => void;
   onClose: () => void;
 };
 
 export function AddZoneDialog(props: TAddZoneDialogProps) {
-  const { open, existingNames, onSave, onClose } = props;
+  const { open, saving, serverError, onSave, onClose } = props;
   return (
     <DialogShell
       open={open}
@@ -58,11 +59,9 @@ export function AddZoneDialog(props: TAddZoneDialogProps) {
         idPrefix="zone"
         label="Zone name"
         submitLabel="Add zone"
-        validate={(value) => {
-          if (!value) return "Enter the zone name.";
-          if (existingNames.some((name) => name.toLowerCase() === value.toLowerCase()))
-            return "This warehouse already has a zone with this name.";
-        }}
+        saving={saving}
+        serverError={serverError}
+        validate={(value) => (value ? undefined : "Enter the zone name.")}
         onSave={onSave}
         onCancel={onClose}
       />
@@ -73,13 +72,14 @@ export function AddZoneDialog(props: TAddZoneDialogProps) {
 type TAddRackDialogProps = {
   // The zone that receives the rack, or null when closed.
   zone: TZone | null;
-  existingCodes: string[];
+  saving: boolean;
+  serverError?: string;
   onSave: (code: string) => void;
   onClose: () => void;
 };
 
 export function AddRackDialog(props: TAddRackDialogProps) {
-  const { zone, existingCodes, onSave, onClose } = props;
+  const { zone, saving, serverError, onSave, onClose } = props;
   return (
     <DialogShell
       open={zone !== null}
@@ -91,11 +91,9 @@ export function AddRackDialog(props: TAddRackDialogProps) {
         idPrefix="rack"
         label="Rack code"
         submitLabel="Add rack"
-        validate={(value) => {
-          if (!value) return "Enter the rack code.";
-          if (existingCodes.some((code) => code.toLowerCase() === value.toLowerCase()))
-            return "Another rack in this warehouse already has this code.";
-        }}
+        saving={saving}
+        serverError={serverError}
+        validate={(value) => (value ? undefined : "Enter the rack code.")}
         onSave={onSave}
         onCancel={onClose}
       />
@@ -106,12 +104,14 @@ export function AddRackDialog(props: TAddRackDialogProps) {
 type TAddShelvesDialogProps = {
   // The rack code that receives the shelves, or null when closed.
   rackCode: string | null;
+  saving: boolean;
+  serverError?: string;
   onSave: (count: number) => void;
   onClose: () => void;
 };
 
 export function AddShelvesDialog(props: TAddShelvesDialogProps) {
-  const { rackCode, onSave, onClose } = props;
+  const { rackCode, saving, serverError, onSave, onClose } = props;
   return (
     <DialogShell
       open={rackCode !== null}
@@ -125,6 +125,8 @@ export function AddShelvesDialog(props: TAddShelvesDialogProps) {
         submitLabel="Add shelves"
         type="number"
         initialValue="1"
+        saving={saving}
+        serverError={serverError}
         validate={(value) =>
           isWholeNumberAtLeast(value, 1) && Number(value) <= maxShelvesAtOnce
             ? undefined
@@ -143,6 +145,9 @@ type TSingleFieldFormProps = {
   submitLabel: string;
   type?: "text" | "number";
   initialValue?: string;
+  saving: boolean;
+  // A message the backend sent back for this field.
+  serverError?: string;
   // Returns an error message, or nothing when the value is fine.
   validate: (value: string) => string | undefined;
   onSave: (value: string) => void;
@@ -157,6 +162,8 @@ function SingleFieldForm(props: TSingleFieldFormProps) {
     submitLabel,
     type = "text",
     initialValue = "",
+    saving,
+    serverError,
     validate,
     onSave,
     onCancel,
@@ -179,14 +186,16 @@ function SingleFieldForm(props: TSingleFieldFormProps) {
         type={type}
         label={label}
         value={value}
-        error={error}
+        error={error ?? serverError}
         onChange={(_, next) => setValue(next)}
       />
       <DialogFooter>
         <Button variant="secondary" onClick={onCancel}>
           Cancel
         </Button>
-        <Button type="submit">{submitLabel}</Button>
+        <Button type="submit" disabled={saving}>
+          {submitLabel}
+        </Button>
       </DialogFooter>
     </form>
   );

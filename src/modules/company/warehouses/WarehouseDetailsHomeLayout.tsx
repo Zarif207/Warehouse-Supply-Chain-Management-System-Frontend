@@ -4,12 +4,14 @@ import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
+import { ErrorState } from "@/components/ErrorState";
 import { Link } from "@/components/navigation/Link";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
+import { isApiError } from "@/lib/apiError";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { WarehouseStructureSection } from "./sections/WarehouseStructureSection";
-import { getDemoWarehouse } from "./warehouses.demo";
+import { useWarehouse, useWarehouseMap } from "./services/warehouses.service.hooks";
 
 type TWarehouseDetailsHomeLayoutProps = {
   params: Promise<{ companySlug: string; warehouseId: string }>;
@@ -30,14 +32,24 @@ function DetailsContent(props: TWarehouseDetailsHomeLayoutProps) {
   const { companySlug, warehouseId } = use(params);
   const base = `/workspace/${companySlug}`;
   const { role } = useWorkspaceSession();
+  const warehouseQuery = useWarehouse(warehouseId);
+  const mapQuery = useWarehouseMap(warehouseId);
 
   // The owner works in every warehouse; a manager only in assigned ones. Staff use the map instead.
   if (role === "staff") {
     return <AccessDenied backHref={`${base}/dashboard`} />;
   }
-
-  const warehouse = getDemoWarehouse(warehouseId);
-  if (!warehouse) notFound();
+  const failed = warehouseQuery.isError ? warehouseQuery : mapQuery.isError ? mapQuery : null;
+  if (failed?.error) {
+    const error = failed.error;
+    if (isApiError(error) && error.kind === "not-found") notFound();
+    if (isApiError(error) && error.kind === "forbidden") {
+      return <AccessDenied backHref={`${base}/dashboard`} />;
+    }
+    return <ErrorState message={error.message} onRetry={() => failed.refetch()} />;
+  }
+  if (!warehouseQuery.data || !mapQuery.data) return <DetailsSkeleton />;
+  const warehouse = warehouseQuery.data;
 
   return (
     <div className="flex flex-col gap-8">
@@ -53,10 +65,10 @@ function DetailsContent(props: TWarehouseDetailsHomeLayoutProps) {
         )}
         <PageHeader
           title={warehouse.name}
-          description={`${warehouse.address}, ${warehouse.city}. Manager: ${warehouse.managers.join(", ") || "none yet"}.`}
+          description={`${warehouse.address}. Manager: ${warehouse.managers.map((manager) => manager.name).join(", ") || "none yet"}.`}
         />
       </div>
-      <WarehouseStructureSection initialZones={warehouse.zones} />
+      <WarehouseStructureSection warehouseId={warehouse.id} map={mapQuery.data} />
     </div>
   );
 }
