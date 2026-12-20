@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { AuthArrowIcon } from "@/modules/public/auth/components/AuthArrowIcon";
 import { AuthDivider } from "@/modules/public/auth/components/AuthDivider";
@@ -13,18 +14,28 @@ import { AuthGoogleButton } from "@/modules/public/auth/components/AuthGoogleBut
 import { AuthPasswordField } from "@/modules/public/auth/components/AuthPasswordField";
 import { AuthSubmitButton } from "@/modules/public/auth/components/AuthSubmitButton";
 import { AUTH_MESSAGES } from "@/modules/public/auth/constants/auth-messages";
+import { useSignIn } from "@/modules/public/auth/login/services/login.service.hooks";
+import { getHomeRoute, safeNextPath } from "@/modules/shared/session/home-route";
 
 export function LoginSection() {
   const [feedback, setFeedback] = useState<AuthFeedbackProps | null>(null);
+  const router = useRouter();
+  const signIn = useSignIn();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    // Authentication is intentionally not connected until the backend contract is confirmed.
-    setFeedback({
-      variant: "info",
-      message: AUTH_MESSAGES.loginUnavailable,
-    });
+    const form = new FormData(event.currentTarget);
+    signIn.mutate(
+      { email: String(form.get("email") ?? ""), password: String(form.get("password") ?? "") },
+      {
+        onSuccess: (me) => {
+          const next = safeNextPath(new URLSearchParams(window.location.search).get("next"));
+          router.replace(next ?? getHomeRoute(me));
+        },
+        onError: (error) => setFeedback({ variant: "error", message: error.message }),
+      },
+    );
   }
 
   function clearFeedback() {
@@ -92,7 +103,9 @@ export function LoginSection() {
           </Link>
         </div>
 
-        <AuthSubmitButton icon={<AuthArrowIcon />}>Sign in</AuthSubmitButton>
+        <AuthSubmitButton icon={<AuthArrowIcon />} loading={signIn.isPending}>
+          Sign in
+        </AuthSubmitButton>
       </form>
 
       <AuthDivider />

@@ -8,17 +8,23 @@ import {
 } from "@/modules/public/auth/components/AuthFeedback";
 import { AuthField } from "@/modules/public/auth/components/AuthField";
 import { AuthSubmitButton } from "@/modules/public/auth/components/AuthSubmitButton";
-import { AUTH_MESSAGES } from "@/modules/public/auth/constants/auth-messages";
+import { useRequestPasswordReset } from "@/modules/public/auth/forgot-password/services/forgot-password.service.hooks";
 
 export function ForgotPasswordSection() {
   const [feedback, setFeedback] = useState<AuthFeedbackProps | null>(null);
+  const reset = useRequestPasswordReset();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    setFeedback({
-      variant: "info",
-      message: AUTH_MESSAGES.passwordRecoveryUnavailable,
+    const email = String(new FormData(event.currentTarget).get("email") ?? "");
+    reset.mutate(email, {
+      onSuccess: () =>
+        setFeedback({
+          variant: "success",
+          message: "If that email has an account, a reset link is on its way.",
+        }),
+      onError: (error) => setFeedback({ variant: "error", message: error.message }),
     });
   }
 
@@ -60,7 +66,7 @@ export function ForgotPasswordSection() {
           required
         />
 
-        <AuthSubmitButton>Continue</AuthSubmitButton>
+        <AuthSubmitButton loading={reset.isPending}>Continue</AuthSubmitButton>
       </form>
 
       {feedback ? <AuthFeedback {...feedback} /> : null}
