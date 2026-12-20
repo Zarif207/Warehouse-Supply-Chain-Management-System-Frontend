@@ -18,6 +18,10 @@ The employees page SHALL list, invite and update members with the backend field 
 - **WHEN** an invite returns 409 `PLAN_LIMIT_REACHED`
 - **THEN** the dialog shows the message with a link to the subscription page
 
+#### Scenario: Owner row
+- **WHEN** `GET /members` returns a member with `role: OWNER`
+- **THEN** the row shows the owner label and offers no edit or deactivate action
+
 #### Scenario: Manager without permission
 - **WHEN** a staff user calls the employees page
 - **THEN** the page shows AccessDenied and no member request is sent

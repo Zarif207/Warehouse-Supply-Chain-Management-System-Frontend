@@ -43,6 +43,10 @@ Master data screens SHALL follow the PRD where `docs/database/08-frontend-data-m
 - **WHEN** `/me` has `isSalesRep: true` and `canAddShops: false`
 - **THEN** the customers page hides the add-shop button
 
+#### Scenario: Supplier payment method
+- **WHEN** the user records a supplier payment
+- **THEN** the method list offers only `CASH`, `BKASH`, `NAGAD` and `BANK_TRANSFER` with UI labels
+
 #### Scenario: Opening stock without cost
 - **WHEN** the user adds opening stock without a unit cost
 - **THEN** the form marks the cost field as required before sending

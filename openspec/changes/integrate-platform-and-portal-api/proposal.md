@@ -11,6 +11,7 @@ The platform admin pages and the supplier portal are separate route groups with 
 - Frontend fixes listed by the backend in `docs/database/08-frontend-data-mapping.md` (the PRD wins in each):
   - F13: the supplier accepts a PO with one promised date, which can change later.
   - F15: pricing copy shows transfers on every plan; the AI limit is set by the platform admin.
+- Frontend values with no backend value (see `backend-mapping.md`): company status `ended` is not a `company_status` value (`ACTIVE`, `SUSPENDED`); an ended trial or plan is read from `subscriptionStatus`. Plans use the real `id` plus `code`, and `monthlyPrice` is a decimal string.
 
 ## Impact
 

@@ -44,6 +44,10 @@ Sales and fulfilment screens SHALL follow the PRD where `docs/database/08-fronte
 - **WHEN** an order is unpaid and past its due date
 - **THEN** its payment status shows Overdue
 
+#### Scenario: Failed delivery attempt
+- **WHEN** a delivery returns `status: FAILED`
+- **THEN** the dispatch page shows the failure reason and outcome from the delivery, and the order shows its own backend status without a frontend-only `delivery_failed` value
+
 #### Scenario: Partial return at delivery
 - **WHEN** the shop accepts some pieces and returns others
 - **THEN** the form records accepted quantity and a return reason per product

@@ -24,6 +24,7 @@ Sales orders, picking, packing, dispatch, invoices, shop payments and returns ar
 
 - Timing: as of 2026-12-20 every backend foundation plan (F01-F16, apart from project setup) and every business plan (B01-B32) is still Pending with no owner. Expect this change to run on `mock-data/` for a long time; the real API is switched on one module at a time when its B plan ships.
 - Backend plans: B18, B19, B20, B21, B22, B23. Not built yet.
-- Backend open points that touch this change: `GET /invoices` list is only proposed; delivery code reissue (DM-45 still Proposed); return credit vs bill (Q22).
+- Backend open points that touch this change: `GET /invoices` list is only proposed; delivery code reissue (DM-45 still Proposed); return credit vs bill (Q22); a failed delivery has no order status (Q20).
+- Frontend values with no backend value (see `backend-mapping.md`): order status `delivery_failed` (Q20 open: until it is answered the order keeps its backend status and the failure shows from the latest delivery), delivery status `quarantine` (becomes `FAILED` with `failureOutcome: RETURNED_TO_QUARANTINE`), shop payment state `received` (only `WITH_COLLECTOR` and `HANDED_IN`), packing box type (no field, DM-50).
 - Depends on `integrate-master-data-api`.
 - Removed after this change: `sales-orders.demo.ts`, `picking.demo.ts`, `dispatch.demo.ts`, `invoices.demo.ts`, `payments.demo.ts`, `returns.demo.ts`, `shop-ledger.demo.ts`.

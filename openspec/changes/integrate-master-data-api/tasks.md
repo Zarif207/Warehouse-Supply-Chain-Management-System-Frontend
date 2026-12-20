@@ -29,6 +29,7 @@
 - [ ] 5.2 Opening stock lines get a unit cost column (F16)
 - [ ] 5.3 Shop due shown from one signed `balanceDue` (DM-47)
 - [ ] 5.4 Add-shop action checks `canAddShops` (F6)
+- [ ] 5.5 Supplier payment methods follow `payment_method`; remove `Cheque` unless the backend team adds it
 
 ## 6. Checks
 

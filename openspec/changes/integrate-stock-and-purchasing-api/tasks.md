@@ -1,6 +1,6 @@
 ## 1. Inventory and ledger
 
-- [ ] 1.1 Types from `inventory.json`, `inventory.product.json`, `stock-movements.json`, `batches.json`
+- [ ] 1.1 Types from `inventory.json`, `inventory.product.json`, `stock-movements.json`, `batches.json`; replace `TMovementType` with the 12 `movement_type` values and one label map
 - [ ] 1.2 `inventory.service.ts` + hooks; stock movements use cursor paging with "load more"
 - [ ] 1.3 Batch block/unblock actions with confirm dialog and 409 handling
 - [ ] 1.4 Point the inventory, movements and product detail screens at the hooks; remove `inventory.demo.ts`

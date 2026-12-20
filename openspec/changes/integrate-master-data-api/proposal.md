@@ -14,6 +14,9 @@ Products, warehouses, suppliers and customers (shops) are the records every othe
   - Shop `due` and `balance` become one signed `balanceDue` (DM-47); assigned SR and home warehouse wait for DM-36 (G3).
   - F16: opening stock lines on the product form get a buying price (unit cost) column.
   - F6 (shops part): the add-shop button follows `canAddShops`, not the sales rep flag.
+- Frontend values with no backend value (see `backend-mapping.md`):
+  - Supplier payment method `Cheque` is not in `payment_method` (`CASH`, `BKASH`, `NAGAD`, `BANK_TRANSFER`). The option is removed, or kept only if the backend team adds it.
+  - Supplier ledger deliveries come from `receipts[]` (`grnNumber`, `goodValue`); good, damaged and missing per delivery come from the receipt detail.
 
 ## Impact
 

@@ -4,7 +4,7 @@ Warehouse transfers and stock counts (the `stock-adjustments` page) change stock
 
 ## What Changes
 
-- **Transfers** (`GET /transfers`, `GET /transfers/{id}`, `GET /transfers/suggestions`, `POST /transfers`, `POST /transfers/{id}/send`, `POST /transfers/{id}/receive`): `number` -> `transferNumber`; `warehouseName` -> `source`/`destination` refs; `lines` -> `items`; statuses `draft`, `in_transit`, `received_with_difference` -> uppercase; receive sends good, damaged and missing per item; `differenceValue` from the backend.
+- **Transfers** (`GET /transfers`, `GET /transfers/{id}`, `GET /transfers/suggestions`, `POST /transfers`, `POST /transfers/{id}/send`, `POST /transfers/{id}/receive`): `number` -> `transferNumber`; `fromWarehouse`/`toWarehouse` strings -> `fromWarehouse`/`toWarehouse` refs; `isSuggested` -> `source` (`MANUAL`, `SUGGESTION`); `lines` -> `items`; `vehicle` has no backend field and is removed unless the backend team adds it; statuses `draft`, `in_transit`, `received_with_difference` -> uppercase; receive sends good, damaged and missing per item; `differenceValue` from the backend.
 - **Stock counts** (`GET /stock-counts`, `GET /stock-counts/{id}`, `POST /stock-counts`, `PATCH /stock-counts/{id}/lines`, `POST /stock-counts/{id}/submit`): the staff view uses `stock-counts.detail-staff.json` (no expected quantity shown to staff).
 - Frontend fixes listed by the backend in `docs/database/08-frontend-data-mapping.md` (the PRD wins in each):
   - F14: count scope is one shelf, rack, zone or warehouse; "Reject" on a line becomes "Ask for recount" (`RECOUNT`).

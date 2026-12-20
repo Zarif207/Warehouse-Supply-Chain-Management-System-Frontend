@@ -3,7 +3,8 @@
 - [ ] 1.1 Rewrite `transfers.types.ts` from `transfers.json`, `transfers.detail.json`, `transfers.suggestions.json`
 - [ ] 1.2 Service + hooks for list, detail, suggestions, create, send, receive
 - [ ] 1.3 Receive form records good, damaged and missing per item; walk TR-21 with mocks on
-- [ ] 1.4 Remove `transfers.demo.ts`
+- [ ] 1.4 Remove the `vehicle` field and read `isSuggested` from `source === "SUGGESTION"`
+- [ ] 1.5 Remove `transfers.demo.ts`
 
 ## 2. Stock counts
 

@@ -21,6 +21,8 @@
 
 - [ ] 4.1 Split the SR and add-shops toggles in `AccessFields.tsx` and `employee-access.ts` (F6)
 - [ ] 4.2 Remove supplier rows from the employees table (F20)
+- [ ] 4.3 Add `OWNER` to the member role type; the owner row has no edit or deactivate action
+- [ ] 4.4 Subscription page handles all five `subscription_status` values
 
 ## 5. Checks
 

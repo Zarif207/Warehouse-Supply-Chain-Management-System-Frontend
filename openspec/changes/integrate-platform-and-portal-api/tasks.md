@@ -18,6 +18,8 @@
 
 - [ ] 4.1 Portal PO accept uses one promised date (F13)
 - [ ] 4.2 Fix pricing copy for transfers and the AI limit (F15)
+- [ ] 4.3 Company status shows only `ACTIVE` or `SUSPENDED`; show an ended trial or plan from `subscriptionStatus`
+- [ ] 4.4 Plan cards key on `code` and format `monthlyPrice` with `money.ts`
 
 ## 5. Checks
 

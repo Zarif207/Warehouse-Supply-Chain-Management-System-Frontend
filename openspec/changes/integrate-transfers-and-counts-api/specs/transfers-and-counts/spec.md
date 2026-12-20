@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Transfers use the transfer contract
-The transfers page SHALL read and write transfers through a module service with uppercase statuses, `source` and `destination` references and `items` lines.
+The transfers page SHALL read and write transfers through a module service with uppercase statuses, `fromWarehouse` and `toWarehouse` references, `source` (`MANUAL` or `SUGGESTION`) and `items` lines.
 
 #### Scenario: Received with difference
 - **WHEN** a transfer is received with one damaged and one missing piece

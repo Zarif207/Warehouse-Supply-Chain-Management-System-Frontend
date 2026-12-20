@@ -7,6 +7,10 @@ Platform pages SHALL load data from `/platform/*` endpoints and SHALL be shown o
 - **WHEN** a platform admin suspends a company
 - **THEN** the frontend calls `POST /platform/companies/{id}/suspend` and the row shows the new status
 
+#### Scenario: Company whose trial ended
+- **WHEN** a company has `status: ACTIVE` and `subscriptionStatus: ENDED`
+- **THEN** the row shows the company as active and its plan as ended, without a separate `ended` company status
+
 #### Scenario: Company user opens platform URL
 - **WHEN** a user without the platform admin flag opens `/platform/dashboard`
 - **THEN** the page shows AccessDenied and makes no platform request

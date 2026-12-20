@@ -40,6 +40,10 @@
 - [ ] 6.6 Lock "Ships from" for sales reps (F10)
 - [ ] 6.7 Remove the due/balance selector from returns (F12)
 - [ ] 6.8 Use PRD status labels everywhere (F17)
+- [ ] 6.9 Remove `delivery_failed` from the order status map; show a failed attempt from the delivery (`FAILED`, `failureReason`, `failureOutcome`) until Q20 is answered
+- [ ] 6.10 Replace delivery status `quarantine` with `FAILED` + `RETURNED_TO_QUARANTINE`; read the order status from `orderStatus`
+- [ ] 6.11 Shop payment states follow `collection_status` (`WITH_COLLECTOR`, `HANDED_IN`); remove `received`
+- [ ] 6.12 Remove the packing box type selector (DM-50)
 
 ## 7. Checks
 

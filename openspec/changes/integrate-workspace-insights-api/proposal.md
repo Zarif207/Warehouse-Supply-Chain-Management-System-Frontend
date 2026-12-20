@@ -12,6 +12,9 @@ The dashboard, my tasks, alerts, reports, employees, settings, subscription and 
 - Frontend fixes listed by the backend in `docs/database/08-frontend-data-mapping.md` (the PRD wins in each):
   - F6: employee access splits "Sales rep" and "Can add shops" into two toggles.
   - F20: suppliers are not listed in the employees table; they belong on the Suppliers page.
+- Frontend values with no backend value (see `backend-mapping.md`):
+  - `GET /members` returns the owner with `role: OWNER`; `TEmployeeRole` gains `OWNER`, and the owner row shows no edit or deactivate action.
+  - Subscription status `trial/active/ended` becomes `TRIAL`, `ACTIVE`, `PAST_DUE`, `ENDED`, `CANCELLED`; the plan comes as a `plan` object and usage from `usage`.
 
 ## Impact
 

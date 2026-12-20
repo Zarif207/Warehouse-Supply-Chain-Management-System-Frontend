@@ -7,6 +7,10 @@ The inventory, stock movements and product detail screens SHALL read on-hand, re
 - **WHEN** the user reaches the end of the movements list and `meta.hasMore` is true
 - **THEN** the next request sends `cursor=<meta.nextCursor>` and appends the rows
 
+#### Scenario: Movement types from the backend
+- **WHEN** the movements list shows a row with `movementType: PUTAWAY`
+- **THEN** the row uses the UI label for `PUTAWAY`, and no row is shown for a reservation
+
 #### Scenario: Last page
 - **WHEN** `meta.hasMore` is false
 - **THEN** no further request is made and the list shows its end
