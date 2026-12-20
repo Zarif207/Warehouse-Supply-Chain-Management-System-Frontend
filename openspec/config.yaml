@@ -1,0 +1,49 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  StockFlow (Mojud) frontend: Next.js 16.5 App Router, React 19.3, TypeScript 5,
+  Tailwind 4, Radix UI, sonner. Team repo; base branch is `development`, never `main`.
+
+  Backend facts (repo Warehouse-Supply-Chain-Management-System-Backend)
+  - NestJS 12 on Express 5, port 5000, every business route under `/api/v1`.
+    Login, registration and reset live under `/api/auth` (Better Auth, HTTP-only
+    session cookie, no JWT). As of 2026-12-20 no business endpoint is built yet.
+  - Until an endpoint exists, the contract is the draft in backend
+    `docs/api/README.md` (branch chore/openspec-setup) and the response files in
+    this repo's `mock-data/api/` and `mock-data/commands/`. Once built, the
+    generated `openapi/openapi.json` is the only contract.
+  - Envelope: { success, statusCode, code, message, requestId, data, meta? }.
+    Offset lists: ?page&limit -> meta { page, limit, total, totalPages }.
+    Ledgers: ?cursor&limit -> meta { limit, nextCursor, hasMore }.
+    Money is a decimal string ("1260.00"), quantities are whole pieces, statuses
+    are UPPERCASE, linked records are { id, name }, the company comes from the
+    session (never send a company id or slug).
+
+  Frontend rules that win over generic advice
+  - Data flow: apiClient -> module.service.ts -> module.service.hooks.ts ->
+    component -> HomeLayout -> page.tsx (.ai/rules/api.md). One `src/lib/apiClient.ts`.
+    Config in `src/configs/`. No barrels, no global src/api or src/hooks.
+  - Mock data is swapped only at the service boundary, development only, never
+    a production fallback.
+  - The UI owns labels and timezone (Asia/Dhaka); it never does float math on money.
+
+rules:
+  proposal:
+    - Name the backend plan IDs (B01-B32) the change depends on and whether their endpoints exist yet.
+    - List each field or status mismatch between the current *.demo.ts types and the contract.
+    - State what stays on mock data until the backend ships.
+  specs:
+    - Cover loading, empty, error (401, 403, 404, 409, 422) and no-permission states for every page touched.
+    - For tenant data, include a scenario for switching company.
+  tasks:
+    - Group tasks per page; each page ends with removing its *.demo.ts import.
+    - End with npm run lint, npm run build and a manual check against mock-data.
+operations:
+  apply:
+    guidance:
+      - Start only after a reviewer approves the proposal.
+      - Record each connected contract in .ai/memory/backend-sync.md.
+  archive:
+    guidance:
+      - Archive only after the change is merged into development.
