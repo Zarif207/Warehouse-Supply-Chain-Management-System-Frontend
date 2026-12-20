@@ -1,0 +1,800 @@
+/*
+ * Authentication split-screen design (sign-in reference: Login.dc.html).
+ * Values are transcribed from the reference design so the page matches it
+ * exactly; colours that already exist as theme tokens in globals.css are
+ * referenced through those variables. Scoped as a CSS module so nothing
+ * here leaks into the rest of the application. Future authentication pages
+ * (create organization, forgot password) should reuse these classes.
+ */
+
+.root {
+  min-height: 100vh;
+  display: flex;
+  flex-wrap: wrap;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-surface-soft);
+  /* Reference uses the browser default; Tailwind preflight sets 1.5. */
+  line-height: normal;
+}
+
+/* ---------- Left branding panel ---------- */
+
+.stage {
+  flex: 1 1 640px;
+  min-width: 0;
+  min-height: 900px;
+  background: radial-gradient(900px 600px at 40% 60%, #2a1416, #121214 70%);
+  color: var(--color-hairline-soft);
+  position: relative;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+}
+
+.stageHeader {
+  position: relative;
+  z-index: 2;
+  padding: 40px 52px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+}
+
+.brandMark {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--color-error);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgb(238 0 0 / 45%);
+}
+
+.brandName {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-canvas);
+  letter-spacing: -0.03em;
+}
+
+.brandNameAccent {
+  color: var(--color-error);
+}
+
+.livePill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 6%);
+  border: 1px solid rgb(255 255 255 / 10%);
+  font-size: 13px;
+  color: var(--color-border-strong);
+}
+
+.liveDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: #22c55e;
+  animation: liveGlow 1.6s ease-in-out infinite;
+}
+
+@keyframes liveGlow {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.headlineWrap {
+  position: relative;
+  z-index: 2;
+  padding: 36px 52px 0;
+  /* Reference is content-box here: 620px of text plus the 52px gutters. */
+  box-sizing: content-box;
+  max-width: 620px;
+}
+
+.headline {
+  margin: 0;
+  font-size: clamp(36px, 3.6vw, 52px);
+  font-weight: 700;
+  line-height: 1.06;
+  color: var(--color-canvas);
+  letter-spacing: -0.03em;
+}
+
+.headlineUnderline {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C45 3 95 2 128 6s52 5 69-1' fill='none' stroke='%23EE0000' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E")
+    0 100% / 100% 0.3em no-repeat;
+  padding-bottom: 0.12em;
+}
+
+/* Warehouse 3D animation area; KPI cards overlay its bottom-left. */
+.animationArea {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 520px;
+}
+
+.animationMount {
+  position: absolute;
+  inset: 0;
+}
+
+.animationMount canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+/* Set by the animation bundle (or by WarehouseAnimation) when WebGL or the
+   bundle is unavailable: show the reference fallback still instead. */
+.animationMount[data-sf3d="off"] {
+  background: url("/auth/warehouse-login-fallback.jpg") center / cover no-repeat;
+}
+
+.kpiRow {
+  position: absolute;
+  left: 52px;
+  bottom: 28px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  z-index: 2;
+}
+
+.kpiCard {
+  background: rgb(34 34 34 / 82%);
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 14px;
+  padding: 12px 16px;
+  backdrop-filter: blur(6px);
+}
+
+.kpiLabel {
+  display: block;
+  font-size: 12px;
+  color: var(--color-muted-soft);
+}
+
+.kpiValue {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-canvas);
+}
+
+.kpiValueAmber {
+  color: #fbbf24;
+}
+
+.kpiValueRed {
+  color: var(--color-error);
+}
+
+/* Activity ticker */
+.tickerBar {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgb(255 255 255 / 8%);
+  background: rgb(0 0 0 / 25%);
+  overflow: clip;
+  font-size: 13.5px;
+  color: var(--color-border-strong);
+}
+
+.tickerTrack {
+  display: flex;
+  width: max-content;
+  padding: 16px 0;
+  animation: tickerScroll 28s linear infinite;
+}
+
+.tickerGroup {
+  display: flex;
+  gap: 40px;
+  padding-right: 40px;
+}
+
+.tickerItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.tickerDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--color-error);
+  flex-shrink: 0;
+}
+
+@keyframes tickerScroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Right panel ---------- */
+
+.panel {
+  flex: 1 1 480px;
+  min-width: 0;
+  padding: 40px 32px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  position: relative;
+}
+
+.cardWrap {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+}
+
+.card {
+  width: 100%;
+  max-width: 430px;
+  background: var(--color-canvas);
+  border: 1px solid var(--color-hairline-soft);
+  border-radius: 24px;
+  padding: 36px;
+  box-sizing: border-box;
+  box-shadow: 0 30px 70px rgb(34 34 34 / 10%);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Welcome mascot (animated SVG from the reference) */
+.mascot {
+  position: absolute;
+  right: 26px;
+  top: -96px;
+  z-index: 3;
+  display: block;
+  width: 92px;
+  height: 107px;
+  pointer-events: none;
+}
+
+.mascotBubble {
+  position: absolute;
+  bottom: 96px;
+  right: 30px;
+  white-space: nowrap;
+  background: var(--color-ink);
+  color: var(--color-canvas);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 12px 12px 2px 12px;
+  box-shadow: 0 8px 20px rgb(34 34 34 / 18%);
+}
+
+.mascotBob {
+  animation: mascotBob 1.3s ease-in-out infinite;
+  transform-box: view-box;
+  transform-origin: 60px 128px;
+}
+
+@keyframes mascotBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.mascotShadow {
+  animation: mascotShadow 1.3s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes mascotShadow {
+  50% {
+    transform: scaleX(0.8);
+  }
+}
+
+.mascotWave {
+  animation: mascotWave 0.8s ease-in-out infinite alternate;
+  transform-box: view-box;
+  transform-origin: 96px 74px;
+}
+
+@keyframes mascotWave {
+  from {
+    transform: rotate(-28deg);
+  }
+  to {
+    transform: rotate(18deg);
+  }
+}
+
+.mascotEye {
+  animation: mascotBlink 4.2s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes mascotBlink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+.mascotTilt {
+  animation: mascotTilt 2.6s ease-in-out infinite;
+  transform-box: view-box;
+  transform-origin: 60px 40px;
+}
+
+@keyframes mascotTilt {
+  50% {
+    transform: rotate(-4deg);
+  }
+}
+
+/* Card heading */
+.cardHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.eyebrow {
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-error-strong);
+  background: var(--color-surface-soft);
+  border-radius: 99px;
+  padding: 5px 12px;
+}
+
+.title {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.titleMark {
+  background: linear-gradient(
+      100deg,
+      transparent 0 1%,
+      var(--color-error-soft) 1% 98%,
+      transparent 98%
+    )
+    0 90% / 100% 46% no-repeat;
+  padding: 0 0.06em;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+/* Form fields */
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-body);
+}
+
+.fieldLabelRow {
+  display: flex;
+  justify-content: space-between;
+}
+
+.forgotLink {
+  font-weight: 600;
+  color: var(--color-error-strong);
+  text-decoration: none;
+}
+
+.forgotLink:hover {
+  color: var(--color-ink);
+}
+
+.fieldControl {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 14px;
+  border: 1.5px solid var(--color-hairline-soft);
+  border-radius: 12px;
+  background: var(--color-canvas);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.fieldControlPassword {
+  gap: 8px;
+  padding: 0 6px 0 14px;
+}
+
+.fieldControl:focus-within {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 4px rgb(238 0 0 / 12%);
+}
+
+.fieldControl[data-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.fieldInput {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  font: inherit;
+  font-size: 16px;
+  color: var(--color-ink);
+  background: transparent;
+}
+
+.fieldInput:focus-visible {
+  outline: none;
+}
+
+.fieldInput::placeholder {
+  color: var(--color-muted-soft);
+}
+
+.fieldError {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-error-strong);
+}
+
+.passwordToggle {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--color-body);
+  min-height: 40px;
+  cursor: pointer;
+}
+
+.rememberCheckbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-error);
+  margin: 0;
+  flex-shrink: 0;
+}
+
+/* Actions */
+.submitButton {
+  min-height: 54px;
+  padding: 0 8px 0 22px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-error);
+  color: var(--color-canvas);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.submitButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.submitArrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 18%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.submitArrow svg {
+  transition: transform 0.2s;
+}
+
+.submitButton:hover:not(:disabled) .submitArrow svg {
+  transform: translateX(4px);
+}
+
+.spinner {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.dividerLine {
+  flex: 1;
+  height: 1px;
+  background: var(--color-hairline-soft);
+}
+
+.googleButton {
+  flex: 1;
+  width: 100%;
+  min-height: 48px;
+  border: 1.5px solid var(--color-hairline-soft);
+  border-radius: 12px;
+  background: var(--color-canvas);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.googleButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Demo roles */
+.demoRoles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.demoRolesLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-body);
+}
+
+.demoRolesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.demoRoleButton {
+  min-height: 44px;
+  border: 1px solid var(--color-hairline);
+  border-radius: 8px;
+  background: var(--color-canvas);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.demoRoleButton:hover:not(:disabled) {
+  background: var(--color-surface-soft);
+}
+
+.demoRoleButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Below-card copy */
+.trialLine {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.trialLink {
+  font-weight: 700;
+  color: var(--color-error-strong);
+  text-decoration: none;
+}
+
+.trialLink:hover {
+  color: var(--color-ink);
+}
+
+.securityLine {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--color-muted-soft);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.helpButton {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.helpButton:hover {
+  color: var(--color-ink);
+}
+
+/* Feedback shown inside the card (validation / unavailable backend) */
+.feedback {
+  margin: 0;
+  border: 1px solid var(--color-hairline);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  background: var(--color-surface-soft);
+  color: var(--color-muted);
+}
+
+.feedbackError {
+  border-color: var(--color-error-soft);
+  background: var(--color-error-soft);
+  color: var(--color-error-strong);
+}
+
+/* ---------- Responsive ----------
+   Desktop keeps the reference flex proportions (640 / 480 basis).
+   Below the wrap point the panels stack; the stage shrinks so the
+   form is reachable without scrolling past a full-height panel. */
+
+@media (max-width: 1119px) {
+  .stage {
+    flex-basis: 100%;
+    min-height: 0;
+  }
+
+  .animationArea {
+    min-height: 440px;
+    flex: none;
+    height: 440px;
+  }
+
+  .panel {
+    flex-basis: 100%;
+    padding-top: 120px;
+  }
+}
+
+@media (max-width: 640px) {
+  .stageHeader {
+    padding: 28px 24px 0;
+  }
+
+  .headlineWrap {
+    padding: 28px 24px 0;
+  }
+
+  .animationArea {
+    height: 340px;
+    min-height: 340px;
+  }
+
+  .kpiRow {
+    left: 24px;
+    right: 24px;
+    bottom: 20px;
+  }
+
+  .kpiValue {
+    font-size: 20px;
+  }
+
+  .panel {
+    padding: 112px 20px 36px;
+  }
+
+  .card {
+    padding: 28px 24px;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  .mascot {
+    right: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tickerTrack,
+  .liveDot,
+  .mascotBob,
+  .mascotShadow,
+  .mascotWave,
+  .mascotEye,
+  .mascotTilt {
+    animation: none;
+  }
+
+  .submitArrow svg {
+    transition: none;
+  }
+
+  .submitButton:hover:not(:disabled) .submitArrow svg {
+    transform: none;
+  }
+}
