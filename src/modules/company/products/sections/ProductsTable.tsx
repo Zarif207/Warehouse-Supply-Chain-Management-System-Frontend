@@ -1,4 +1,8 @@
+"use client";
+
 import { MoreHorizontal } from "lucide-react";
+import { useParams } from "next/navigation";
+import { Link } from "@/components/navigation/Link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -72,6 +76,7 @@ type TProductRowProps = Omit<TProductsTableProps, "products"> & {
 
 function ProductRow(props: TProductRowProps) {
   const { product, canChangeStatus, onEdit, onMakeInactive, onMakeActive } = props;
+  const { companySlug } = useParams<{ companySlug: string }>();
   const isActive = product.isActive;
   const level = getStockLevel(product);
 
@@ -79,7 +84,12 @@ function ProductRow(props: TProductRowProps) {
     <TableRow>
       <TableCell>
         <div className="flex flex-col">
-          <span className="text-title-sm">{product.name}</span>
+          <Link
+            href={`/workspace/${companySlug}/products/${product.id}`}
+            className="text-title-sm hover:underline"
+          >
+            {product.name}
+          </Link>
           <span className="text-body-sm text-muted">
             {product.sku} · carton of {formatCount(product.cartonSize)}
           </span>
