@@ -72,7 +72,7 @@ type TProductRowProps = Omit<TProductsTableProps, "products"> & {
 
 function ProductRow(props: TProductRowProps) {
   const { product, canChangeStatus, onEdit, onMakeInactive, onMakeActive } = props;
-  const isActive = product.status === "active";
+  const isActive = product.isActive;
   const level = getStockLevel(product);
 
   return (
@@ -81,14 +81,16 @@ function ProductRow(props: TProductRowProps) {
         <div className="flex flex-col">
           <span className="text-title-sm">{product.name}</span>
           <span className="text-body-sm text-muted">
-            {product.code} · carton of {formatCount(product.piecesPerCarton)}
+            {product.sku} · carton of {formatCount(product.cartonSize)}
           </span>
         </div>
       </TableCell>
-      <TableCell className="text-right tabular-nums">{formatCount(product.onHand)}</TableCell>
-      <TableCell className="text-right tabular-nums">{formatCount(product.reserved)}</TableCell>
+      <TableCell className="text-right tabular-nums">{formatCount(product.stock.onHand)}</TableCell>
       <TableCell className="text-right tabular-nums">
-        {formatCount(product.onHand - product.reserved)}
+        {formatCount(product.stock.reserved)}
+      </TableCell>
+      <TableCell className="text-right tabular-nums">
+        {formatCount(product.stock.available)}
       </TableCell>
       <TableCell>
         {!isActive ? (
