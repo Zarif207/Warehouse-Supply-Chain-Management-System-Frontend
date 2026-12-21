@@ -6,7 +6,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { formatBdt } from "@/lib/formatNumber";
+import { formatMoney } from "@/lib/money";
 import type { TPublicPlan } from "@/modules/shared/plans/plans.types";
 
 type TCompareSectionProps = {
@@ -20,8 +20,12 @@ const featureRows: { label: string; starter: string; business: string }[] = [
   { label: "Sales orders, reservation and delivery code", starter: "Yes", business: "Yes" },
   { label: "Shop payments and dues", starter: "Yes", business: "Yes" },
   { label: "Barcode scanning by phone, offline too", starter: "Yes", business: "Yes" },
-  { label: "Transfers between warehouses", starter: "—", business: "Yes" },
-  { label: "AI assistant, typed questions a day", starter: "10", business: "10" },
+  { label: "Transfers between warehouses", starter: "Yes", business: "Yes" },
+  {
+    label: "AI assistant, typed questions a day",
+    starter: "A daily limit",
+    business: "A daily limit",
+  },
   { label: "Help and problem reports", starter: "Yes", business: "Yes" },
 ];
 
@@ -51,18 +55,18 @@ export function CompareSection(props: TCompareSectionProps) {
             <TableBody>
               <TableRow>
                 <TableCell>Price a month</TableCell>
-                <TableCell>{formatBdt(starter.price)}</TableCell>
-                <TableCell>{formatBdt(business.price)}</TableCell>
+                <TableCell>{formatMoney(starter.monthlyPrice)}</TableCell>
+                <TableCell>{formatMoney(business.monthlyPrice)}</TableCell>
               </TableRow>
               <TableRow>
                 <TableCell>Warehouses</TableCell>
-                <TableCell>{starter.warehouses}</TableCell>
-                <TableCell>{business.warehouses}</TableCell>
+                <TableCell>{starter.maxWarehouses}</TableCell>
+                <TableCell>{business.maxWarehouses}</TableCell>
               </TableRow>
               <TableRow>
                 <TableCell>Users (suppliers are free)</TableCell>
-                <TableCell>{starter.users}</TableCell>
-                <TableCell>{business.users}</TableCell>
+                <TableCell>{starter.maxUsers}</TableCell>
+                <TableCell>{business.maxUsers}</TableCell>
               </TableRow>
               {featureRows.map((row) => (
                 <TableRow key={row.label}>

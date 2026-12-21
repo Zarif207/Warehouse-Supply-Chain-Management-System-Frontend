@@ -3,7 +3,7 @@
 import { Minus, Plus } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { formatBdt } from "@/lib/formatNumber";
+import { formatMoney } from "@/lib/money";
 import type { TPublicPlan } from "@/modules/shared/plans/plans.types";
 
 type TPlanFinderSectionProps = {
@@ -57,9 +57,9 @@ export function PlanFinderSection(props: TPlanFinderSectionProps) {
   const [warehouses, setWarehouses] = useState(2);
   const [users, setUsers] = useState(8);
 
-  const fitsStarter = warehouses <= starter.warehouses && users <= starter.users;
+  const fitsStarter = warehouses <= starter.maxWarehouses && users <= starter.maxUsers;
   const fits = fitsStarter ? starter : business;
-  const beyondBusiness = warehouses > business.warehouses || users > business.users;
+  const beyondBusiness = warehouses > business.maxWarehouses || users > business.maxUsers;
 
   return (
     <section aria-labelledby="finder-heading" className="border-t border-hairline bg-surface-soft">
@@ -90,7 +90,7 @@ export function PlanFinderSection(props: TPlanFinderSectionProps) {
               </span>
             </span>
             <span className="flex items-baseline gap-1">
-              <span className="text-display-md">{formatBdt(fits.price)}</span>
+              <span className="text-display-md">{formatMoney(fits.monthlyPrice)}</span>
               <span className="text-body-sm text-border-strong">a month</span>
             </span>
           </div>
