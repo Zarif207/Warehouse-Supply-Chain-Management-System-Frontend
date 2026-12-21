@@ -62,6 +62,28 @@ export const warehouseMapSchema = z.object({
 });
 export type TWarehouseMap = z.infer<typeof warehouseMapSchema>;
 
+// `GET /shelves/{id}`: one shelf with everything stored on it.
+export const shelfDetailSchema = shelfSchema.extend({
+  warehouse: z.object({ id: z.string(), name: z.string(), code: z.string() }),
+  contents: z.array(
+    z.object({
+      stockBalanceId: z.string(),
+      product: z.object({ id: z.string(), name: z.string(), sku: z.string() }),
+      batch: z
+        .object({
+          id: z.string(),
+          batchNumber: z.string(),
+          expiryDate: z.string().nullable(),
+          status: z.string(),
+        })
+        .nullable(),
+      onHand: z.number(),
+      reserved: z.number(),
+    }),
+  ),
+});
+export type TShelfDetail = z.infer<typeof shelfDetailSchema>;
+
 export type TWarehouseFormValues = {
   name: string;
   code: string;

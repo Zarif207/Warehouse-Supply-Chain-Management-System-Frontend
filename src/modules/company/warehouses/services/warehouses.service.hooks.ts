@@ -11,6 +11,7 @@ import {
   createZone,
   deleteRack,
   deleteShelf,
+  getShelf,
   getWarehouse,
   getWarehouseMap,
   getWarehouses,
@@ -42,6 +43,15 @@ export function useWarehouseMap(warehouseId: string) {
   return useQuery({
     queryKey: keys.custom("warehouses", warehouseId, "map"),
     queryFn: ({ signal }) => getWarehouseMap(warehouseId, signal),
+  });
+}
+
+export function useShelf(shelfId: string | null) {
+  const keys = useWarehouseKeys();
+  return useQuery({
+    queryKey: keys.custom("shelves", shelfId ?? "none"),
+    queryFn: ({ signal }) => getShelf(shelfId ?? "", signal),
+    enabled: shelfId !== null,
   });
 }
 

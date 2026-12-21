@@ -5,7 +5,9 @@ import { ApiError } from "@/lib/apiError";
 import { loadMock, loadMockCommand, loadMockRecords } from "@/lib/mockAdapter";
 import {
   warehouseMapSchema,
+  shelfDetailSchema,
   warehouseSchema,
+  type TShelfDetail,
   type TWarehouse,
   type TWarehouseFormValues,
   type TWarehouseMap,
@@ -103,4 +105,24 @@ export async function deleteRack(rackId: string): Promise<void> {
 export async function deleteShelf(shelfId: string): Promise<void> {
   if (env.apiMocks) return mockDone();
   await apiClient(`/shelves/${shelfId}`, { method: "DELETE" });
+}
+
+export async function getShelf(shelfId: string, signal?: AbortSignal): Promise<TShelfDetail> {
+  if (env.apiMocks) {
+    // The mock has one full shelf. Any other shelf shows its map row with nothing inside.
+    const shelf = (await loadMock<TShelfDetail>("shelves.detail")).data;
+    if (shelf.id === shelfId) return shelf;
+    for (const name of ["warehouses.map", "warehouses.map-chattogram"]) {
+      const map = (await loadMock<TWarehouseMap>(name)).data;
+      const row = [
+        ...map.specialLocations,
+        ...map.zones.flatMap((zone) => zone.racks.flatMap((rack) => rack.shelves)),
+      ].find((item) => item.id === shelfId);
+      if (row) return { ...row, warehouse: map.warehouse, contents: [] };
+    }
+    throw new ApiError({ status: 404, code: "NOT_FOUND", message: "Shelf not found." });
+  }
+  return (
+    await apiClient<TShelfDetail>(`/shelves/${shelfId}`, { signal, schema: shelfDetailSchema })
+  ).data;
 }

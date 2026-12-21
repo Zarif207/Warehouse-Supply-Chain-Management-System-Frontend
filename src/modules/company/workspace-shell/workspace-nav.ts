@@ -10,6 +10,7 @@ import {
   History,
   LayoutDashboard,
   ListChecks,
+  ScanLine,
   Layers,
   type LucideIcon,
   Package,
@@ -47,9 +48,8 @@ const ALL: TWorkspaceRole[] = ["owner", "manager", "staff"];
 const MANAGEMENT: TWorkspaceRole[] = ["owner", "manager"];
 
 // Groups and labels follow docs/design Sidebar. Visibility follows the PRD "Roles and permissions"
-// table. This only shapes the menu; the backend authorizes every request. Design items whose page
-// does not exist yet (Warehouse map, Stock movements) join when their
-// feature is built.
+// table. This only shapes the menu; the backend authorizes every request. The warehouse map
+// is reached from a warehouse, not from the sidebar.
 export const workspaceNav: TWorkspaceNavGroup[] = [
   {
     label: "Overview",
@@ -112,6 +112,7 @@ export const workspaceNav: TWorkspaceNavGroup[] = [
       { label: "Products", segment: "products", icon: Package, roles: MANAGEMENT },
       { label: "Inventory", segment: "inventory", icon: Boxes, roles: ALL },
       { label: "Batches", segment: "batches", icon: Layers, roles: MANAGEMENT },
+      { label: "Scan", segment: "scan", icon: ScanLine, roles: ALL },
       { label: "Transfers", segment: "transfers", icon: ArrowLeftRight, roles: ALL },
       { label: "Stock counts", segment: "stock-adjustments", icon: ClipboardCheck, roles: ALL },
       {

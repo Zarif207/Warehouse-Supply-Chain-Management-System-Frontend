@@ -7,6 +7,7 @@ import { AccessDenied } from "@/components/AccessDenied";
 import { ErrorState } from "@/components/ErrorState";
 import { Link } from "@/components/navigation/Link";
 import { PageHeader } from "@/components/PageHeader";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError } from "@/lib/apiError";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
@@ -35,7 +36,7 @@ function DetailsContent(props: TWarehouseDetailsHomeLayoutProps) {
   const warehouseQuery = useWarehouse(warehouseId);
   const mapQuery = useWarehouseMap(warehouseId);
 
-  // The owner works in every warehouse; a manager only in assigned ones. Staff use the map instead.
+  // The owner works in every warehouse; a manager only in assigned ones. Staff use the map page instead.
   if (role === "staff") {
     return <AccessDenied backHref={`${base}/dashboard`} />;
   }
@@ -66,6 +67,11 @@ function DetailsContent(props: TWarehouseDetailsHomeLayoutProps) {
         <PageHeader
           title={warehouse.name}
           description={`${warehouse.address}. Manager: ${warehouse.managers.map((manager) => manager.name).join(", ") || "none yet"}.`}
+          actions={
+            <Button asChild variant="secondary">
+              <Link href={`${base}/warehouses/${warehouse.id}/map`}>Open the map</Link>
+            </Button>
+          }
         />
       </div>
       <WarehouseStructureSection warehouseId={warehouse.id} map={mapQuery.data} />
