@@ -7,7 +7,7 @@ Precedence: The Vercel skill wins over a conflicting pattern; finish the task an
 ```text
 src/app/
   layout.tsx
-  (public)/ layout.tsx, page.tsx, pricing/page.tsx, login/page.tsx, register-company/page.tsx
+  (public)/ layout.tsx, page.tsx, pricing/page.tsx, features/page.tsx, contact/page.tsx, login/page.tsx, register-company/page.tsx
   (platform)/platform/layout.tsx, dashboard/page.tsx, companies/page.tsx, plans/page.tsx
   (company)/workspace/[companySlug]/layout.tsx
     dashboard, employees, warehouses[/[warehouseId]], products, suppliers, customers, purchase-orders,
@@ -23,6 +23,8 @@ src/app/
 |---|---|
 | `/` |
 | `/pricing` |
+| `/features` |
+| `/contact` |
 | `/login` |
 | `/register-company` |
 | `/platform/dashboard` |
@@ -67,9 +69,7 @@ These screens are in `docs/PRD.md` but have no page yet. The route file is the U
 
 | URL | PRD section |
 |---|---|
-| `/features` | None: public marketing page from the design |
 | `/solutions` | None: public marketing page from the design |
-| `/contact` | None: public marketing page from the design |
 | `/track/[trackingCode]` | 5. Picking, packing and delivery (shows one order, never the delivery code) |
 | `/invitations/[token]` | Registration and free trial (employees and suppliers join by invitation) |
 | `/forgot-password` | Emails (password reset) |

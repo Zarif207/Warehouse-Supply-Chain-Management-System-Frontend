@@ -1,62 +1,91 @@
+import {
+  CalendarDays,
+  ClipboardCheck,
+  CornerUpLeft,
+  Globe,
+  KeyRound,
+  Mail,
+  Map,
+  MessageSquare,
+  Printer,
+  ReceiptText,
+  ScanBarcode,
+  ShieldCheck,
+  ShoppingCart,
+  Truck,
+  Wallet,
+  type LucideIcon,
+} from "lucide-react";
+import { Link } from "@/components/navigation/Link";
 import { cn } from "@/lib/cn";
+import { Heading } from "@/modules/shared/site/Heading";
 
-// Both rows follow docs/design Home, "One platform".
-const rows = [
+const rows: [string, LucideIcon][][] = [
   [
-    "Purchase orders",
-    "Supplier portal",
-    "Receiving",
-    "Quality check",
-    "Batches and expiry",
-    "Recall emails",
-    "Warehouse map",
-    "Transfers",
+    ["Purchase orders", ReceiptText],
+    ["Supplier portal", Globe],
+    ["Receiving", Truck],
+    ["Quality check", ClipboardCheck],
+    ["Batches and expiry", CalendarDays],
+    ["Recall emails", Mail],
+    ["Warehouse map", Map],
+    ["Transfers", Truck],
   ],
   [
-    "Sales orders",
-    "Reservation",
-    "Pick lists",
-    "Delivery code",
-    "Shop dues",
-    "Returns",
-    "Phone scanning",
-    "AI assistant",
+    ["Sales orders", ShoppingCart],
+    ["Reservation", ShieldCheck],
+    ["Pick lists", Printer],
+    ["Delivery code", KeyRound],
+    ["Shop dues", Wallet],
+    ["Returns", CornerUpLeft],
+    ["Phone scanning", ScanBarcode],
+    ["AI assistant", MessageSquare],
   ],
 ];
 
 export function PlatformSection() {
   return (
-    <section
-      aria-labelledby="platform-heading"
-      className="border-t border-hairline bg-surface-soft"
-    >
-      <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
-        <div className="flex max-w-2xl flex-col gap-3">
-          <p className="text-caption text-primary-active">One platform</p>
-          <h2 id="platform-heading" className="text-display-lg">
-            Every step of the flow, in one place
-          </h2>
-        </div>
-        <div className="mt-12 flex flex-col gap-3">
-          {rows.map((row, rowIndex) => (
-            <ul key={rowIndex} className="flex flex-wrap gap-3">
-              {row.map((item, index) => (
-                <li
-                  key={item}
-                  className={cn(
-                    "rounded-full px-5 py-3 text-title-sm",
-                    (index + rowIndex) % 2 === 0
-                      ? "bg-ink text-canvas"
-                      : "bg-primary text-on-primary",
-                  )}
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
+    <section aria-labelledby="platform-heading" className="py-24">
+      <div className="mx-auto max-w-310 px-4 sm:px-8">
+        <Heading id="platform-heading" eyebrow="One platform" align="center">
+          Every step of the flow, <span className="site-mark">in one place</span>
+        </Heading>
       </div>
+      <div className="site-fade-x mt-12 flex flex-col gap-5 overflow-clip">
+        {rows.map((row, rowIndex) => (
+          <div
+            key={row[0][0]}
+            className={cn("flex w-max", rowIndex ? "animate-marquee-back" : "animate-marquee")}
+          >
+            {/* The second copy makes the loop seamless. */}
+            {[0, 1].map((copy) => (
+              <ul key={copy} aria-hidden={copy === 1} className="flex gap-5 pr-5">
+                {row.map(([name, Icon], index) => (
+                  <li
+                    key={name}
+                    className="flex w-40 flex-col items-center gap-3 rounded-md border border-hairline-soft p-5 text-center"
+                  >
+                    <span
+                      className={cn(
+                        "flex size-13 items-center justify-center rounded-md text-canvas",
+                        (index + rowIndex) % 2 ? "bg-site" : "bg-ink",
+                      )}
+                    >
+                      <Icon className="size-6" aria-hidden="true" />
+                    </span>
+                    <span className="text-caption font-semibold">{name}</span>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        ))}
+      </div>
+      <p className="mt-10 text-center">
+        <Link href="/features" className="font-semibold text-site-strong">
+          See every feature →
+        </Link>
+      </p>
     </section>
   );
 }
