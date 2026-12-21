@@ -6,12 +6,12 @@ type TPublicFrameProps = {
   children: ReactNode;
 };
 
-// The navbar and footer shared by the landing and pricing pages.
+// The navbar and footer shared by the public website pages.
 export function PublicFrame(props: TPublicFrameProps) {
   const { children } = props;
 
   return (
-    <div className="flex min-h-svh flex-col">
+    <div className="site flex min-h-svh flex-col overflow-x-clip">
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />
