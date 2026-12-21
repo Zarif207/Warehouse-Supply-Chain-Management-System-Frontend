@@ -5,28 +5,16 @@ import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { TransfersSection } from "./sections/TransfersSection";
-import {
-  demoTransferShelves,
-  demoTransferStock,
-  demoTransferSuggestion,
-  demoTransferWarehouses,
-  demoTransfers,
-} from "./transfers.demo";
 
 export function TransfersHomeLayout() {
-  const { role, userName } = useWorkspaceSession();
+  const { role, activeCompany } = useWorkspaceSession();
 
   return (
     <Suspense fallback={<TransfersSkeleton />}>
       <TransfersSection
-        initialTransfers={demoTransfers}
-        stock={demoTransferStock}
-        warehouses={demoTransferWarehouses}
-        shelves={demoTransferShelves}
-        suggestion={demoTransferSuggestion}
+        companySlug={activeCompany.slug}
         // Owner and manager plan, send and cancel transfers. Staff count what arrives.
         canManage={role !== "staff"}
-        userName={userName}
       />
     </Suspense>
   );

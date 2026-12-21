@@ -8,7 +8,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { formatCount } from "@/lib/formatNumber";
-import { getGoodTotal, getItemsLabel, getSentTotal } from "../transfers-calc";
+import { getGoodTotal, getItemsLabel, getSentTotal, isDone } from "../transfers-calc";
 import type { TTransfer } from "../transfers.types";
 import { TransferStatusBadge } from "./TransferStatusBadge";
 
@@ -33,44 +33,38 @@ export function TransfersTable(props: TTransfersTableProps) {
         </TableRow>
       </TableHeader>
       <TableBody>
-        {transfers.map((transfer) => {
-          const isDone =
-            transfer.status === "received" || transfer.status === "received_with_difference";
-          return (
-            <TableRow
-              key={transfer.id}
-              data-state={transfer.id === selectedId ? "selected" : undefined}
-            >
-              <TableCell>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  aria-pressed={transfer.id === selectedId}
-                  onClick={() => onSelect(transfer.id)}
-                >
-                  {transfer.number}
-                </Button>
-              </TableCell>
-              <TableCell className="whitespace-nowrap">
-                {shortName(transfer.fromWarehouse)} → {shortName(transfer.toWarehouse)}
-              </TableCell>
-              <TableCell>{getItemsLabel(transfer)}</TableCell>
-              <TableCell className="text-right tabular-nums whitespace-nowrap">
-                {formatCount(getSentTotal(transfer))} ·{" "}
-                {isDone ? formatCount(getGoodTotal(transfer)) : "—"}
-              </TableCell>
-              <TableCell>
-                <TransferStatusBadge status={transfer.status} isSuggested={transfer.isSuggested} />
-              </TableCell>
-            </TableRow>
-          );
-        })}
+        {transfers.map((transfer) => (
+          <TableRow
+            key={transfer.id}
+            data-state={transfer.id === selectedId ? "selected" : undefined}
+          >
+            <TableCell>
+              <Button
+                variant="secondary"
+                size="sm"
+                aria-pressed={transfer.id === selectedId}
+                onClick={() => onSelect(transfer.id)}
+              >
+                {transfer.transferNumber}
+              </Button>
+            </TableCell>
+            <TableCell className="whitespace-nowrap">
+              {transfer.fromWarehouse.name} → {transfer.toWarehouse.name}
+            </TableCell>
+            <TableCell>{getItemsLabel(transfer)}</TableCell>
+            <TableCell className="text-right tabular-nums whitespace-nowrap">
+              {formatCount(getSentTotal(transfer))} ·{" "}
+              {isDone(transfer) ? formatCount(getGoodTotal(transfer)) : "—"}
+            </TableCell>
+            <TableCell>
+              <TransferStatusBadge
+                status={transfer.status}
+                isSuggested={transfer.source === "SUGGESTION"}
+              />
+            </TableCell>
+          </TableRow>
+        ))}
       </TableBody>
     </Table>
   );
-}
-
-// "Dhaka Main Warehouse" becomes "Dhaka" so the route fits in one table cell.
-export function shortName(warehouse: string) {
-  return warehouse.split(" ")[0];
 }

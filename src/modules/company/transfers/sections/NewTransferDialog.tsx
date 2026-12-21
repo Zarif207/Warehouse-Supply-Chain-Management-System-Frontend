@@ -1,5 +1,5 @@
 import { Plus, Trash2 } from "lucide-react";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -13,19 +13,25 @@ import { FieldError } from "@/components/ui/field-error";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
 import { formatCount } from "@/lib/formatNumber";
-import type { TTransferFormValues, TTransferStock } from "../transfers.types";
+import {
+  useInventory,
+  useInventoryProduct,
+} from "@/modules/company/inventory/services/inventory.service.hooks";
+import { useWarehouses } from "@/modules/company/warehouses/services/warehouses.service.hooks";
+import type { TTransferFormValues } from "../transfers.types";
 
 type TNewTransferDialogProps = {
   open: boolean;
-  warehouses: string[];
-  stock: TTransferStock[];
+  saving: boolean;
+  serverError: string;
   onSave: (values: TTransferFormValues) => void;
   onClose: () => void;
 };
 
 export function NewTransferDialog(props: TNewTransferDialogProps) {
-  const { open, warehouses, stock, onSave, onClose } = props;
+  const { open, saving, serverError, onSave, onClose } = props;
 
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
@@ -33,33 +39,53 @@ export function NewTransferDialog(props: TNewTransferDialogProps) {
         <DialogHeader>
           <DialogTitle>New transfer</DialogTitle>
           <DialogDescription>
-            The transfer starts as a draft. Only available goods can be moved: quarantine and goods
-            in transit are not listed.
+            The transfer starts as a draft. Only available goods can be moved: quarantine, reserved
+            pieces and goods in transit are not offered.
           </DialogDescription>
         </DialogHeader>
-        <NewTransferForm warehouses={warehouses} stock={stock} onSave={onSave} onCancel={onClose} />
+        <NewTransferForm
+          saving={saving}
+          serverError={serverError}
+          onSave={onSave}
+          onCancel={onClose}
+        />
       </DialogContent>
     </Dialog>
   );
 }
 
-type TLineDraft = { key: number; stockId: string; quantity: string };
+// `available` is what the chosen batch can give, read when the batch is picked.
+type TLineDraft = {
+  key: number;
+  productId: string;
+  batchId: string;
+  available: number;
+  quantity: string;
+};
 
 type TErrors = { fromWarehouse?: string; toWarehouse?: string; lines?: string };
 
-type TNewTransferFormProps = Pick<TNewTransferDialogProps, "warehouses" | "stock" | "onSave"> & {
+type TNewTransferFormProps = Pick<TNewTransferDialogProps, "saving" | "serverError" | "onSave"> & {
   onCancel: () => void;
 };
 
+const emptyLine = (key: number): TLineDraft => ({
+  key,
+  productId: "",
+  batchId: "",
+  available: 0,
+  quantity: "",
+});
+
 // The form lives inside the dialog content, so it starts fresh every time the dialog opens.
 function NewTransferForm(props: TNewTransferFormProps) {
-  const { warehouses, stock, onSave, onCancel } = props;
+  const { saving, serverError, onSave, onCancel } = props;
+  const warehousesQuery = useWarehouses();
+  const warehouses = warehousesQuery.data ?? [];
   const [fromWarehouse, setFromWarehouse] = useState("");
   const [toWarehouse, setToWarehouse] = useState("");
-  const [lines, setLines] = useState<TLineDraft[]>([{ key: 1, stockId: "", quantity: "" }]);
+  const [lines, setLines] = useState<TLineDraft[]>([emptyLine(1)]);
   const [errors, setErrors] = useState<TErrors>({});
-
-  const sourceStock = stock.filter((item) => item.warehouseName === fromWarehouse);
 
   const setLine = (key: number, changes: Partial<TLineDraft>) =>
     setLines((current) =>
@@ -69,18 +95,22 @@ function NewTransferForm(props: TNewTransferFormProps) {
   const changeFrom = (value: string) => {
     setFromWarehouse(value);
     // Lines belong to the first warehouse, so a new warehouse starts with empty lines.
-    setLines([{ key: 1, stockId: "", quantity: "" }]);
+    setLines([emptyLine(1)]);
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const next = validate(fromWarehouse, toWarehouse, lines, stock);
+    const next = validate(fromWarehouse, toWarehouse, lines);
     setErrors(next);
     if (Object.keys(next).length > 0) return;
     onSave({
-      fromWarehouse,
-      toWarehouse,
-      lines: lines.map((item) => ({ stockId: item.stockId, quantity: Number(item.quantity) })),
+      fromWarehouseId: fromWarehouse,
+      toWarehouseId: toWarehouse,
+      lines: lines.map((item) => ({
+        productId: item.productId,
+        batchId: item.batchId,
+        quantitySent: Number(item.quantity),
+      })),
     });
   };
 
@@ -96,8 +126,10 @@ function NewTransferForm(props: TNewTransferFormProps) {
             onChange={(event) => changeFrom(event.target.value)}
           >
             <option value="">Choose a warehouse</option>
-            {warehouses.map((name) => (
-              <option key={name}>{name}</option>
+            {warehouses.map((warehouse) => (
+              <option key={warehouse.id} value={warehouse.id}>
+                {warehouse.name}
+              </option>
             ))}
           </Select>
           <FieldError>{errors.fromWarehouse}</FieldError>
@@ -112,9 +144,11 @@ function NewTransferForm(props: TNewTransferFormProps) {
           >
             <option value="">Choose a warehouse</option>
             {warehouses
-              .filter((name) => name !== fromWarehouse)
-              .map((name) => (
-                <option key={name}>{name}</option>
+              .filter((warehouse) => warehouse.id !== fromWarehouse)
+              .map((warehouse) => (
+                <option key={warehouse.id} value={warehouse.id}>
+                  {warehouse.name}
+                </option>
               ))}
           </Select>
           <FieldError>{errors.toWarehouse}</FieldError>
@@ -123,59 +157,28 @@ function NewTransferForm(props: TNewTransferFormProps) {
 
       <fieldset className="flex flex-col gap-3">
         <legend className="text-title-sm">Products</legend>
-        {lines.map((item, index) => (
-          <div
-            key={item.key}
-            className="grid gap-3 rounded-md border border-hairline p-3 sm:grid-cols-[3fr_1fr_auto] sm:items-end"
-          >
-            <div className="flex flex-col gap-1">
-              <Label htmlFor={`transfer-product-${item.key}`}>Product and batch {index + 1}</Label>
-              <Select
-                id={`transfer-product-${item.key}`}
-                value={item.stockId}
-                disabled={!fromWarehouse}
-                onChange={(event) => setLine(item.key, { stockId: event.target.value })}
-              >
-                <option value="">{fromWarehouse ? "Choose a product" : "Choose From first"}</option>
-                {sourceStock.map((option) => (
-                  <option key={option.id} value={option.id}>
-                    {option.productName}
-                    {option.batch && ` · batch ${option.batch}`} · {formatCount(option.available)}{" "}
-                    available
-                  </option>
-                ))}
-              </Select>
-            </div>
-            <div className="flex flex-col gap-1">
-              <Label htmlFor={`transfer-qty-${item.key}`}>Pieces</Label>
-              <Input
-                id={`transfer-qty-${item.key}`}
-                inputMode="numeric"
-                value={item.quantity}
-                onChange={(event) => setLine(item.key, { quantity: event.target.value })}
-              />
-            </div>
-            {lines.length > 1 && (
-              <Button
-                variant="icon"
-                size="icon"
-                aria-label={`Remove product ${index + 1}`}
-                onClick={() => setLines((current) => current.filter((row) => row.key !== item.key))}
-              >
-                <Trash2 aria-hidden="true" />
-              </Button>
-            )}
-          </div>
-        ))}
-        <FieldError>{errors.lines}</FieldError>
+        {fromWarehouse ? (
+          <StockLines
+            key={fromWarehouse}
+            warehouseId={fromWarehouse}
+            lines={lines}
+            canRemove={lines.length > 1}
+            onChange={setLine}
+            onRemove={(key) => setLines((current) => current.filter((row) => row.key !== key))}
+          />
+        ) : (
+          <p className="text-body-sm text-muted">Choose the warehouse the goods leave first.</p>
+        )}
+        <FieldError>{errors.lines ?? serverError}</FieldError>
         <Button
           variant="secondary"
           size="sm"
           className="w-fit"
+          disabled={!fromWarehouse}
           onClick={() =>
             setLines((current) => [
               ...current,
-              { key: Math.max(...current.map((row) => row.key)) + 1, stockId: "", quantity: "" },
+              emptyLine(Math.max(...current.map((row) => row.key)) + 1),
             ])
           }
         >
@@ -188,40 +191,191 @@ function NewTransferForm(props: TNewTransferFormProps) {
         <Button variant="secondary" onClick={onCancel}>
           Cancel
         </Button>
-        <Button type="submit">Save draft</Button>
+        <Button type="submit" disabled={saving}>
+          Save draft
+        </Button>
       </DialogFooter>
     </form>
   );
 }
 
-function validate(
-  fromWarehouse: string,
-  toWarehouse: string,
-  lines: TLineDraft[],
-  stock: TTransferStock[],
-): TErrors {
+type TStockLinesProps = {
+  warehouseId: string;
+  lines: TLineDraft[];
+  canRemove: boolean;
+  onChange: (key: number, changes: Partial<TLineDraft>) => void;
+  onRemove: (key: number) => void;
+};
+
+// Product choices come from the inventory of the first warehouse. The select needs every product
+// that has pieces to give, so the paged list keeps loading until its last page.
+function StockLines(props: TStockLinesProps) {
+  const { warehouseId, lines, canRemove, onChange, onRemove } = props;
+  const inventoryQuery = useInventory({ query: "", warehouseId, attention: false });
+  const { hasNextPage, isFetchingNextPage, fetchNextPage } = inventoryQuery;
+
+  useEffect(() => {
+    if (hasNextPage && !isFetchingNextPage) void fetchNextPage();
+  }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
+
+  if (inventoryQuery.isPending) return <Skeleton className="h-20 w-full" aria-busy="true" />;
+  if (inventoryQuery.isError) {
+    return (
+      <FieldError>
+        Could not load the stock of this warehouse. Close the form and try again.
+      </FieldError>
+    );
+  }
+
+  const products = inventoryQuery.data.pages
+    .flatMap((page) => page.data)
+    .filter((row) => row.available > 0);
+
+  return (
+    <>
+      {lines.map((item, index) => (
+        <div
+          key={item.key}
+          className="grid gap-3 rounded-md border border-hairline p-3 sm:grid-cols-[2fr_2fr_1fr_auto] sm:items-end"
+        >
+          <div className="flex flex-col gap-1">
+            <Label htmlFor={`transfer-product-${item.key}`}>Product {index + 1}</Label>
+            <Select
+              id={`transfer-product-${item.key}`}
+              value={item.productId}
+              onChange={(event) =>
+                onChange(item.key, {
+                  productId: event.target.value,
+                  batchId: "",
+                  available: 0,
+                  quantity: "",
+                })
+              }
+            >
+              <option value="">Choose a product</option>
+              {products.map((row) => (
+                <option key={row.product.id} value={row.product.id}>
+                  {row.product.name} · {formatCount(row.available)} available
+                </option>
+              ))}
+            </Select>
+          </div>
+          <div className="flex flex-col gap-1">
+            <Label htmlFor={`transfer-batch-${item.key}`}>Batch</Label>
+            {item.productId ? (
+              <BatchSelect
+                id={`transfer-batch-${item.key}`}
+                productId={item.productId}
+                warehouseId={warehouseId}
+                value={item.batchId}
+                onChange={(batchId, available) => onChange(item.key, { batchId, available })}
+              />
+            ) : (
+              <Select id={`transfer-batch-${item.key}`} disabled>
+                <option>Choose a product first</option>
+              </Select>
+            )}
+          </div>
+          <div className="flex flex-col gap-1">
+            <Label htmlFor={`transfer-qty-${item.key}`}>Pieces</Label>
+            <Input
+              id={`transfer-qty-${item.key}`}
+              inputMode="numeric"
+              value={item.quantity}
+              onChange={(event) => onChange(item.key, { quantity: event.target.value })}
+            />
+          </div>
+          {canRemove && (
+            <Button
+              variant="icon"
+              size="icon"
+              aria-label={`Remove product ${index + 1}`}
+              onClick={() => onRemove(item.key)}
+            >
+              <Trash2 aria-hidden="true" />
+            </Button>
+          )}
+        </div>
+      ))}
+    </>
+  );
+}
+
+type TBatchSelectProps = {
+  id: string;
+  productId: string;
+  warehouseId: string;
+  value: string;
+  onChange: (batchId: string, available: number) => void;
+};
+
+// Batches with pieces to give in this warehouse: on hand minus reserved, summed over the shelves.
+function BatchSelect(props: TBatchSelectProps) {
+  const { id, productId, warehouseId, value, onChange } = props;
+  const productQuery = useInventoryProduct(productId);
+
+  const batches = new Map<string, { label: string; available: number }>();
+  for (const location of productQuery.data?.warehouses.find(
+    (entry) => entry.warehouse.id === warehouseId,
+  )?.locations ?? []) {
+    if (!location.batch || location.batch.status !== "ACTIVE") continue;
+    const pieces = location.onHand - location.reserved;
+    const known = batches.get(location.batch.id);
+    batches.set(location.batch.id, {
+      label: location.batch.batchNumber,
+      available: (known?.available ?? 0) + pieces,
+    });
+  }
+
+  return (
+    <Select
+      id={id}
+      value={value}
+      disabled={productQuery.isPending || batches.size === 0}
+      onChange={(event) =>
+        onChange(event.target.value, batches.get(event.target.value)?.available ?? 0)
+      }
+    >
+      <option value="">
+        {productQuery.isPending
+          ? "Loading…"
+          : batches.size === 0
+            ? "No batch to move"
+            : "Choose a batch"}
+      </option>
+      {[...batches].map(([batchId, batch]) => (
+        <option key={batchId} value={batchId}>
+          {batch.label} · {formatCount(batch.available)} available
+        </option>
+      ))}
+    </Select>
+  );
+}
+
+function validate(fromWarehouse: string, toWarehouse: string, lines: TLineDraft[]): TErrors {
   const errors: TErrors = {};
   if (!fromWarehouse) errors.fromWarehouse = "Choose the warehouse the goods leave.";
   if (!toWarehouse) errors.toWarehouse = "Choose the warehouse that receives the goods.";
   else if (toWarehouse === fromWarehouse) errors.toWarehouse = "Choose a different warehouse.";
 
-  const chosen = lines.map((item) => item.stockId);
-  for (const item of lines) {
-    const option = stock.find((entry) => entry.id === item.stockId);
+  for (const [index, item] of lines.entries()) {
     const quantity = Number(item.quantity);
-    if (!option) return { ...errors, lines: "Choose a product for every line." };
-    if (!Number.isInteger(quantity) || quantity < 1) {
-      return { ...errors, lines: `Enter how many pieces of ${option.productName}, at least 1.` };
+    if (!item.productId || !item.batchId) {
+      return { ...errors, lines: `Choose a product and a batch for line ${index + 1}.` };
     }
-    if (quantity > option.available) {
+    if (!Number.isInteger(quantity) || quantity < 1) {
+      return { ...errors, lines: `Enter how many pieces for line ${index + 1}, at least 1.` };
+    }
+    if (quantity > item.available) {
       return {
         ...errors,
-        lines: `Only ${option.available} pieces of ${option.productName} are available.`,
+        lines: `Only ${item.available} pieces of line ${index + 1} are available.`,
       };
     }
   }
+  const chosen = lines.map((item) => item.batchId);
   if (new Set(chosen).size !== chosen.length) {
-    errors.lines = "The same product and batch is on two lines. Use one line.";
+    errors.lines = "The same batch is on two lines. Use one line.";
   }
   return errors;
 }
