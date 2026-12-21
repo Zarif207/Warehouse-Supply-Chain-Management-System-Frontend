@@ -1,9 +1,10 @@
-import { Suspense } from "react";
+"use client";
+
+import { Suspense, use } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { Link } from "@/components/navigation/Link";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { demoPackOrders, demoPickItems, demoPickWarehouse } from "./picking.demo";
 import { PickAndPackSection } from "./sections/PickAndPackSection";
 
 type TPickingHomeLayoutProps = {
@@ -20,23 +21,23 @@ export function PickingHomeLayout(props: TPickingHomeLayoutProps) {
   );
 }
 
-async function PickingContent(props: TPickingHomeLayoutProps) {
+function PickingContent(props: TPickingHomeLayoutProps) {
   const { params } = props;
-  const { companySlug } = await params;
+  const { companySlug } = use(params);
 
   // Staff, manager and owner all pick and pack, so there is no access check here.
   return (
     <div className="flex flex-col gap-8">
       <PageHeader
         title="Pick and pack"
-        description={`${demoPickItems.length} shelves, listed in shelf order · ${demoPickWarehouse}`}
+        description="Shelves are listed in shelf order. Scan the bin, then the product."
         actions={
           <Button variant="secondary" asChild>
             <Link href={`/workspace/${companySlug}/dispatch`}>Go to deliveries</Link>
           </Button>
         }
       />
-      <PickAndPackSection initialItems={demoPickItems} initialOrders={demoPackOrders} />
+      <PickAndPackSection companySlug={companySlug} />
     </div>
   );
 }

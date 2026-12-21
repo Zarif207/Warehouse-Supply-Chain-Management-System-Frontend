@@ -4,11 +4,13 @@ import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
+import { ErrorState } from "@/components/ErrorState";
 import { Link } from "@/components/navigation/Link";
 import { Skeleton } from "@/components/ui/skeleton";
+import { isApiError } from "@/lib/apiError";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
-import { demoSalesStaff, getDemoSalesOrder } from "./sales-orders.demo";
 import { SalesOrderDetailsSection } from "./sections/SalesOrderDetailsSection";
+import { useSalesOrder } from "./services/sales-orders.service.hooks";
 
 type TSalesOrderDetailsHomeLayoutProps = {
   params: Promise<{ companySlug: string; salesOrderId: string }>;
@@ -29,14 +31,21 @@ function DetailsContent(props: TSalesOrderDetailsHomeLayoutProps) {
   const { companySlug, salesOrderId } = use(params);
   const base = `/workspace/${companySlug}`;
   const { role, permissions } = useWorkspaceSession();
+  const orderQuery = useSalesOrder(salesOrderId);
 
   const canView = role !== "staff" || permissions.includes("take-sales-orders");
   if (!canView) {
     return <AccessDenied backHref={`${base}/dashboard`} />;
   }
-
-  const order = getDemoSalesOrder(salesOrderId);
-  if (!order) notFound();
+  if (orderQuery.isError) {
+    const error = orderQuery.error;
+    if (isApiError(error) && error.kind === "not-found") notFound();
+    if (isApiError(error) && error.kind === "forbidden") {
+      return <AccessDenied backHref={`${base}/dashboard`} />;
+    }
+    return <ErrorState message={error.message} onRetry={() => orderQuery.refetch()} />;
+  }
+  if (!orderQuery.data) return <DetailsSkeleton />;
 
   return (
     <div className="flex flex-col gap-6">
@@ -48,11 +57,10 @@ function DetailsContent(props: TSalesOrderDetailsHomeLayoutProps) {
         Sales orders
       </Link>
       <SalesOrderDetailsSection
-        initialOrder={order}
+        order={orderQuery.data}
         companySlug={companySlug}
         // Only the owner and a manager confirm, cancel and assign; an SR can only look.
         canManage={role !== "staff"}
-        staffNames={demoSalesStaff}
       />
     </div>
   );

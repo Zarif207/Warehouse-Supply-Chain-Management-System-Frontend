@@ -5,7 +5,6 @@ import { AccessDenied } from "@/components/AccessDenied";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
-import { demoSalesOrders } from "./sales-orders.demo";
 import { SalesOrdersSection } from "./sections/SalesOrdersSection";
 
 type TSalesOrdersHomeLayoutProps = {
@@ -39,9 +38,7 @@ function SalesOrdersContent(props: TSalesOrdersHomeLayoutProps) {
         title="Sales orders"
         description="Stock is reserved the moment an order is confirmed. A Pending order reserves nothing."
       />
-      <Suspense fallback={<SalesOrdersSkeleton />}>
-        <SalesOrdersSection initialOrders={demoSalesOrders} companySlug={companySlug} />
-      </Suspense>
+      <SalesOrdersSection companySlug={companySlug} />
     </div>
   );
 }

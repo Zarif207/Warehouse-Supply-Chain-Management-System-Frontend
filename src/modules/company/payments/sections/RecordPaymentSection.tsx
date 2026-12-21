@@ -8,96 +8,98 @@ import { Button } from "@/components/ui/button";
 import { FieldError } from "@/components/ui/field-error";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select } from "@/components/ui/select";
-import { formatBdt } from "@/lib/formatNumber";
 import { formatDate } from "@/lib/formatDate";
-import { isWholeNumberAtLeast } from "@/lib/validation";
-import { getBillDue } from "@/modules/company/shops/shop-ledger";
-import type { TShop, TShopBill } from "@/modules/company/shops/shops.types";
-import { allocatePayment, getUnpaidBills } from "../payment-allocation";
+import { isApiError, toFieldErrors } from "@/lib/apiError";
+import { compareMoney, formatMoney, subtractMoney } from "@/lib/money";
+import type { TShop } from "@/modules/company/shops/shops.types";
+import { previewAllocation } from "../payment-allocation";
 import {
-  type TAllocationMode,
-  type TCollector,
+  type TCollectionGroup,
   type TPaymentMethod,
+  type TShopLedger,
   paymentMethods,
 } from "../payments.types";
+import { useRecordPayment } from "../services/payments.service.hooks";
 import { ChoiceGroup } from "./ChoiceGroup";
 import { CollectorsPanel } from "./CollectorsPanel";
 
 type TRecordPaymentSectionProps = {
   shop: TShop;
-  bills: TShopBill[];
-  collectors: TCollector[];
+  ledger: TShopLedger;
+  collections: TCollectionGroup[];
   receivedBy: string;
   canConfirm: boolean;
   shopHref: string;
 };
 
-type TSaved = { amount: number; method: TPaymentMethod; dueAfter: number; savedOn: string };
-
-const today = "2026-12-17";
+type TSaved = { amount: string; method: TPaymentMethod; savedOn: string };
 
 export function RecordPaymentSection(props: TRecordPaymentSectionProps) {
-  const { shop, bills, collectors: initialCollectors, receivedBy, canConfirm, shopHref } = props;
-  const [currentBills, setCurrentBills] = useState(bills);
-  const [collectors, setCollectors] = useState(initialCollectors);
+  const { shop, ledger, collections, receivedBy, canConfirm, shopHref } = props;
+  const record = useRecordPayment(shop.id);
   const [saved, setSaved] = useState<TSaved | null>(null);
-
+  const [today] = useState(() => new Date().toISOString().slice(0, 10));
   const [amount, setAmount] = useState("");
   const [date, setDate] = useState(today);
-  const [method, setMethod] = useState<TPaymentMethod>("cash");
-  const [mode, setMode] = useState<TAllocationMode>("oldest");
-  const unpaid = getUnpaidBills(currentBills);
-  const [billId, setBillId] = useState("");
-  const [note, setNote] = useState("");
+  const [method, setMethod] = useState<TPaymentMethod>("CASH");
+  const [reference, setReference] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
+  // One key for each filled form, so a retry after a timeout cannot record the payment twice.
+  const [idempotencyKey, setIdempotencyKey] = useState(() => crypto.randomUUID());
 
-  const due = unpaid.reduce((sum, bill) => sum + getBillDue(bill), 0);
-  const chosenBillId = billId || unpaid[0]?.id || "";
-  // After saving, the bills already include the payment, so nothing is left to preview.
-  const typed = !saved && isWholeNumberAtLeast(amount, 1) ? Number(amount) : 0;
-  const allocation = allocatePayment(currentBills, typed, mode, chosenBillId);
-  const dueAfter = allocation.rows.reduce((sum, row) => sum + row.dueAfter, 0);
+  const due = ledger.due;
+  const parsed = Number(amount);
+  const typed = !saved && parsed > 0 ? parsed.toFixed(2) : "0.00";
+  const allocation = previewAllocation(ledger.bills, typed);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const next: Record<string, string> = {};
-    if (!isWholeNumberAtLeast(amount, 1))
-      next.amount = "Enter the amount the shop paid, at least 1.";
+    if (!(parsed > 0)) next.amount = "Enter the amount the shop paid, above 0.";
     if (!date || date > today) next.date = "Pick today or an earlier date.";
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
-    setCurrentBills((current) =>
-      current.map((bill) => {
-        const row = allocation.rows.find((item) => item.bill.id === bill.id);
-        return row ? { ...bill, paid: bill.bill - row.dueAfter } : bill;
-      }),
+    record.mutate(
+      {
+        values: {
+          amount: parsed.toFixed(2),
+          method,
+          paidOn: date,
+          reference: reference.trim() || null,
+        },
+        idempotencyKey,
+      },
+      {
+        onSuccess: () => {
+          setSaved({ amount: parsed.toFixed(2), method, savedOn: date });
+          toast.success("Payment saved", {
+            description: `${formatMoney(parsed.toFixed(2))} from ${shop.name}`,
+          });
+        },
+        onError: (error) => {
+          const fields = toFieldErrors(error);
+          if (Object.keys(fields).length > 0) setErrors(fields);
+          else if (isApiError(error)) toast.error(error.message);
+          else toast.error("Could not save the payment.");
+        },
+      },
     );
-    setSaved({ amount: typed, method, dueAfter, savedOn: date });
-    setAmount("");
-    toast.success("Payment saved", { description: `${formatBdt(typed)} from ${shop.name}` });
   };
 
   const handleAgain = () => {
     setSaved(null);
     setAmount("");
-    setNote("");
+    setReference("");
     setErrors({});
-  };
-
-  const handleConfirm = (collector: TCollector) => {
-    setCollectors((current) => current.filter((item) => item.id !== collector.id));
-    toast.success("Marked as handed in", {
-      description: `${collector.name} · ${formatBdt(collector.amount)}`,
-    });
+    setIdempotencyKey(crypto.randomUUID());
   };
 
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Record a payment"
-        description={`${shop.name} · due ${formatBdt(due)} · the money itself is paid outside StockFlow`}
+        description={`${shop.name} · due ${formatMoney(due)} · the money itself is paid outside StockFlow`}
       />
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
         <section className="rounded-md border border-hairline bg-canvas p-6">
@@ -107,9 +109,8 @@ export function RecordPaymentSection(props: TRecordPaymentSectionProps) {
                 Saved · {formatDate(saved.savedOn)} · received by {receivedBy}
               </span>
               <h2 className="text-title-md">
-                {formatBdt(saved.amount)} by{" "}
-                {paymentMethods.find((item) => item.value === saved.method)?.label} recorded.{" "}
-                {shop.name} now owes {formatBdt(saved.dueAfter)}.
+                {formatMoney(saved.amount)} by{" "}
+                {paymentMethods.find((item) => item.value === saved.method)?.label} recorded.
               </h2>
               <p className="text-body-sm text-muted">
                 The payment is permanent. If it was entered wrongly, add a correcting entry.
@@ -130,7 +131,7 @@ export function RecordPaymentSection(props: TRecordPaymentSectionProps) {
                   <Label htmlFor="payment-amount">Amount (BDT)</Label>
                   <Input
                     id="payment-amount"
-                    inputMode="numeric"
+                    inputMode="decimal"
                     value={amount}
                     aria-invalid={errors.amount ? true : undefined}
                     onChange={(event) => setAmount(event.target.value)}
@@ -161,53 +162,26 @@ export function RecordPaymentSection(props: TRecordPaymentSectionProps) {
                 />
               </div>
 
-              <div className="flex flex-col gap-2">
-                <span className="text-title-sm">Use the money for</span>
-                {unpaid.length === 0 ? (
-                  <p className="text-body-sm text-muted">
-                    Nothing is due, so the money stays as this shop&apos;s balance for its next
-                    order.
-                  </p>
-                ) : (
-                  <>
-                    <ChoiceGroup
-                      label="Use the money for"
-                      value={mode}
-                      options={[
-                        { value: "oldest", label: "The oldest unpaid order first" },
-                        { value: "one", label: "One order I choose" },
-                      ]}
-                      onChange={setMode}
-                    />
-                    {mode === "one" && (
-                      <Select
-                        aria-label="Order to pay"
-                        value={chosenBillId}
-                        onChange={(event) => setBillId(event.target.value)}
-                      >
-                        {unpaid.map((bill) => (
-                          <option key={bill.id} value={bill.id}>
-                            {bill.orderNumber} · due {formatBdt(getBillDue(bill))}
-                          </option>
-                        ))}
-                      </Select>
-                    )}
-                  </>
-                )}
-              </div>
+              <p className="text-body-sm text-muted">
+                {ledger.bills.some((bill) => compareMoney(bill.totalAmount, bill.amountPaid) === 1)
+                  ? "The money pays the oldest unpaid order first."
+                  : "Nothing is due, so the money stays as this shop's balance for its next order."}
+              </p>
 
               <div className="flex flex-col gap-1">
-                <Label htmlFor="payment-note">Note (optional)</Label>
+                <Label htmlFor="payment-note">Reference (optional)</Label>
                 <Input
                   id="payment-note"
                   placeholder="For example a bKash transaction ID"
-                  value={note}
-                  onChange={(event) => setNote(event.target.value)}
+                  value={reference}
+                  onChange={(event) => setReference(event.target.value)}
                 />
               </div>
 
               <div className="flex flex-wrap gap-3">
-                <Button type="submit">Save payment</Button>
+                <Button type="submit" disabled={record.isPending}>
+                  Save payment
+                </Button>
                 <Button variant="secondary" asChild>
                   <Link href={shopHref}>Cancel</Link>
                 </Button>
@@ -221,36 +195,37 @@ export function RecordPaymentSection(props: TRecordPaymentSectionProps) {
             <h2 className="text-title-md">What changes</h2>
             {allocation.rows.map((row) => (
               <div key={row.bill.id} className="flex justify-between gap-3 text-body-sm">
-                <span className="text-muted">{row.bill.orderNumber} due</span>
+                <span className="text-muted">{row.bill.soNumber} due</span>
                 <strong className="tabular-nums">
-                  {formatBdt(row.dueBefore)}
-                  {row.dueAfter !== row.dueBefore && ` → ${formatBdt(row.dueAfter)}`}
+                  {formatMoney(row.dueBefore)}
+                  {row.dueAfter !== row.dueBefore && ` → ${formatMoney(row.dueAfter)}`}
                 </strong>
               </div>
             ))}
             <div className="flex justify-between gap-3 border-t border-hairline pt-3 text-body-sm">
               <span className="text-muted">Total due</span>
               <strong className="tabular-nums">
-                {formatBdt(due)}
-                {typed > 0 && ` → ${formatBdt(dueAfter)}`}
+                {formatMoney(due)}
+                {compareMoney(typed, "0.00") === 1 && ` → ${formatMoney(getDueAfter(due, typed))}`}
               </strong>
             </div>
-            {allocation.extra > 0 && (
+            {compareMoney(allocation.extra, "0.00") === 1 && (
               <p className="text-body-sm">
-                {formatBdt(allocation.extra)} is more than the shop owes. It stays as its balance.
+                {formatMoney(allocation.extra)} is more than the shop owes. It stays as its balance.
               </p>
             )}
             <p className="text-body-sm text-muted">
               If a shop pays more than it owes, the extra stays as its balance for the next order.
             </p>
           </section>
-          <CollectorsPanel
-            collectors={collectors}
-            canConfirm={canConfirm}
-            onConfirm={handleConfirm}
-          />
+          {canConfirm && <CollectorsPanel groups={collections} canConfirm={canConfirm} />}
         </aside>
       </div>
     </div>
   );
+}
+
+// The shop's due after this payment; money above the due becomes balance, not negative due.
+function getDueAfter(due: string, paid: string) {
+  return compareMoney(paid, due) === 1 ? "0.00" : subtractMoney(due, paid);
 }

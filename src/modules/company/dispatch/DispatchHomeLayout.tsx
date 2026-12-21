@@ -6,7 +6,6 @@ import { Link } from "@/components/navigation/Link";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
-import { demoDeliveries, demoDispatchStaff } from "./dispatch.demo";
 import { DispatchSection } from "./sections/DispatchSection";
 
 type TDispatchHomeLayoutProps = {
@@ -28,7 +27,7 @@ function DispatchContent(props: TDispatchHomeLayoutProps) {
   const { companySlug } = use(params);
   const { role } = useWorkspaceSession();
 
-  // Staff complete deliveries with the code; only a manager or the owner assigns, dispatches and overrides.
+  // Staff complete deliveries with the code; only a manager or the owner dispatches and overrides.
   return (
     <div className="flex flex-col gap-8">
       <PageHeader
@@ -40,11 +39,7 @@ function DispatchContent(props: TDispatchHomeLayoutProps) {
           </Button>
         }
       />
-      <DispatchSection
-        initialDeliveries={demoDeliveries}
-        canManage={role !== "staff"}
-        staffNames={demoDispatchStaff}
-      />
+      <DispatchSection companySlug={companySlug} canManage={role !== "staff"} />
     </div>
   );
 }

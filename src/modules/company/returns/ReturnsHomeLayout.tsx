@@ -5,7 +5,6 @@ import { AccessDenied } from "@/components/AccessDenied";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
-import { demoReturns } from "./returns.demo";
 import { ReturnsSection } from "./sections/ReturnsSection";
 
 type TReturnsHomeLayoutProps = {
@@ -38,7 +37,7 @@ function ReturnsContent(props: TReturnsHomeLayoutProps) {
         title="Returns"
         description="Returned pieces wait in quarantine. A manager checks each one and decides: put back, dispose, or send back to the supplier."
       />
-      <ReturnsSection initialReturns={demoReturns} />
+      <ReturnsSection companySlug={companySlug} />
     </div>
   );
 }

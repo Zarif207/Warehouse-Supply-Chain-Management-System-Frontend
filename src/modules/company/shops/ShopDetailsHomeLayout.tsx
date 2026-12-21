@@ -10,7 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError } from "@/lib/apiError";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { ShopDetailsSection } from "./sections/ShopDetailsSection";
-import { getShopLedger } from "./shop-ledger";
+import { useShopLedger } from "@/modules/company/payments/services/payments.service.hooks";
 import { useShop } from "./services/shops.service.hooks";
 
 type TShopDetailsHomeLayoutProps = {
@@ -36,18 +36,27 @@ function DetailsContent(props: TShopDetailsHomeLayoutProps) {
   const canView = role !== "staff" || permissions.includes("take-sales-orders");
   // The hook runs for every role; `enabled` is not needed because the backend answers 403 anyway.
   const shopQuery = useShop(shopId);
+  const ledgerQuery = useShopLedger(shopId);
 
   if (!canView) {
     return <AccessDenied backHref={`${base}/dashboard`} />;
   }
-  if (shopQuery.isPending) return <DetailsSkeleton />;
-  if (shopQuery.isError) {
-    const error = shopQuery.error;
+  if (shopQuery.isPending || ledgerQuery.isPending) return <DetailsSkeleton />;
+  if (shopQuery.isError || ledgerQuery.isError) {
+    const error = shopQuery.isError ? shopQuery.error : ledgerQuery.error!;
     if (isApiError(error) && error.kind === "not-found") notFound();
     if (isApiError(error) && error.kind === "forbidden") {
       return <AccessDenied backHref={`${base}/dashboard`} />;
     }
-    return <ErrorState message={error.message} onRetry={() => shopQuery.refetch()} />;
+    return (
+      <ErrorState
+        message={error.message}
+        onRetry={() => {
+          void shopQuery.refetch();
+          void ledgerQuery.refetch();
+        }}
+      />
+    );
   }
   const shop = shopQuery.data;
 
@@ -62,7 +71,8 @@ function DetailsContent(props: TShopDetailsHomeLayoutProps) {
       </Link>
       <ShopDetailsSection
         shop={shop}
-        ledger={getShopLedger(shop)}
+        ledger={ledgerQuery.data}
+        canReverse={role !== "staff"}
         companySlug={companySlug}
         // Only the owner and managers change the credit terms of a shop.
         canEdit={role !== "staff"}

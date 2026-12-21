@@ -1,32 +1,32 @@
 import { type FormEvent, useState } from "react";
 import { toast } from "sonner";
+import { ErrorState } from "@/components/ErrorState";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { FieldError } from "@/components/ui/field-error";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select } from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/cn";
-import { isNumberAtLeast, isWholeNumberAtLeast } from "@/lib/validation";
-import { demoBoxTypes } from "../picking.demo";
-import { findPackLine, getPackUnits, isFullyScanned } from "../picking-scan";
-import type { TBoxType, TPackOrder } from "../picking.types";
+import { isWholeNumberAtLeast } from "@/lib/validation";
+import { getPackUnits, isFullyScanned, matchesPackLine } from "../picking-scan";
+import type { TPacking } from "../picking.types";
+import { usePackOrder, usePacking } from "../services/picking.service.hooks";
 
 type TPackingStationProps = {
-  orders: TPackOrder[];
-  onScan: (orderId: string, lineId: string, count: number) => void;
-  onPacked: (orderId: string) => void;
+  orders: { id: string; number: string }[];
 };
 
 export function PackingStation(props: TPackingStationProps) {
-  const { orders, onScan, onPacked } = props;
-  const [selectedId, setSelectedId] = useState(orders[0]?.id ?? "");
+  const { orders } = props;
+  const [selectedId, setSelectedId] = useState("");
   const order = orders.find((entry) => entry.id === selectedId) ?? orders[0];
+  const packingQuery = usePacking(order?.id ?? "");
 
   return (
     <aside className="flex flex-col gap-4 rounded-md border border-hairline bg-canvas p-6">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-title-md">Packing station 2</h2>
+        <h2 className="text-title-md">Packing station</h2>
         <Badge variant="neutral">Packing</Badge>
       </div>
       {!order ? (
@@ -54,8 +54,15 @@ export function PackingStation(props: TPackingStationProps) {
               ))}
             </div>
           )}
-          {/* Remount per order so the scan, box and weight fields start clean. */}
-          <PackForm key={order.id} order={order} onScan={onScan} onPacked={onPacked} />
+          {packingQuery.isError && (
+            <ErrorState
+              message={packingQuery.error.message}
+              onRetry={() => packingQuery.refetch()}
+            />
+          )}
+          {packingQuery.isPending && <Skeleton className="h-64 w-full" aria-busy="true" />}
+          {/* Remount per order so the scan fields and counts start clean. */}
+          {packingQuery.data && <PackForm key={order.id} packing={packingQuery.data} />}
         </>
       )}
     </aside>
@@ -63,23 +70,28 @@ export function PackingStation(props: TPackingStationProps) {
 }
 
 type TPackFormProps = {
-  order: TPackOrder;
-  onScan: (orderId: string, lineId: string, count: number) => void;
-  onPacked: (orderId: string) => void;
+  packing: TPacking;
 };
 
 function PackForm(props: TPackFormProps) {
-  const { order, onScan, onPacked } = props;
+  const { packing } = props;
+  const pack = usePackOrder();
+  // Scans made at this station, on top of what the server already counted.
+  const [scans, setScans] = useState<Record<string, number>>({});
   const [scan, setScan] = useState("");
   const [count, setCount] = useState("1");
-  const [box, setBox] = useState<TBoxType>("Large carton");
-  const [weight, setWeight] = useState("");
   const [scanError, setScanError] = useState("");
-  const [weightError, setWeightError] = useState("");
+
+  const lines = packing.lines.map((line) => ({
+    ...line,
+    scanned: line.scanned + (scans[line.salesOrderItemId] ?? 0),
+  }));
+  const ready = isFullyScanned(lines);
+  const allPicked = lines.every((line) => line.picked >= line.quantity);
 
   const handleScan = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const line = findPackLine(order, scan);
+    const line = lines.find((entry) => matchesPackLine(entry, scan));
     if (!line) {
       setScanError("That product is not on this order, so it is not accepted.");
       return;
@@ -90,55 +102,67 @@ function PackForm(props: TPackFormProps) {
     }
     const left = line.quantity - line.scanned;
     if (Number(count) > left) {
-      setScanError(`Only ${left} of ${line.productName} are left to scan.`);
+      setScanError(`Only ${left} of ${line.product.name} are left to scan.`);
       return;
     }
-    onScan(order.id, line.id, Number(count));
+    setScans((current) => ({
+      ...current,
+      [line.salesOrderItemId]: (current[line.salesOrderItemId] ?? 0) + Number(count),
+    }));
     setScanError("");
     setScan("");
   };
 
-  const handlePacked = () => {
-    if (!isNumberAtLeast(weight, 0.1)) {
-      setWeightError("Enter the weight in kg.");
-      return;
-    }
-    onPacked(order.id);
-    toast.success(`${order.number} packed`, {
-      description: `The invoice is created. ${box}, ${weight} kg.`,
-    });
-  };
-
-  const ready = isFullyScanned(order);
+  const handlePacked = () =>
+    pack.mutate(
+      {
+        orderId: packing.salesOrder.id,
+        lines: lines.map((line) => ({
+          salesOrderItemId: line.salesOrderItemId,
+          scanned: line.scanned,
+        })),
+      },
+      {
+        onSuccess: () =>
+          toast.success(`${packing.salesOrder.soNumber} packed`, {
+            description: "The invoice is created.",
+          }),
+        onError: (error) => toast.error(error.message),
+      },
+    );
 
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col">
         <span className="text-title-sm">
-          {order.number} · {order.shopName}
+          {packing.salesOrder.soNumber} · {packing.shop.name}
         </span>
         <span className="text-body-sm text-muted">
-          {order.lines.length} lines · {getPackUnits(order)} units ·{" "}
-          {order.assignedTo
-            ? `delivery assigned to ${order.assignedTo}`
+          {lines.length} lines · {getPackUnits(lines)} units ·{" "}
+          {packing.assignedTo
+            ? `delivery assigned to ${packing.assignedTo.name}`
             : "delivery not assigned yet"}
         </span>
       </div>
       <ul className="flex flex-col gap-2">
-        {order.lines.map((line) => {
+        {lines.map((line) => {
           const done = line.scanned >= line.quantity;
           return (
             <li
-              key={line.id}
+              key={line.salesOrderItemId}
               className="flex items-center justify-between gap-3 rounded-md border border-hairline px-3 py-2 text-body-sm"
             >
-              <span>{line.productName}</span>
+              <span>{line.product.name}</span>
               <span className="flex items-center gap-2">
                 <span className="tabular-nums">
                   {line.scanned} / {line.quantity}
                 </span>
                 <Badge variant={done ? "neutral" : "outline"}>
-                  {done ? "Scanned" : `${line.quantity - line.scanned} to scan`}
+                  {line.picked < line.quantity
+                    ? "Not picked yet"
+                    : done
+                      ? "Scanned"
+                      : `${line.quantity - line.scanned} to scan`}
                 </Badge>
               </span>
             </li>
@@ -175,41 +199,14 @@ function PackForm(props: TPackFormProps) {
       </form>
       <FieldError>{scanError}</FieldError>
       <p className="text-body-sm text-muted">
-        Demo codes: {order.lines.map((line) => line.sku).join(", ")}.
+        Product codes: {lines.map((line) => line.product.barcode ?? line.product.sku).join(", ")}.
       </p>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div className="flex flex-col gap-1">
-          <Label htmlFor="pack-box">Box</Label>
-          <Select
-            id="pack-box"
-            value={box}
-            onChange={(event) => setBox(event.target.value as TBoxType)}
-          >
-            {demoBoxTypes.map((type) => (
-              <option key={type} value={type}>
-                {type}
-              </option>
-            ))}
-          </Select>
-        </div>
-        <div className="flex flex-col gap-1">
-          <Label htmlFor="pack-weight">Weight (kg)</Label>
-          <Input
-            id="pack-weight"
-            inputMode="decimal"
-            value={weight}
-            aria-invalid={weightError ? true : undefined}
-            onChange={(event) => setWeight(event.target.value)}
-          />
-          <FieldError>{weightError}</FieldError>
-        </div>
-      </div>
-      <Button disabled={!ready} onClick={handlePacked}>
+      <Button disabled={!ready || !allPicked || pack.isPending} onClick={handlePacked}>
         Mark packed
       </Button>
       <p className="text-body-sm text-muted">
-        Mark packed turns on when every unit has been scanned. A wrong product is not accepted. The
-        invoice is created when the order is packed.
+        Mark packed turns on when every unit has been picked and scanned. A wrong product is not
+        accepted. The invoice is created when the order is packed.
       </p>
     </div>
   );

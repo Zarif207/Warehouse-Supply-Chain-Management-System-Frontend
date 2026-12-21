@@ -9,18 +9,14 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/cn";
-import { formatBdt } from "@/lib/formatNumber";
-import {
-  getOrderTotal,
-  getOrderUnits,
-  getSourceLabel,
-  salesOrderStatusLabels,
-} from "../sales-order-status";
-import type { TSalesOrder } from "../sales-orders.types";
+import { formatDate } from "@/lib/formatDate";
+import { formatMoney } from "@/lib/money";
+import { getPaymentLabel, getSourceLabel, salesOrderStatusLabels } from "../sales-order-status";
+import type { TSalesOrderRow } from "../sales-orders.types";
 import { SalesOrderStatusBadge } from "./SalesOrderStatusBadge";
 
 type TSalesOrdersTableProps = {
-  orders: TSalesOrder[];
+  orders: TSalesOrderRow[];
   companySlug: string;
 };
 
@@ -36,8 +32,9 @@ export function SalesOrdersTable(props: TSalesOrdersTableProps) {
           <TableHead>Ships from</TableHead>
           <TableHead className="text-right">Units</TableHead>
           <TableHead className="text-right">Total</TableHead>
-          <TableHead>Due</TableHead>
+          <TableHead>Delivery date</TableHead>
           <TableHead>Status</TableHead>
+          <TableHead>Payment</TableHead>
           <TableHead>Entered by</TableHead>
         </TableRow>
       </TableHeader>
@@ -48,22 +45,25 @@ export function SalesOrdersTable(props: TSalesOrdersTableProps) {
               <Link
                 href={`/workspace/${companySlug}/sales-orders/${order.id}`}
                 className="text-title-sm underline-offset-4 hover:underline"
-                aria-label={`${order.number}, ${salesOrderStatusLabels[order.status]}`}
+                aria-label={`${order.soNumber}, ${salesOrderStatusLabels[order.status]}`}
               >
-                {order.number}
+                {order.soNumber}
               </Link>
             </TableCell>
-            <TableCell>{order.shopName}</TableCell>
-            <TableCell>{order.warehouseName}</TableCell>
-            <TableCell className="text-right tabular-nums">{getOrderUnits(order)}</TableCell>
+            <TableCell>{order.shop.name}</TableCell>
+            <TableCell>{order.warehouse.name}</TableCell>
+            <TableCell className="text-right tabular-nums">{order.pieces}</TableCell>
             <TableCell className="text-right tabular-nums whitespace-nowrap">
-              {formatBdt(getOrderTotal(order))}
+              {formatMoney(order.totalAmount)}
             </TableCell>
             <TableCell className={cn("whitespace-nowrap", order.isOverdue && "text-error-strong")}>
-              {order.dueLabel}
+              {order.requestedDeliveryDate ? formatDate(order.requestedDeliveryDate) : "—"}
             </TableCell>
             <TableCell>
               <SalesOrderStatusBadge status={order.status} />
+            </TableCell>
+            <TableCell className={cn(order.isOverdue && "text-error-strong")}>
+              {getPaymentLabel(order)}
             </TableCell>
             <TableCell>
               <Badge variant="neutral">{getSourceLabel(order)}</Badge>

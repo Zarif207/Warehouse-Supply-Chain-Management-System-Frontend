@@ -51,9 +51,9 @@ export function SalesOrderProgress(props: TSalesOrderProgressProps) {
 
 // Statuses off the happy path map to the step where the order stopped.
 function getReachedIndex(status: TSalesOrderStatus) {
-  if (status === "partly_delivered") return 5;
-  if (status === "delivery_failed" || status === "returned") return 4;
-  if (status === "cancelled") return 0;
+  if (status === "PARTLY_DELIVERED") return 5;
+  if (status === "RETURNED") return 4;
+  if (status === "CANCELLED") return 0;
   const index = salesOrderProgressSteps.indexOf(status);
   return index === -1 ? 0 : index;
 }

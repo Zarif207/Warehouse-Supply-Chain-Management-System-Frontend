@@ -5,7 +5,6 @@ import { AccessDenied } from "@/components/AccessDenied";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
-import { demoInvoices } from "./invoices.demo";
 import { InvoicesSection } from "./sections/InvoicesSection";
 
 type TInvoicesHomeLayoutProps = {
@@ -39,7 +38,7 @@ function InvoicesContent(props: TInvoicesHomeLayoutProps) {
         title="Invoices"
         description="An invoice is made when an order is packed. A return at delivery makes a revised version with the same number."
       />
-      <InvoicesSection invoices={demoInvoices} companySlug={companySlug} />
+      <InvoicesSection companySlug={companySlug} />
     </div>
   );
 }

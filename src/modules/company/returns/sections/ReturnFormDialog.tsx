@@ -13,20 +13,30 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { isWholeNumberAtLeast } from "@/lib/validation";
-import { demoSalesOrders } from "@/modules/company/sales-orders/sales-orders.demo";
-import { type TReturnFormValues, type TReturnReason, returnReasons } from "../returns.types";
+import {
+  useSalesOrder,
+  useSalesOrders,
+} from "@/modules/company/sales-orders/services/sales-orders.service.hooks";
+import {
+  type TReturnFormValues,
+  type TReturnReason,
+  returnReasonLabels,
+  returnReasons,
+} from "../returns.types";
 
 type TReturnFormDialogProps = {
   open: boolean;
+  saving: boolean;
+  serverErrors: Record<string, string>;
   onSave: (values: TReturnFormValues) => void;
   onClose: () => void;
 };
 
 // A return after delivery: the order must be one that left the warehouse.
-const returnableStatuses = ["out_for_delivery", "delivered", "partly_delivered"];
+const returnableStatuses = ["OUT_FOR_DELIVERY", "DELIVERED", "PARTLY_DELIVERED"];
 
 export function ReturnFormDialog(props: TReturnFormDialogProps) {
-  const { open, onSave, onClose } = props;
+  const { open, onClose, ...formProps } = props;
 
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
@@ -35,55 +45,80 @@ export function ReturnFormDialog(props: TReturnFormDialogProps) {
           <DialogTitle>Record a return</DialogTitle>
           <DialogDescription>
             Use this when a shop sends goods back days after delivery. The pieces go to quarantine
-            first.
+            first, and the shop is credited for them.
           </DialogDescription>
         </DialogHeader>
-        <ReturnForm onSave={onSave} onClose={onClose} />
+        <ReturnForm {...formProps} onClose={onClose} />
       </DialogContent>
     </Dialog>
   );
 }
 
-type TReturnFormProps = {
-  onSave: (values: TReturnFormValues) => void;
-  onClose: () => void;
-};
+type TReturnFormProps = Omit<TReturnFormDialogProps, "open">;
 
 function ReturnForm(props: TReturnFormProps) {
-  const { onSave, onClose } = props;
+  const { saving, serverErrors, onSave, onClose } = props;
   const [orderNumber, setOrderNumber] = useState("");
-  const [productName, setProductName] = useState("");
+  const [choice, setChoice] = useState("");
   const [quantity, setQuantity] = useState("");
-  const [reason, setReason] = useState<TReturnReason>("Damaged");
+  const [reason, setReason] = useState<TReturnReason>("DAMAGED");
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const allErrors = { ...serverErrors, ...errors };
 
-  const order = demoSalesOrders.find(
-    (item) => item.number.toLowerCase() === orderNumber.trim().toLowerCase(),
+  // The typed number finds the order; only an exact match opens its lines.
+  const needle = orderNumber.trim();
+  const searchQuery = useSalesOrders({
+    query: needle,
+    warehouseId: "all",
+    due: "all",
+    rep: "all",
+    status: "all",
+  });
+  const found = searchQuery.data?.pages
+    .flatMap((page) => page.data)
+    .find((item) => item.soNumber.toLowerCase() === needle.toLowerCase());
+  const orderQuery = useSalesOrder(found?.id ?? "");
+  const order = found ? orderQuery.data : undefined;
+
+  // One choice per product and batch the shop received.
+  const options = (order?.items ?? []).flatMap((line) =>
+    line.reservations
+      .filter((reservation) => reservation.batch)
+      .map((reservation) => ({
+        key: `${line.id}:${reservation.batch?.id}`,
+        salesOrderItemId: line.id,
+        batchId: reservation.batch?.id ?? "",
+        label: `${line.product.name} · batch ${reservation.batch?.batchNumber} · ${reservation.pickedQuantity} sent`,
+        max: reservation.pickedQuantity,
+      })),
   );
+  const chosen = options.find((item) => item.key === choice);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const next: Record<string, string> = {};
-    const orderLine = order?.lines.find((line) => line.productName === productName);
-
-    if (!order) next.order = "No order has this number.";
+    if (!order) next.order = needle ? "No order has this number." : "Enter the order number.";
     else if (!returnableStatuses.includes(order.status)) {
       next.order = "This order has not left the warehouse yet.";
     }
-    if (order && !orderLine) next.product = "This product is not on the order.";
+    if (order && !chosen) next.product = "Choose the product and batch that came back.";
     if (!isWholeNumberAtLeast(quantity, 1)) next.quantity = "Enter a whole number, at least 1.";
-    else if (orderLine && Number(quantity) > orderLine.quantity) {
-      next.quantity = `The shop received only ${orderLine.quantity} pieces.`;
+    else if (chosen && Number(quantity) > chosen.max) {
+      next.quantity = `The shop received only ${chosen.max} pieces.`;
     }
     setErrors(next);
-    if (Object.keys(next).length > 0 || !order) return;
+    if (Object.keys(next).length > 0 || !order || !chosen) return;
 
     onSave({
-      shopName: order.shopName,
-      orderNumber: order.number,
-      productName,
-      quantity: Number(quantity),
-      reason,
+      salesOrderId: order.id,
+      lines: [
+        {
+          salesOrderItemId: chosen.salesOrderItemId,
+          batchId: chosen.batchId,
+          quantity: Number(quantity),
+          reason,
+        },
+      ],
     });
   };
 
@@ -93,30 +128,33 @@ function ReturnForm(props: TReturnFormProps) {
         <Label htmlFor="return-order">Order number</Label>
         <Input
           id="return-order"
-          placeholder="SO-5516"
+          placeholder="SO-5531"
           value={orderNumber}
-          aria-invalid={errors.order ? true : undefined}
-          onChange={(event) => setOrderNumber(event.target.value)}
+          aria-invalid={allErrors.order ? true : undefined}
+          onChange={(event) => {
+            setOrderNumber(event.target.value);
+            setChoice("");
+          }}
         />
-        <FieldError>{errors.order}</FieldError>
-        {order && <p className="text-body-sm text-muted">{order.shopName}</p>}
+        <FieldError>{allErrors.order}</FieldError>
+        {order && <p className="text-body-sm text-muted">{order.shop.name}</p>}
       </div>
       <div className="flex flex-col gap-1">
-        <Label htmlFor="return-product">Product</Label>
+        <Label htmlFor="return-product">Product and batch</Label>
         <Select
           id="return-product"
-          value={productName}
-          aria-invalid={errors.product ? true : undefined}
-          onChange={(event) => setProductName(event.target.value)}
+          value={choice}
+          aria-invalid={allErrors.product ? true : undefined}
+          onChange={(event) => setChoice(event.target.value)}
         >
           <option value="">Choose a product</option>
-          {(order?.lines ?? []).map((line) => (
-            <option key={line.id} value={line.productName}>
-              {line.productName} · {line.quantity} on the order
+          {options.map((item) => (
+            <option key={item.key} value={item.key}>
+              {item.label}
             </option>
           ))}
         </Select>
-        <FieldError>{errors.product}</FieldError>
+        <FieldError>{allErrors.product}</FieldError>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-1">
@@ -125,10 +163,10 @@ function ReturnForm(props: TReturnFormProps) {
             id="return-quantity"
             inputMode="numeric"
             value={quantity}
-            aria-invalid={errors.quantity ? true : undefined}
+            aria-invalid={allErrors.quantity ? true : undefined}
             onChange={(event) => setQuantity(event.target.value)}
           />
-          <FieldError>{errors.quantity}</FieldError>
+          <FieldError>{allErrors.quantity}</FieldError>
         </div>
         <div className="flex flex-col gap-1">
           <Label htmlFor="return-reason">Reason</Label>
@@ -138,7 +176,9 @@ function ReturnForm(props: TReturnFormProps) {
             onChange={(event) => setReason(event.target.value as TReturnReason)}
           >
             {returnReasons.map((item) => (
-              <option key={item}>{item}</option>
+              <option key={item} value={item}>
+                {returnReasonLabels[item]}
+              </option>
             ))}
           </Select>
         </div>
@@ -147,7 +187,9 @@ function ReturnForm(props: TReturnFormProps) {
         <Button variant="secondary" onClick={onClose}>
           Cancel
         </Button>
-        <Button type="submit">Save return</Button>
+        <Button type="submit" disabled={saving}>
+          Save return
+        </Button>
       </DialogFooter>
     </form>
   );

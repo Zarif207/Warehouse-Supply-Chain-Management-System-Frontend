@@ -14,8 +14,8 @@ export function SalesOrderStatusBadge(props: TSalesOrderStatusBadgeProps) {
 
 // The text always names the status; the colour only adds emphasis.
 function getVariant(status: TSalesOrderStatus) {
-  if (status === "cancelled" || status === "delivery_failed") return "error";
-  if (status === "picking" || status === "out_for_delivery") return "primary";
-  if (status === "pending") return "outline";
+  if (status === "CANCELLED" || status === "RETURNED") return "error";
+  if (status === "PICKING" || status === "OUT_FOR_DELIVERY") return "primary";
+  if (status === "PENDING") return "outline";
   return "neutral";
 }
