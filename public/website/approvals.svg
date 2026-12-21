@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" preserveAspectRatio="xMidYMid slice" role="img" class="pxs" aria-label="Illustration: a team member works on a laptop at a desk"><style>.pxs{animation:pxk linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+@keyframes fill{0%,34%{width:0}56%,100%{width:96%}}
+@keyframes pxk{from{transform:translateY(26px) scale(1.1)}to{transform:translateY(-26px) scale(1.1)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect width="400" height="440" fill="#F1ECE6"></rect>
+<circle cx="200" cy="170" r="150" fill="#F7D4D6"></circle>
+<rect x="40" y="40" width="70" height="90" rx="6" fill="#FFFFFF"></rect><rect x="52" y="56" width="46" height="6" rx="3" fill="#EE0000"></rect><rect x="52" y="70" width="34" height="5" rx="2.5" fill="#C1C1C1"></rect><rect x="52" y="84" width="40" height="30" rx="3" fill="#F7F7F7"></rect>
+<path d="M300 60h60v70h-60z" fill="#FFFFFF"></path><path d="M310 112l12-18 10 12 8-8 12 14" fill="none" stroke="#EE0000" stroke-width="3"></path>
+<path d="M120 440c6-90 40-140 80-140s74 50 80 140z" fill="#F59E0B"></path>
+<path d="M168 300c8 18 56 18 64 0" fill="none" stroke="#D97706" stroke-width="6"></path>
+<rect x="186" y="256" width="28" height="30" fill="#8D5A3B"></rect>
+<path d="M142 214c0-50 26-80 58-80s58 30 58 80c0 40-14 74-24 92h-68c-10-18-24-52-24-92z" fill="#2A1A14"></path>
+<ellipse cx="200" cy="216" rx="40" ry="48" fill="#A9694A"></ellipse>
+<path d="M160 206c4-40 30-54 46-54 26 0 38 22 38 48-14-14-40-24-62-18-10 4-18 12-22 24z" fill="#2A1A14"></path>
+<circle cx="186" cy="218" r="3.2" fill="#2A1A14"></circle><circle cx="214" cy="218" r="3.2" fill="#2A1A14"></circle>
+<path d="M190 238c6 5 14 5 20 0" stroke="#2A1A14" stroke-width="2.4" fill="none" stroke-linecap="round"></path>
+<circle cx="160" cy="230" r="5" fill="#FBBF24"></circle><circle cx="240" cy="230" r="5" fill="#FBBF24"></circle>
+<rect x="0" y="360" width="400" height="80" fill="#3F3F3F"></rect><rect x="0" y="360" width="400" height="10" fill="#6A6A6A"></rect>
+<path d="M110 360l24-88h132l24 88z" fill="#C1C1C1"></path><path d="M120 360l22-80h116l22 80z" fill="#EBEBEB"></path>
+<rect x="190" y="306" width="20" height="20" rx="5" fill="#EE0000"></rect>
+<rect x="96" y="356" width="208" height="10" rx="4" fill="#929292"></rect>
+<path d="M128 346c10 6 24 8 36 4M272 346c-10 6-24 8-36 4" stroke="#A9694A" stroke-width="14" stroke-linecap="round" fill="none"></path>
+<rect x="306" y="320" width="34" height="40" rx="5" fill="#FFFFFF"></rect><path d="M340 330c12 0 12 20 0 20" fill="none" stroke="#FFFFFF" stroke-width="5"></path><path d="M316 312c2-8-2-12 0-18M326 312c2-8-2-12 0-18" stroke="#929292" stroke-width="2" fill="none"></path>
+<path d="M44 360c0-30 10-44 22-44s22 14 22 44z" fill="#16A34A"></path><path d="M66 316v-30M66 300l-12-12M66 294l12-14" stroke="#15803D" stroke-width="4" fill="none" stroke-linecap="round"></path>
+</svg>

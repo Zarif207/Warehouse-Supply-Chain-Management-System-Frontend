@@ -1,6 +1,5 @@
-import { Link } from "@/components/navigation/Link";
-import { Button } from "@/components/ui/button";
-import { RackView } from "./RackView";
+import { Scene3D } from "@/modules/shared/scene3d/Scene3D";
+import { SiteButton } from "@/modules/shared/site/SiteButton";
 
 type THeroSectionProps = {
   trialDays: number;
@@ -12,43 +11,41 @@ const proofs = [
   { title: "Every change", text: "logged, approved, locked" },
 ];
 
-const dockStatus = [
-  "Dock 1 · PO-1042 unloading",
-  "SF-07 · putting away to B-07-1",
-  "Dock 2 · van loading parcels",
+const chips = [
+  { text: "Dock 1 · PO-1042 unloading", place: "top-6 left-2" },
+  { text: "SF-07 · putting away to B-07-1", place: "top-24 right-2" },
+  { text: "Dock 2 · van loading parcels", place: "bottom-6 left-8" },
 ];
 
 export function HeroSection(props: THeroSectionProps) {
   const { trialDays } = props;
 
   return (
-    <section aria-labelledby="hero-heading" className="bg-ink text-canvas">
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-4 pt-14 pb-20 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:py-24">
-        <div className="flex flex-col gap-6">
-          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-canvas/20 bg-canvas/10 px-4 py-1.5 text-caption text-primary-disabled">
-            <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
+    <section aria-labelledby="hero-heading" className="site-dots bg-ink text-canvas">
+      <div className="mx-auto grid max-w-310 items-center gap-10 px-4 py-14 sm:px-8 lg:grid-cols-2 lg:py-20">
+        <div className="flex animate-rise flex-col gap-6">
+          <p className="flex w-fit items-center gap-2 rounded-full border border-canvas/20 bg-canvas/10 px-4 py-1.5 text-caption text-site-tint">
+            <span className="size-2 rounded-full bg-site" aria-hidden="true" />
             Warehouse and supply chain, live
           </p>
-          <h1 id="hero-heading" className="text-display-xl sm:text-5xl lg:text-6xl">
+          <h1 id="hero-heading" className="text-hero">
             From supplier to doorstep,{" "}
-            <span className="text-primary-disabled">every case in sight.</span>
+            <span className="text-site-tint">
+              every case <span className="site-underline">in sight.</span>
+            </span>
           </h1>
-          <p className="max-w-xl text-body-md text-border-strong">
+          <p className="max-w-xl text-lead text-border-strong">
             Purchase orders, receiving, shelves, picking, transfers and delivery in one system. The
             batch that expires first ships first, and the reorder planner warns you before shelves
             go empty.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Button asChild>
-              <Link href="/register-company">Start free trial</Link>
-            </Button>
-            <Button asChild variant="secondary">
-              <Link href="/login">Explore the live demo</Link>
-            </Button>
+            <SiteButton href="/register-company">Start free trial</SiteButton>
+            <SiteButton href="/login" tone="white">
+              Explore the live demo
+            </SiteButton>
           </div>
-          <p className="text-body-sm text-border-strong">
-            {trialDays}-day free trial, no payment needed
-          </p>
+          <p className="text-title-md font-bold text-site">{trialDays}-day free trial</p>
           <ul className="grid gap-4 border-t border-canvas/15 pt-6 sm:grid-cols-3">
             {proofs.map((proof) => (
               <li key={proof.title} className="flex flex-col gap-1">
@@ -59,16 +56,20 @@ export function HeroSection(props: THeroSectionProps) {
           </ul>
         </div>
 
-        <div className="flex flex-col gap-4">
-          <RackView />
-          <ul className="flex flex-wrap gap-2">
-            {dockStatus.map((item) => (
+        <div className="relative">
+          <Scene3D
+            name="hero"
+            label="A warehouse with racks, a conveyor and two vehicles at the docks"
+            className="h-90 sm:h-150"
+          />
+          <ul>
+            {chips.map((chip) => (
               <li
-                key={item}
-                className="flex items-center gap-2 rounded-full border border-canvas/20 px-3 py-1.5 text-caption-sm text-hairline"
+                key={chip.text}
+                className={`absolute hidden animate-float items-center gap-2 rounded-full bg-canvas px-3 py-2 text-caption-sm font-semibold text-ink shadow-float sm:flex ${chip.place}`}
               >
-                <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
-                {item}
+                <span className="size-2 rounded-full bg-site" aria-hidden="true" />
+                {chip.text}
               </li>
             ))}
           </ul>
