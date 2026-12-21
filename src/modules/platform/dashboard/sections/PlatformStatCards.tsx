@@ -8,7 +8,7 @@ type TPlatformStatCardsProps = {
 export function PlatformStatCards(props: TPlatformStatCardsProps) {
   const { data } = props;
   const { companies, plansInUse, openProblemReports, health } = data;
-  const issues = health.filter((check) => check.status !== "operational").length;
+  const issues = health.filter((check) => check.status !== "OPERATIONAL").length;
 
   return (
     <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

@@ -1,22 +1,79 @@
-export type TProductStatus = "active" | "inactive";
+import { z } from "zod";
+import { moneySchema, refSchema } from "@/types/api/common";
 
-export type TProduct = {
-  id: string;
-  name: string;
-  // Barcode or product code. The system gives one when the user leaves it empty.
-  code: string;
-  // BDT per piece. The selling price already includes VAT.
-  buyingPrice: number;
-  sellingPrice: number;
-  piecesPerCarton: number;
-  // Low stock starts below this many pieces.
-  reorderPoint: number;
-  tracksBatches: boolean;
+// Shape of `GET /products` and `GET /products/{id}`, from `mock-data/api/products*.json`.
+const stockSchema = z.object({
   // Good pieces across the warehouses the user can see.
-  onHand: number;
+  onHand: z.number(),
   // Good pieces promised to open sales orders.
-  reserved: number;
-  status: TProductStatus;
+  reserved: z.number(),
+  available: z.number(),
+  // Damaged or returned pieces held back; they cannot be sold.
+  quarantined: z.number(),
+});
+
+export const productSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  // The system makes one when the user leaves it empty (DM-43).
+  sku: z.string(),
+  barcode: z.string().nullable(),
+  category: refSchema.nullable(),
+  mainSupplier: refSchema.nullable(),
+  cartonSize: z.number(),
+  cartonLabel: z.string().nullable(),
+  // BDT per piece. Staff and sales reps do not get the buying price.
+  buyingPrice: moneySchema.nullish(),
+  // BDT per piece. The selling price already includes VAT.
+  sellingPrice: moneySchema,
+  tracksBatch: z.boolean(),
+  // Low stock starts below this many pieces.
+  reorderPoint: z.number(),
+  imagePath: z.string().nullable(),
+  isActive: z.boolean(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+  stock: stockSchema,
+});
+export type TProduct = z.infer<typeof productSchema>;
+
+// `GET /products/{id}` adds a description and the stock of each warehouse.
+export const productDetailSchema = productSchema.extend({
+  description: z.string().nullable(),
+  stockByWarehouse: z.array(
+    stockSchema.extend({
+      warehouse: z.object({ id: z.string(), name: z.string(), code: z.string() }),
+    }),
+  ),
+});
+export type TProductDetail = z.infer<typeof productDetailSchema>;
+
+export const categorySchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  productCount: z.number(),
+});
+export type TCategory = z.infer<typeof categorySchema>;
+
+export type TProductFilters = {
+  query: string;
+  // "active", "inactive" or "all".
+  status: string;
+  // "all", "low" or "out".
+  stock: string;
 };
 
-export type TProductFormValues = Omit<TProduct, "id" | "onHand" | "reserved" | "status">;
+// What the add and edit form collects. Money is a decimal string such as "52.00".
+export type TProductFormValues = {
+  name: string;
+  // Empty asks the server to make one.
+  sku: string;
+  barcode: string;
+  categoryId: string;
+  mainSupplierId: string;
+  cartonSize: number;
+  buyingPrice: string;
+  sellingPrice: string;
+  tracksBatch: boolean;
+  reorderPoint: number;
+};

@@ -1,13 +1,16 @@
+"use client";
+
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
+import { ErrorState } from "@/components/ErrorState";
 import { Link } from "@/components/navigation/Link";
 import { Skeleton } from "@/components/ui/skeleton";
-import { getShopLedger } from "@/modules/company/shops/shop-ledger";
-import { getDemoShop } from "@/modules/company/shops/shops.demo";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
-import { demoCollectors } from "./payments.demo";
+import { isApiError } from "@/lib/apiError";
+import { useShop } from "@/modules/company/shops/services/shops.service.hooks";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { RecordPaymentSection } from "./sections/RecordPaymentSection";
+import { useCollections, useShopLedger } from "./services/payments.service.hooks";
 
 type TRecordPaymentHomeLayoutProps = {
   params: Promise<{ companySlug: string; shopId: string }>;
@@ -23,20 +26,39 @@ export function RecordPaymentHomeLayout(props: TRecordPaymentHomeLayoutProps) {
   );
 }
 
-async function PaymentContent(props: TRecordPaymentHomeLayoutProps) {
+function PaymentContent(props: TRecordPaymentHomeLayoutProps) {
   const { params } = props;
-  const { companySlug, shopId } = await params;
+  const { companySlug, shopId } = use(params);
   const base = `/workspace/${companySlug}`;
-  const { role, permissions, userName } = placeholderSession;
+  const { role, permissions, userName } = useWorkspaceSession();
 
   // The owner, a manager and an SR record payments. Other staff cannot.
   const canRecord = role !== "staff" || permissions.includes("take-sales-orders");
+  const shopQuery = useShop(shopId);
+  const ledgerQuery = useShopLedger(shopId);
+  // Collections show money of every collector, so only a manager or the owner reads them.
+  const collectionsQuery = useCollections(role !== "staff");
   if (!canRecord) {
     return <AccessDenied backHref={`${base}/dashboard`} />;
   }
-
-  const shop = getDemoShop(shopId);
-  if (!shop) notFound();
+  if (shopQuery.isPending || ledgerQuery.isPending) return <PaymentSkeleton />;
+  if (shopQuery.isError || ledgerQuery.isError) {
+    const failed = shopQuery.isError ? shopQuery.error : ledgerQuery.error!;
+    if (isApiError(failed) && failed.kind === "not-found") notFound();
+    if (isApiError(failed) && failed.kind === "forbidden") {
+      return <AccessDenied backHref={`${base}/dashboard`} />;
+    }
+    return (
+      <ErrorState
+        message={failed.message}
+        onRetry={() => {
+          void shopQuery.refetch();
+          void ledgerQuery.refetch();
+        }}
+      />
+    );
+  }
+  const shop = shopQuery.data;
 
   return (
     <div className="flex flex-col gap-6">
@@ -57,8 +79,8 @@ async function PaymentContent(props: TRecordPaymentHomeLayoutProps) {
       </nav>
       <RecordPaymentSection
         shop={shop}
-        bills={getShopLedger(shop).bills}
-        collectors={demoCollectors}
+        ledger={ledgerQuery.data}
+        collections={collectionsQuery.data ?? []}
         receivedBy={userName}
         canConfirm={role !== "staff"}
         shopHref={`${base}/customers/${shop.id}`}

@@ -12,11 +12,12 @@ import { FieldError } from "@/components/ui/field-error";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
-import { formatBdt } from "@/lib/formatNumber";
-import { isWholeNumberAtLeast } from "@/lib/validation";
+import { compareMoney, formatMoney } from "@/lib/money";
+import { isNumberAtLeast } from "@/lib/validation";
 import {
   type TPaymentMethod,
   type TSupplierPaymentValues,
+  paymentMethodLabels,
   paymentMethods,
 } from "../suppliers.types";
 
@@ -24,14 +25,17 @@ type TSupplierPaymentDialogProps = {
   open: boolean;
   supplierName: string;
   // BDT the company still owes. A payment cannot be more than this.
-  due: number;
-  today: string;
-  onSave: (values: TSupplierPaymentValues) => void;
+  due: string;
+  saving: boolean;
+  // Field messages from the backend (422), keyed like the form fields.
+  serverErrors: Record<string, string>;
+  // The key is made once for each open dialog; a retry of the same payment sends the same key.
+  onSave: (values: TSupplierPaymentValues, idempotencyKey: string) => void;
   onClose: () => void;
 };
 
 export function SupplierPaymentDialog(props: TSupplierPaymentDialogProps) {
-  const { open, supplierName, due, today, onSave, onClose } = props;
+  const { open, supplierName, due, saving, serverErrors, onSave, onClose } = props;
 
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
@@ -39,35 +43,52 @@ export function SupplierPaymentDialog(props: TSupplierPaymentDialogProps) {
         <DialogHeader>
           <DialogTitle>Record payment</DialogTitle>
           <DialogDescription>
-            {supplierName} · due {formatBdt(due)}. The money itself is paid outside StockFlow. A
+            {supplierName} · due {formatMoney(due)}. The money itself is paid outside StockFlow. A
             saved payment cannot be edited, so check the amount.
           </DialogDescription>
         </DialogHeader>
-        <PaymentForm due={due} today={today} onSave={onSave} onClose={onClose} />
+        <PaymentForm
+          due={due}
+          saving={saving}
+          serverErrors={serverErrors}
+          onSave={onSave}
+          onClose={onClose}
+        />
       </DialogContent>
     </Dialog>
   );
 }
 
-type TPaymentFormProps = Pick<TSupplierPaymentDialogProps, "due" | "today" | "onSave" | "onClose">;
+type TPaymentFormProps = Pick<
+  TSupplierPaymentDialogProps,
+  "due" | "saving" | "serverErrors" | "onSave" | "onClose"
+>;
 
+// The form lives inside the dialog content, so it starts fresh every time the dialog opens.
 function PaymentForm(props: TPaymentFormProps) {
-  const { due, today, onSave, onClose } = props;
+  const { due, saving, serverErrors, onSave, onClose } = props;
+  const [today] = useState(() => new Date().toISOString().slice(0, 10));
+  const [idempotencyKey] = useState(() => crypto.randomUUID());
   const [amount, setAmount] = useState("");
   const [date, setDate] = useState(today);
-  const [method, setMethod] = useState<TPaymentMethod>("Bank transfer");
-  const [note, setNote] = useState("");
+  const [method, setMethod] = useState<TPaymentMethod>("BANK_TRANSFER");
+  const [reference, setReference] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const next: Record<string, string> = {};
-    if (!isWholeNumberAtLeast(amount, 1)) next.amount = "Enter the amount paid, at least 1.";
-    else if (Number(amount) > due) next.amount = `You owe only ${formatBdt(due)}.`;
+    if (!isNumberAtLeast(amount, 1)) next.amount = "Enter the amount paid, at least 1.";
+    else if (compareMoney(Number(amount).toFixed(2), due) > 0) {
+      next.amount = `You owe only ${formatMoney(due)}.`;
+    }
     if (!date || date > today) next.date = "Pick today or an earlier date.";
     setErrors(next);
     if (Object.keys(next).length > 0) return;
-    onSave({ date, amount: Number(amount), method, note: note.trim() });
+    onSave(
+      { amount: Number(amount).toFixed(2), method, paidOn: date, reference: reference.trim() },
+      idempotencyKey,
+    );
   };
 
   return (
@@ -77,12 +98,12 @@ function PaymentForm(props: TPaymentFormProps) {
           <Label htmlFor="supplier-payment-amount">Amount (BDT)</Label>
           <Input
             id="supplier-payment-amount"
-            inputMode="numeric"
+            inputMode="decimal"
             value={amount}
-            aria-invalid={errors.amount ? true : undefined}
+            aria-invalid={errors.amount || serverErrors.amount ? true : undefined}
             onChange={(event) => setAmount(event.target.value)}
           />
-          <FieldError>{errors.amount}</FieldError>
+          <FieldError>{errors.amount ?? serverErrors.amount}</FieldError>
         </div>
         <div className="flex flex-col gap-1">
           <Label htmlFor="supplier-payment-date">Date</Label>
@@ -91,10 +112,10 @@ function PaymentForm(props: TPaymentFormProps) {
             type="date"
             max={today}
             value={date}
-            aria-invalid={errors.date ? true : undefined}
+            aria-invalid={errors.date || serverErrors.paidOn ? true : undefined}
             onChange={(event) => setDate(event.target.value)}
           />
-          <FieldError>{errors.date}</FieldError>
+          <FieldError>{errors.date ?? serverErrors.paidOn}</FieldError>
         </div>
       </div>
       <div className="flex flex-col gap-1">
@@ -105,24 +126,28 @@ function PaymentForm(props: TPaymentFormProps) {
           onChange={(event) => setMethod(event.target.value as TPaymentMethod)}
         >
           {paymentMethods.map((item) => (
-            <option key={item}>{item}</option>
+            <option key={item} value={item}>
+              {paymentMethodLabels[item]}
+            </option>
           ))}
         </Select>
       </div>
       <div className="flex flex-col gap-1">
-        <Label htmlFor="supplier-payment-note">Note (optional)</Label>
+        <Label htmlFor="supplier-payment-reference">Reference (optional)</Label>
         <Input
-          id="supplier-payment-note"
+          id="supplier-payment-reference"
           placeholder="For example a bank transaction ID"
-          value={note}
-          onChange={(event) => setNote(event.target.value)}
+          value={reference}
+          onChange={(event) => setReference(event.target.value)}
         />
       </div>
       <DialogFooter>
         <Button variant="secondary" onClick={onClose}>
           Cancel
         </Button>
-        <Button type="submit">Save payment</Button>
+        <Button type="submit" disabled={saving}>
+          Save payment
+        </Button>
       </DialogFooter>
     </form>
   );

@@ -1,5 +1,5 @@
 import { PublicFrame } from "@/components/PublicFrame";
-import { demoPublicPlans, trialDays } from "@/modules/shared/plans/plans.demo";
+import { trialDays } from "@/modules/shared/plans/plans-copy";
 import { ChecklistSection } from "./sections/ChecklistSection";
 import { DashboardPreviewSection } from "./sections/DashboardPreviewSection";
 import { HeroSection } from "./sections/HeroSection";
@@ -21,7 +21,7 @@ export function LandingHomeLayout() {
       <ChecklistSection />
       <PhoneSection />
       <PlatformSection />
-      <PricingTeaserSection plans={demoPublicPlans} trialDays={trialDays} />
+      <PricingTeaserSection trialDays={trialDays} />
     </PublicFrame>
   );
 }

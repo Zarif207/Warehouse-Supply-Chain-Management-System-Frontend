@@ -1,14 +1,17 @@
+"use client";
+
 import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
+import { ErrorState } from "@/components/ErrorState";
 import { Link } from "@/components/navigation/Link";
 import { Skeleton } from "@/components/ui/skeleton";
-import { demoPurchaseOrders } from "@/modules/company/purchase-orders/purchase-orders.demo";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
+import { isApiError } from "@/lib/apiError";
+import { usePurchaseOrders } from "@/modules/company/purchase-orders/services/purchase-orders.service.hooks";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { SupplierDetailsSection } from "./sections/SupplierDetailsSection";
-import { getSupplierLedger } from "./supplier-ledger.demo";
-import { getDemoSupplier } from "./suppliers.demo";
+import { useSupplier, useSupplierPayables } from "./services/suppliers.service.hooks";
 
 type TSupplierDetailsHomeLayoutProps = {
   params: Promise<{ companySlug: string; supplierId: string }>;
@@ -24,19 +27,35 @@ export function SupplierDetailsHomeLayout(props: TSupplierDetailsHomeLayoutProps
   );
 }
 
-async function DetailsContent(props: TSupplierDetailsHomeLayoutProps) {
+function DetailsContent(props: TSupplierDetailsHomeLayoutProps) {
   const { params } = props;
-  const { companySlug, supplierId } = await params;
+  const { companySlug, supplierId } = use(params);
   const base = `/workspace/${companySlug}`;
-  const { role, userName } = placeholderSession;
+  const { role } = useWorkspaceSession();
+  const supplierQuery = useSupplier(supplierId);
+  const payablesQuery = useSupplierPayables(supplierId);
+  // The first page is enough here: the page shows the latest orders of this supplier.
+  const ordersQuery = usePurchaseOrders({ query: "", status: "all", supplierId });
 
   // Suppliers and what is owed to them are for the owner and managers.
   if (role === "staff") {
     return <AccessDenied backHref={`${base}/dashboard`} />;
   }
-
-  const supplier = getDemoSupplier(supplierId);
-  if (!supplier) notFound();
+  const failed = supplierQuery.isError
+    ? supplierQuery
+    : payablesQuery.isError
+      ? payablesQuery
+      : null;
+  if (failed?.error) {
+    const error = failed.error;
+    if (isApiError(error) && error.kind === "not-found") notFound();
+    if (isApiError(error) && error.kind === "forbidden") {
+      return <AccessDenied backHref={`${base}/dashboard`} />;
+    }
+    return <ErrorState message={error.message} onRetry={() => failed.refetch()} />;
+  }
+  if (!supplierQuery.data || !payablesQuery.data) return <DetailsSkeleton />;
+  const supplier = supplierQuery.data;
 
   return (
     <div className="flex flex-col gap-6">
@@ -48,11 +67,10 @@ async function DetailsContent(props: TSupplierDetailsHomeLayoutProps) {
         Suppliers
       </Link>
       <SupplierDetailsSection
-        initialSupplier={supplier}
-        ledger={getSupplierLedger(supplier)}
-        orders={demoPurchaseOrders.filter((order) => order.supplierName === supplier.name)}
+        supplier={supplier}
+        payables={payablesQuery.data}
+        orders={ordersQuery.data?.pages.flatMap((page) => page.data) ?? []}
         companySlug={companySlug}
-        recordedBy={userName}
       />
     </div>
   );

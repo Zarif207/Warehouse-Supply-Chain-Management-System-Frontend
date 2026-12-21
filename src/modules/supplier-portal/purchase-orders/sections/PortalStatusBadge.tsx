@@ -9,14 +9,14 @@ type TPortalStatusBadgeProps = {
 // The supplier sees an approved order as one that needs an answer.
 export function PortalStatusBadge(props: TPortalStatusBadgeProps) {
   const { status } = props;
-  const label = status === "approved" ? "Needs your answer" : purchaseOrderStatusLabels[status];
+  const label = status === "APPROVED" ? "Needs your answer" : purchaseOrderStatusLabels[status];
 
   return <Badge variant={getVariant(status)}>{label}</Badge>;
 }
 
 function getVariant(status: TPurchaseOrderStatus) {
-  if (status === "declined" || status === "cancelled") return "error";
-  if (status === "approved" || status === "partly_received") return "primary";
-  if (status === "closed") return "outline";
+  if (status === "DECLINED" || status === "CANCELLED") return "error";
+  if (status === "APPROVED" || status === "PARTLY_RECEIVED") return "primary";
+  if (status === "CLOSED") return "outline";
   return "neutral";
 }

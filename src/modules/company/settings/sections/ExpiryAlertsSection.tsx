@@ -12,18 +12,19 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { useUpdateCompanySettings } from "../services/settings.service.hooks";
 import { validateExpiringSoonDays } from "../settings-form";
 import { defaultExpiringSoonDays, maxExpiringSoonDays } from "../settings.types";
 
 type TExpiryAlertsSectionProps = {
-  initialDays: number;
+  savedDays: number;
 };
 
 export function ExpiryAlertsSection(props: TExpiryAlertsSectionProps) {
-  const { initialDays } = props;
-  const [saved, setSaved] = useState(initialDays);
-  const [draft, setDraft] = useState(String(initialDays));
+  const { savedDays } = props;
+  const [draft, setDraft] = useState(String(savedDays));
   const [error, setError] = useState<string>();
+  const update = useUpdateCompanySettings();
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -31,11 +32,18 @@ export function ExpiryAlertsSection(props: TExpiryAlertsSectionProps) {
     setError(nextError);
     if (nextError) return;
     const days = Number(draft);
-    setSaved(days);
-    setDraft(String(days));
-    toast.success("Expiry alert saved", {
-      description: `Goods are marked "expiring soon" ${days} ${days === 1 ? "day" : "days"} before the date.`,
-    });
+    update.mutate(
+      { expiringSoonDays: days },
+      {
+        onSuccess: () => {
+          setDraft(String(days));
+          toast.success("Expiry alert saved", {
+            description: `Goods are marked "expiring soon" ${days} ${days === 1 ? "day" : "days"} before the date.`,
+          });
+        },
+        onError: (saveError) => setError(saveError.message),
+      },
+    );
   };
 
   return (
@@ -64,8 +72,12 @@ export function ExpiryAlertsSection(props: TExpiryAlertsSectionProps) {
             </div>
           </CardContent>
           <CardFooter>
-            <Button type="submit" size="sm" disabled={draft.trim() === String(saved)}>
-              Save changes
+            <Button
+              type="submit"
+              size="sm"
+              disabled={draft.trim() === String(savedDays) || update.isPending}
+            >
+              {update.isPending ? "Saving…" : "Save changes"}
             </Button>
           </CardFooter>
         </form>

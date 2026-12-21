@@ -1,24 +1,29 @@
+import { addMoney, multiplyMoney } from "@/lib/money";
 import type { TReturn } from "./returns.types";
 
 export function isInQuarantine(item: TReturn) {
-  return item.lines.some((line) => line.decision === "");
+  return item.status === "IN_QUARANTINE";
 }
 
-export function getReturnValue(item: TReturn) {
-  return item.lines.reduce((sum, line) => sum + line.quantity * line.sellPrice, 0);
+export function getReturnPieces(item: TReturn) {
+  return item.items.reduce((sum, line) => sum + line.quantity, 0);
 }
 
 export function getPutBackPieces(returns: TReturn[]) {
   return returns
-    .flatMap((item) => item.lines)
-    .filter((line) => line.decision === "put_back")
+    .flatMap((item) => item.items)
+    .filter((line) => line.decision?.disposition === "PUT_BACK")
     .reduce((sum, line) => sum + line.quantity, 0);
 }
 
-// PRD: a disposed piece is a loss, counted at the buying price.
-export function getDisposedLoss(returns: TReturn[]) {
-  return returns
-    .flatMap((item) => item.lines)
-    .filter((line) => line.decision === "dispose")
-    .reduce((sum, line) => sum + line.quantity * line.buyPrice, 0);
+// PRD: a disposed piece is a loss. The return line holds the selling price, so the loss shown here
+// is at that price until the backend sends the buying cost with a disposal.
+export function getDisposedValue(returns: TReturn[]) {
+  return addMoney(
+    "0.00",
+    ...returns
+      .flatMap((item) => item.items)
+      .filter((line) => line.decision?.disposition === "DISPOSE")
+      .map((line) => multiplyMoney(line.unitPrice, line.quantity)),
+  );
 }

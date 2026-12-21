@@ -2,144 +2,131 @@
 
 import { type FormEvent, useState } from "react";
 import { toast } from "sonner";
-import { Link } from "@/components/navigation/Link";
 import { PageHeader } from "@/components/PageHeader";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { answerTypedQuestion, readyMadeQuestions } from "../assistant-answer";
-import type { TAnswer, TAssistantData, TConversationItem } from "../assistant.types";
-import { CompanyDocumentsCard } from "./CompanyDocumentsCard";
-import { Conversation } from "./Conversation";
+import { getPresetLabel } from "../assistant-labels";
+import { maxQuestionLength, type TAssistant, type TAssistantEntry } from "../assistant.types";
+import { useAskPreset, useAskQuestion } from "../services/assistant.service.hooks";
+import { AnswerCard } from "./AnswerCard";
 
 type TAssistantSectionProps = {
-  data: TAssistantData;
+  assistant: TAssistant;
+  history: TAssistantEntry[];
   base: string;
 };
 
-// Layout follows docs/design Assistant; the rules are in the PRD section "AI assistant".
-export function AssistantSection(props: TAssistantSectionProps) {
-  const { data, base } = props;
-  const [items, setItems] = useState<TConversationItem[]>([]);
-  const [documents, setDocuments] = useState(data.documents);
-  const [typedLeft, setTypedLeft] = useState(data.typedLeft);
-  const [question, setQuestion] = useState("");
-  const isUsedUp = typedLeft === 0;
+type TShownEntry = { entry: TAssistantEntry; presetKey?: string };
 
-  const addItem = (text: string, answer: TAnswer, isReadyMade: boolean) =>
-    setItems((current) => [
-      ...current,
-      { id: crypto.randomUUID(), question: text, isReadyMade, answer },
-    ]);
+export function AssistantSection(props: TAssistantSectionProps) {
+  const { assistant, history, base } = props;
+  const [question, setQuestion] = useState("");
+  const [error, setError] = useState<string>();
+  // The answer just given, shown first. It joins the history once the list reloads.
+  const [fresh, setFresh] = useState<TShownEntry[]>([]);
+  const askPreset = useAskPreset();
+  const askQuestion = useAskQuestion();
+
+  const left = Math.max(0, assistant.typedLimitPerDay - assistant.typedUsedToday);
+  const isBusy = askPreset.isPending || askQuestion.isPending;
+  const freshIds = new Set(fresh.map((item) => item.entry.id));
+  const shown: TShownEntry[] = [
+    ...fresh,
+    ...history.filter((entry) => !freshIds.has(entry.id)).map((entry) => ({ entry })),
+  ];
+
+  const handlePreset = (preset: string) =>
+    askPreset.mutate(preset, {
+      onSuccess: (entry) => setFresh((current) => [{ entry, presetKey: preset }, ...current]),
+      onError: (failure) => toast.error(failure.message),
+    });
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const text = question.trim();
-    if (!text || isUsedUp) return;
-    addItem(text, answerTypedQuestion(text, data.answers, documents), false);
-    setTypedLeft((current) => current - 1);
-    setQuestion("");
+    if (!text) {
+      setError("Type your question.");
+      return;
+    }
+    if (text.length > maxQuestionLength) {
+      setError(`Use ${maxQuestionLength} characters or fewer.`);
+      return;
+    }
+    setError(undefined);
+    askQuestion.mutate(text, {
+      onSuccess: (entry) => {
+        setFresh((current) => [{ entry }, ...current]);
+        setQuestion("");
+      },
+      onError: (failure) => toast.error(failure.message),
+    });
   };
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <PageHeader
         title="Ask your warehouse"
         description="Ask about your stock in plain words. It only uses data you are allowed to see, and says so when it cannot find an answer."
-        actions={
-          <Badge variant={isUsedUp ? "error" : "neutral"} role="status">
-            {typedLeft} of {data.typedLimit} typed questions left today
-          </Badge>
-        }
       />
 
-      <div className="grid items-start gap-6 lg:grid-cols-[2fr_1fr]">
-        <Card className="flex min-w-0 flex-col">
-          <Conversation items={items} dataTime={data.dataTime} base={base} />
-          <form
-            onSubmit={handleSubmit}
-            className="flex flex-col gap-2 border-t border-hairline p-4 sm:px-6"
-          >
-            <Label htmlFor="assistant-question">Your question</Label>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Input
-                id="assistant-question"
-                value={question}
-                maxLength={300}
-                autoComplete="off"
-                disabled={isUsedUp}
-                placeholder="Which products will expire this month?"
-                aria-describedby="assistant-hint"
-                onChange={(event) => setQuestion(event.target.value)}
-              />
-              <Button type="submit" className="h-14" disabled={isUsedUp || !question.trim()}>
-                Ask
+      <section aria-labelledby="ask-heading" className="flex flex-col gap-4">
+        <h2 id="ask-heading" className="text-title-md">
+          Ready-made questions · no limit
+        </h2>
+        <ul className="flex flex-wrap gap-3">
+          {assistant.presets.map((preset) => (
+            <li key={preset}>
+              <Button variant="secondary" disabled={isBusy} onClick={() => handlePreset(preset)}>
+                {getPresetLabel(preset)}
               </Button>
-            </div>
-            <p id="assistant-hint" className="text-caption-sm text-muted">
-              {isUsedUp
-                ? "Today's typed questions are used up. Ready-made questions still work."
-                : "The assistant cannot change stock, create orders or send emails."}
+            </li>
+          ))}
+        </ul>
+
+        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-2">
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Input
+              aria-label="Your question"
+              aria-invalid={error ? true : undefined}
+              placeholder="Type a question about your stock, shops or suppliers"
+              value={question}
+              maxLength={maxQuestionLength}
+              disabled={left === 0}
+              onChange={(event) => setQuestion(event.target.value)}
+            />
+            <Button type="submit" disabled={isBusy || left === 0}>
+              {askQuestion.isPending ? "Asking…" : "Ask"}
+            </Button>
+          </div>
+          {error && (
+            <p role="alert" className="text-body-sm text-error-strong">
+              {error}
             </p>
-          </form>
-        </Card>
+          )}
+          <p className="text-body-sm text-muted" aria-live="polite">
+            {left === 0
+              ? "You used all typed questions today. Ready-made questions still work."
+              : `${left} of ${assistant.typedLimitPerDay} typed questions left today`}
+          </p>
+        </form>
+      </section>
 
-        <div className="flex min-w-0 flex-col gap-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Ready-made questions · no limit</CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-2">
-              {readyMadeQuestions.map((item) => (
-                <button
-                  key={item.topic}
-                  type="button"
-                  onClick={() => addItem(item.question, data.answers[item.topic], true)}
-                  className="min-h-11 rounded-sm border border-hairline px-4 py-2 text-left text-body-sm hover:border-ink"
-                >
-                  {item.question}
-                </button>
-              ))}
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>Planner suggestions</CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-5">
-              {data.suggestions.map((item) => (
-                <div key={item.id} className="flex flex-col items-start gap-1">
-                  <span className="text-caption-sm text-muted">{item.kind}</span>
-                  <p className="text-title-sm">{item.title}</p>
-                  <p className="text-body-sm text-muted">{item.reason}</p>
-                  <Link
-                    href={`${base}/${item.segment}`}
-                    prefetch={false}
-                    className="text-caption underline"
-                  >
-                    {item.actionLabel}
-                  </Link>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
-
-          <CompanyDocumentsCard
-            documents={documents}
-            onAdd={(document) => {
-              setDocuments((current) => [...current, document]);
-              toast.success(`${document.name} added.`);
-            }}
-            onRemove={(document) => {
-              setDocuments((current) => current.filter((item) => item.id !== document.id));
-              toast.success(`${document.name} removed.`);
-            }}
-          />
-        </div>
-      </div>
+      <section aria-labelledby="history-heading" className="flex flex-col gap-4">
+        <h2 id="history-heading" className="text-title-md">
+          Recent questions
+        </h2>
+        {shown.length === 0 ? (
+          <p className="text-body-sm text-muted">No question yet. Start with a ready-made one.</p>
+        ) : (
+          <ul className="flex flex-col gap-4">
+            {shown.map(({ entry, presetKey }) => (
+              <li key={entry.id}>
+                <AnswerCard entry={entry} base={base} presetKey={presetKey} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </div>
   );
 }

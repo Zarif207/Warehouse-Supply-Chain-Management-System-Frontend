@@ -11,20 +11,20 @@ import {
 import { FieldError } from "@/components/ui/field-error";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select } from "@/components/ui/select";
-import { checkReceiveDraft, emptyReceiveDraft, toCount } from "../transfers-calc";
-import type { TReceiveDraft, TTransfer } from "../transfers.types";
+import { checkReceiveDraft, emptyReceiveDraft, getMissing, toCount } from "../transfers-calc";
+import type { TReceiveDraft, TReceiveInput, TTransfer } from "../transfers.types";
 
 type TReceiveTransferDialogProps = {
   // The transfer being received, or null when the dialog is closed.
   transfer: TTransfer | null;
-  shelves: string[];
-  onSave: (transfer: TTransfer, drafts: Record<string, TReceiveDraft>) => void;
+  saving: boolean;
+  serverError: string;
+  onSave: (transfer: TTransfer, input: TReceiveInput) => void;
   onClose: () => void;
 };
 
 export function ReceiveTransferDialog(props: TReceiveTransferDialogProps) {
-  const { transfer, shelves, onSave, onClose } = props;
+  const { transfer, saving, serverError, onSave, onClose } = props;
 
   return (
     <Dialog open={transfer !== null} onOpenChange={(next) => !next && onClose()}>
@@ -32,13 +32,20 @@ export function ReceiveTransferDialog(props: TReceiveTransferDialogProps) {
         {transfer && (
           <>
             <DialogHeader>
-              <DialogTitle>Receive {transfer.number}</DialogTitle>
+              <DialogTitle>Receive {transfer.transferNumber}</DialogTitle>
               <DialogDescription>
-                Count the goods at {transfer.toWarehouse}. Good pieces go to a shelf and damaged
-                pieces go to quarantine. Missing pieces are a difference both managers see.
+                Count the goods at {transfer.toWarehouse.name}. Good pieces are added to the
+                warehouse and damaged pieces go to quarantine. Pieces you do not count are missing:
+                a difference both managers see.
               </DialogDescription>
             </DialogHeader>
-            <ReceiveForm transfer={transfer} shelves={shelves} onSave={onSave} onCancel={onClose} />
+            <ReceiveForm
+              transfer={transfer}
+              saving={saving}
+              serverError={serverError}
+              onSave={onSave}
+              onCancel={onClose}
+            />
           </>
         )}
       </DialogContent>
@@ -48,83 +55,85 @@ export function ReceiveTransferDialog(props: TReceiveTransferDialogProps) {
 
 type TReceiveFormProps = {
   transfer: TTransfer;
-  shelves: string[];
-  onSave: (transfer: TTransfer, drafts: Record<string, TReceiveDraft>) => void;
+  saving: boolean;
+  serverError: string;
+  onSave: (transfer: TTransfer, input: TReceiveInput) => void;
   onCancel: () => void;
 };
 
 function ReceiveForm(props: TReceiveFormProps) {
-  const { transfer, shelves, onSave, onCancel } = props;
+  const { transfer, saving, serverError, onSave, onCancel } = props;
   const [drafts, setDrafts] = useState<Record<string, TReceiveDraft>>(() =>
-    Object.fromEntries(transfer.lines.map((line) => [line.id, emptyReceiveDraft(line, shelves)])),
+    Object.fromEntries(transfer.items.map((item) => [item.id, emptyReceiveDraft(item)])),
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const setField = (lineId: string, field: keyof TReceiveDraft, value: string) =>
-    setDrafts((current) => ({ ...current, [lineId]: { ...current[lineId], [field]: value } }));
+  const setField = (itemId: string, field: keyof TReceiveDraft, value: string) =>
+    setDrafts((current) => ({ ...current, [itemId]: { ...current[itemId], [field]: value } }));
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const next: Record<string, string> = {};
-    for (const line of transfer.lines) {
-      const message = checkReceiveDraft(line, drafts[line.id]);
-      if (message) next[line.id] = message;
+    for (const item of transfer.items) {
+      const message = checkReceiveDraft(item, drafts[item.id]);
+      if (message) next[item.id] = message;
     }
     setErrors(next);
-    if (Object.keys(next).length === 0) onSave(transfer, drafts);
+    if (Object.keys(next).length > 0) return;
+    onSave(transfer, {
+      lines: transfer.items.map((item) => ({
+        transferItemId: item.id,
+        quantityGood: toCount(drafts[item.id].good),
+        quantityDamaged: toCount(drafts[item.id].damaged),
+      })),
+    });
   };
 
-  const difference = transfer.lines.reduce((sum, line) => {
-    const draft = drafts[line.id];
-    return sum + Math.max(toCount(draft.damaged), 0) + Math.max(toCount(draft.missing), 0);
+  const difference = transfer.items.reduce((sum, item) => {
+    const draft = drafts[item.id];
+    return sum + Math.max(toCount(draft.damaged), 0) + Math.max(getMissing(item, draft), 0);
   }, 0);
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-      {transfer.lines.map((line) => {
-        const draft = drafts[line.id];
-        const idBase = `receive-${line.id}`;
+      {transfer.items.map((item) => {
+        const draft = drafts[item.id];
+        const idBase = `receive-${item.id}`;
         return (
           <fieldset
-            key={line.id}
+            key={item.id}
             className="flex flex-col gap-3 rounded-md border border-hairline p-3"
           >
             <legend className="px-1 text-title-sm">
-              {line.productName} · {line.quantity} sent
+              {item.product.name} · {item.quantitySent} sent
             </legend>
-            <div className="grid gap-3 sm:grid-cols-4">
+            <div className="grid gap-3 sm:grid-cols-3">
               <Count
                 id={`${idBase}-good`}
                 label="Good"
                 value={draft.good}
-                onChange={(v) => setField(line.id, "good", v)}
+                onChange={(v) => setField(item.id, "good", v)}
               />
               <Count
                 id={`${idBase}-damaged`}
                 label="Damaged"
                 value={draft.damaged}
-                onChange={(v) => setField(line.id, "damaged", v)}
-              />
-              <Count
-                id={`${idBase}-missing`}
-                label="Missing"
-                value={draft.missing}
-                onChange={(v) => setField(line.id, "missing", v)}
+                onChange={(v) => setField(item.id, "damaged", v)}
               />
               <div className="flex flex-col gap-1">
-                <Label htmlFor={`${idBase}-shelf`}>Shelf</Label>
-                <Select
-                  id={`${idBase}-shelf`}
-                  value={draft.shelf}
-                  onChange={(event) => setField(line.id, "shelf", event.target.value)}
-                >
-                  {shelves.map((shelf) => (
-                    <option key={shelf}>{shelf}</option>
-                  ))}
-                </Select>
+                <Label htmlFor={`${idBase}-missing`}>Missing</Label>
+                <Input
+                  id={`${idBase}-missing`}
+                  value={Math.max(getMissing(item, draft), 0)}
+                  readOnly
+                  aria-describedby={`${idBase}-hint`}
+                />
+                <span id={`${idBase}-hint`} className="text-body-sm text-muted">
+                  Sent minus good and damaged
+                </span>
               </div>
             </div>
-            <FieldError>{errors[line.id]}</FieldError>
+            <FieldError>{errors[item.id]}</FieldError>
           </fieldset>
         );
       })}
@@ -133,11 +142,14 @@ function ReceiveForm(props: TReceiveFormProps) {
           ? "Everything arrived: the transfer will be Received."
           : `${difference} pieces differ: the transfer will be Received with a difference and the owner is told.`}
       </p>
+      <FieldError>{serverError}</FieldError>
       <DialogFooter>
         <Button variant="secondary" onClick={onCancel}>
           Cancel
         </Button>
-        <Button type="submit">Confirm receipt</Button>
+        <Button type="submit" disabled={saving}>
+          Confirm receipt
+        </Button>
       </DialogFooter>
     </form>
   );

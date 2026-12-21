@@ -9,7 +9,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { formatBdt, formatCount } from "@/lib/formatNumber";
+import { formatCount } from "@/lib/formatNumber";
+import { formatMoney } from "@/lib/money";
 import {
   fromAccessDraft,
   toAccessDraft,
@@ -17,19 +18,21 @@ import {
   type TAccessDraft,
   type TAccessErrors,
 } from "../employee-access";
-import type { TAccess, TEmployee, TWarehouseOption } from "../employees.types";
+import type { TAccess, TMember } from "../employees.types";
+import type { TWarehouse } from "@/modules/company/warehouses/warehouses.types";
 import { AccessFields } from "./AccessFields";
 
-type TEmployeeAccessDialogProps = {
+type TMemberAccessDialogProps = {
   // The employee being edited, or null when closed.
-  employee: TEmployee | null;
-  warehouses: TWarehouseOption[];
-  onSave: (employee: TEmployee, access: TAccess) => void;
+  employee: TMember | null;
+  warehouses: Pick<TWarehouse, "id" | "name">[];
+  onSave: (employee: TMember, access: TAccess) => void;
+  isSaving: boolean;
   onClose: () => void;
 };
 
-export function EmployeeAccessDialog(props: TEmployeeAccessDialogProps) {
-  const { employee, warehouses, onSave, onClose } = props;
+export function EmployeeAccessDialog(props: TMemberAccessDialogProps) {
+  const { employee, warehouses, onSave, isSaving, onClose } = props;
 
   return (
     <Dialog open={employee !== null} onOpenChange={(next) => !next && onClose()}>
@@ -44,8 +47,8 @@ export function EmployeeAccessDialog(props: TEmployeeAccessDialogProps) {
               <div className="rounded-sm bg-surface-soft p-3">
                 <dt className="text-caption text-muted">Status</dt>
                 <dd>
-                  <Badge variant={employee.status === "active" ? "neutral" : "outline"}>
-                    {employee.status === "active" ? "Active" : "Invitation sent"}
+                  <Badge variant={employee.status === "ACTIVE" ? "neutral" : "outline"}>
+                    {employee.status === "ACTIVE" ? "Active" : "Invitation sent"}
                   </Badge>
                 </dd>
               </div>
@@ -55,13 +58,14 @@ export function EmployeeAccessDialog(props: TEmployeeAccessDialogProps) {
               </div>
               <div className="col-span-2 rounded-sm bg-surface-soft p-3">
                 <dt className="text-caption text-muted">Collected money not handed in</dt>
-                <dd className="text-title-sm">{formatBdt(employee.uncollectedCash)}</dd>
+                <dd className="text-title-sm">{formatMoney(employee.uncollectedCash)}</dd>
               </div>
             </dl>
             <AccessForm
               employee={employee}
               warehouses={warehouses}
               onSave={onSave}
+              isSaving={isSaving}
               onCancel={onClose}
             />
           </>
@@ -72,15 +76,16 @@ export function EmployeeAccessDialog(props: TEmployeeAccessDialogProps) {
 }
 
 type TAccessFormProps = {
-  employee: TEmployee;
-  warehouses: TWarehouseOption[];
-  onSave: (employee: TEmployee, access: TAccess) => void;
+  employee: TMember;
+  warehouses: Pick<TWarehouse, "id" | "name">[];
+  onSave: (employee: TMember, access: TAccess) => void;
+  isSaving: boolean;
   onCancel: () => void;
 };
 
 // Mounted inside the dialog for one employee, so it starts from that person's access every time.
 function AccessForm(props: TAccessFormProps) {
-  const { employee, warehouses, onSave, onCancel } = props;
+  const { employee, warehouses, onSave, isSaving, onCancel } = props;
   const [draft, setDraft] = useState<TAccessDraft>(() => toAccessDraft(employee));
   const [errors, setErrors] = useState<TAccessErrors>({});
 
@@ -105,7 +110,9 @@ function AccessForm(props: TAccessFormProps) {
         <Button variant="secondary" onClick={onCancel}>
           Cancel
         </Button>
-        <Button type="submit">Save access</Button>
+        <Button type="submit" disabled={isSaving}>
+          {isSaving ? "Saving…" : "Save access"}
+        </Button>
       </DialogFooter>
     </form>
   );

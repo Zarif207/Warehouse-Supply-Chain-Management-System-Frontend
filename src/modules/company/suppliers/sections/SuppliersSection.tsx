@@ -2,21 +2,29 @@
 
 import { Plus, Search, SearchX } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useDeferredValue, useState } from "react";
 import { toast } from "sonner";
+import { AccessDenied } from "@/components/AccessDenied";
 import { EmptyState } from "@/components/EmptyState";
+import { ErrorState } from "@/components/ErrorState";
 import { InfiniteScrollFooter } from "@/components/InfiniteScrollFooter";
-import { useVisibleCount } from "@/hooks/useVisibleCount";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
+import { isApiError } from "@/lib/apiError";
 import { clearUrlParams, setUrlParam } from "@/lib/urlFilters";
+import {
+  useCreateSupplier,
+  useSuppliers,
+  useUpdateSupplier,
+} from "../services/suppliers.service.hooks";
 import type { TSupplier, TSupplierFormValues } from "../suppliers.types";
 import { SupplierFormDialog } from "./SupplierFormDialog";
 import { SuppliersTable } from "./SuppliersTable";
+import { useSupplierFormErrors } from "./useSupplierFormErrors";
 
 type TSuppliersSectionProps = {
-  initialSuppliers: TSupplier[];
   companySlug: string;
   // Owner and manager add and edit suppliers; staff cannot.
   canEdit: boolean;
@@ -26,37 +34,37 @@ type TSuppliersSectionProps = {
 type TFormTarget = "add" | TSupplier | null;
 
 export function SuppliersSection(props: TSuppliersSectionProps) {
-  const { initialSuppliers, companySlug, canEdit } = props;
+  const { companySlug, canEdit } = props;
   const searchParams = useSearchParams();
-  const [suppliers, setSuppliers] = useState(initialSuppliers);
   const [formTarget, setFormTarget] = useState<TFormTarget>(null);
+  const { serverErrors, handleError, clearErrors } = useSupplierFormErrors();
 
   const query = searchParams.get("q") ?? "";
   const access = searchParams.get("access") ?? "all";
   const owing = searchParams.get("owing") ?? "all";
-  const visible = filterSuppliers(suppliers, { query, access, owing });
-  const { count, showMore } = useVisibleCount(searchParams.toString());
+  const suppliersQuery = useSuppliers({ query: useDeferredValue(query), access, owing });
   const edited = formTarget !== null && formTarget !== "add" ? formTarget : null;
+  const create = useCreateSupplier();
+  const update = useUpdateSupplier(edited?.id ?? "");
+
+  const suppliers = suppliersQuery.data?.pages.flatMap((page) => page.data) ?? [];
+  const total = suppliersQuery.data?.pages[0]?.meta?.total ?? 0;
+
+  const closeForm = () => {
+    setFormTarget(null);
+    clearErrors();
+  };
 
   const handleSave = (values: TSupplierFormValues) => {
+    const done = (message: string) => {
+      toast.success(message, { description: values.name });
+      closeForm();
+    };
     if (edited) {
-      setSuppliers((current) =>
-        current.map((item) => (item.id === edited.id ? { ...item, ...values } : item)),
-      );
+      update.mutate(values, { onSuccess: () => done("Supplier updated"), onError: handleError });
     } else {
-      const created: TSupplier = {
-        ...values,
-        id: `s-${Date.now()}`,
-        openOrders: 0,
-        supplies: "",
-        owed: 0,
-        paid: 0,
-        payable: 0,
-      };
-      setSuppliers((current) => [created, ...current]);
+      create.mutate(values, { onSuccess: () => done("Supplier added"), onError: handleError });
     }
-    toast.success(edited ? "Supplier updated" : "Supplier added", { description: values.name });
-    setFormTarget(null);
   };
 
   return (
@@ -106,61 +114,64 @@ export function SuppliersSection(props: TSuppliersSectionProps) {
         )}
       </div>
 
-      <p className="text-body-sm text-muted" aria-live="polite">
-        Showing {visible.length} of {suppliers.length} suppliers
-      </p>
+      {suppliersQuery.isSuccess && (
+        <p className="text-body-sm text-muted" aria-live="polite">
+          Showing {suppliers.length} of {total} suppliers
+        </p>
+      )}
 
       <div className="rounded-md border border-hairline bg-canvas">
-        {visible.length === 0 ? (
-          <EmptyState
-            icon={SearchX}
-            title="No suppliers match your filters"
-            description="Try a different search or clear the filters."
-            action={
-              <Button variant="secondary" size="sm" onClick={clearUrlParams}>
-                Clear filters
-              </Button>
-            }
-          />
-        ) : (
-          <SuppliersTable
-            suppliers={visible.slice(0, count)}
-            companySlug={companySlug}
-            canEdit={canEdit}
-            onEdit={setFormTarget}
+        {suppliersQuery.isPending && <Skeleton className="h-96 w-full" aria-busy="true" />}
+        {suppliersQuery.isError &&
+          (isApiError(suppliersQuery.error) && suppliersQuery.error.kind === "forbidden" ? (
+            <AccessDenied backHref={`/workspace/${companySlug}/dashboard`} />
+          ) : (
+            <ErrorState
+              message={suppliersQuery.error.message}
+              onRetry={() => suppliersQuery.refetch()}
+            />
+          ))}
+        {suppliersQuery.isSuccess &&
+          (suppliers.length === 0 ? (
+            <EmptyState
+              icon={SearchX}
+              title="No suppliers match your filters"
+              description="Try a different search or clear the filters."
+              action={
+                <Button variant="secondary" size="sm" onClick={clearUrlParams}>
+                  Clear filters
+                </Button>
+              }
+            />
+          ) : (
+            <SuppliersTable
+              suppliers={suppliers}
+              companySlug={companySlug}
+              canEdit={canEdit}
+              onEdit={setFormTarget}
+            />
+          ))}
+        {suppliersQuery.isSuccess && (
+          <InfiniteScrollFooter
+            shown={suppliers.length}
+            total={total}
+            onLoadMore={() => {
+              if (suppliersQuery.hasNextPage && !suppliersQuery.isFetchingNextPage) {
+                void suppliersQuery.fetchNextPage();
+              }
+            }}
           />
         )}
-        <InfiniteScrollFooter
-          shown={Math.min(count, visible.length)}
-          total={visible.length}
-          onLoadMore={showMore}
-        />
       </div>
 
       <SupplierFormDialog
         open={formTarget !== null}
         supplier={edited}
+        saving={create.isPending || update.isPending}
+        serverErrors={serverErrors}
         onSave={handleSave}
-        onClose={() => setFormTarget(null)}
+        onClose={closeForm}
       />
     </div>
   );
-}
-
-type TFilters = { query: string; access: string; owing: string };
-
-function filterSuppliers(suppliers: TSupplier[], filters: TFilters) {
-  const { query, access, owing } = filters;
-  const needle = query.trim().toLowerCase();
-
-  return suppliers.filter((supplier) => {
-    if (access === "portal" && !supplier.usesPortal) return false;
-    if (access === "phone" && supplier.usesPortal) return false;
-    if (owing === "owed" && supplier.payable === 0) return false;
-    if (owing === "clear" && supplier.payable > 0) return false;
-    if (!needle) return true;
-    return [supplier.name, supplier.contactPerson, supplier.phone].some((value) =>
-      value.toLowerCase().includes(needle),
-    );
-  });
 }

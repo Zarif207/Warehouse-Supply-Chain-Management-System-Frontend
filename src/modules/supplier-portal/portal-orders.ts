@@ -1,49 +1,31 @@
-import { getOrderOwed } from "@/modules/company/purchase-orders/purchase-order-status";
-import type { TPortalDebitNote, TPortalOrder } from "./portal.types";
+import type { TPortalOrder } from "./portal.types";
 
 // The supplier must answer an approved order. Nothing else needs an answer.
-export function needsAnswer(order: TPortalOrder) {
-  return order.status === "approved";
+export function needsAnswer(order: Pick<TPortalOrder, "status">) {
+  return order.status === "APPROVED";
 }
 
 // Goods are expected and the supplier can still move the date.
-export function canChangeDate(order: TPortalOrder) {
-  return order.status === "accepted" || order.status === "partly_received";
+export function canChangeDate(order: Pick<TPortalOrder, "status">) {
+  return order.status === "ACCEPTED" || order.status === "PARTLY_RECEIVED";
 }
 
-// BDT the company owes for this order: good pieces x price. Debit notes are taken off per company.
-export function getOrderDue(order: TPortalOrder) {
-  return Math.max(getOrderOwed(order) - order.paid, 0);
+// The promised date once the supplier gave one, otherwise the date the company asked for.
+export function getExpectedDate(order: TPortalOrder) {
+  return order.promisedDeliveryDate ?? order.requestedDeliveryDate;
 }
 
-export type TCompanyBalance = {
-  companyName: string;
-  // Good pieces x price.
-  goodValue: number;
-  debitNotes: number;
-  paid: number;
-  due: number;
-};
-
-// PRD: amount to pay = good pieces x buying price - debit notes - payments already made.
-export function getCompanyBalances(
-  orders: TPortalOrder[],
-  debitNotes: TPortalDebitNote[],
-  companies: string[],
-): TCompanyBalance[] {
-  return companies.map((companyName) => {
-    const own = orders.filter((order) => order.companyName === companyName);
-    const goodValue = own.reduce((sum, order) => sum + getOrderOwed(order), 0);
-    const notes = debitNotes
-      .filter((note) => note.companyName === companyName)
-      .reduce((sum, note) => sum + note.amount, 0);
-    const paid = own.reduce((sum, order) => sum + order.paid, 0);
-    return {
-      companyName,
-      goodValue,
-      debitNotes: notes,
-      paid,
-      due: Math.max(goodValue - notes - paid, 0),
-    };
+// ISO date to "16 Dec". Fixed to UTC so the server and the browser print the same text.
+export function formatOrderDate(iso: string | null) {
+  if (!iso) return "no date";
+  return new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
   });
+}
+
+// Today in Dhaka as yyyy-mm-dd, the earliest date a supplier can promise.
+export function todayInDhaka() {
+  return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" });
 }

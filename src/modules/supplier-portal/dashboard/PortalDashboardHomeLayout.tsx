@@ -1,21 +1,32 @@
+"use client";
+
+import { ErrorState } from "@/components/ErrorState";
 import { PageHeader } from "@/components/PageHeader";
-import { portalSession } from "../portal-session";
-import { demoPortalDebitNotes, demoPortalCompanies, demoPortalOrders } from "../portal.demo";
+import { Skeleton } from "@/components/ui/skeleton";
+import { usePortalCompany } from "../portal-company";
+import { usePortalDashboard } from "../services/portal.service.hooks";
 import { PortalDashboardSection } from "./sections/PortalDashboardSection";
 
 export function PortalDashboardHomeLayout() {
+  const { company, userName } = usePortalCompany();
+  const dashboardQuery = usePortalDashboard();
+
   return (
     <div className="flex flex-col gap-8">
       <PageHeader
         title="Dashboard"
-        description={`Welcome, ${portalSession.userName}. New orders, delivery dates and payments for ${portalSession.supplierName}.`}
+        description={`Welcome, ${userName}. New orders, delivery dates and payments for ${company.name}.`}
       />
-      <PortalDashboardSection
-        orders={demoPortalOrders}
-        debitNotes={demoPortalDebitNotes}
-        companies={demoPortalCompanies}
-        today={portalSession.today}
-      />
+      {dashboardQuery.isPending ? (
+        <Skeleton className="h-64 w-full" />
+      ) : dashboardQuery.isError ? (
+        <ErrorState
+          message={dashboardQuery.error.message}
+          onRetry={() => dashboardQuery.refetch()}
+        />
+      ) : (
+        <PortalDashboardSection dashboard={dashboardQuery.data} />
+      )}
     </div>
   );
 }

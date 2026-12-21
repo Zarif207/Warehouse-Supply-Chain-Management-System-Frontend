@@ -16,8 +16,8 @@ export function TransferStatusBadge(props: TTransferStatusBadgeProps) {
 
 // The text always names the status; the colour only adds emphasis.
 function getVariant(status: TTransferStatus) {
-  if (status === "received_with_difference" || status === "cancelled") return "error";
-  if (status === "in_transit") return "primary";
-  if (status === "draft") return "outline";
+  if (status === "RECEIVED_WITH_DIFFERENCE" || status === "CANCELLED") return "error";
+  if (status === "IN_TRANSIT") return "primary";
+  if (status === "DRAFT") return "outline";
   return "neutral";
 }

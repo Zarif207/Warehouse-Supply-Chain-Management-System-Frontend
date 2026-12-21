@@ -7,9 +7,8 @@ type TCompanyStatusBadgeProps = {
 };
 
 const statusVariant = {
-  active: "neutral",
-  suspended: "error",
-  ended: "outline",
+  ACTIVE: "neutral",
+  SUSPENDED: "error",
 } as const;
 
 export function CompanyStatusBadge(props: TCompanyStatusBadgeProps) {

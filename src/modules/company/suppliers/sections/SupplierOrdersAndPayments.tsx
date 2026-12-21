@@ -1,13 +1,12 @@
 import { Link } from "@/components/navigation/Link";
 import { formatDate } from "@/lib/formatDate";
-import { formatBdt } from "@/lib/formatNumber";
-import { getOrderTotal } from "@/modules/company/purchase-orders/purchase-order-status";
 import { PurchaseOrderStatusBadge } from "@/modules/company/purchase-orders/sections/PurchaseOrderStatusBadge";
-import type { TPurchaseOrder } from "@/modules/company/purchase-orders/purchase-orders.types";
-import type { TSupplierPayment } from "../suppliers.types";
+import type { TPurchaseOrderRow } from "@/modules/company/purchase-orders/purchase-orders.types";
+import { formatMoney } from "@/lib/money";
+import { type TSupplierPayment, paymentMethodLabels } from "../suppliers.types";
 
 type TSupplierOrdersAndPaymentsProps = {
-  orders: TPurchaseOrder[];
+  orders: TPurchaseOrderRow[];
   payments: TSupplierPayment[];
   companySlug: string;
 };
@@ -34,10 +33,13 @@ export function SupplierOrdersAndPayments(props: TSupplierOrdersAndPaymentsProps
                     href={`/workspace/${companySlug}/purchase-orders/${order.id}`}
                     className="text-title-sm hover:underline"
                   >
-                    {order.number}
+                    {order.poNumber}
                   </Link>
                   <span className="text-body-sm text-muted">
-                    {formatBdt(getOrderTotal(order))} · expected {formatDate(order.expectedOn)}
+                    {formatMoney(order.totalAmount)} ·{" "}
+                    {order.requestedDeliveryDate
+                      ? `requested ${formatDate(order.requestedDeliveryDate)}`
+                      : "no date"}
                   </span>
                 </div>
                 <PurchaseOrderStatusBadge status={order.status} />
@@ -64,11 +66,13 @@ export function SupplierOrdersAndPayments(props: TSupplierOrdersAndPaymentsProps
               >
                 <span className="flex min-w-0 flex-col">
                   <span>
-                    {formatDate(payment.date)} · {payment.method} · by {payment.recordedBy}
+                    {formatDate(payment.paidOn)} · {paymentMethodLabels[payment.method]} · by{" "}
+                    {payment.recordedBy.name}
+                    {payment.reversesPaymentId ? " · reversal" : ""}
                   </span>
-                  {payment.note && <span className="text-muted">{payment.note}</span>}
+                  {payment.reference && <span className="text-muted">{payment.reference}</span>}
                 </span>
-                <strong className="tabular-nums">{formatBdt(payment.amount)}</strong>
+                <strong className="tabular-nums">{formatMoney(payment.amount)}</strong>
               </li>
             ))}
           </ul>

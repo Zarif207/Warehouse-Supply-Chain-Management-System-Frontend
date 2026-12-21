@@ -6,12 +6,13 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { formatBdt, formatCount } from "@/lib/formatNumber";
-import { getOrderTotal, getOrderTotals } from "../purchase-order-status";
-import type { TPurchaseOrder } from "../purchase-orders.types";
+import { formatCount } from "@/lib/formatNumber";
+import { formatMoney } from "@/lib/money";
+import { getOrderTotals } from "../purchase-order-status";
+import type { TPurchaseOrderDetail } from "../purchase-orders.types";
 
 type TOrderLinesTableProps = {
-  order: TPurchaseOrder;
+  order: TPurchaseOrderDetail;
 };
 
 export function OrderLinesTable(props: TOrderLinesTableProps) {
@@ -24,43 +25,53 @@ export function OrderLinesTable(props: TOrderLinesTableProps) {
         <TableRow>
           <TableHead>Product</TableHead>
           <TableHead className="text-right">Ordered</TableHead>
-          <TableHead className="text-right">Received</TableHead>
           <TableHead className="text-right">Good</TableHead>
           <TableHead className="text-right">Damaged</TableHead>
+          <TableHead className="text-right">Still to come</TableHead>
           <TableHead className="text-right">Unit cost</TableHead>
           <TableHead className="text-right">Line total</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
-        {order.lines.map((line) => (
+        {order.items.map((line) => (
           <TableRow key={line.id}>
             <TableCell>
               <div className="flex flex-col">
-                <span className="text-title-sm">{line.productName}</span>
-                {line.sku && <span className="text-body-sm text-muted">{line.sku}</span>}
+                <span className="text-title-sm">{line.product.name}</span>
+                <span className="text-body-sm text-muted">{line.product.sku}</span>
               </div>
             </TableCell>
-            <TableCell className="text-right tabular-nums">{formatCount(line.ordered)}</TableCell>
-            <TableCell className="text-right tabular-nums">{formatCount(line.received)}</TableCell>
-            <TableCell className="text-right tabular-nums">{formatCount(line.good)}</TableCell>
-            <TableCell className="text-right tabular-nums">{formatCount(line.damaged)}</TableCell>
-            <TableCell className="text-right tabular-nums whitespace-nowrap">
-              {formatBdt(line.unitCost)}
+            <TableCell className="text-right tabular-nums">
+              {formatCount(line.quantityOrdered)}
+            </TableCell>
+            <TableCell className="text-right tabular-nums">
+              {formatCount(line.quantityGood)}
+            </TableCell>
+            <TableCell className="text-right tabular-nums">
+              {formatCount(line.quantityDamaged)}
+            </TableCell>
+            <TableCell className="text-right tabular-nums">
+              {formatCount(line.quantityOutstanding)}
             </TableCell>
             <TableCell className="text-right tabular-nums whitespace-nowrap">
-              {formatBdt(line.ordered * line.unitCost)}
+              {formatMoney(line.unitBuyingPrice)}
+            </TableCell>
+            <TableCell className="text-right tabular-nums whitespace-nowrap">
+              {formatMoney(line.lineTotal)}
             </TableCell>
           </TableRow>
         ))}
         <TableRow className="bg-surface-soft">
           <TableCell className="text-title-sm">Total</TableCell>
           <TableCell className="text-right tabular-nums">{formatCount(totals.ordered)}</TableCell>
-          <TableCell className="text-right tabular-nums">{formatCount(totals.received)}</TableCell>
           <TableCell className="text-right tabular-nums">{formatCount(totals.good)}</TableCell>
           <TableCell className="text-right tabular-nums">{formatCount(totals.damaged)}</TableCell>
+          <TableCell className="text-right tabular-nums">
+            {formatCount(totals.outstanding)}
+          </TableCell>
           <TableCell />
           <TableCell className="text-right text-title-sm tabular-nums whitespace-nowrap">
-            {formatBdt(getOrderTotal(order))}
+            {formatMoney(order.totalAmount)}
           </TableCell>
         </TableRow>
       </TableBody>

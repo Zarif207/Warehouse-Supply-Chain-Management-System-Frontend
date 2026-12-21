@@ -1,6 +1,11 @@
 import { AssistantHomeLayout } from "@/modules/company/ai-assistant/AssistantHomeLayout";
 
-export default function AssistantPage(props: PageProps<"/workspace/[companySlug]/ai-assistant">) {
+type TAssistantPageProps = {
+  params: Promise<{ companySlug: string }>;
+};
+
+export default function AIAssistantPage(props: TAssistantPageProps) {
   const { params } = props;
+
   return <AssistantHomeLayout params={params} />;
 }

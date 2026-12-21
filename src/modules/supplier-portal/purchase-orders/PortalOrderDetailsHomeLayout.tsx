@@ -1,10 +1,14 @@
+"use client";
+
 import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, use } from "react";
+import { ErrorState } from "@/components/ErrorState";
 import { Link } from "@/components/navigation/Link";
 import { Skeleton } from "@/components/ui/skeleton";
-import { portalSession } from "../portal-session";
-import { getDemoPortalOrder } from "../portal.demo";
+import { isApiError } from "@/lib/apiError";
+import { usePortalCompany } from "../portal-company";
+import { usePortalOrder } from "../services/portal.service.hooks";
 import { PortalOrderDetailsSection } from "./sections/PortalOrderDetailsSection";
 
 type TPortalOrderDetailsHomeLayoutProps = {
@@ -21,12 +25,20 @@ export function PortalOrderDetailsHomeLayout(props: TPortalOrderDetailsHomeLayou
   );
 }
 
-async function DetailsContent(props: TPortalOrderDetailsHomeLayoutProps) {
+function DetailsContent(props: TPortalOrderDetailsHomeLayoutProps) {
   const { params } = props;
-  const { purchaseOrderId } = await params;
-  // A supplier sees only the orders sent to them, so an unknown id is "not found".
-  const order = getDemoPortalOrder(purchaseOrderId);
-  if (!order) notFound();
+  const { purchaseOrderId } = use(params);
+  const { company } = usePortalCompany();
+  const orderQuery = usePortalOrder(purchaseOrderId);
+
+  let body = <DetailsSkeleton />;
+  if (orderQuery.isError) {
+    // A supplier sees only the orders sent to them, so an unknown id is "not found".
+    if (isApiError(orderQuery.error) && orderQuery.error.kind === "not-found") notFound();
+    body = <ErrorState message={orderQuery.error.message} onRetry={() => orderQuery.refetch()} />;
+  } else if (orderQuery.data) {
+    body = <PortalOrderDetailsSection order={orderQuery.data} companyName={company.name} />;
+  }
 
   return (
     <div className="flex flex-col gap-6">
@@ -37,11 +49,7 @@ async function DetailsContent(props: TPortalOrderDetailsHomeLayoutProps) {
         <ArrowLeft className="size-4" aria-hidden="true" />
         Purchase orders
       </Link>
-      <PortalOrderDetailsSection
-        initialOrder={order}
-        today={portalSession.today}
-        userName={portalSession.userName}
-      />
+      {body}
     </div>
   );
 }
@@ -49,7 +57,6 @@ async function DetailsContent(props: TPortalOrderDetailsHomeLayoutProps) {
 function DetailsSkeleton() {
   return (
     <div className="flex flex-col gap-6" aria-hidden="true">
-      <Skeleton className="h-6 w-32" />
       <Skeleton className="h-20 w-full" />
       <Skeleton className="h-96 w-full" />
     </div>

@@ -1,22 +1,18 @@
-// The six alerts of the PRD, "Dashboard and alerts".
-export type TAlertKind =
-  | "approval"
-  | "low_stock"
-  | "expiring"
-  | "late_delivery"
-  | "overdue_payment"
-  | "transfer_difference";
+import { z } from "zod";
 
-export type TAlert = {
-  id: string;
-  kind: TAlertKind;
-  title: string;
-  detail: string;
-  // The warehouses it is about. Empty means the whole company, for example a shop due.
-  warehouses: string[];
-  // Short text such as "Today, 08:40".
-  since: string;
-  actionLabel: string;
-  // Page under /workspace/[companySlug]/ where the user solves the problem.
-  segment: string;
+export const alertKinds = ["PO_LATE", "BATCH_EXPIRING", "BATCH_EXPIRED"] as const;
+export type TAlertKind = (typeof alertKinds)[number];
+
+// One row of `GET /alerts`. `linkPath` is a path inside the company, such as `/inventory?batch=…`.
+export const alertSchema = z.object({
+  kind: z.enum(alertKinds),
+  title: z.string(),
+  linkPath: z.string(),
+});
+export type TAlert = z.infer<typeof alertSchema>;
+
+export const alertKindLabels: Record<TAlertKind, string> = {
+  PO_LATE: "Late delivery",
+  BATCH_EXPIRING: "Expires soon",
+  BATCH_EXPIRED: "Expired",
 };

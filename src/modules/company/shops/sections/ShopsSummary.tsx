@@ -1,15 +1,17 @@
 import { StatCard } from "@/components/StatCard";
-import { formatBdt, formatCount } from "@/lib/formatNumber";
-import { isOverdue, isOverLimit } from "../shop-credit";
+import { formatCount } from "@/lib/formatNumber";
+import { addMoney, formatMoney } from "@/lib/money";
+import { getBalanceDue, hasDue, isOverdue, isOverLimit } from "../shop-credit";
 import type { TShop } from "../shops.types";
 
 type TShopsSummaryProps = {
+  // The shops loaded so far. The backend has no totals for the whole list yet.
   shops: TShop[];
 };
 
 export function ShopsSummary(props: TShopsSummaryProps) {
   const { shops } = props;
-  const totalDue = shops.reduce((sum, shop) => sum + shop.due, 0);
+  const totalDue = addMoney("0", ...shops.filter(hasDue).map(getBalanceDue));
   const overdue = shops.filter(isOverdue).length;
   const overLimit = shops.filter(isOverLimit).length;
 
@@ -18,8 +20,8 @@ export function ShopsSummary(props: TShopsSummaryProps) {
       <li>
         <StatCard
           label="Total shop dues"
-          value={formatBdt(totalDue)}
-          hint="Money shops still owe"
+          value={formatMoney(totalDue)}
+          hint="Money the loaded shops still owe"
         />
       </li>
       <li>

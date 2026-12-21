@@ -1,5 +1,3 @@
-import { formatBdt } from "@/lib/formatNumber";
-import { formatDate } from "@/lib/formatDate";
 import {
   Table,
   TableBody,
@@ -8,33 +6,35 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { getNewDue, getSubtotal, getTotal } from "../invoice-totals";
-import type { TInvoice, TInvoiceCompany, TInvoiceVersion } from "../invoices.types";
+import { formatDate } from "@/lib/formatDate";
+import { formatMoney, compareMoney } from "@/lib/money";
+import type { TInvoiceDetail } from "../invoices.types";
 
 type TInvoiceDocumentProps = {
-  invoice: TInvoice;
-  version: TInvoiceVersion;
-  company: TInvoiceCompany;
+  invoice: TInvoiceDetail;
 };
 
 export function InvoiceDocument(props: TInvoiceDocumentProps) {
-  const { invoice, version, company } = props;
+  const { invoice } = props;
+  const hasDiscount = compareMoney(invoice.discountAmount, "0.00") === 1;
 
   return (
     <article className="flex flex-col gap-6 rounded-md border border-hairline bg-canvas p-6 sm:p-8">
       <header className="flex flex-col gap-4 sm:flex-row sm:justify-between">
         <div className="flex flex-col text-body-sm">
-          <span className="text-title-md">{company.name}</span>
-          <span className="text-muted">{company.address}</span>
-          <span className="text-muted">{company.contact}</span>
+          <span className="text-title-md">{invoice.companyName}</span>
+          <span className="text-muted">{invoice.companyAddress}</span>
+          <span className="text-muted">
+            {[invoice.companyPhone, invoice.companyEmail].filter(Boolean).join(" · ")}
+          </span>
         </div>
         <div className="flex flex-col text-body-sm sm:text-right">
           <span className="text-title-md">INVOICE</span>
           <span>
-            {invoice.number} · <strong>{version.label}</strong>
+            {invoice.invoiceNumber} · <strong>Version {invoice.revisionNo}</strong>
           </span>
           <span className="text-muted">
-            Order {invoice.orderNumber} · dated {formatDate(invoice.date)}
+            Order {invoice.salesOrder.soNumber} · dated {formatDate(invoice.createdAt.slice(0, 10))}
           </span>
         </div>
       </header>
@@ -44,17 +44,17 @@ export function InvoiceDocument(props: TInvoiceDocumentProps) {
           <span className="text-caption text-muted">Bill to</span>
           <strong>{invoice.shopName}</strong>
           <span className="text-muted">{invoice.shopAddress}</span>
-          <span className="text-muted">{invoice.shopContact}</span>
+          <span className="text-muted">{invoice.shopPhone}</span>
         </div>
         <div className="flex flex-col">
           <span className="text-caption text-muted">Entered by · confirmed by</span>
           <span>
-            {invoice.enteredBy} · {invoice.confirmedBy || "Not confirmed"}
+            {invoice.enteredBy?.name ?? "—"} · {invoice.confirmedBy?.name ?? "Not confirmed"}
           </span>
           {invoice.deliveredBy && (
             <>
               <span className="text-caption text-muted">Delivered by</span>
-              <span>{invoice.deliveredBy}</span>
+              <span>{invoice.deliveredBy.name}</span>
             </>
           )}
         </div>
@@ -70,18 +70,22 @@ export function InvoiceDocument(props: TInvoiceDocumentProps) {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {version.items.map((item) => (
+          {invoice.items.map((item) => (
             <TableRow key={item.id}>
               <TableCell>
                 <div className="flex flex-col">
                   <span>{item.productName}</span>
-                  {item.note && <span className="text-body-sm text-muted">{item.note}</span>}
+                  {item.returnNote && (
+                    <span className="text-body-sm text-muted">{item.returnNote}</span>
+                  )}
                 </div>
               </TableCell>
               <TableCell className="text-right tabular-nums">{item.quantity}</TableCell>
-              <TableCell className="text-right tabular-nums">{formatBdt(item.unitPrice)}</TableCell>
               <TableCell className="text-right tabular-nums">
-                {formatBdt(item.quantity * item.unitPrice)}
+                {formatMoney(item.unitPrice)}
+              </TableCell>
+              <TableCell className="text-right tabular-nums">
+                {formatMoney(item.lineTotal)}
               </TableCell>
             </TableRow>
           ))}
@@ -89,21 +93,16 @@ export function InvoiceDocument(props: TInvoiceDocumentProps) {
       </Table>
 
       <dl className="ml-auto flex w-full max-w-sm flex-col gap-2 text-body-sm">
-        <Row label="Subtotal" value={formatBdt(getSubtotal(version))} />
-        {version.discount > 0 && (
-          <Row
-            label={`Discount · given by ${version.discountBy}`}
-            value={`−${formatBdt(version.discount)}`}
-          />
-        )}
-        <Row label="Total" value={formatBdt(getTotal(version))} strong />
-        <Row label="Paid at delivery" value={formatBdt(version.paid)} />
-        <Row label="Earlier due" value={formatBdt(version.earlierDue)} />
-        <Row label="New total due" value={formatBdt(getNewDue(version))} strong />
+        <Row label="Subtotal" value={formatMoney(invoice.subtotalAmount)} />
+        {hasDiscount && <Row label="Discount" value={`−${formatMoney(invoice.discountAmount)}`} />}
+        <Row label="Total" value={formatMoney(invoice.totalAmount)} strong />
+        <Row label="Paid at delivery" value={formatMoney(invoice.paidAmount)} />
+        <Row label="Earlier due" value={formatMoney(invoice.previousDueAmount)} />
+        <Row label="New total due" value={formatMoney(invoice.dueAmount)} strong />
       </dl>
 
       <p className="text-body-sm text-muted">
-        Prices include VAT. Please pay within the payment days agreed for your shop.
+        Prices include VAT. Please pay within {invoice.paymentTermsDays} days.
       </p>
     </article>
   );

@@ -1,13 +1,15 @@
+import { addMoney, multiplyMoney } from "@/lib/money";
 import type {
   TArrival,
-  TArrivalLine,
-  TLineDraft,
-  TLineErrors,
+  TPartDraft,
+  TPartErrors,
   TReceiptSummary,
+  TReceiptValues,
+  TReceivingLine,
 } from "./receiving.types";
 
-export function emptyDraft(line: TArrivalLine): TLineDraft {
-  return { good: "", damaged: "", batch: "", expiry: "", shelf: line.shelves[0] ?? "" };
+export function emptyPart(itemId: string, index: number): TPartDraft {
+  return { key: `${itemId}-${index}`, good: "", damaged: "", batch: "", expiry: "" };
 }
 
 export function toCount(raw: string) {
@@ -15,54 +17,83 @@ export function toCount(raw: string) {
   return Number.isInteger(value) && value > 0 ? value : 0;
 }
 
-// Pieces that arrived for one line: the good ones plus the damaged ones.
-export function getArrived(draft: TLineDraft) {
-  return toCount(draft.good) + toCount(draft.damaged);
+// Pieces that arrived in one part: the good ones plus the damaged ones.
+export function getArrived(part: TPartDraft) {
+  return toCount(part.good) + toCount(part.damaged);
+}
+
+export function getLineArrived(parts: TPartDraft[]) {
+  return parts.reduce((sum, part) => sum + getArrived(part), 0);
 }
 
 export function summarizeReceipt(
   arrival: TArrival,
-  drafts: Record<string, TLineDraft>,
+  drafts: Record<string, TPartDraft[]>,
 ): TReceiptSummary {
   let good = 0;
   let damaged = 0;
-  let owed = 0;
   let expected = 0;
+  const owed: string[] = ["0.00"];
 
   for (const line of arrival.lines) {
-    const draft = drafts[line.id];
-    const lineGood = draft ? toCount(draft.good) : 0;
+    const parts = drafts[line.purchaseOrderItemId] ?? [];
+    const lineGood = parts.reduce((sum, part) => sum + toCount(part.good), 0);
     good += lineGood;
-    damaged += draft ? toCount(draft.damaged) : 0;
+    damaged += parts.reduce((sum, part) => sum + toCount(part.damaged), 0);
     // The company pays only for good pieces; damaged pieces are never owed.
-    owed += lineGood * line.unitCost;
-    expected += line.expected;
+    owed.push(multiplyMoney(line.unitBuyingPrice, lineGood));
+    expected += line.quantityOutstanding;
   }
 
-  // Damaged pieces do not count as delivered, so the order keeps waiting for them.
-  return { good, damaged, stillExpected: expected - good, owed };
+  // The backend counts good and damaged pieces against the order (outstanding = ordered - good -
+  // damaged), so the order stops waiting for damaged pieces too.
+  return { good, damaged, stillExpected: expected - good - damaged, owed: addMoney(...owed) };
 }
 
 // Checks one line against the PRD receiving rules. "today" is the ISO date for the expiry rule.
-export function validateLine(line: TArrivalLine, draft: TLineDraft, today: string) {
-  const errors: TLineErrors = {};
-  const good = toCount(draft.good);
-  const arrived = getArrived(draft);
+export function validateLine(line: TReceivingLine, parts: TPartDraft[], today: string) {
+  const partErrors: Record<string, TPartErrors> = {};
+  let lineError = "";
 
-  for (const field of ["good", "damaged"] as const) {
-    const raw = draft[field].trim();
-    if (raw !== "" && !/^\d+$/.test(raw)) errors[field] = "Enter a whole number.";
-  }
-  if (!errors.good && !errors.damaged && arrived > line.expected) {
-    errors.good = `Only ${line.expected} pieces are still expected.`;
-  }
-  if (!errors.good && good > 0) {
-    if (!draft.shelf) errors.shelf = "Choose a shelf for the good pieces.";
-    if (line.tracksBatches && !draft.batch.trim()) errors.batch = "Enter the batch number.";
-    if (line.tracksBatches && !draft.expiry) errors.expiry = "Enter the expiry date.";
-    if (line.tracksBatches && draft.expiry && draft.expiry < today) {
-      errors.expiry = "Expired goods can only go to quarantine. Count them as damaged.";
+  for (const part of parts) {
+    const errors: TPartErrors = {};
+    for (const field of ["good", "damaged"] as const) {
+      const raw = part[field].trim();
+      if (raw !== "" && !/^\d+$/.test(raw)) errors[field] = "Enter a whole number.";
     }
+    if (getArrived(part) > 0 && line.product.tracksBatch) {
+      if (!part.batch.trim()) errors.batch = "Enter the batch number.";
+      if (!part.expiry) errors.expiry = "Enter the expiry date.";
+      else if (toCount(part.good) > 0 && part.expiry < today) {
+        errors.expiry = "Expired goods can only go to quarantine. Count them as damaged.";
+      }
+    }
+    if (Object.keys(errors).length > 0) partErrors[part.key] = errors;
   }
-  return errors;
+
+  if (Object.keys(partErrors).length === 0 && getLineArrived(parts) > line.quantityOutstanding) {
+    lineError = `Only ${line.quantityOutstanding} pieces are still expected.`;
+  }
+  return { partErrors, lineError };
+}
+
+// Lines that arrived, in the shape the backend wants. A product without a batch sends no batch.
+export function buildReceiptValues(
+  arrival: TArrival,
+  drafts: Record<string, TPartDraft[]>,
+  damageNote: string,
+): TReceiptValues {
+  const lines = arrival.lines.flatMap((line) =>
+    (drafts[line.purchaseOrderItemId] ?? [])
+      .filter((part) => getArrived(part) > 0)
+      .map((part) => ({
+        purchaseOrderItemId: line.purchaseOrderItemId,
+        quantityGood: toCount(part.good),
+        quantityDamaged: toCount(part.damaged),
+        ...(line.product.tracksBatch
+          ? { batchNumber: part.batch.trim(), expiryDate: part.expiry }
+          : {}),
+      })),
+  );
+  return { lines, damageNote: damageNote.trim() || null };
 }

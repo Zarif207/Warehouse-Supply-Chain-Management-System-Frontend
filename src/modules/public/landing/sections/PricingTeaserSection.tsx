@@ -1,18 +1,22 @@
+"use client";
+
 import { Check } from "lucide-react";
 import { Link } from "@/components/navigation/Link";
 import { Button } from "@/components/ui/button";
 import { PlanCards } from "@/modules/shared/plans/PlanCards";
-import type { TPublicPlan } from "@/modules/shared/plans/plans.types";
+import { Skeleton } from "@/components/ui/skeleton";
+import { toPublicPlans } from "@/modules/shared/plans/plans-copy";
+import { usePlans } from "@/modules/shared/plans/services/plans.service.hooks";
 
 type TPricingTeaserSectionProps = {
-  plans: TPublicPlan[];
   trialDays: number;
 };
 
 const trialPoints = ["Every feature", "Demo data or your own", "No payment needed"];
 
 export function PricingTeaserSection(props: TPricingTeaserSectionProps) {
-  const { plans, trialDays } = props;
+  const { trialDays } = props;
+  const plansQuery = usePlans();
 
   return (
     <section aria-labelledby="pricing-heading" className="border-t border-hairline">
@@ -49,7 +53,15 @@ export function PricingTeaserSection(props: TPricingTeaserSectionProps) {
         </div>
 
         <div className="mt-10">
-          <PlanCards plans={plans} ctaHref="/register-company" />
+          {plansQuery.data ? (
+            <PlanCards plans={toPublicPlans(plansQuery.data)} ctaHref="/register-company" />
+          ) : plansQuery.isError ? (
+            <p role="alert" className="text-body-md text-muted">
+              The plans could not be loaded. See the pricing page.
+            </p>
+          ) : (
+            <Skeleton className="h-96 w-full" />
+          )}
         </div>
         <div className="mt-8">
           <Button asChild variant="tertiary" className="px-0">

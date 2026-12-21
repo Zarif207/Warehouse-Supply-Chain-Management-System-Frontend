@@ -1,12 +1,16 @@
+"use client";
+
 import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
+import { ErrorState } from "@/components/ErrorState";
 import { Link } from "@/components/navigation/Link";
 import { Skeleton } from "@/components/ui/skeleton";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
-import { demoManagerApprovalLimit, getDemoPurchaseOrder } from "./purchase-orders.demo";
+import { isApiError } from "@/lib/apiError";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { PurchaseOrderDetailsSection } from "./sections/PurchaseOrderDetailsSection";
+import { usePurchaseOrder } from "./services/purchase-orders.service.hooks";
 
 type TPurchaseOrderDetailsHomeLayoutProps = {
   params: Promise<{ companySlug: string; purchaseOrderId: string }>;
@@ -22,18 +26,25 @@ export function PurchaseOrderDetailsHomeLayout(props: TPurchaseOrderDetailsHomeL
   );
 }
 
-async function DetailsContent(props: TPurchaseOrderDetailsHomeLayoutProps) {
+function DetailsContent(props: TPurchaseOrderDetailsHomeLayoutProps) {
   const { params } = props;
-  const { companySlug, purchaseOrderId } = await params;
+  const { companySlug, purchaseOrderId } = use(params);
   const base = `/workspace/${companySlug}`;
-  const { role } = placeholderSession;
+  const { role, membership } = useWorkspaceSession();
+  const orderQuery = usePurchaseOrder(purchaseOrderId);
 
   if (role === "staff") {
     return <AccessDenied backHref={`${base}/dashboard`} />;
   }
-
-  const order = getDemoPurchaseOrder(purchaseOrderId);
-  if (!order) notFound();
+  if (orderQuery.isError) {
+    const error = orderQuery.error;
+    if (isApiError(error) && error.kind === "not-found") notFound();
+    if (isApiError(error) && error.kind === "forbidden") {
+      return <AccessDenied backHref={`${base}/dashboard`} />;
+    }
+    return <ErrorState message={error.message} onRetry={() => orderQuery.refetch()} />;
+  }
+  if (!orderQuery.data) return <DetailsSkeleton />;
 
   return (
     <div className="flex flex-col gap-6">
@@ -45,10 +56,12 @@ async function DetailsContent(props: TPurchaseOrderDetailsHomeLayoutProps) {
         Purchase orders
       </Link>
       <PurchaseOrderDetailsSection
-        initialOrder={order}
+        order={orderQuery.data}
         companySlug={companySlug}
         role={role}
-        managerLimit={demoManagerApprovalLimit}
+        // F9: the limit belongs to this member, not to the company.
+        canApprovePo={membership?.permissions.canApprovePo ?? false}
+        approvalLimit={membership?.permissions.approvalLimitAmount ?? null}
       />
     </div>
   );

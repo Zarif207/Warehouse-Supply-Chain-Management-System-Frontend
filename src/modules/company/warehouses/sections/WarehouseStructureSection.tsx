@@ -13,103 +13,127 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { StatCard } from "@/components/StatCard";
+import { toFieldErrors } from "@/lib/apiError";
 import { formatCount } from "@/lib/formatNumber";
-import { countShelves, getShelves, holdsGoods } from "../warehouse-structure";
-import type { TRack, TShelf, TShelfState, TZone } from "../warehouses.types";
+import {
+  useCreateRack,
+  useCreateShelves,
+  useCreateZone,
+  useDeleteRack,
+  useDeleteShelf,
+} from "../services/warehouses.service.hooks";
+import { countShelves, getNextRackCell, getShelves, holdsGoods } from "../warehouse-structure";
+import type { TRack, TShelf, TShelfState, TWarehouseMap, TZone } from "../warehouses.types";
 import { AddRackDialog, AddShelvesDialog, AddZoneDialog } from "./StructureDialogs";
 
 type TWarehouseStructureSectionProps = {
-  initialZones: TZone[];
+  warehouseId: string;
+  map: TWarehouseMap;
 };
 
 const stateLabels: Record<TShelfState, string> = {
-  empty: "Empty",
-  "in-use": "In use",
-  expiring: "Expiring soon",
-  blocked: "Blocked or expired",
+  EMPTY: "Empty",
+  IN_USE: "In use",
+  EXPIRING: "Expiring soon",
+  BLOCKED: "Blocked or expired",
 };
 
 const stateVariants = {
-  empty: "outline",
-  "in-use": "neutral",
-  expiring: "primary",
-  blocked: "error",
+  EMPTY: "outline",
+  IN_USE: "neutral",
+  EXPIRING: "primary",
+  BLOCKED: "error",
 } as const;
 
+const specialLabels: Record<string, string> = {
+  RECEIVING: "Receiving dock",
+  QUARANTINE: "Quarantine",
+};
+
 export function WarehouseStructureSection(props: TWarehouseStructureSectionProps) {
-  const { initialZones } = props;
-  const [zones, setZones] = useState(initialZones);
+  const { warehouseId, map } = props;
+  const zones = map.zones;
   const [isAddingZone, setIsAddingZone] = useState(false);
   const [rackZone, setRackZone] = useState<TZone | null>(null);
   const [shelfRack, setShelfRack] = useState<TRack | null>(null);
+  // The backend message for the open dialog's field, for example a duplicate rack code.
+  const [serverError, setServerError] = useState<string>();
+  const createZone = useCreateZone(warehouseId);
+  const createRack = useCreateRack();
+  const createShelves = useCreateShelves();
+  const deleteRackMutation = useDeleteRack();
+  const deleteShelfMutation = useDeleteShelf();
 
   const counts = countShelves(zones);
-  const rackCodes = zones.flatMap((zone) => zone.racks.map((rack) => rack.code));
 
-  const updateRack = (rackId: string, change: (rack: TRack) => TRack) =>
-    setZones((current) =>
-      current.map((zone) => ({
-        ...zone,
-        racks: zone.racks.map((rack) => (rack.id === rackId ? change(rack) : rack)),
-      })),
-    );
-
-  const addZone = (name: string) => {
-    setZones((current) => [...current, { id: `zone-${Date.now()}`, name, racks: [] }]);
+  const closeDialogs = () => {
     setIsAddingZone(false);
-    toast.success("Zone added", { description: name });
+    setRackZone(null);
+    setShelfRack(null);
+    setServerError(undefined);
   };
+
+  // The first field message shows under the dialog field; anything else is a toast.
+  const fail = (error: Error) => {
+    const first = Object.values(toFieldErrors(error))[0];
+    if (first) setServerError(first);
+    else toast.error(error.message);
+  };
+
+  const addZone = (name: string) =>
+    createZone.mutate(name, {
+      onSuccess: () => {
+        closeDialogs();
+        toast.success("Zone added", { description: name });
+      },
+      onError: fail,
+    });
 
   const addRack = (code: string) => {
     if (!rackZone) return;
-    const zoneId = rackZone.id;
-    setZones((current) =>
-      current.map((zone) =>
-        zone.id === zoneId
-          ? { ...zone, racks: [...zone.racks, { id: `rack-${Date.now()}`, code, shelves: [] }] }
-          : zone,
-      ),
+    createRack.mutate(
+      { zoneId: rackZone.id, code, ...getNextRackCell(rackZone) },
+      {
+        onSuccess: () => {
+          closeDialogs();
+          toast.success("Rack added", { description: code });
+        },
+        onError: fail,
+      },
     );
-    setRackZone(null);
-    toast.success("Rack added", { description: code });
   };
 
   const addShelves = (count: number) => {
     if (!shelfRack) return;
     const { id, code } = shelfRack;
-    updateRack(id, (rack) => {
-      const start = rack.shelves.length;
-      const created: TShelf[] = Array.from({ length: count }, (_, index) => ({
-        id: `shelf-${Date.now()}-${index}`,
-        code: `${rack.code}-${String(start + index + 1).padStart(2, "0")}`,
-        state: "empty",
-        pieces: 0,
-      }));
-      return { ...rack, shelves: [...rack.shelves, ...created] };
-    });
-    setShelfRack(null);
-    toast.success(count === 1 ? "Shelf added" : "Shelves added", {
-      description: `${count} in ${code}`,
-    });
-  };
-
-  const deleteShelf = (rack: TRack, shelf: TShelf) => {
-    if (holdsGoods(shelf)) return;
-    updateRack(rack.id, (current) => ({
-      ...current,
-      shelves: current.shelves.filter((item) => item.id !== shelf.id),
-    }));
-    toast.success("Shelf deleted", { description: shelf.code });
-  };
-
-  const deleteRack = (zone: TZone, rack: TRack) => {
-    if (rack.shelves.some(holdsGoods)) return;
-    setZones((current) =>
-      current.map((item) =>
-        item.id === zone.id ? { ...item, racks: item.racks.filter((r) => r.id !== rack.id) } : item,
-      ),
+    createShelves.mutate(
+      { rackId: id, count },
+      {
+        onSuccess: () => {
+          closeDialogs();
+          toast.success(count === 1 ? "Shelf added" : "Shelves added", {
+            description: `${count} in ${code}`,
+          });
+        },
+        onError: fail,
+      },
     );
-    toast.success("Rack deleted", { description: rack.code });
+  };
+
+  const deleteShelf = (shelf: TShelf) => {
+    if (holdsGoods(shelf)) return;
+    deleteShelfMutation.mutate(shelf.id, {
+      onSuccess: () => toast.success("Shelf deleted", { description: shelf.code }),
+      onError: (error) => toast.error(error.message),
+    });
+  };
+
+  const deleteRack = (rack: TRack) => {
+    if (rack.shelves.some(holdsGoods)) return;
+    deleteRackMutation.mutate(rack.id, {
+      onSuccess: () => toast.success("Rack deleted", { description: rack.code }),
+      onError: (error) => toast.error(error.message),
+    });
   };
 
   return (
@@ -166,14 +190,36 @@ export function WarehouseStructureSection(props: TWarehouseStructureSectionProps
                   key={rack.id}
                   rack={rack}
                   onAddShelves={() => setShelfRack(rack)}
-                  onDeleteRack={() => deleteRack(zone, rack)}
-                  onDeleteShelf={(shelf) => deleteShelf(rack, shelf)}
+                  onDeleteRack={() => deleteRack(rack)}
+                  onDeleteShelf={deleteShelf}
                 />
               ))}
             </CardContent>
           </Card>
         ))}
       </section>
+
+      {map.specialLocations.length > 0 && (
+        <section className="flex flex-col gap-3" aria-labelledby="special-heading">
+          <h2 id="special-heading" className="text-title-md">
+            Special locations
+          </h2>
+          <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+            {map.specialLocations.map((location) => (
+              <li
+                key={location.id}
+                className="flex flex-col gap-1 rounded-sm border border-hairline p-3"
+              >
+                <span className="text-title-sm">{location.code}</span>
+                <span className="text-body-sm text-muted">
+                  {specialLabels[location.type] ?? location.type} · {formatCount(location.pieces)}{" "}
+                  pieces
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <p className="text-body-sm text-muted">
         {formatCount(getShelves(zones).length)} shelves in total. A shelf that holds goods cannot be
@@ -182,20 +228,24 @@ export function WarehouseStructureSection(props: TWarehouseStructureSectionProps
 
       <AddZoneDialog
         open={isAddingZone}
-        existingNames={zones.map((zone) => zone.name)}
+        saving={createZone.isPending}
+        serverError={serverError}
         onSave={addZone}
-        onClose={() => setIsAddingZone(false)}
+        onClose={closeDialogs}
       />
       <AddRackDialog
         zone={rackZone}
-        existingCodes={rackCodes}
+        saving={createRack.isPending}
+        serverError={serverError}
         onSave={addRack}
-        onClose={() => setRackZone(null)}
+        onClose={closeDialogs}
       />
       <AddShelvesDialog
         rackCode={shelfRack?.code ?? null}
+        saving={createShelves.isPending}
+        serverError={serverError}
         onSave={addShelves}
-        onClose={() => setShelfRack(null)}
+        onClose={closeDialogs}
       />
     </div>
   );

@@ -3,169 +3,119 @@
 import { ArrowLeftRight, Plus } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import { AccessDenied } from "@/components/AccessDenied";
 import { EmptyState } from "@/components/EmptyState";
+import { ErrorState } from "@/components/ErrorState";
+import { InfiniteScrollFooter } from "@/components/InfiniteScrollFooter";
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { isApiError } from "@/lib/apiError";
 import { formatCount } from "@/lib/formatNumber";
-import { toCount } from "../transfers-calc";
-import type {
-  TReceiveDraft,
-  TTransfer,
-  TTransferFormValues,
-  TTransferLine,
-  TTransferStock,
-} from "../transfers.types";
+import {
+  useCreateTransfer,
+  useReceiveTransfer,
+  useTransferCommand,
+  useTransferSuggestions,
+  useTransfers,
+} from "../services/transfers.service.hooks";
+import type { TReceiveInput, TTransfer, TTransferFormValues } from "../transfers.types";
 import { NewTransferDialog } from "./NewTransferDialog";
 import { ReceiveTransferDialog } from "./ReceiveTransferDialog";
 import { TransferDetailsPanel } from "./TransferDetailsPanel";
 import { TransferSuggestion } from "./TransferSuggestion";
 import { TransfersTable } from "./TransfersTable";
 
-type TSuggestion = {
-  stockId: string;
-  quantity: number;
-  fromWarehouse: string;
-  toWarehouse: string;
-  title: string;
-  reason: string;
+const HEADER = {
+  title: "Transfers",
+  description:
+    "Move stock between warehouses. Pieces in transit belong to neither warehouse until they are received.",
 };
 
 type TTransfersSectionProps = {
-  initialTransfers: TTransfer[];
-  stock: TTransferStock[];
-  warehouses: string[];
-  shelves: Record<string, string[]>;
-  suggestion: TSuggestion;
+  companySlug: string;
   canManage: boolean;
-  userName: string;
 };
 
 export function TransfersSection(props: TTransfersSectionProps) {
-  const { initialTransfers, stock, warehouses, shelves, suggestion, canManage, userName } = props;
-  const [transfers, setTransfers] = useState(initialTransfers);
-  const [selectedId, setSelectedId] = useState(
-    initialTransfers.find((item) => item.status === "received_with_difference")?.id ??
-      initialTransfers[0]?.id ??
-      "",
-  );
+  const { companySlug, canManage } = props;
+  const transfersQuery = useTransfers();
+  const suggestionsQuery = useTransferSuggestions(canManage);
+  const create = useCreateTransfer();
+  const [selectedId, setSelectedId] = useState("");
   const [isNewOpen, setIsNewOpen] = useState(false);
   const [receiving, setReceiving] = useState<TTransfer | null>(null);
   const [isSuggestionOpen, setIsSuggestionOpen] = useState(true);
+  const [createError, setCreateError] = useState("");
 
-  const selected = transfers.find((item) => item.id === selectedId) ?? transfers[0];
+  if (transfersQuery.isPending) {
+    return (
+      <div className="flex flex-col gap-6" aria-busy="true">
+        <PageHeader {...HEADER} />
+        <Skeleton className="h-48 w-full" />
+        <Skeleton className="h-72 w-full" />
+      </div>
+    );
+  }
+  if (transfersQuery.isError) {
+    const error = transfersQuery.error;
+    if (isApiError(error) && error.kind === "forbidden") {
+      return <AccessDenied backHref={`/workspace/${companySlug}/dashboard`} />;
+    }
+    return <ErrorState message={error.message} onRetry={() => transfersQuery.refetch()} />;
+  }
 
-  const nextNumber = () =>
-    `TR-${Math.max(0, ...transfers.map((item) => Number(item.number.slice(3)))) + 1}`;
-
-  const buildLines = (values: { stockId: string; quantity: number }[]): TTransferLine[] =>
-    values.flatMap((entry, index) => {
-      const item = stock.find((option) => option.id === entry.stockId);
-      if (!item) return [];
-      return {
-        id: `l-${index + 1}`,
-        productName: item.productName,
-        sku: item.sku,
-        batch: item.batch,
-        quantity: entry.quantity,
-        unitCost: item.unitCost,
-        good: 0,
-        damaged: 0,
-        missing: 0,
-        shelf: "",
-      };
-    });
-
-  const addDraft = (values: TTransferFormValues, isSuggested: boolean) => {
-    const created: TTransfer = {
-      id: `tr-${Date.now()}`,
-      number: nextNumber(),
-      fromWarehouse: values.fromWarehouse,
-      toWarehouse: values.toWarehouse,
-      status: "draft",
-      isSuggested,
-      createdBy: userName,
-      sentAt: "",
-      receivedAt: "",
-      receivedBy: "",
-      vehicle: "",
-      lines: buildLines(values.lines),
-    };
-    setTransfers((current) => [created, ...current]);
-    setSelectedId(created.id);
-    toast.success("Draft saved", {
-      description: `${created.number} · ${created.fromWarehouse} → ${created.toWarehouse}`,
-    });
-  };
+  const pages = transfersQuery.data.pages;
+  const transfers = pages.flatMap((page) => page.data);
+  const total = pages[pages.length - 1].meta?.total ?? transfers.length;
+  const selected =
+    transfers.find((item) => item.id === selectedId) ??
+    transfers.find((item) => item.status === "RECEIVED_WITH_DIFFERENCE") ??
+    transfers[0];
+  const suggestion = suggestionsQuery.data?.[0];
 
   const handleSave = (values: TTransferFormValues) => {
-    addDraft(values, false);
-    setIsNewOpen(false);
+    create.mutate(values, {
+      onSuccess: () => {
+        toast.success("Draft saved", {
+          description: `${values.lines.length} ${values.lines.length === 1 ? "product" : "products"} ready to send`,
+        });
+        setIsNewOpen(false);
+        setIsSuggestionOpen(values.source !== "SUGGESTION" && isSuggestionOpen);
+        setCreateError("");
+      },
+      onError: (error) => setCreateError(error.message),
+    });
   };
 
   const handleCreateFromSuggestion = () => {
-    addDraft(
-      {
-        fromWarehouse: suggestion.fromWarehouse,
-        toWarehouse: suggestion.toWarehouse,
-        lines: [{ stockId: suggestion.stockId, quantity: suggestion.quantity }],
-      },
-      true,
-    );
-    setIsSuggestionOpen(false);
-  };
-
-  const update = (id: string, changes: Partial<TTransfer>) =>
-    setTransfers((current) =>
-      current.map((item) => (item.id === id ? { ...item, ...changes } : item)),
-    );
-
-  const handleSend = (transfer: TTransfer) => {
-    update(transfer.id, { status: "in_transit", sentAt: "Just now", vehicle: "Truck CT-44" });
-    toast.success("Marked as in transit", {
-      description: `${transfer.number} · the pieces now belong to neither warehouse`,
+    if (!suggestion) return;
+    handleSave({
+      fromWarehouseId: suggestion.fromWarehouse.id,
+      toWarehouseId: suggestion.toWarehouse.id,
+      source: "SUGGESTION",
+      lines: [
+        {
+          productId: suggestion.product.id,
+          batchId: suggestion.batch.id,
+          quantitySent: suggestion.suggestedQuantity,
+        },
+      ],
     });
   };
-
-  const handleCancel = (transfer: TTransfer) => {
-    update(transfer.id, { status: "cancelled" });
-    toast.success("Transfer cancelled", { description: transfer.number });
-  };
-
-  const handleReceive = (transfer: TTransfer, drafts: Record<string, TReceiveDraft>) => {
-    const lines = transfer.lines.map((line) => {
-      const draft = drafts[line.id];
-      return {
-        ...line,
-        good: toCount(draft.good),
-        damaged: toCount(draft.damaged),
-        missing: toCount(draft.missing),
-        shelf: toCount(draft.good) > 0 ? draft.shelf : "",
-      };
-    });
-    const differs = lines.some((line) => line.damaged + line.missing > 0);
-    update(transfer.id, {
-      status: differs ? "received_with_difference" : "received",
-      receivedAt: "Just now",
-      receivedBy: userName,
-      lines,
-    });
-    setReceiving(null);
-    const good = lines.reduce((sum, line) => sum + line.good, 0);
-    toast.success(differs ? "Received with a difference" : "Transfer received", {
-      description: `${transfer.number}: ${formatCount(good)} added to ${transfer.toWarehouse}${differs ? ", the owner is told" : ""}`,
-    });
-  };
-
-  const suggestedStock = stock.find((item) => item.id === suggestion.stockId);
 
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title="Transfers"
-        description="Move stock between warehouses. Pieces in transit belong to neither warehouse until they are received."
+        {...HEADER}
         actions={
           canManage && (
-            <Button onClick={() => setIsNewOpen(true)}>
+            <Button
+              onClick={() => {
+                setCreateError("");
+                setIsNewOpen(true);
+              }}
+            >
               <Plus aria-hidden="true" />
               New transfer
             </Button>
@@ -174,11 +124,10 @@ export function TransfersSection(props: TTransfersSectionProps) {
       />
 
       {selected ? (
-        <TransferDetailsPanel
+        <SelectedTransfer
+          key={selected.id}
           transfer={selected}
           canManage={canManage}
-          onSend={handleSend}
-          onCancel={handleCancel}
           onReceive={setReceiving}
         />
       ) : (
@@ -203,13 +152,21 @@ export function TransfersSection(props: TTransfersSectionProps) {
               onSelect={setSelectedId}
             />
           </div>
+          <InfiniteScrollFooter
+            shown={transfers.length}
+            total={total}
+            onLoadMore={() => {
+              if (!transfersQuery.isFetchingNextPage) void transfersQuery.fetchNextPage();
+            }}
+          />
         </section>
-        {isSuggestionOpen && suggestedStock && (
+        {isSuggestionOpen && suggestion && (
           <TransferSuggestion
-            title={suggestion.title}
-            reason={suggestion.reason}
-            saved={suggestion.quantity}
+            title={`Move ${suggestion.product.name} to ${suggestion.toWarehouse.name}`}
+            reason={`Batch ${suggestion.batch.batchNumber}${suggestion.batch.expiryDate ? ` expires on ${suggestion.batch.expiryDate}` : ""}. It sells about ${suggestion.dailySalesTo} a day in ${suggestion.toWarehouse.name} and ${suggestion.dailySalesFrom} a day in ${suggestion.fromWarehouse.name}, which has ${formatCount(suggestion.available)} available.`}
+            saved={suggestion.suggestedQuantity}
             canManage={canManage}
+            saving={create.isPending}
             onCreate={handleCreateFromSuggestion}
             onDismiss={() => setIsSuggestionOpen(false)}
           />
@@ -218,17 +175,89 @@ export function TransfersSection(props: TTransfersSectionProps) {
 
       <NewTransferDialog
         open={isNewOpen}
-        warehouses={warehouses}
-        stock={stock}
+        saving={create.isPending}
+        serverError={createError}
         onSave={handleSave}
         onClose={() => setIsNewOpen(false)}
       />
-      <ReceiveTransferDialog
-        transfer={receiving}
-        shelves={receiving ? (shelves[receiving.toWarehouse] ?? []) : []}
-        onSave={handleReceive}
-        onClose={() => setReceiving(null)}
-      />
+      {receiving && (
+        <ReceiveContainer
+          key={receiving.id}
+          transfer={receiving}
+          onClose={() => setReceiving(null)}
+        />
+      )}
     </div>
+  );
+}
+
+type TSelectedTransferProps = {
+  transfer: TTransfer;
+  canManage: boolean;
+  onReceive: (transfer: TTransfer) => void;
+};
+
+// Keyed by the transfer, so the send and cancel mutations belong to the transfer on screen.
+function SelectedTransfer(props: TSelectedTransferProps) {
+  const { transfer, canManage, onReceive } = props;
+  const command = useTransferCommand(transfer.id);
+
+  const run = (command_: "send" | "cancel", message: string, description: string) =>
+    command.mutate(command_, {
+      onSuccess: () => toast.success(message, { description }),
+      onError: (error) => toast.error(error.message),
+    });
+
+  return (
+    <TransferDetailsPanel
+      transfer={transfer}
+      canManage={canManage}
+      busy={command.isPending}
+      onSend={(item) =>
+        run(
+          "send",
+          "Marked as in transit",
+          `${item.transferNumber} · the pieces now belong to neither warehouse`,
+        )
+      }
+      onCancel={(item) => run("cancel", "Transfer cancelled", item.transferNumber)}
+      onReceive={onReceive}
+    />
+  );
+}
+
+type TReceiveContainerProps = {
+  transfer: TTransfer;
+  onClose: () => void;
+};
+
+// The receive mutation needs the transfer id, so it lives with the dialog that knows it.
+function ReceiveContainer(props: TReceiveContainerProps) {
+  const { transfer, onClose } = props;
+  const receive = useReceiveTransfer(transfer.id);
+  const [serverError, setServerError] = useState("");
+
+  const handleSave = (item: TTransfer, input: TReceiveInput) => {
+    receive.mutate(input, {
+      onSuccess: () => {
+        const good = input.lines.reduce((sum, line) => sum + line.quantityGood, 0);
+        const differs = good < item.items.reduce((sum, line) => sum + line.quantitySent, 0);
+        toast.success(differs ? "Received with a difference" : "Transfer received", {
+          description: `${item.transferNumber}: ${formatCount(good)} added to ${item.toWarehouse.name}${differs ? ", the owner is told" : ""}`,
+        });
+        onClose();
+      },
+      onError: (error) => setServerError(error.message),
+    });
+  };
+
+  return (
+    <ReceiveTransferDialog
+      transfer={transfer}
+      saving={receive.isPending}
+      serverError={serverError}
+      onSave={handleSave}
+      onClose={onClose}
+    />
   );
 }

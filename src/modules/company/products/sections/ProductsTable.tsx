@@ -1,4 +1,8 @@
+"use client";
+
 import { MoreHorizontal } from "lucide-react";
+import { useParams } from "next/navigation";
+import { Link } from "@/components/navigation/Link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -72,23 +76,31 @@ type TProductRowProps = Omit<TProductsTableProps, "products"> & {
 
 function ProductRow(props: TProductRowProps) {
   const { product, canChangeStatus, onEdit, onMakeInactive, onMakeActive } = props;
-  const isActive = product.status === "active";
+  const { companySlug } = useParams<{ companySlug: string }>();
+  const isActive = product.isActive;
   const level = getStockLevel(product);
 
   return (
     <TableRow>
       <TableCell>
         <div className="flex flex-col">
-          <span className="text-title-sm">{product.name}</span>
+          <Link
+            href={`/workspace/${companySlug}/products/${product.id}`}
+            className="text-title-sm hover:underline"
+          >
+            {product.name}
+          </Link>
           <span className="text-body-sm text-muted">
-            {product.code} · carton of {formatCount(product.piecesPerCarton)}
+            {product.sku} · carton of {formatCount(product.cartonSize)}
           </span>
         </div>
       </TableCell>
-      <TableCell className="text-right tabular-nums">{formatCount(product.onHand)}</TableCell>
-      <TableCell className="text-right tabular-nums">{formatCount(product.reserved)}</TableCell>
+      <TableCell className="text-right tabular-nums">{formatCount(product.stock.onHand)}</TableCell>
       <TableCell className="text-right tabular-nums">
-        {formatCount(product.onHand - product.reserved)}
+        {formatCount(product.stock.reserved)}
+      </TableCell>
+      <TableCell className="text-right tabular-nums">
+        {formatCount(product.stock.available)}
       </TableCell>
       <TableCell>
         {!isActive ? (

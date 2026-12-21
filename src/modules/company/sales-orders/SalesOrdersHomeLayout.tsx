@@ -1,9 +1,10 @@
-import { Suspense } from "react";
+"use client";
+
+import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
-import { demoSalesOrders } from "./sales-orders.demo";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { SalesOrdersSection } from "./sections/SalesOrdersSection";
 
 type TSalesOrdersHomeLayoutProps = {
@@ -20,10 +21,10 @@ export function SalesOrdersHomeLayout(props: TSalesOrdersHomeLayoutProps) {
   );
 }
 
-async function SalesOrdersContent(props: TSalesOrdersHomeLayoutProps) {
+function SalesOrdersContent(props: TSalesOrdersHomeLayoutProps) {
   const { params } = props;
-  const { companySlug } = await params;
-  const { role, permissions } = placeholderSession;
+  const { companySlug } = use(params);
+  const { role, permissions } = useWorkspaceSession();
 
   // Staff see sales orders only when they have the SR permission to enter them.
   const canEnter = role !== "staff" || permissions.includes("take-sales-orders");
@@ -37,9 +38,7 @@ async function SalesOrdersContent(props: TSalesOrdersHomeLayoutProps) {
         title="Sales orders"
         description="Stock is reserved the moment an order is confirmed. A Pending order reserves nothing."
       />
-      <Suspense fallback={<SalesOrdersSkeleton />}>
-        <SalesOrdersSection initialOrders={demoSalesOrders} companySlug={companySlug} />
-      </Suspense>
+      <SalesOrdersSection companySlug={companySlug} />
     </div>
   );
 }

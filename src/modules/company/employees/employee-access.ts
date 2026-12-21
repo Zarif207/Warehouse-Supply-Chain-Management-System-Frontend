@@ -1,36 +1,31 @@
-import { formatBdt } from "@/lib/formatNumber";
+import { formatMoney } from "@/lib/money";
 import { isNumberAtLeast } from "@/lib/validation";
-import type { TAccess, TEmployee, TEmployeeRole } from "./employees.types";
+import type { TAccess, TGrantableRole, TMember, TMemberRole } from "./employees.types";
 
-export const roleLabels: Record<TEmployeeRole, string> = {
-  manager: "Warehouse manager",
-  staff: "Warehouse staff",
+export const roleLabels: Record<TGrantableRole, string> = {
+  MANAGER: "Warehouse manager",
+  STAFF: "Warehouse staff",
 };
 
 // The form keeps the limit as text so the field can be empty while the user types.
-export type TAccessDraft = Omit<TAccess, "approvalLimit"> & { approvalLimit: string };
-export type TAccessErrors = Partial<Record<"warehouseIds" | "approvalLimit", string>>;
+export type TAccessDraft = Omit<TAccess, "approvalLimitAmount"> & { approvalLimitAmount: string };
+export type TAccessErrors = Partial<Record<"warehouseIds" | "approvalLimitAmount", string>>;
 
-export function toAccessDraft(access?: TAccess): TAccessDraft {
+export function toAccessDraft(member?: TMember): TAccessDraft {
   return {
-    role: access?.role ?? "staff",
-    warehouseIds: access?.warehouseIds ?? [],
-    takeSalesOrders: access?.takeSalesOrders ?? false,
-    approvePurchaseOrders: access?.approvePurchaseOrders ?? false,
-    approvalLimit: String(access?.approvalLimit ?? 0),
+    role: member && member.role !== "OWNER" ? member.role : "STAFF",
+    warehouseIds: member?.warehouses.map((warehouse) => warehouse.id) ?? [],
+    canApprovePo: member?.canApprovePo ?? false,
+    approvalLimitAmount: member?.approvalLimitAmount ?? "",
+    isSalesRep: member?.isSalesRep ?? false,
+    canAddShops: member?.canAddShops ?? false,
   };
 }
 
-// Each permission belongs to one role, so a role change drops the permission of the other role.
 export function fromAccessDraft(draft: TAccessDraft): TAccess {
-  const isManager = draft.role === "manager";
-  const approves = isManager && draft.approvePurchaseOrders;
   return {
-    role: draft.role,
-    warehouseIds: draft.warehouseIds,
-    takeSalesOrders: !isManager && draft.takeSalesOrders,
-    approvePurchaseOrders: approves,
-    approvalLimit: approves ? Number(draft.approvalLimit) : 0,
+    ...draft,
+    approvalLimitAmount: draft.canApprovePo ? Number(draft.approvalLimitAmount).toFixed(2) : null,
   };
 }
 
@@ -38,19 +33,28 @@ export function validateAccess(draft: TAccessDraft) {
   const errors: TAccessErrors = {};
   if (draft.warehouseIds.length === 0) errors.warehouseIds = "Choose at least one warehouse.";
   if (
-    draft.role === "manager" &&
-    draft.approvePurchaseOrders &&
-    !isNumberAtLeast(draft.approvalLimit, 1)
+    draft.role === "MANAGER" &&
+    draft.canApprovePo &&
+    !isNumberAtLeast(draft.approvalLimitAmount, 1)
   ) {
-    errors.approvalLimit = "Enter the highest amount this manager can approve.";
+    errors.approvalLimitAmount = "Enter the highest amount this manager can approve.";
   }
   return errors;
 }
 
-export function describeRole(employee: TEmployee) {
-  if (employee.role === "staff" && employee.takeSalesOrders) return "Staff · SR, adds shops";
-  if (employee.role === "manager" && employee.approvePurchaseOrders) {
-    return `Manager · approves POs up to ${formatBdt(employee.approvalLimit)}`;
+const ownerLabel: Record<TMemberRole, string> = {
+  OWNER: "Owner",
+  MANAGER: "Manager",
+  STAFF: "Staff",
+};
+
+export function describeRole(member: TMember) {
+  if (member.role === "STAFF" && (member.isSalesRep || member.canAddShops)) {
+    const extras = [member.isSalesRep && "SR", member.canAddShops && "adds shops"].filter(Boolean);
+    return `Staff · ${extras.join(", ")}`;
   }
-  return employee.role === "manager" ? "Manager" : "Staff";
+  if (member.role === "MANAGER" && member.canApprovePo && member.approvalLimitAmount) {
+    return `Manager · approves POs up to ${formatMoney(member.approvalLimitAmount)}`;
+  }
+  return ownerLabel[member.role];
 }

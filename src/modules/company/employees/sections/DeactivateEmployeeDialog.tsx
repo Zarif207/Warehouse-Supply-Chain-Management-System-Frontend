@@ -7,17 +7,19 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { formatBdt, formatCount } from "@/lib/formatNumber";
-import type { TEmployee } from "../employees.types";
+import { formatCount } from "@/lib/formatNumber";
+import { formatMoney } from "@/lib/money";
+import type { TMember } from "../employees.types";
 
 type TDeactivateEmployeeDialogProps = {
-  employee: TEmployee | null;
+  employee: TMember | null;
   onCancel: () => void;
-  onConfirm: (employee: TEmployee) => void;
+  onConfirm: (employee: TMember) => void;
+  isSaving: boolean;
 };
 
 export function DeactivateEmployeeDialog(props: TDeactivateEmployeeDialogProps) {
-  const { employee, onCancel, onConfirm } = props;
+  const { employee, onCancel, onConfirm, isSaving } = props;
 
   return (
     <Dialog open={employee !== null} onOpenChange={(open) => !open && onCancel()}>
@@ -37,9 +39,9 @@ export function DeactivateEmployeeDialog(props: TDeactivateEmployeeDialogProps) 
                   ? `${formatCount(employee.openTasks)} open tasks return to the manager.`
                   : "They have no open tasks."}
               </li>
-              {employee.uncollectedCash > 0 && (
+              {Number(employee.uncollectedCash) > 0 && (
                 <li className="text-error-strong">
-                  They collected {formatBdt(employee.uncollectedCash)} that is not handed in yet.
+                  They collected {formatMoney(employee.uncollectedCash)} that is not handed in yet.
                   Make sure this money reaches you.
                 </li>
               )}
@@ -48,7 +50,9 @@ export function DeactivateEmployeeDialog(props: TDeactivateEmployeeDialogProps) 
               <Button variant="secondary" onClick={onCancel}>
                 Cancel
               </Button>
-              <Button onClick={() => onConfirm(employee)}>Make inactive</Button>
+              <Button onClick={() => onConfirm(employee)} disabled={isSaving}>
+                Make inactive
+              </Button>
             </DialogFooter>
           </>
         )}

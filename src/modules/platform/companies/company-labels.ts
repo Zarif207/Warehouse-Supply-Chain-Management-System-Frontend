@@ -1,20 +1,31 @@
-import type { TCompanyPlan, TCompanyStatus } from "./companies.types";
-
-export const planLabels: Record<TCompanyPlan, string> = {
-  trial: "Free trial",
-  starter: "Starter",
-  business: "Business",
-};
+import { formatDate } from "@/lib/formatDate";
+import type { TCompany, TCompanyStatus } from "./companies.types";
 
 export const statusLabels: Record<TCompanyStatus, string> = {
-  active: "Active",
-  suspended: "Suspended",
-  ended: "Ended",
+  ACTIVE: "Active",
+  SUSPENDED: "Suspended",
 };
 
-// Monthly price in BDT. The free trial costs nothing. Payments run in test mode for now.
-export const planMonthly: Record<TCompanyPlan, number> = {
-  trial: 0,
-  starter: 500,
-  business: 1500,
-};
+export function getPlanName(company: TCompany) {
+  return company.plan?.name ?? "Free trial";
+}
+
+function shortDate(iso: string) {
+  return formatDate(iso.slice(0, 10));
+}
+
+// A line under the plan name, from the subscription status.
+export function describeSubscription(company: TCompany) {
+  switch (company.subscriptionStatus) {
+    case "TRIAL":
+      return company.trialEndsAt ? `Trial ends ${shortDate(company.trialEndsAt)}` : "On trial";
+    case "ACTIVE":
+      return "";
+    case "PAST_DUE":
+      return "Payment overdue";
+    case "ENDED":
+      return company.plan ? "Plan ended" : "Trial ended";
+    case "CANCELLED":
+      return "Cancelled";
+  }
+}

@@ -4,43 +4,62 @@ import { PackageCheck } from "lucide-react";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
+import { AccessDenied } from "@/components/AccessDenied";
 import { EmptyState } from "@/components/EmptyState";
+import { ErrorState } from "@/components/ErrorState";
 import { Link } from "@/components/navigation/Link";
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
-import { summarizeReceipt, toCount } from "../receiving-calc";
-import type { TArrival, TLineDraft } from "../receiving.types";
+import { Skeleton } from "@/components/ui/skeleton";
+import { isApiError } from "@/lib/apiError";
+import { buildReceiptValues, summarizeReceipt } from "../receiving-calc";
+import type { TArrival, TPartDraft } from "../receiving.types";
+import { useArrivals, useCreateReceipt } from "../services/receiving.service.hooks";
 import { ArrivalQueue } from "./ArrivalQueue";
 import { ReceiptForm } from "./ReceiptForm";
 
-type TReceivingSectionProps = {
-  initialArrivals: TArrival[];
-};
-
-export function ReceivingSection(props: TReceivingSectionProps) {
-  const { initialArrivals } = props;
+export function ReceivingSection() {
   const { companySlug } = useParams<{ companySlug: string }>();
-  const [arrivals, setArrivals] = useState(initialArrivals);
-  const [selectedId, setSelectedId] = useState(initialArrivals[0]?.id ?? "");
+  const arrivalsQuery = useArrivals();
+  const [selectedId, setSelectedId] = useState("");
   const [receiptCount, setReceiptCount] = useState(0);
 
-  const selected = arrivals.find((arrival) => arrival.id === selectedId) ?? arrivals[0] ?? null;
-  const lateCount = arrivals.filter((arrival) => arrival.tone === "late").length;
+  const arrivals = arrivalsQuery.data ?? [];
+  const selected =
+    arrivals.find((arrival) => arrival.purchaseOrder.id === selectedId) ?? arrivals[0] ?? null;
+  const lateCount = arrivals.filter((arrival) => arrival.lateDays > 0).length;
+  const createReceipt = useCreateReceipt(selected?.purchaseOrder.id ?? "");
 
-  const handleConfirm = (arrival: TArrival, drafts: Record<string, TLineDraft>) => {
+  const handleConfirm = (
+    arrival: TArrival,
+    drafts: Record<string, TPartDraft[]>,
+    damageNote: string,
+    idempotencyKey: string,
+  ) => {
     const summary = summarizeReceipt(arrival, drafts);
-    const remaining = withRemaining(arrival, drafts);
-    const number = `GRN-${222 + receiptCount}`;
-    setReceiptCount((current) => current + 1);
-    // A partly received order stays open for the missing pieces; a full one leaves the queue.
-    setArrivals((current) =>
-      remaining
-        ? current.map((item) => (item.id === arrival.id ? remaining : item))
-        : current.filter((item) => item.id !== arrival.id),
+    createReceipt.mutate(
+      { values: buildReceiptValues(arrival, drafts, damageNote), idempotencyKey },
+      {
+        onSuccess: () => {
+          // A new key for the next receipt: the form remounts.
+          setReceiptCount((current) => current + 1);
+          toast.success("Receipt saved", {
+            description: `${arrival.purchaseOrder.poNumber}: ${summary.good} good, ${summary.damaged} damaged`,
+          });
+        },
+        onError: (error) => {
+          // 409: someone else booked this order first. The list reloads and shows what is left.
+          if (isApiError(error) && error.kind === "conflict") {
+            toast.error("This order changed", {
+              description: "Someone else booked a delivery. Check what is still expected.",
+            });
+            setReceiptCount((current) => current + 1);
+            return;
+          }
+          toast.error(error.message);
+        },
+      },
     );
-    toast.success(`${number} saved`, {
-      description: `${arrival.poNumber}: ${summary.good} good, ${summary.damaged} damaged`,
-    });
   };
 
   return (
@@ -59,35 +78,40 @@ export function ReceivingSection(props: TReceivingSectionProps) {
           </>
         }
       />
-      {selected ? (
-        <>
-          <ArrivalQueue arrivals={arrivals} selectedId={selected.id} onSelect={setSelectedId} />
-          <ReceiptForm
-            key={`${selected.id}-${receiptCount}`}
-            arrival={selected}
-            onConfirm={handleConfirm}
+      {arrivalsQuery.isPending && <Skeleton className="h-96 w-full" aria-busy="true" />}
+      {arrivalsQuery.isError &&
+        (isApiError(arrivalsQuery.error) && arrivalsQuery.error.kind === "forbidden" ? (
+          <AccessDenied backHref={`/workspace/${companySlug}/dashboard`} />
+        ) : (
+          <ErrorState
+            message={arrivalsQuery.error.message}
+            onRetry={() => arrivalsQuery.refetch()}
           />
-        </>
-      ) : (
-        <div className="rounded-md border border-hairline bg-canvas">
-          <EmptyState
-            icon={PackageCheck}
-            title="Nothing is waiting to be received"
-            description="Accepted purchase orders show here when their goods are due."
-          />
-        </div>
-      )}
+        ))}
+      {arrivalsQuery.isSuccess &&
+        (selected ? (
+          <>
+            <ArrivalQueue
+              arrivals={arrivals}
+              selectedId={selected.purchaseOrder.id}
+              onSelect={setSelectedId}
+            />
+            <ReceiptForm
+              key={`${selected.purchaseOrder.id}-${receiptCount}`}
+              arrival={selected}
+              saving={createReceipt.isPending}
+              onConfirm={handleConfirm}
+            />
+          </>
+        ) : (
+          <div className="rounded-md border border-hairline bg-canvas">
+            <EmptyState
+              icon={PackageCheck}
+              title="Nothing is waiting to be received"
+              description="Accepted purchase orders show here when their goods are due."
+            />
+          </div>
+        ))}
     </div>
   );
-}
-
-// After a receipt the order expects only the pieces that are still missing. Damaged pieces do not
-// count as delivered. Returns null when nothing is missing any more.
-function withRemaining(arrival: TArrival, drafts: Record<string, TLineDraft>): TArrival | null {
-  const lines = arrival.lines
-    .map((line) => ({ ...line, expected: line.expected - toCount(drafts[line.id]?.good ?? "") }))
-    .filter((line) => line.expected > 0);
-  if (lines.length === 0) return null;
-  const missing = lines.reduce((sum, line) => sum + line.expected, 0);
-  return { ...arrival, note: `${missing} still expected`, lines };
 }

@@ -1,11 +1,11 @@
 import { Link } from "@/components/navigation/Link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { formatBdt } from "@/lib/formatNumber";
-import type { TApprovalLimit } from "../settings.types";
+import { formatMoney } from "@/lib/money";
+import type { TMember } from "@/modules/company/employees/employees.types";
 
 type TApprovalLimitsSectionProps = {
-  managers: TApprovalLimit[];
+  managers: TMember[];
   employeesHref: string;
 };
 
@@ -42,11 +42,13 @@ export function ApprovalLimitsSection(props: TApprovalLimitsSectionProps) {
                 >
                   <div className="flex flex-col">
                     <span className="text-title-sm">{manager.name}</span>
-                    <span className="text-body-sm text-muted">{manager.warehouse}</span>
+                    <span className="text-body-sm text-muted">
+                      {manager.warehouses.map((warehouse) => warehouse.name).join(", ")}
+                    </span>
                   </div>
                   <span className="text-body-sm tabular-nums">
-                    {manager.canApprove
-                      ? `Approves up to ${formatBdt(manager.limit)}`
+                    {manager.canApprovePo && manager.approvalLimitAmount
+                      ? `Approves up to ${formatMoney(manager.approvalLimitAmount)}`
                       : "Cannot approve"}
                   </span>
                 </li>

@@ -1,10 +1,11 @@
-import { Suspense } from "react";
+"use client";
+
+import { Suspense, use } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { Link } from "@/components/navigation/Link";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
-import { demoDeliveries, demoDispatchStaff } from "./dispatch.demo";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { DispatchSection } from "./sections/DispatchSection";
 
 type TDispatchHomeLayoutProps = {
@@ -21,12 +22,12 @@ export function DispatchHomeLayout(props: TDispatchHomeLayoutProps) {
   );
 }
 
-async function DispatchContent(props: TDispatchHomeLayoutProps) {
+function DispatchContent(props: TDispatchHomeLayoutProps) {
   const { params } = props;
-  const { companySlug } = await params;
-  const { role } = placeholderSession;
+  const { companySlug } = use(params);
+  const { role } = useWorkspaceSession();
 
-  // Staff complete deliveries with the code; only a manager or the owner assigns, dispatches and overrides.
+  // Staff complete deliveries with the code; only a manager or the owner dispatches and overrides.
   return (
     <div className="flex flex-col gap-8">
       <PageHeader
@@ -38,11 +39,7 @@ async function DispatchContent(props: TDispatchHomeLayoutProps) {
           </Button>
         }
       />
-      <DispatchSection
-        initialDeliveries={demoDeliveries}
-        canManage={role !== "staff"}
-        staffNames={demoDispatchStaff}
-      />
+      <DispatchSection companySlug={companySlug} canManage={role !== "staff"} />
     </div>
   );
 }

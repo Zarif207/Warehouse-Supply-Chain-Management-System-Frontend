@@ -1,46 +1,28 @@
-export type TAssistantTopic = "running_out" | "dues" | "expiring" | "late";
+import { z } from "zod";
 
-export type TAnswer = {
-  text: string;
-  table?: { columns: string[]; rows: string[][] };
-  // Page under /workspace/[companySlug]/ where the user can check a stock answer.
-  link?: { label: string; segment: string };
-  // Set when the answer comes from a company document: its name and the part that was used.
-  source?: { documentName: string; part: string };
-};
+// `GET /assistant`: the day's typed-question allowance and the ready-made questions.
+export const assistantSchema = z.object({
+  typedLimitPerDay: z.number(),
+  typedUsedToday: z.number(),
+  // Keys of the ready-made questions. They are answered from the app's own data, with no limit.
+  presets: z.array(z.string()),
+});
+export type TAssistant = z.infer<typeof assistantSchema>;
 
-export type TConversationItem = {
-  id: string;
-  question: string;
-  // A ready-made question is answered by normal code, without AI and without a limit.
-  isReadyMade: boolean;
-  answer: TAnswer;
-};
+export const answerStatuses = ["ANSWERED", "FAILED", "LIMIT_REACHED"] as const;
 
-export type TDocumentPart = { title: string; text: string };
+export const assistantEntrySchema = z.object({
+  id: z.string(),
+  member: z.object({ id: z.string(), name: z.string() }),
+  kind: z.enum(["PRESET", "TYPED"]),
+  question: z.string(),
+  answer: z.string().nullable(),
+  dataAsOf: z.string(),
+  // The part of a company document the answer came from. Preset answers have none.
+  citations: z.array(z.object({ documentName: z.string(), excerpt: z.string() })).nullable(),
+  status: z.enum(answerStatuses),
+  createdAt: z.string(),
+});
+export type TAssistantEntry = z.infer<typeof assistantEntrySchema>;
 
-export type TCompanyDocument = {
-  id: string;
-  name: string;
-  // Empty while the file is not read yet, so the assistant cannot answer from it.
-  parts: TDocumentPart[];
-};
-
-export type TSuggestion = {
-  id: string;
-  kind: string;
-  title: string;
-  reason: string;
-  actionLabel: string;
-  segment: string;
-};
-
-export type TAssistantData = {
-  // Time of the stock data, such as "today, 10:42".
-  dataTime: string;
-  answers: Record<TAssistantTopic, TAnswer>;
-  suggestions: TSuggestion[];
-  documents: TCompanyDocument[];
-  typedLimit: number;
-  typedLeft: number;
-};
+export const maxQuestionLength = 500;

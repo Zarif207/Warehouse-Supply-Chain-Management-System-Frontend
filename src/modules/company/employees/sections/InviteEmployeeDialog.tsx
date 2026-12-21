@@ -17,19 +17,21 @@ import {
   type TAccessDraft,
   type TAccessErrors,
 } from "../employee-access";
-import { invitationValidDays, type TInviteValues, type TWarehouseOption } from "../employees.types";
+import { invitationValidDays, type TInviteValues } from "../employees.types";
+import type { TWarehouse } from "@/modules/company/warehouses/warehouses.types";
 import { AccessFields } from "./AccessFields";
 
 type TInviteEmployeeDialogProps = {
   open: boolean;
-  warehouses: TWarehouseOption[];
+  warehouses: Pick<TWarehouse, "id" | "name">[];
   existingEmails: string[];
   onInvite: (values: TInviteValues) => void;
+  isSaving: boolean;
   onClose: () => void;
 };
 
 export function InviteEmployeeDialog(props: TInviteEmployeeDialogProps) {
-  const { open, warehouses, existingEmails, onInvite, onClose } = props;
+  const { open, warehouses, existingEmails, onInvite, isSaving, onClose } = props;
 
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
@@ -44,6 +46,7 @@ export function InviteEmployeeDialog(props: TInviteEmployeeDialogProps) {
           warehouses={warehouses}
           existingEmails={existingEmails}
           onInvite={onInvite}
+          isSaving={isSaving}
           onCancel={onClose}
         />
       </DialogContent>
@@ -59,7 +62,7 @@ type TInviteFormProps = Omit<TInviteEmployeeDialogProps, "open" | "onClose"> & {
 
 // The form lives inside the dialog content, so it starts fresh every time the dialog opens.
 function InviteForm(props: TInviteFormProps) {
-  const { warehouses, existingEmails, onInvite, onCancel } = props;
+  const { warehouses, existingEmails, onInvite, isSaving, onCancel } = props;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [access, setAccess] = useState<TAccessDraft>(() => toAccessDraft());
@@ -113,7 +116,9 @@ function InviteForm(props: TInviteFormProps) {
         <Button variant="secondary" onClick={onCancel}>
           Cancel
         </Button>
-        <Button type="submit">Send invitation</Button>
+        <Button type="submit" disabled={isSaving}>
+          {isSaving ? "Sending…" : "Send invitation"}
+        </Button>
       </DialogFooter>
     </form>
   );

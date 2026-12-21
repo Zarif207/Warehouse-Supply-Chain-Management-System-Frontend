@@ -1,7 +1,7 @@
 import { formatDate } from "@/lib/formatDate";
-import { formatBdt, formatCount } from "@/lib/formatNumber";
-import { daysBetween, inPeriod, isOverdue, sumOf } from "./reports-calc";
-import type { TReportPeriod, TReportsData } from "./reports.types";
+import { formatCount } from "@/lib/formatNumber";
+import { addMoney, formatMoney } from "@/lib/money";
+import type { TReports } from "./reports.types";
 
 export const reportLibrary = [
   {
@@ -9,12 +9,11 @@ export const reportLibrary = [
     title: "Stock value",
     description: "At buying price, by warehouse, without quarantine",
   },
-  { id: "shop-dues", title: "Shop dues", description: "Who owes what, and who is overdue" },
-  { id: "expiring", title: "Expiring soon", description: "Batches close to their expiry date" },
+  { id: "shop-dues", title: "Shop dues", description: "Who owes what" },
   {
     id: "supplier-payables",
-    title: "Supplier payables",
-    description: "Owed, paid, due and debit notes",
+    title: "Supplier dues",
+    description: "What each supplier is still owed",
   },
   {
     id: "transfer-differences",
@@ -24,7 +23,7 @@ export const reportLibrary = [
   {
     id: "losses",
     title: "Losses",
-    description: "Every disposal and count correction, with reason and names",
+    description: "Every disposal and count correction",
   },
 ] as const;
 
@@ -45,249 +44,98 @@ export type TReportTable = {
   empty: string;
 };
 
-export function buildReport(
-  id: TReportId,
-  data: TReportsData,
-  period: TReportPeriod,
-): TReportTable {
+export function sumMoney(values: string[]) {
+  return addMoney("0", ...values);
+}
+
+const lossLabels = { DISPOSED: "Disposed", COUNT_DIFFERENCE: "Count correction" } as const;
+
+export function buildReport(id: TReportId, data: TReports): TReportTable {
+  const note = `On ${formatDate(data.dataAsOf.slice(0, 10))}`;
   switch (id) {
     case "stock-value":
-      return buildStockValue(data);
+      return {
+        note,
+        columns: [{ label: "Warehouse" }, { label: "Value", isNumber: true }],
+        rows: data.stockValueByWarehouse.map((row) => ({
+          id: row.warehouse.id,
+          cells: [row.warehouse.name, formatMoney(row.value)],
+        })),
+        total: ["Total", formatMoney(sumMoney(data.stockValueByWarehouse.map((row) => row.value)))],
+        empty: "No stock in your warehouses yet.",
+      };
     case "shop-dues":
-      return buildShopDues(data);
-    case "expiring":
-      return buildExpiring(data);
+      return {
+        note,
+        columns: [{ label: "Shop" }, { label: "Due", isNumber: true }],
+        rows: data.shopDues.map((row) => ({
+          id: row.shop.id,
+          cells: [row.shop.name, formatMoney(row.due)],
+        })),
+        total: ["Total", formatMoney(sumMoney(data.shopDues.map((row) => row.due)))],
+        empty: "No shop owes you money.",
+      };
     case "supplier-payables":
-      return buildSupplierPayables(data);
+      return {
+        note,
+        columns: [{ label: "Supplier" }, { label: "Due", isNumber: true }],
+        rows: data.supplierDues.map((row) => ({
+          id: row.supplier.id,
+          cells: [row.supplier.name, formatMoney(row.due)],
+        })),
+        total: ["Total", formatMoney(sumMoney(data.supplierDues.map((row) => row.due)))],
+        empty: "No supplier is owed money, or the owner has not shared it with you.",
+      };
     case "transfer-differences":
-      return buildTransferDifferences(data, period);
+      return {
+        note,
+        columns: [{ label: "Transfer" }, { label: "Received" }, { label: "Value", isNumber: true }],
+        rows: data.transferDifferences.map((row) => ({
+          id: row.transferNumber,
+          cells: [
+            row.transferNumber,
+            formatDate(row.receivedAt.slice(0, 10)),
+            formatMoney(row.value),
+          ],
+        })),
+        total: [
+          "Total",
+          "",
+          formatMoney(sumMoney(data.transferDifferences.map((row) => row.value))),
+        ],
+        empty: "No transfer arrived with a difference.",
+      };
     case "losses":
-      return buildLosses(data, period);
+      return {
+        note,
+        columns: [
+          { label: "Date" },
+          { label: "Warehouse" },
+          { label: "Product" },
+          { label: "Kind" },
+          { label: "Pieces", isNumber: true },
+          { label: "Value", isNumber: true },
+        ],
+        rows: data.losses.map((row, index) => ({
+          id: `${row.at}-${row.product.id}-${index}`,
+          cells: [
+            formatDate(row.at.slice(0, 10)),
+            row.warehouse.name,
+            row.product.name,
+            lossLabels[row.kind],
+            formatCount(row.quantity),
+            formatMoney(row.value),
+          ],
+        })),
+        total: [
+          "Total",
+          "",
+          "",
+          "",
+          "",
+          formatMoney(sumMoney(data.losses.map((row) => row.value))),
+        ],
+        empty: "No disposal or count correction yet.",
+      };
   }
-}
-
-function buildStockValue(data: TReportsData): TReportTable {
-  return {
-    note: `On ${formatDate(data.asOf)}`,
-    columns: [
-      { label: "Warehouse" },
-      { label: "Category" },
-      { label: "Pieces", isNumber: true },
-      { label: "Value", isNumber: true },
-    ],
-    rows: data.stockValue.map((row) => ({
-      id: `${row.warehouseId}-${row.category}`,
-      cells: [
-        getWarehouseName(data, row.warehouseId),
-        row.category,
-        formatCount(row.pieces),
-        formatBdt(row.value),
-      ],
-    })),
-    total: [
-      "Total",
-      "",
-      formatCount(sumOf(data.stockValue, (row) => row.pieces)),
-      formatBdt(sumOf(data.stockValue, (row) => row.value)),
-    ],
-    empty: "No stock in your warehouses yet.",
-  };
-}
-
-function buildShopDues(data: TReportsData): TReportTable {
-  return {
-    note: `On ${formatDate(data.asOf)}`,
-    columns: [
-      { label: "Shop" },
-      { label: "Area" },
-      { label: "Due", isNumber: true },
-      { label: "Oldest unpaid", isNumber: true },
-      { label: "Payment time", isNumber: true },
-      { label: "Status" },
-    ],
-    rows: data.shopDues.map((row) => ({
-      id: row.id,
-      cells: [
-        row.shop,
-        row.area,
-        formatBdt(row.due),
-        formatDays(row.oldestUnpaidDays),
-        formatDays(row.paymentDays),
-        isOverdue(row)
-          ? `Overdue by ${formatDays(row.oldestUnpaidDays - row.paymentDays)}`
-          : "On time",
-      ],
-    })),
-    total: ["Total", "", formatBdt(sumOf(data.shopDues, (row) => row.due)), "", "", ""],
-    empty: "No shop owes you money.",
-  };
-}
-
-function buildExpiring(data: TReportsData): TReportTable {
-  return {
-    note: `Within ${formatDays(data.expiringSoonDays)} of ${formatDate(data.asOf)}`,
-    columns: [
-      { label: "Product" },
-      { label: "Batch" },
-      { label: "Warehouse" },
-      { label: "Expires" },
-      { label: "Days left", isNumber: true },
-      { label: "Pieces", isNumber: true },
-      { label: "Value", isNumber: true },
-    ],
-    rows: data.expiring.map((row) => ({
-      id: row.id,
-      cells: [
-        row.product,
-        row.batch,
-        getWarehouseName(data, row.warehouseId),
-        formatDate(row.expiresOn),
-        formatCount(daysBetween(data.asOf, row.expiresOn)),
-        formatCount(row.pieces),
-        formatBdt(row.value),
-      ],
-    })),
-    total: [
-      "Total",
-      "",
-      "",
-      "",
-      "",
-      formatCount(sumOf(data.expiring, (row) => row.pieces)),
-      formatBdt(sumOf(data.expiring, (row) => row.value)),
-    ],
-    empty: "Nothing expires soon.",
-  };
-}
-
-function buildSupplierPayables(data: TReportsData): TReportTable {
-  const rows = data.supplierPayables.map((row) => {
-    const owed = row.received - row.debitNotes;
-    return { ...row, owed, due: owed - row.paid };
-  });
-  return {
-    note: `On ${formatDate(data.asOf)}. Owed is goods received less debit notes.`,
-    columns: [
-      { label: "Supplier" },
-      { label: "Goods received", isNumber: true },
-      { label: "Debit notes", isNumber: true },
-      { label: "Owed", isNumber: true },
-      { label: "Paid", isNumber: true },
-      { label: "Due", isNumber: true },
-    ],
-    rows: rows.map((row) => ({
-      id: row.id,
-      cells: [
-        row.supplier,
-        formatBdt(row.received),
-        formatBdt(row.debitNotes),
-        formatBdt(row.owed),
-        formatBdt(row.paid),
-        formatBdt(row.due),
-      ],
-    })),
-    total: [
-      "Total",
-      formatBdt(sumOf(rows, (row) => row.received)),
-      formatBdt(sumOf(rows, (row) => row.debitNotes)),
-      formatBdt(sumOf(rows, (row) => row.owed)),
-      formatBdt(sumOf(rows, (row) => row.paid)),
-      formatBdt(sumOf(rows, (row) => row.due)),
-    ],
-    empty: "You have not received goods from a supplier yet.",
-  };
-}
-
-function buildTransferDifferences(data: TReportsData, period: TReportPeriod): TReportTable {
-  const rows = inPeriod(data.transferDifferences, (row) => row.receivedOn, data.asOf, period);
-  return {
-    note: `Last ${period} days`,
-    columns: [
-      { label: "Transfer" },
-      { label: "Received" },
-      { label: "From" },
-      { label: "To" },
-      { label: "Product" },
-      { label: "Missing", isNumber: true },
-      { label: "Damaged", isNumber: true },
-      { label: "Value", isNumber: true },
-    ],
-    rows: rows.map((row) => ({
-      id: row.id,
-      cells: [
-        row.number,
-        formatDate(row.receivedOn),
-        getWarehouseName(data, row.fromWarehouseId),
-        getWarehouseName(data, row.toWarehouseId),
-        row.product,
-        formatCount(row.missing),
-        formatCount(row.damaged),
-        formatBdt(row.value),
-      ],
-    })),
-    total: [
-      "Total",
-      "",
-      "",
-      "",
-      "",
-      formatCount(sumOf(rows, (row) => row.missing)),
-      formatCount(sumOf(rows, (row) => row.damaged)),
-      formatBdt(sumOf(rows, (row) => row.value)),
-    ],
-    empty: "Every transfer arrived complete in this period.",
-  };
-}
-
-function buildLosses(data: TReportsData, period: TReportPeriod): TReportTable {
-  const rows = inPeriod(data.losses, (row) => row.date, data.asOf, period);
-  return {
-    note: `Last ${period} days, at buying price`,
-    columns: [
-      { label: "Date" },
-      { label: "Product" },
-      { label: "Warehouse" },
-      { label: "Type" },
-      { label: "Reason" },
-      { label: "Pieces", isNumber: true },
-      { label: "Value", isNumber: true },
-      { label: "Recorded by" },
-      { label: "Approved by" },
-    ],
-    rows: rows.map((row) => ({
-      id: row.id,
-      cells: [
-        formatDate(row.date),
-        row.product,
-        getWarehouseName(data, row.warehouseId),
-        row.kind === "disposed" ? "Disposed" : "Count correction",
-        row.reason,
-        formatCount(row.pieces),
-        formatBdt(row.value),
-        row.recordedBy,
-        row.approvedBy,
-      ],
-    })),
-    total: [
-      "Total",
-      "",
-      "",
-      "",
-      "",
-      formatCount(sumOf(rows, (row) => row.pieces)),
-      formatBdt(sumOf(rows, (row) => row.value)),
-      "",
-      "",
-    ],
-    empty: "No losses in this period.",
-  };
-}
-
-// A manager can see a transfer whose other end is a warehouse outside their list.
-function getWarehouseName(data: TReportsData, id: string) {
-  return data.warehouses.find((warehouse) => warehouse.id === id)?.name ?? "Another warehouse";
-}
-
-function formatDays(days: number) {
-  return `${formatCount(days)} ${days === 1 ? "day" : "days"}`;
 }

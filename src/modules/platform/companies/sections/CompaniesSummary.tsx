@@ -1,43 +1,44 @@
 import { StatCard } from "@/components/StatCard";
-import { formatBdt, formatCount } from "@/lib/formatNumber";
-import { planMonthly } from "../company-labels";
-import type { TCompany } from "../companies.types";
+import { formatCount } from "@/lib/formatNumber";
+import { addMoney, formatMoney, multiplyMoney } from "@/lib/money";
+import type { TPlatformDashboard } from "../../dashboard/platform-dashboard.types";
+import type { TPlatformPlan } from "../../plans/plans.types";
 
 type TCompaniesSummaryProps = {
-  companies: TCompany[];
-  openProblemReports: number;
+  dashboard: TPlatformDashboard;
+  plans: TPlatformPlan[];
 };
 
 export function CompaniesSummary(props: TCompaniesSummaryProps) {
-  const { companies, openProblemReports } = props;
-  const active = companies.filter((company) => company.status === "active").length;
-  const planValue = companies
-    .filter((company) => company.status === "active")
-    .reduce((sum, company) => sum + planMonthly[company.plan], 0);
-  const users = companies.reduce((sum, company) => sum + company.usersUsed, 0);
-  const warehouses = companies.reduce((sum, company) => sum + company.warehousesUsed, 0);
+  const { dashboard, plans } = props;
+  const { companies, plansInUse, openProblemReports } = dashboard;
+  const price = (code: string) => plans.find((plan) => plan.code === code)?.monthlyPrice ?? "0";
+  const planValue = addMoney(
+    multiplyMoney(price("STARTER"), plansInUse.starter),
+    multiplyMoney(price("BUSINESS"), plansInUse.business),
+  );
 
   return (
     <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       <li>
         <StatCard
           label="Active companies"
-          value={formatCount(active)}
-          hint={`${companies.length} in total`}
+          value={formatCount(companies.active)}
+          hint={`${companies.total} in total`}
         />
       </li>
       <li>
         <StatCard
           label="Plan value a month"
-          value={formatBdt(planValue)}
+          value={formatMoney(planValue)}
           hint="Test mode, nothing charged"
         />
       </li>
       <li>
         <StatCard
-          label="Users in companies"
-          value={formatCount(users)}
-          hint={`Across ${formatCount(warehouses)} warehouses`}
+          label="Companies on trial"
+          value={formatCount(plansInUse.trial)}
+          hint="No plan chosen yet"
         />
       </li>
       <li>

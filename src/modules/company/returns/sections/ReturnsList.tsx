@@ -27,9 +27,10 @@ export function ReturnsList(props: TReturnsListProps) {
             )}
           >
             <span className="flex min-w-0 flex-col">
-              <span className="text-title-sm">{item.number}</span>
+              <span className="text-title-sm">{item.returnNumber}</span>
               <span className="text-body-sm text-muted">
-                {item.shopName} · {item.orderNumber} · {formatDate(item.date)}
+                {item.shop.name} · {item.salesOrder.soNumber} ·{" "}
+                {formatDate(item.createdAt.slice(0, 10))}
               </span>
             </span>
             {isInQuarantine(item) ? (

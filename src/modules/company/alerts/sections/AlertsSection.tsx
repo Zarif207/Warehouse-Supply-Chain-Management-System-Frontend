@@ -1,115 +1,72 @@
 "use client";
 
-import { BellOff } from "lucide-react";
-import { useSearchParams } from "next/navigation";
+import { BellRing, ChevronRight } from "lucide-react";
+import { AccessDenied } from "@/components/AccessDenied";
 import { EmptyState } from "@/components/EmptyState";
+import { ErrorState } from "@/components/ErrorState";
+import { InfiniteScrollFooter } from "@/components/InfiniteScrollFooter";
 import { Link } from "@/components/navigation/Link";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { cn } from "@/lib/cn";
-import { setUrlParam } from "@/lib/urlFilters";
-import { alertKindList, alertKinds, countByKind, sortByKind, toAlertKind } from "../alert-kinds";
-import type { TAlert } from "../alerts.types";
+import { Skeleton } from "@/components/ui/skeleton";
+import { isApiError } from "@/lib/apiError";
+import { alertKindLabels } from "../alerts.types";
+import { useAlerts } from "../services/alerts.service.hooks";
 
-type TAlertsSectionProps = {
-  alerts: TAlert[];
-  base: string;
-};
+type TAlertsSectionProps = { companySlug: string; isStaff: boolean };
 
 export function AlertsSection(props: TAlertsSectionProps) {
-  const { alerts, base } = props;
-  const selected = toAlertKind(useSearchParams().get("kind"));
-  const visible = sortByKind(alerts).filter(
-    (alert) => selected === "all" || alert.kind === selected,
-  );
-  const filters = [
-    { value: "all", label: "All", count: alerts.length },
-    ...alertKindList.map((kind) => ({
-      value: kind,
-      label: alertKinds[kind].label,
-      count: countByKind(alerts, kind),
-    })),
-  ];
+  const { companySlug, isStaff } = props;
+  const alertsQuery = useAlerts();
+  const base = `/workspace/${companySlug}`;
+
+  // Alerts are for the owner and the manager (PRD roles table).
+  if (isStaff) return <AccessDenied backHref={`${base}/dashboard`} />;
+  if (alertsQuery.isPending) return <Skeleton className="h-96 w-full" aria-busy="true" />;
+  if (alertsQuery.isError) {
+    const error = alertsQuery.error;
+    if (isApiError(error) && error.kind === "forbidden") {
+      return <AccessDenied backHref={`${base}/dashboard`} />;
+    }
+    return <ErrorState message={error.message} onRetry={() => alertsQuery.refetch()} />;
+  }
+
+  const pages = alertsQuery.data.pages;
+  const alerts = pages.flatMap((page) => page.data);
+  const total = pages[pages.length - 1].meta?.total ?? alerts.length;
+  if (alerts.length === 0) {
+    return (
+      <div className="rounded-md border border-hairline bg-canvas">
+        <EmptyState icon={BellRing} title="No alerts" description="Nothing needs your attention." />
+      </div>
+    );
+  }
 
   return (
-    <div className="flex flex-col gap-4">
-      <div role="group" aria-label="Filter alerts" className="flex flex-wrap gap-2">
-        {filters.map((filter) => (
-          <button
-            key={filter.value}
-            type="button"
-            aria-pressed={filter.value === selected}
-            onClick={() => setUrlParam("kind", filter.value, "all")}
-            className={cn(
-              "min-h-10 rounded-full border px-4 text-caption",
-              filter.value === selected
-                ? "border-ink bg-ink text-canvas"
-                : "border-hairline bg-canvas text-ink hover:border-ink",
-            )}
-          >
-            {filter.label} · {filter.count}
-          </button>
+    <div className="flex flex-col gap-3">
+      <ul className="flex flex-col divide-y divide-hairline-soft rounded-md border border-hairline bg-canvas">
+        {alerts.map((alert, index) => (
+          <li key={`${alert.linkPath}-${index}`}>
+            <Link
+              href={`${base}${alert.linkPath}`}
+              prefetch={false}
+              className="flex items-center gap-4 p-4 hover:bg-surface-soft"
+            >
+              <Badge variant={alert.kind === "BATCH_EXPIRING" ? "outline" : "error"}>
+                {alertKindLabels[alert.kind]}
+              </Badge>
+              <span className="min-w-0 flex-1 text-body-sm">{alert.title}</span>
+              <ChevronRight className="size-5 shrink-0 text-muted" aria-hidden="true" />
+            </Link>
+          </li>
         ))}
-      </div>
-
-      <Card>
-        {visible.length === 0 ? (
-          <EmptyState
-            icon={BellOff}
-            title={alerts.length === 0 ? "Nothing needs you right now" : "No alerts of this kind"}
-            description="New alerts appear here as soon as something needs attention."
-            action={
-              selected !== "all" && (
-                <Button variant="secondary" size="sm" onClick={() => setUrlParam("kind", "")}>
-                  Show all alerts
-                </Button>
-              )
-            }
-          />
-        ) : (
-          <ul className="divide-y divide-hairline-soft">
-            {visible.map((alert) => (
-              <AlertRow key={alert.id} alert={alert} base={base} />
-            ))}
-          </ul>
-        )}
-      </Card>
+      </ul>
+      <InfiniteScrollFooter
+        shown={alerts.length}
+        total={total}
+        onLoadMore={() => {
+          if (!alertsQuery.isFetchingNextPage) void alertsQuery.fetchNextPage();
+        }}
+      />
     </div>
-  );
-}
-
-type TAlertRowProps = {
-  alert: TAlert;
-  base: string;
-};
-
-function AlertRow(props: TAlertRowProps) {
-  const { alert, base } = props;
-  const { label, icon: Icon } = alertKinds[alert.kind];
-
-  return (
-    <li className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:px-6">
-      <span className="hidden size-10 shrink-0 items-center justify-center rounded-full bg-surface-strong sm:flex">
-        <Icon className="size-5" aria-hidden="true" />
-      </span>
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge>{label}</Badge>
-          <span className="text-caption-sm text-muted">{alert.since}</span>
-        </div>
-        <p className="text-title-md">{alert.title}</p>
-        <p className="text-body-sm text-muted">{alert.detail}</p>
-      </div>
-      <Button asChild variant="secondary" size="sm" className="w-fit">
-        <Link
-          href={`${base}/${alert.segment}`}
-          prefetch={false}
-          aria-label={`${alert.actionLabel}: ${alert.title}`}
-        >
-          {alert.actionLabel}
-        </Link>
-      </Button>
-    </li>
   );
 }

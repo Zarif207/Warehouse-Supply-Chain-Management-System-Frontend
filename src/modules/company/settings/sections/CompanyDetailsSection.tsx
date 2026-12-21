@@ -2,6 +2,7 @@
 
 import { type FormEvent, useState } from "react";
 import { toast } from "sonner";
+import { toFieldErrors } from "@/lib/apiError";
 import { TextField } from "@/components/TextField";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,17 +14,26 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { type TCompanyDetailsErrors, trimDetails, validateDetails } from "../settings-form";
-import type { TCompanyDetails } from "../settings.types";
+import { useUpdateCompanySettings } from "../services/settings.service.hooks";
+import type { TCompanyDetails, TCompanySettings } from "../settings.types";
 
 type TCompanyDetailsSectionProps = {
-  initialDetails: TCompanyDetails;
+  settings: TCompanySettings;
 };
 
 export function CompanyDetailsSection(props: TCompanyDetailsSectionProps) {
-  const { initialDetails } = props;
-  const [saved, setSaved] = useState(initialDetails);
-  const [draft, setDraft] = useState(initialDetails);
+  const { settings } = props;
+  // The server's copy is the saved one; the draft starts from it and the form resets when it changes.
+  const saved: TCompanyDetails = {
+    name: settings.name,
+    address: settings.address ?? "",
+    city: settings.city ?? "",
+    phone: settings.phone ?? "",
+    email: settings.email ?? "",
+  };
+  const [draft, setDraft] = useState(saved);
   const [errors, setErrors] = useState<TCompanyDetailsErrors>({});
+  const update = useUpdateCompanySettings();
 
   const isChanged = (Object.keys(saved) as (keyof TCompanyDetails)[]).some(
     (field) => draft[field] !== saved[field],
@@ -38,9 +48,19 @@ export function CompanyDetailsSection(props: TCompanyDetailsSectionProps) {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
     const details = trimDetails(draft);
-    setSaved(details);
-    setDraft(details);
-    toast.success("Company details saved");
+    update.mutate(
+      { details },
+      {
+        onSuccess: () => {
+          setDraft(details);
+          toast.success("Company details saved");
+        },
+        onError: (error) => {
+          setErrors(toFieldErrors(error));
+          toast.error(error.message);
+        },
+      },
+    );
   };
 
   const handleCancel = () => {
@@ -104,8 +124,8 @@ export function CompanyDetailsSection(props: TCompanyDetailsSectionProps) {
             </div>
           </CardContent>
           <CardFooter>
-            <Button type="submit" size="sm" disabled={!isChanged}>
-              Save changes
+            <Button type="submit" size="sm" disabled={!isChanged || update.isPending}>
+              {update.isPending ? "Saving…" : "Save changes"}
             </Button>
             {isChanged && (
               <Button variant="secondary" size="sm" onClick={handleCancel}>

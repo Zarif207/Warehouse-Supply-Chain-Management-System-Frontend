@@ -1,20 +1,17 @@
 import { Link } from "@/components/navigation/Link";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/cn";
-import { formatBdt } from "@/lib/formatNumber";
+import { formatDate } from "@/lib/formatDate";
+import { formatMoney } from "@/lib/money";
 import {
-  getOrderTotal,
-  getOrderUnits,
-  getShortage,
   getSourceLabel,
-  isOverCreditLimit,
   salesOrderBoardStatuses,
   salesOrderStatusLabels,
 } from "../sales-order-status";
-import type { TSalesOrder } from "../sales-orders.types";
+import type { TSalesOrderRow } from "../sales-orders.types";
 
 type TSalesOrdersBoardProps = {
-  orders: TSalesOrder[];
+  orders: TSalesOrderRow[];
   companySlug: string;
 };
 
@@ -54,13 +51,12 @@ export function SalesOrdersBoard(props: TSalesOrdersBoardProps) {
 }
 
 type TBoardCardProps = {
-  order: TSalesOrder;
+  order: TSalesOrderRow;
   companySlug: string;
 };
 
 function BoardCard(props: TBoardCardProps) {
   const { order, companySlug } = props;
-  const flag = getFlag(order);
 
   return (
     <Link
@@ -68,33 +64,27 @@ function BoardCard(props: TBoardCardProps) {
       className="flex flex-col gap-2 rounded-md border border-hairline bg-canvas p-4 hover:border-ink"
     >
       <span className="flex items-center justify-between gap-2">
-        <span className="text-title-sm">{order.number}</span>
+        <span className="text-title-sm">{order.soNumber}</span>
         <span className={cn("text-caption", order.isOverdue ? "text-error-strong" : "text-muted")}>
-          {order.dueLabel}
+          {order.isOverdue
+            ? "Overdue"
+            : order.requestedDeliveryDate
+              ? formatDate(order.requestedDeliveryDate)
+              : "No date"}
         </span>
       </span>
-      <span className="text-body-md">{order.shopName}</span>
+      <span className="text-body-md">{order.shop.name}</span>
       <span className="text-body-sm text-muted">
-        {order.lines.length} {order.lines.length === 1 ? "line" : "lines"} · {getOrderUnits(order)}{" "}
-        units
+        {order.lineCount} {order.lineCount === 1 ? "line" : "lines"} · {order.pieces} units
       </span>
       <span className="flex items-center justify-between gap-2">
-        {flag ? (
-          <Badge variant="error">{flag}</Badge>
+        {order.creditOverrideReason ? (
+          <Badge variant="error">Over credit limit</Badge>
         ) : (
           <Badge variant="neutral">{getSourceLabel(order)}</Badge>
         )}
-        <span className="text-title-sm tabular-nums">{formatBdt(getOrderTotal(order))}</span>
+        <span className="text-title-sm tabular-nums">{formatMoney(order.totalAmount)}</span>
       </span>
     </Link>
   );
-}
-
-// A Pending order with a problem shows it on the card so the manager sees it before confirming.
-function getFlag(order: TSalesOrder) {
-  if (order.status !== "pending") return "";
-  const shortage = getShortage(order);
-  if (shortage > 0) return `${shortage} short`;
-  if (isOverCreditLimit(order)) return "Over credit limit";
-  return "";
 }

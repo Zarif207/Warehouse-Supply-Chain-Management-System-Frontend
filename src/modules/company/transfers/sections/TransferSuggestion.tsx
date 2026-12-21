@@ -6,12 +6,13 @@ type TTransferSuggestionProps = {
   // Pieces that would be saved from expiry.
   saved: number;
   canManage: boolean;
+  saving: boolean;
   onCreate: () => void;
   onDismiss: () => void;
 };
 
 export function TransferSuggestion(props: TTransferSuggestionProps) {
-  const { title, reason, saved, canManage, onCreate, onDismiss } = props;
+  const { title, reason, saved, canManage, saving, onCreate, onDismiss } = props;
 
   return (
     <aside
@@ -27,7 +28,9 @@ export function TransferSuggestion(props: TTransferSuggestionProps) {
       </p>
       {canManage ? (
         <div className="flex flex-wrap gap-3">
-          <Button onClick={onCreate}>Create draft transfer</Button>
+          <Button disabled={saving} onClick={onCreate}>
+            Create draft transfer
+          </Button>
           <Button variant="secondary" onClick={onDismiss}>
             Dismiss
           </Button>

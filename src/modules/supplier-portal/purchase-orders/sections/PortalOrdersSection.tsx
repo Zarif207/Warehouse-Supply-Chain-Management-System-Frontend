@@ -3,10 +3,12 @@
 import { SearchX } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { EmptyState } from "@/components/EmptyState";
+import { ErrorState } from "@/components/ErrorState";
 import { InfiniteScrollFooter } from "@/components/InfiniteScrollFooter";
 import { Link } from "@/components/navigation/Link";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
   TableBody,
@@ -15,83 +17,58 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { useVisibleCount } from "@/hooks/useVisibleCount";
-import { formatBdt } from "@/lib/formatNumber";
+import { formatMoney } from "@/lib/money";
 import { clearUrlParams, setUrlParam } from "@/lib/urlFilters";
-import {
-  formatOrderDate,
-  getOrderTotal,
-  purchaseOrderStatusLabels,
-  purchaseOrderStatusOrder,
-} from "@/modules/company/purchase-orders/purchase-order-status";
-import type { TPortalOrder } from "../../portal.types";
+import { purchaseOrderStatusLabels } from "@/modules/company/purchase-orders/purchase-order-status";
+import { purchaseOrderStatuses } from "@/modules/company/purchase-orders/purchase-orders.types";
+import { formatOrderDate, getExpectedDate } from "../../portal-orders";
+import { usePortalOrders } from "../../services/portal.service.hooks";
 import { PortalStatusBadge } from "./PortalStatusBadge";
 
-type TPortalOrdersSectionProps = {
-  orders: TPortalOrder[];
-  companies: string[];
-};
+// Drafts and orders still waiting for the company's approval are never sent to the supplier.
+const supplierStatuses = purchaseOrderStatuses.filter(
+  (status) => status !== "DRAFT" && status !== "WAITING_FOR_APPROVAL",
+);
 
-export function PortalOrdersSection(props: TPortalOrdersSectionProps) {
-  const { orders, companies } = props;
+export function PortalOrdersSection() {
   const searchParams = useSearchParams();
-  const company = searchParams.get("company") ?? "all";
-  const status = searchParams.get("status") ?? "all";
+  const requested = searchParams.get("status");
+  const status = supplierStatuses.find((item) => item === requested) ?? "all";
+  const ordersQuery = usePortalOrders(status);
 
-  const visible = orders.filter(
-    (order) =>
-      (company === "all" || order.companyName === company) &&
-      (status === "all" || order.status === status),
-  );
-  const { count, showMore } = useVisibleCount(searchParams.toString());
-  const presentStatuses = purchaseOrderStatusOrder.filter((item) =>
-    orders.some((order) => order.status === item),
-  );
+  const orders = ordersQuery.data?.pages.flatMap((page) => page.data) ?? [];
+  const total = ordersQuery.data?.pages.at(-1)?.meta?.total ?? orders.length;
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <div className="sm:w-56">
-          <Select
-            aria-label="Filter by company"
-            value={company}
-            onChange={(event) => setUrlParam("company", event.target.value, "all")}
-          >
-            <option value="all">All companies</option>
-            {companies.map((item) => (
-              <option key={item}>{item}</option>
-            ))}
-          </Select>
-        </div>
-        <div className="sm:w-56">
-          <Select
-            aria-label="Filter by status"
-            value={status}
-            onChange={(event) => setUrlParam("status", event.target.value, "all")}
-          >
-            <option value="all">All statuses</option>
-            {presentStatuses.map((item) => (
-              <option key={item} value={item}>
-                {purchaseOrderStatusLabels[item]}
-              </option>
-            ))}
-          </Select>
-        </div>
+      <div className="sm:w-56">
+        <Select
+          aria-label="Filter by status"
+          value={status}
+          onChange={(event) => setUrlParam("status", event.target.value, "all")}
+        >
+          <option value="all">All statuses</option>
+          {supplierStatuses.map((item) => (
+            <option key={item} value={item}>
+              {purchaseOrderStatusLabels[item]}
+            </option>
+          ))}
+        </Select>
       </div>
 
-      <p className="text-body-sm text-muted" aria-live="polite">
-        Showing {visible.length} of {orders.length} orders
-      </p>
-
       <div className="rounded-md border border-hairline bg-canvas">
-        {visible.length === 0 ? (
+        {ordersQuery.isPending ? (
+          <Skeleton className="h-96 w-full" />
+        ) : ordersQuery.isError ? (
+          <ErrorState message={ordersQuery.error.message} onRetry={() => ordersQuery.refetch()} />
+        ) : orders.length === 0 ? (
           <EmptyState
             icon={SearchX}
-            title="No orders match your filters"
-            description="Try a different company or status."
+            title="No orders match your filter"
+            description="Try a different status."
             action={
               <Button variant="secondary" size="sm" onClick={clearUrlParams}>
-                Clear filters
+                Clear filter
               </Button>
             }
           />
@@ -100,29 +77,29 @@ export function PortalOrdersSection(props: TPortalOrdersSectionProps) {
             <TableHeader>
               <TableRow>
                 <TableHead>Order</TableHead>
-                <TableHead>Company</TableHead>
+                <TableHead>Deliver to</TableHead>
                 <TableHead>Expected</TableHead>
                 <TableHead className="text-right">Total</TableHead>
                 <TableHead>Status</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {visible.slice(0, count).map((order) => (
+              {orders.map((order) => (
                 <TableRow key={order.id}>
                   <TableCell>
                     <Link
                       href={`/portal/purchase-orders/${order.id}`}
                       className="text-title-sm hover:underline"
                     >
-                      {order.number}
+                      {order.poNumber}
                     </Link>
                   </TableCell>
-                  <TableCell>{order.companyName}</TableCell>
+                  <TableCell>{order.deliverTo.name}</TableCell>
                   <TableCell className="whitespace-nowrap">
-                    {formatOrderDate(order.expectedOn)}
+                    {formatOrderDate(getExpectedDate(order))}
                   </TableCell>
                   <TableCell className="text-right tabular-nums whitespace-nowrap">
-                    {formatBdt(getOrderTotal(order))}
+                    {formatMoney(order.totalAmount)}
                   </TableCell>
                   <TableCell>
                     <PortalStatusBadge status={order.status} />
@@ -133,9 +110,11 @@ export function PortalOrdersSection(props: TPortalOrdersSectionProps) {
           </Table>
         )}
         <InfiniteScrollFooter
-          shown={Math.min(count, visible.length)}
-          total={visible.length}
-          onLoadMore={showMore}
+          shown={orders.length}
+          total={total}
+          onLoadMore={() => {
+            if (!ordersQuery.isFetchingNextPage) void ordersQuery.fetchNextPage();
+          }}
         />
       </div>
     </div>

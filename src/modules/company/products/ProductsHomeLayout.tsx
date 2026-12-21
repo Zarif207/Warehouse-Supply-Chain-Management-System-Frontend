@@ -1,27 +1,19 @@
+"use client";
+
 import { Suspense } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
-import { demoProducts, demoQuarantine } from "./products.demo";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { ProductsSection } from "./sections/ProductsSection";
-import { ProductsSummary } from "./sections/ProductsSummary";
 
 export function ProductsHomeLayout() {
-  const { role } = placeholderSession;
+  const { role } = useWorkspaceSession();
 
   return (
     <div className="flex flex-col gap-8">
-      <PageHeader
-        title="Products"
-        description={`${demoProducts.length} products in your warehouses`}
-      />
-      <ProductsSummary
-        onHand={demoProducts.reduce((sum, product) => sum + product.onHand, 0)}
-        reserved={demoProducts.reduce((sum, product) => sum + product.reserved, 0)}
-        quarantine={demoQuarantine}
-      />
+      <PageHeader title="Products" description="Everything you buy and sell, counted in pieces" />
       <Suspense fallback={<ProductsSkeleton />}>
-        <ProductsSection initialProducts={demoProducts} canChangeStatus={role === "owner"} />
+        <ProductsSection canChangeStatus={role === "owner"} />
       </Suspense>
     </div>
   );

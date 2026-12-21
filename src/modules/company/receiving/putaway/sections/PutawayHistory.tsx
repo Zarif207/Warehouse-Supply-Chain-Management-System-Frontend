@@ -25,12 +25,10 @@ export function PutawayHistory(props: TPutawayHistoryProps) {
               className="flex flex-col gap-1 p-4 text-body-sm sm:flex-row sm:items-center sm:justify-between"
             >
               <span>
-                {formatCount(record.quantity)} × {record.productName} → {record.place}
+                {formatCount(record.quantity)} × {record.productName} → {record.shelfCode}
                 {record.isQuarantine ? " (not sellable)" : " (available to sell)"}
               </span>
-              <span className="text-muted">
-                {record.receiptNumber} · {record.by} · {record.at}
-              </span>
+              <span className="text-muted">{record.by}</span>
             </li>
           ))}
         </ul>

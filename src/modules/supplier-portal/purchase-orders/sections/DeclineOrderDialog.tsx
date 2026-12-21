@@ -16,11 +16,12 @@ type TDeclineOrderDialogProps = {
   open: boolean;
   orderNumber: string;
   onDecline: (reason: string) => void;
+  isSaving: boolean;
   onClose: () => void;
 };
 
 export function DeclineOrderDialog(props: TDeclineOrderDialogProps) {
-  const { open, orderNumber, onDecline, onClose } = props;
+  const { open, orderNumber, onDecline, isSaving, onClose } = props;
 
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
@@ -31,7 +32,7 @@ export function DeclineOrderDialog(props: TDeclineOrderDialogProps) {
             The manager sees your reason. A declined order cannot be answered again.
           </DialogDescription>
         </DialogHeader>
-        <DeclineForm onDecline={onDecline} onCancel={onClose} />
+        <DeclineForm onDecline={onDecline} isSaving={isSaving} onCancel={onClose} />
       </DialogContent>
     </Dialog>
   );
@@ -39,11 +40,12 @@ export function DeclineOrderDialog(props: TDeclineOrderDialogProps) {
 
 type TDeclineFormProps = {
   onDecline: (reason: string) => void;
+  isSaving: boolean;
   onCancel: () => void;
 };
 
 function DeclineForm(props: TDeclineFormProps) {
-  const { onDecline, onCancel } = props;
+  const { onDecline, isSaving, onCancel } = props;
   const [reason, setReason] = useState("");
   const [error, setError] = useState("");
 
@@ -72,7 +74,9 @@ function DeclineForm(props: TDeclineFormProps) {
         <Button variant="secondary" onClick={onCancel}>
           Cancel
         </Button>
-        <Button type="submit">Decline order</Button>
+        <Button type="submit" disabled={isSaving}>
+          Decline order
+        </Button>
       </DialogFooter>
     </form>
   );

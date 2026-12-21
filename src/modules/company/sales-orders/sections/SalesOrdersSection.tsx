@@ -2,60 +2,77 @@
 
 import { Plus, Search, SearchX } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useDeferredValue, useState } from "react";
 import { toast } from "sonner";
+import { AccessDenied } from "@/components/AccessDenied";
 import { EmptyState } from "@/components/EmptyState";
+import { ErrorState } from "@/components/ErrorState";
 import { InfiniteScrollFooter } from "@/components/InfiniteScrollFooter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
-import { useVisibleCount } from "@/hooks/useVisibleCount";
+import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/cn";
+import { isApiError, toFieldErrors } from "@/lib/apiError";
 import { clearUrlParams, setUrlParam } from "@/lib/urlFilters";
-import { salesOrderBoardStatuses } from "../sales-order-status";
-import {
-  demoSalesProducts,
-  demoSalesReps,
-  demoSalesWarehouses,
-  demoShopInfo,
-} from "../sales-orders.demo";
-import type { TSalesOrder, TSalesOrderFormValues } from "../sales-orders.types";
+import { useWarehouses } from "@/modules/company/warehouses/services/warehouses.service.hooks";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
+import type { TSalesOrderFormValues } from "../sales-orders.types";
+import { useCreateSalesOrder, useSalesOrders } from "../services/sales-orders.service.hooks";
 import { SalesOrderFormDialog } from "./SalesOrderFormDialog";
 import { SalesOrdersBoard } from "./SalesOrdersBoard";
 import { SalesOrdersTable } from "./SalesOrdersTable";
 
 type TSalesOrdersSectionProps = {
-  initialOrders: TSalesOrder[];
   companySlug: string;
 };
 
 export function SalesOrdersSection(props: TSalesOrdersSectionProps) {
-  const { initialOrders, companySlug } = props;
+  const { companySlug } = props;
   const searchParams = useSearchParams();
-  const [orders, setOrders] = useState(initialOrders);
+  const { role, membership } = useWorkspaceSession();
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [serverErrors, setServerErrors] = useState<Record<string, string>>({});
+  const create = useCreateSalesOrder();
+  const warehousesQuery = useWarehouses();
 
   const view = searchParams.get("view") === "list" ? "list" : "board";
   const query = searchParams.get("q") ?? "";
   const warehouse = searchParams.get("warehouse") ?? "all";
   const due = searchParams.get("due") ?? "all";
   const rep = searchParams.get("rep") ?? "all";
-  const filtered = filterOrders(orders, { query, warehouse, due, rep });
+  const ordersQuery = useSalesOrders({
+    query: useDeferredValue(query),
+    warehouseId: warehouse,
+    due,
+    rep,
+    status: "all",
+  });
+  const orders = ordersQuery.data?.pages.flatMap((page) => page.data) ?? [];
+  const total = ordersQuery.data?.pages[0]?.meta?.total ?? 0;
   // The board shows the five working columns; the list also shows finished and stopped orders.
+  const boardStatuses = ["PENDING", "CONFIRMED", "PICKING", "PACKED", "OUT_FOR_DELIVERY"];
   const visible =
-    view === "board"
-      ? filtered.filter((order) => salesOrderBoardStatuses.includes(order.status))
-      : filtered;
-  const { count, showMore } = useVisibleCount(searchParams.toString());
+    view === "board" ? orders.filter((order) => boardStatuses.includes(order.status)) : orders;
   const overdueCount = orders.filter((order) => order.isOverdue).length;
+  // F10: a sales rep ships from the warehouse of the shop; only managers pick any warehouse.
+  const lockedWarehouses = role === "staff" ? (membership?.warehouses ?? []) : null;
 
   const handleCreate = (values: TSalesOrderFormValues) => {
-    const number = `SO-${5541 + orders.length - initialOrders.length}`;
-    setOrders((current) => [buildPendingOrder(values, number), ...current]);
-    toast.success("Order saved as Pending", {
-      description: `${number} for ${values.shopName}. Nothing is reserved until it is confirmed.`,
+    create.mutate(values, {
+      onSuccess: () => {
+        toast.success("Order saved as Pending", {
+          description: "Nothing is reserved until it is confirmed.",
+        });
+        setIsFormOpen(false);
+        setServerErrors({});
+      },
+      onError: (error) => {
+        const fields = toFieldErrors(error);
+        if (Object.keys(fields).length > 0) setServerErrors(fields);
+        else toast.error(error.message);
+      },
     });
-    setIsFormOpen(false);
   };
 
   return (
@@ -105,9 +122,9 @@ export function SalesOrdersSection(props: TSalesOrdersSectionProps) {
             onChange={(event) => setUrlParam("warehouse", event.target.value, "all")}
           >
             <option value="all">All warehouses</option>
-            {demoSalesWarehouses.map((name) => (
-              <option key={name} value={name}>
-                {name}
+            {(warehousesQuery.data ?? []).map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.name}
               </option>
             ))}
           </Select>
@@ -130,9 +147,9 @@ export function SalesOrdersSection(props: TSalesOrdersSectionProps) {
             onChange={(event) => setUrlParam("rep", event.target.value, "all")}
           >
             <option value="all">All SRs</option>
-            {demoSalesReps.map((name) => (
-              <option key={name} value={name}>
-                {name}
+            {salesRepOptions(orders).map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.name}
               </option>
             ))}
             <option value="phone">Phone orders</option>
@@ -143,92 +160,69 @@ export function SalesOrdersSection(props: TSalesOrdersSectionProps) {
         )}
       </div>
 
-      {visible.length === 0 ? (
-        <div className="rounded-md border border-hairline bg-canvas">
-          <EmptyState
-            icon={SearchX}
-            title="No sales orders match your filters"
-            description="Try a different search or clear the filters."
-            action={
-              <Button variant="secondary" size="sm" onClick={clearUrlParams}>
-                Clear filters
-              </Button>
+      {ordersQuery.isPending && <Skeleton className="h-96 w-full" aria-busy="true" />}
+      {ordersQuery.isError &&
+        (isApiError(ordersQuery.error) && ordersQuery.error.kind === "forbidden" ? (
+          <AccessDenied backHref={`/workspace/${companySlug}/dashboard`} />
+        ) : (
+          <ErrorState message={ordersQuery.error.message} onRetry={() => ordersQuery.refetch()} />
+        ))}
+      {ordersQuery.isSuccess &&
+        (visible.length === 0 ? (
+          <div className="rounded-md border border-hairline bg-canvas">
+            <EmptyState
+              icon={SearchX}
+              title="No sales orders match your filters"
+              description="Try a different search or clear the filters."
+              action={
+                <Button variant="secondary" size="sm" onClick={clearUrlParams}>
+                  Clear filters
+                </Button>
+              }
+            />
+          </div>
+        ) : view === "board" ? (
+          <SalesOrdersBoard orders={visible} companySlug={companySlug} />
+        ) : (
+          <div className="rounded-md border border-hairline bg-canvas">
+            <SalesOrdersTable orders={visible} companySlug={companySlug} />
+          </div>
+        ))}
+      {ordersQuery.isSuccess && (
+        <InfiniteScrollFooter
+          shown={orders.length}
+          total={total}
+          onLoadMore={() => {
+            if (ordersQuery.hasNextPage && !ordersQuery.isFetchingNextPage) {
+              void ordersQuery.fetchNextPage();
             }
-          />
-        </div>
-      ) : view === "board" ? (
-        <SalesOrdersBoard orders={visible} companySlug={companySlug} />
-      ) : (
-        <div className="rounded-md border border-hairline bg-canvas">
-          <SalesOrdersTable orders={visible.slice(0, count)} companySlug={companySlug} />
-          <InfiniteScrollFooter
-            shown={Math.min(count, visible.length)}
-            total={visible.length}
-            onLoadMore={showMore}
-          />
-        </div>
+          }}
+        />
       )}
 
       <SalesOrderFormDialog
         open={isFormOpen}
+        saving={create.isPending}
+        serverErrors={serverErrors}
+        lockedWarehouses={lockedWarehouses}
+        canPriceOverride={role !== "staff"}
         onSave={handleCreate}
-        onClose={() => setIsFormOpen(false)}
+        onClose={() => {
+          setIsFormOpen(false);
+          setServerErrors({});
+        }}
       />
     </div>
   );
 }
 
-type TFilters = { query: string; warehouse: string; due: string; rep: string };
-
-function filterOrders(orders: TSalesOrder[], filters: TFilters) {
-  const { query, warehouse, due, rep } = filters;
-  const needle = query.trim().toLowerCase();
-
-  return orders.filter((order) => {
-    if (warehouse !== "all" && order.warehouseName !== warehouse) return false;
-    if (due === "overdue" && !order.isOverdue) return false;
-    if (due === "today" && order.dueLabel !== "Today") return false;
-    if (rep === "phone" && order.salesRep) return false;
-    if (rep !== "all" && rep !== "phone" && order.salesRep !== rep) return false;
-    if (!needle) return true;
-    return [order.number, order.shopName].some((value) => value.toLowerCase().includes(needle));
-  });
-}
-
-// A new order is always Pending: the stock is not reserved until a manager confirms it.
-function buildPendingOrder(values: TSalesOrderFormValues, number: string): TSalesOrder {
-  const shop = demoShopInfo[values.shopName];
-  return {
-    id: number.toLowerCase(),
-    number,
-    shopName: values.shopName,
-    shopAddress: shop?.address ?? "",
-    shopContact: shop?.contact ?? "",
-    shopEmail: shop?.email ?? "",
-    shopDue: shop?.due ?? 0,
-    creditLimit: shop?.creditLimit ?? 0,
-    warehouseName: values.warehouseName,
-    status: "pending",
-    salesRep: "",
-    enteredBy: "Demo User",
-    confirmedBy: "",
-    enteredAt: "Just now",
-    dueLabel: "Today",
-    isOverdue: false,
-    isPaid: false,
-    assignedTo: "",
-    lines: values.lines.map((item, index) => ({
-      id: `l-${index + 1}`,
-      productName: item.productName,
-      sku: demoSalesProducts.find((product) => product.name === item.productName)?.sku ?? "",
-      quantity: item.quantity,
-      unitPrice: item.unitPrice,
-      available: demoSalesProducts.find((product) => product.name === item.productName)?.stock ?? 0,
-      reservedFrom: "",
-      pickStatus: "none",
-    })),
-    activity: [{ id: "a-1", actor: "Demo User", text: "Entered the order", at: "Just now" }],
-  };
+// The rep filter lists every rep seen in the loaded orders.
+function salesRepOptions(orders: { salesRep: { id: string; name: string } | null }[]) {
+  const reps = new Map<string, string>();
+  for (const order of orders) {
+    if (order.salesRep) reps.set(order.salesRep.id, order.salesRep.name);
+  }
+  return [...reps].map(([id, name]) => ({ id, name }));
 }
 
 const viewOptions = [
