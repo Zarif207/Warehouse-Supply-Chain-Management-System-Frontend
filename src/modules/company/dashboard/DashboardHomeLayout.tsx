@@ -1,15 +1,28 @@
 "use client";
 
 import { Suspense, use } from "react";
+import { ErrorState } from "@/components/ErrorState";
 import { Link } from "@/components/navigation/Link";
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
-import type { TWorkspaceRole } from "@/modules/company/workspace-shell/workspace-nav";
+import { useReorderSuggestions } from "@/modules/company/purchase-orders/services/purchase-orders.service.hooks";
+import { useTasks } from "@/modules/company/tasks/services/tasks.service.hooks";
+import { buildTaskGroups } from "@/modules/company/tasks/task-groups";
+import { useTransferSuggestions } from "@/modules/company/transfers/services/transfers.service.hooks";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
-import { getDemoDashboard } from "./dashboard.demo";
+import {
+  buildApprovals,
+  buildMovements,
+  buildSpace,
+  buildStats,
+  buildStockFlow,
+  buildSuggestions,
+} from "./dashboard-view";
 import { DashboardSkeleton } from "./DashboardSkeleton";
+import { useDashboard, useSalesDashboard } from "./services/dashboard.service.hooks";
 import { ApprovalsSection } from "./sections/ApprovalsSection";
 import { MovementsSection } from "./sections/MovementsSection";
+import { SalesDashboardSection } from "./sections/SalesDashboardSection";
 import { SpaceUsedSection } from "./sections/SpaceUsedSection";
 import { StaffTasksSection } from "./sections/StaffTasksSection";
 import { StatCards } from "./sections/StatCards";
@@ -22,44 +35,99 @@ type TDashboardHomeLayoutProps = {
 
 export function DashboardHomeLayout(props: TDashboardHomeLayoutProps) {
   const { params } = props;
-  const { role, userName } = useWorkspaceSession();
 
   return (
     <Suspense fallback={<DashboardSkeleton />}>
-      <DashboardContent params={params} role={role} userName={userName} />
+      <DashboardContent params={params} />
     </Suspense>
   );
 }
 
-type TDashboardContentProps = {
-  params: Promise<{ companySlug: string }>;
-  role: TWorkspaceRole;
-  userName: string;
-};
-
-function DashboardContent(props: TDashboardContentProps) {
-  const { params, role, userName } = props;
+// The server answers a different payload for each role: the owner and the manager get the company
+// figures, a sales rep gets the month's own sales, other staff get their open jobs.
+function DashboardContent(props: TDashboardHomeLayoutProps) {
+  const { params } = props;
   const { companySlug } = use(params);
+  const { role, permissions } = useWorkspaceSession();
   const base = `/workspace/${companySlug}`;
-  const data = getDemoDashboard(role);
 
-  if (data.variant === "staff") {
+  if (role === "staff") {
+    return permissions.includes("take-sales-orders") ? (
+      <SalesDashboard base={base} />
+    ) : (
+      <StaffDashboard base={base} />
+    );
+  }
+  return <ManagementDashboard role={role} base={base} />;
+}
+
+type TBaseProps = { base: string };
+
+function StaffDashboard(props: TBaseProps) {
+  const { base } = props;
+  const tasksQuery = useTasks();
+
+  return (
+    <div className="flex flex-col gap-8">
+      <PageHeader title="Dashboard" description="Your jobs for today." />
+      {tasksQuery.isPending ? (
+        <DashboardSkeleton />
+      ) : tasksQuery.isError ? (
+        <ErrorState message={tasksQuery.error.message} onRetry={() => tasksQuery.refetch()} />
+      ) : (
+        <StaffTasksSection groups={buildTaskGroups(tasksQuery.data)} base={base} />
+      )}
+    </div>
+  );
+}
+
+function SalesDashboard(props: TBaseProps) {
+  const { base } = props;
+  const salesQuery = useSalesDashboard();
+
+  return (
+    <div className="flex flex-col gap-8">
+      <PageHeader title="Dashboard" description="Your sales this month." />
+      {salesQuery.isPending ? (
+        <DashboardSkeleton />
+      ) : salesQuery.isError ? (
+        <ErrorState message={salesQuery.error.message} onRetry={() => salesQuery.refetch()} />
+      ) : (
+        <SalesDashboardSection data={salesQuery.data} base={base} />
+      )}
+    </div>
+  );
+}
+
+type TManagementDashboardProps = TBaseProps & { role: "owner" | "manager" };
+
+function ManagementDashboard(props: TManagementDashboardProps) {
+  const { role, base } = props;
+  const { userName } = useWorkspaceSession();
+  const dashboardQuery = useDashboard(role);
+  const reorderQuery = useReorderSuggestions();
+  const transferQuery = useTransferSuggestions(true);
+
+  if (dashboardQuery.isPending) return <DashboardSkeleton />;
+  if (dashboardQuery.isError) {
     return (
-      <div className="flex flex-col gap-8">
-        <PageHeader title="Dashboard" description="Your jobs for today." />
-        <StaffTasksSection tasks={data.tasks} upNext={data.upNext} base={base} />
-      </div>
+      <ErrorState message={dashboardQuery.error.message} onRetry={() => dashboardQuery.refetch()} />
     );
   }
 
+  const data = dashboardQuery.data;
+  const approvals = buildApprovals(data);
+  const suggestions = buildSuggestions(
+    reorderQuery.data?.pages[0]?.data.find((item) => item.orderNow),
+    transferQuery.data?.[0],
+  );
   const firstName = userName.split(" ")[0];
-  const waiting = `${data.approvals.length} approvals and ${data.suggestions.length} suggestions need you`;
 
   return (
     <div className="flex flex-col gap-8">
       <PageHeader
         title={`Welcome back, ${firstName}`}
-        description={waiting}
+        description={`${approvals.length} things and ${suggestions.length} suggestions need you`}
         actions={
           <>
             <Button asChild variant="secondary" size="sm">
@@ -75,18 +143,18 @@ function DashboardContent(props: TDashboardContentProps) {
           </>
         }
       />
-      <StatCards stats={data.stats} base={base} />
-      <SuggestionsSection suggestions={data.suggestions} base={base} />
+      <StatCards stats={buildStats(data)} base={base} />
+      {suggestions.length > 0 && <SuggestionsSection suggestions={suggestions} base={base} />}
       <div className="grid gap-6 xl:grid-cols-[2fr_1fr]">
         <div className="flex min-w-0 flex-col gap-6">
-          <StockFlowSection days={data.stockFlow} />
-          <ApprovalsSection approvals={data.approvals} base={base} />
+          <StockFlowSection days={buildStockFlow(data)} />
+          <ApprovalsSection approvals={approvals} base={base} />
         </div>
         <div className="flex min-w-0 flex-col gap-6">
-          <SpaceUsedSection rows={data.space} />
+          <SpaceUsedSection rows={buildSpace(data)} />
         </div>
       </div>
-      <MovementsSection rows={data.movements} />
+      <MovementsSection rows={buildMovements(data)} />
     </div>
   );
 }

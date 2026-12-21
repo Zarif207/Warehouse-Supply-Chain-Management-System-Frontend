@@ -1,22 +1,66 @@
-export type TStatUnit = "bdt" | "count";
+import { z } from "zod";
+import { moneySchema } from "@/types/api/common";
+import { movementSchema } from "../inventory/inventory.types";
+import { salesOrderRowSchema } from "../sales-orders/sales-orders.types";
 
+// `GET /dashboard` for the owner and the manager. The manager's figures are for the warehouses
+// they manage; `supplierDue` is only for the owner.
+export const managementDashboardSchema = z.object({
+  dataAsOf: z.string(),
+  stockValue: moneySchema,
+  shopDue: moneySchema,
+  supplierDue: moneySchema.nullable(),
+  counts: z.object({
+    purchaseOrdersWaitingForApproval: z.number(),
+    salesOrdersPending: z.number(),
+    outForDelivery: z.number(),
+    lateArrivals: z.number(),
+    countsToApprove: z.number(),
+    batchesExpiringSoon: z.number(),
+    batchesExpired: z.number(),
+  }),
+  stockFlow: z.array(
+    z.object({ date: z.string(), piecesReceived: z.number(), piecesShipped: z.number() }),
+  ),
+  salesLast30Days: moneySchema,
+  warehouses: z.array(
+    z.object({
+      id: z.string(),
+      name: z.string(),
+      code: z.string(),
+      shelvesTotal: z.number(),
+      shelvesUsed: z.number(),
+      stockValue: moneySchema,
+    }),
+  ),
+  recentMovements: z.array(movementSchema),
+});
+export type TManagementDashboard = z.infer<typeof managementDashboardSchema>;
+
+// `GET /dashboard/sales` for a sales rep: this month's work and the open orders.
+export const salesDashboardSchema = z.object({
+  month: z.string(),
+  ordersDelivered: z.number(),
+  salesAmount: moneySchema,
+  uncollectedCash: moneySchema,
+  openOrders: z.array(salesOrderRowSchema),
+});
+export type TSalesDashboard = z.infer<typeof salesDashboardSchema>;
+
+// The shapes the dashboard sections draw. `dashboard-view.ts` builds them from the payloads.
 export type TDashboardStat = {
   id: string;
   label: string;
-  value: number;
-  unit: TStatUnit;
+  // Already formatted, for example "BDT 5,775,375.00" or "16".
+  value: string;
   hint: string;
   // Page under /workspace/[companySlug]/ where the user solves the problem.
   segment: string;
-  // A problem figure turns red when it is above zero.
-  isProblem?: boolean;
+  isProblem: boolean;
 };
-
-export type TSuggestionKind = "stockout" | "transfer" | "expiry";
 
 export type TDashboardSuggestion = {
   id: string;
-  kind: TSuggestionKind;
   label: string;
   title: string;
   detail: string;
@@ -35,19 +79,17 @@ export type TApprovalItem = {
   id: string;
   kind: string;
   title: string;
-  detail: string;
   segment: string;
 };
 
 export type TSpaceRow = {
   id: string;
   name: string;
-  // The right-hand figure, for example "78%" or "18 units".
+  // The right-hand figure, for example "78%".
   value: string;
   // 0 to 100, the width of the bar.
   share: number;
   detail: string;
-  tone: "normal" | "attention";
 };
 
 export type TMovementRow = {
@@ -59,36 +101,3 @@ export type TMovementRow = {
   change: number;
   by: string;
 };
-
-export type TDashboardTask = {
-  id: string;
-  label: string;
-  count: number;
-  hint: string;
-  segment: string;
-};
-
-export type TUpNextItem = {
-  id: string;
-  title: string;
-  meta: string;
-  segment: string;
-};
-
-export type TManagementDashboard = {
-  variant: "management";
-  stats: TDashboardStat[];
-  suggestions: TDashboardSuggestion[];
-  stockFlow: TStockFlowDay[];
-  approvals: TApprovalItem[];
-  space: TSpaceRow[];
-  movements: TMovementRow[];
-};
-
-export type TStaffDashboard = {
-  variant: "staff";
-  tasks: TDashboardTask[];
-  upNext: TUpNextItem[];
-};
-
-export type TDashboardData = TManagementDashboard | TStaffDashboard;

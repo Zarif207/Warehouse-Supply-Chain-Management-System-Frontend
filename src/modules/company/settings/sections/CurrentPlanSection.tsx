@@ -1,19 +1,18 @@
 import { Link } from "@/components/navigation/Link";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { formatBdt } from "@/lib/formatNumber";
-import type { TPublicPlan } from "@/modules/shared/plans/plans.types";
+import { formatMoney } from "@/lib/money";
 import type { TSubscription } from "../settings.types";
 import { describeEnd } from "../subscription/subscription-status";
 
 type TCurrentPlanSectionProps = {
   subscription: TSubscription;
-  plan?: TPublicPlan;
   subscriptionHref: string;
 };
 
 export function CurrentPlanSection(props: TCurrentPlanSectionProps) {
-  const { subscription, plan, subscriptionHref } = props;
+  const { subscription, subscriptionHref } = props;
+  const { plan } = subscription;
 
   return (
     <section aria-labelledby="plan-heading">
@@ -23,7 +22,7 @@ export function CurrentPlanSection(props: TCurrentPlanSectionProps) {
             Current plan
           </h3>
           <p className="text-display-sm">
-            {plan ? `${plan.name} · ${formatBdt(plan.price)} a month` : "Free trial"}
+            {plan ? `${plan.name} · ${formatMoney(plan.monthlyPrice)} a month` : "Free trial"}
           </p>
           <p className="text-body-sm text-muted">{describeEnd(subscription)}</p>
         </div>

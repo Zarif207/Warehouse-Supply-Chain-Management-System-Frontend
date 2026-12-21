@@ -1,100 +1,30 @@
-export type TReportWarehouse = { id: string; name: string };
+import { z } from "zod";
+import { moneySchema, refSchema } from "@/types/api/common";
 
-// At buying price, without quarantine.
-export type TStockValueRow = {
-  warehouseId: string;
-  category: string;
-  pieces: number;
-  value: number;
-};
+const warehouseRefSchema = z.object({ id: z.string(), name: z.string(), code: z.string() });
 
-export type TShopDueRow = {
-  id: string;
-  shop: string;
-  area: string;
-  due: number;
-  paymentDays: number;
-  // Age of the oldest unpaid order, in days.
-  oldestUnpaidDays: number;
-};
+export const lossKinds = ["DISPOSED", "COUNT_DIFFERENCE"] as const;
+export type TLossKind = (typeof lossKinds)[number];
 
-export type TExpiringRow = {
-  id: string;
-  warehouseId: string;
-  product: string;
-  batch: string;
-  // ISO date.
-  expiresOn: string;
-  pieces: number;
-  value: number;
-};
-
-export type TSupplierPayableRow = {
-  id: string;
-  supplier: string;
-  // Goods received x price, before debit notes.
-  received: number;
-  debitNotes: number;
-  paid: number;
-};
-
-export type TTransferDifferenceRow = {
-  id: string;
-  number: string;
-  // ISO date.
-  receivedOn: string;
-  fromWarehouseId: string;
-  toWarehouseId: string;
-  product: string;
-  missing: number;
-  damaged: number;
-  value: number;
-};
-
-export type TLossRow = {
-  id: string;
-  // ISO date.
-  date: string;
-  warehouseId: string;
-  product: string;
-  kind: "disposed" | "count_correction";
-  pieces: number;
-  value: number;
-  reason: string;
-  recordedBy: string;
-  approvedBy: string;
-};
-
-export type TMonthRow = {
-  // Short name such as "Jul".
-  month: string;
-  warehouseId: string;
-  sales: number;
-  stockValue: number;
-};
-
-export type TProductSalesRow = {
-  product: string;
-  units: number;
-  revenue: number;
-  // Buying price of the sold units.
-  cost: number;
-  daysOfStockLeft: number;
-};
-
-export type TReportPeriod = "30" | "90" | "180";
-
-export type TReportsData = {
-  // ISO date the figures were read.
-  asOf: string;
-  warehouses: TReportWarehouse[];
-  expiringSoonDays: number;
-  stockValue: TStockValueRow[];
-  shopDues: TShopDueRow[];
-  expiring: TExpiringRow[];
-  supplierPayables: TSupplierPayableRow[];
-  transferDifferences: TTransferDifferenceRow[];
-  losses: TLossRow[];
-  months: TMonthRow[];
-  topSellers: Record<TReportPeriod, TProductSalesRow[]>;
-};
+// `GET /reports`: the figures of the report library, read at `dataAsOf`. A manager gets the
+// warehouses they manage; supplier dues are for the owner only.
+export const reportsSchema = z.object({
+  dataAsOf: z.string(),
+  stockValueByWarehouse: z.array(z.object({ warehouse: warehouseRefSchema, value: moneySchema })),
+  shopDues: z.array(z.object({ shop: refSchema, due: moneySchema })),
+  supplierDues: z.array(z.object({ supplier: refSchema, due: moneySchema })).default([]),
+  losses: z.array(
+    z.object({
+      kind: z.enum(lossKinds),
+      product: z.object({ id: z.string(), name: z.string(), sku: z.string() }),
+      warehouse: warehouseRefSchema,
+      quantity: z.number(),
+      value: moneySchema,
+      at: z.string(),
+    }),
+  ),
+  transferDifferences: z.array(
+    z.object({ transferNumber: z.string(), value: moneySchema, receivedAt: z.string() }),
+  ),
+});
+export type TReports = z.infer<typeof reportsSchema>;

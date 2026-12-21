@@ -2,14 +2,15 @@
 
 import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
+import { ErrorState } from "@/components/ErrorState";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
-import { placeholderPlanUsage } from "@/modules/company/workspace-shell/plan-usage.demo";
+import { isApiError } from "@/lib/apiError";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
-import { demoPublicPlans } from "@/modules/shared/plans/plans.demo";
 import { SettingsNav } from "../sections/SettingsNav";
-import { demoSubscription } from "../settings.demo";
 import { SubscriptionSection } from "./sections/SubscriptionSection";
+import { usePlans } from "@/modules/shared/plans/services/plans.service.hooks";
+import { useSubscription } from "./services/subscription.service.hooks";
 
 type TSubscriptionHomeLayoutProps = {
   params: Promise<{ companySlug: string }>;
@@ -36,21 +37,37 @@ function SubscriptionContent(props: TSubscriptionHomeLayoutProps) {
   const { companySlug } = use(params);
   const { role } = useWorkspaceSession();
   const base = `/workspace/${companySlug}`;
-
   // Only the owner changes the plan (PRD roles table). The backend enforces this too.
-  if (role !== "owner") {
-    return <AccessDenied backHref={`${base}/dashboard`} />;
+  const isOwner = role === "owner";
+  const subscriptionQuery = useSubscription(isOwner);
+  const plansQuery = usePlans(isOwner);
+
+  if (!isOwner) return <AccessDenied backHref={`${base}/dashboard`} />;
+  const error = subscriptionQuery.error ?? plansQuery.error;
+  if (error) {
+    if (isApiError(error) && error.kind === "forbidden") {
+      return <AccessDenied backHref={`${base}/dashboard`} />;
+    }
+    return (
+      <ErrorState
+        message={error.message}
+        onRetry={() => {
+          void subscriptionQuery.refetch();
+          void plansQuery.refetch();
+        }}
+      />
+    );
   }
+
+  const subscription = subscriptionQuery.data;
+  const plans = plansQuery.data;
+  if (!subscription || !plans) return <SubscriptionSkeleton />;
 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-4">
       <SettingsNav base={base} current="subscription" />
       <div className="min-w-0 lg:col-span-3">
-        <SubscriptionSection
-          initialSubscription={demoSubscription}
-          plans={demoPublicPlans}
-          usage={placeholderPlanUsage}
-        />
+        <SubscriptionSection subscription={subscription} plans={plans} />
       </div>
     </div>
   );

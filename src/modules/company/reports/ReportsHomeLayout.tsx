@@ -2,11 +2,13 @@
 
 import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
+import { ErrorState } from "@/components/ErrorState";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
+import { isApiError } from "@/lib/apiError";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
-import { getDemoReports } from "./reports.demo";
 import { ReportsSection } from "./sections/ReportsSection";
+import { useReports } from "./services/reports.service.hooks";
 
 type TReportsHomeLayoutProps = {
   params: Promise<{ companySlug: string }>;
@@ -27,17 +29,23 @@ function ReportsContent(props: TReportsHomeLayoutProps) {
   const { companySlug } = use(params);
   const { role } = useWorkspaceSession();
   const base = `/workspace/${companySlug}`;
-
   // Owner and managers read reports; staff do not. The backend enforces this too.
-  if (role === "staff") {
-    return <AccessDenied backHref={`${base}/dashboard`} />;
+  const isStaff = role === "staff";
+  const reportsQuery = useReports(!isStaff);
+
+  if (isStaff) return <AccessDenied backHref={`${base}/dashboard`} />;
+  if (reportsQuery.isPending) return <ReportsSkeleton />;
+  if (reportsQuery.isError) {
+    const error = reportsQuery.error;
+    if (isApiError(error) && error.kind === "forbidden") {
+      return <AccessDenied backHref={`${base}/dashboard`} />;
+    }
+    return <ErrorState message={error.message} onRetry={() => reportsQuery.refetch()} />;
   }
 
-  return <ReportsSection data={getDemoReports(role)} base={base} />;
+  return <ReportsSection data={reportsQuery.data} base={base} />;
 }
 
-// The header sits in the section because it holds the period filter. This skeleton keeps the same
-// shape while the section loads.
 function ReportsSkeleton() {
   return (
     <div className="flex flex-col gap-6" aria-hidden="true">
@@ -47,7 +55,6 @@ function ReportsSkeleton() {
           <Skeleton key={index} className="h-32 w-full" />
         ))}
       </div>
-      <Skeleton className="h-80 w-full" />
       <Skeleton className="h-72 w-full" />
     </div>
   );

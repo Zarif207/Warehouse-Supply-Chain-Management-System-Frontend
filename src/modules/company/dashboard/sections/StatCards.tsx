@@ -1,5 +1,4 @@
 import { StatCard } from "@/components/StatCard";
-import { formatBdt, formatCount } from "@/lib/formatNumber";
 import type { TDashboardStat } from "../dashboard.types";
 
 type TStatCardsProps = {
@@ -16,10 +15,10 @@ export function StatCards(props: TStatCardsProps) {
         <li key={stat.id}>
           <StatCard
             label={stat.label}
-            value={stat.unit === "bdt" ? formatBdt(stat.value) : formatCount(stat.value)}
+            value={stat.value}
             hint={stat.hint}
             href={`${base}/${stat.segment}`}
-            isProblem={stat.isProblem === true && stat.value > 0}
+            isProblem={stat.isProblem}
           />
         </li>
       ))}

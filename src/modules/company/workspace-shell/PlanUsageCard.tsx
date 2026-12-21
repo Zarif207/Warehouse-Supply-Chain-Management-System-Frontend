@@ -1,4 +1,4 @@
-import type { TPlanUsage } from "./plan-usage.demo";
+import type { TPlanUsage } from "./plan-usage";
 
 type TPlanUsageCardProps = {
   usage: TPlanUsage;

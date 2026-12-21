@@ -12,21 +12,20 @@ import {
 } from "@/components/ui/table";
 import { cn } from "@/lib/cn";
 import { buildReport, reportLibrary, type TReportId } from "../report-tables";
-import type { TReportPeriod, TReportsData } from "../reports.types";
+import type { TReports } from "../reports.types";
 
 type TReportLibraryProps = {
   // The open report, so a button elsewhere on the page can move focus to it.
   openReportRef: RefObject<HTMLElement | null>;
-  data: TReportsData;
-  period: TReportPeriod;
+  data: TReports;
   selectedId: TReportId;
   onSelect: (id: TReportId) => void;
 };
 
 export function ReportLibrary(props: TReportLibraryProps) {
-  const { openReportRef, data, period, selectedId, onSelect } = props;
+  const { openReportRef, data, selectedId, onSelect } = props;
   const selected = reportLibrary.find((report) => report.id === selectedId) ?? reportLibrary[0];
-  const { note, columns, rows, total, empty } = buildReport(selectedId, data, period);
+  const { note, columns, rows, total, empty } = buildReport(selectedId, data);
 
   return (
     <div className="flex flex-col gap-4">

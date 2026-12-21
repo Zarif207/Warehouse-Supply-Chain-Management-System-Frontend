@@ -7,13 +7,14 @@ type TStockFlowSectionProps = {
 
 export function StockFlowSection(props: TStockFlowSectionProps) {
   const { days } = props;
-  const peak = Math.max(...days.flatMap((day) => [day.received, day.shipped]));
+  // A quiet week has no pieces at all, so the peak never drops below 1.
+  const peak = Math.max(1, ...days.flatMap((day) => [day.received, day.shipped]));
   const labelled = [days[0], days[Math.floor(days.length / 2)], days[days.length - 1]];
 
   return (
     <Card>
       <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <CardTitle>Stock in vs out, last 14 days</CardTitle>
+        <CardTitle>Stock in vs out, last {days.length} days</CardTitle>
         <ul className="flex items-center gap-4 text-caption-sm text-muted">
           <li className="flex items-center gap-1.5">
             <span className="size-2.5 rounded-full bg-ink" aria-hidden="true" />

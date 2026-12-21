@@ -7,7 +7,8 @@ import { SidebarNavSkeleton } from "@/components/navigation/SidebarNavSkeleton";
 import { PlanUsageCard } from "./PlanUsageCard";
 import { WorkspaceNav } from "./WorkspaceNav";
 import { WorkspaceTopbar } from "./WorkspaceTopbar";
-import { placeholderPlanUsage } from "./plan-usage.demo";
+import { useSubscription } from "../settings/subscription/services/subscription.service.hooks";
+import { toPlanUsage } from "./plan-usage";
 import { useWorkspaceSession } from "./WorkspaceSessionProvider";
 
 type TWorkspaceShellProps = {
@@ -17,7 +18,8 @@ type TWorkspaceShellProps = {
 export function WorkspaceShell(props: TWorkspaceShellProps) {
   const { children } = props;
   const { userName, role, permissions, companies } = useWorkspaceSession();
-  const planUsage = placeholderPlanUsage;
+  const subscriptionQuery = useSubscription(role === "owner");
+  const planUsage = subscriptionQuery.data ? toPlanUsage(subscriptionQuery.data) : null;
 
   return (
     <div className="flex min-h-svh bg-surface-soft">
@@ -30,7 +32,7 @@ export function WorkspaceShell(props: TWorkspaceShellProps) {
             <WorkspaceNav role={role} permissions={permissions} />
           </Suspense>
         </div>
-        {role === "owner" && (
+        {role === "owner" && planUsage && (
           <div className="shrink-0 p-3">
             <PlanUsageCard usage={planUsage} />
           </div>

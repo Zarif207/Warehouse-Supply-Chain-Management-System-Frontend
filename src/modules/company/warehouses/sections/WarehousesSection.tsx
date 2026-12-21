@@ -17,8 +17,9 @@ import { WarehouseFormDialog } from "./WarehouseFormDialog";
 type TWarehousesSectionProps = {
   warehouses: TWarehouse[];
   base: string;
-  planName: string;
-  warehousesLimit: number;
+  // Both are missing during a trial that has no plan yet; the server then sets the limit.
+  planName?: string;
+  warehousesLimit?: number;
 };
 
 export function WarehousesSection(props: TWarehousesSectionProps) {
@@ -26,7 +27,8 @@ export function WarehousesSection(props: TWarehousesSectionProps) {
   const [isAdding, setIsAdding] = useState(false);
   const [serverErrors, setServerErrors] = useState<Record<string, string>>({});
   const create = useCreateWarehouse();
-  const remaining = Math.max(0, warehousesLimit - warehouses.length);
+  const remaining =
+    warehousesLimit === undefined ? null : Math.max(0, warehousesLimit - warehouses.length);
 
   const closeForm = () => {
     setIsAdding(false);
@@ -71,9 +73,11 @@ export function WarehousesSection(props: TWarehousesSectionProps) {
           >
             <span className="text-title-md">+ Add a warehouse</span>
             <span className="text-body-sm text-muted">
-              {remaining === 0
-                ? `The ${planName} plan allows ${warehousesLimit} warehouses`
-                : `${remaining} more on the ${planName} plan`}
+              {remaining === null
+                ? "Choose a plan to see how many fit"
+                : remaining === 0
+                  ? `The ${planName} plan allows ${warehousesLimit} warehouses`
+                  : `${remaining} more on the ${planName} plan`}
             </span>
           </button>
         </li>

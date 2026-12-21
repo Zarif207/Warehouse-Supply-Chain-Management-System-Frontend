@@ -1,24 +1,28 @@
 "use client";
 
-import { Printer } from "lucide-react";
+import { Download, Printer } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useRef } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { StatCard } from "@/components/StatCard";
 import { Button } from "@/components/ui/button";
-import { Select } from "@/components/ui/select";
-import { formatBdt, formatCount } from "@/lib/formatNumber";
+import { formatCount } from "@/lib/formatNumber";
+import { formatMoney } from "@/lib/money";
 import { setUrlParam } from "@/lib/urlFilters";
-import { defaultReportId, type TReportId, toReportId } from "../report-tables";
-import { defaultPeriod, getSummary, periods, toPeriod } from "../reports-calc";
-import type { TReportsData } from "../reports.types";
-import { MonthlyChart } from "./MonthlyChart";
+import { toCsv } from "@/modules/company/inventory/inventory-calc";
+import {
+  buildReport,
+  defaultReportId,
+  sumMoney,
+  toReportId,
+  type TReportId,
+} from "../report-tables";
+import type { TReports } from "../reports.types";
 import { ReportLibrary } from "./ReportLibrary";
-import { TopSellersTable } from "./TopSellersTable";
 import { WarehouseComparison } from "./WarehouseComparison";
 
 type TReportsSectionProps = {
-  data: TReportsData;
+  data: TReports;
   base: string;
 };
 
@@ -26,14 +30,19 @@ export function ReportsSection(props: TReportsSectionProps) {
   const { data, base } = props;
   const searchParams = useSearchParams();
   const openReportRef = useRef<HTMLElement>(null);
-
-  const period = toPeriod(searchParams.get("period"));
   const reportId = toReportId(searchParams.get("report"));
-  const summary = getSummary(data, period);
-  const canCompare = data.warehouses.length > 1;
-  const scope = canCompare
-    ? "all warehouses"
-    : data.warehouses.map((warehouse) => warehouse.name).join(", ");
+
+  const canCompare = data.stockValueByWarehouse.length > 1;
+  const warehouses = data.stockValueByWarehouse.map((row) => ({
+    id: row.warehouse.id,
+    name: row.warehouse.name,
+    stockValue: row.value,
+    losses: sumMoney(
+      data.losses
+        .filter((loss) => loss.warehouse.id === row.warehouse.id)
+        .map((loss) => loss.value),
+    ),
+  }));
 
   const openReport = (id: TReportId) => {
     setUrlParam("report", id, defaultReportId);
@@ -41,25 +50,35 @@ export function ReportsSection(props: TReportsSectionProps) {
     openReportRef.current?.scrollIntoView({ block: "start" });
   };
 
+  // The CSV is the open table as it shows on screen, so it matches what was printed.
+  const downloadCsv = () => {
+    const { columns, rows, total } = buildReport(reportId, data);
+    const url = URL.createObjectURL(
+      new Blob(
+        [toCsv([columns.map((column) => column.label), ...rows.map((row) => row.cells), total])],
+        {
+          type: "text/csv;charset=utf-8",
+        },
+      ),
+    );
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${reportId}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Reports"
-        description={`Stock value, shop dues and losses. Last ${period} days, ${scope}.`}
+        description="Stock value, shop dues and losses, as they stood on the day shown in each report."
         actions={
           <div className="flex flex-wrap items-center gap-3 print:hidden">
-            <Select
-              aria-label="Period"
-              className="h-12"
-              value={period}
-              onChange={(event) => setUrlParam("period", event.target.value, defaultPeriod)}
-            >
-              {periods.map((item) => (
-                <option key={item} value={item}>
-                  Last {item} days
-                </option>
-              ))}
-            </Select>
+            <Button variant="secondary" onClick={downloadCsv}>
+              <Download aria-hidden="true" />
+              Download CSV
+            </Button>
             <Button onClick={() => window.print()}>
               <Printer aria-hidden="true" />
               Print or save as PDF
@@ -72,55 +91,43 @@ export function ReportsSection(props: TReportsSectionProps) {
         <li>
           <StatCard
             label="Stock value"
-            value={formatBdt(summary.stockValue)}
+            value={formatMoney(sumMoney(data.stockValueByWarehouse.map((row) => row.value)))}
             hint="At buying price, without quarantine"
           />
         </li>
         <li>
           <StatCard
             label="Total shop dues"
-            value={formatBdt(summary.shopDues)}
-            hint={`From ${formatCount(summary.shopsWithDue)} shops`}
+            value={formatMoney(sumMoney(data.shopDues.map((row) => row.due)))}
+            hint={`From ${formatCount(data.shopDues.length)} shops`}
             href={`${base}/customers`}
-          />
-        </li>
-        <li>
-          <StatCard
-            label="Overdue shops"
-            value={formatCount(summary.overdueShops)}
-            hint={`${formatBdt(summary.overdueAmount)} past the payment date`}
-            href={`${base}/customers`}
-            isProblem={summary.overdueShops > 0}
           />
         </li>
         <li>
           <StatCard
             label="Losses"
-            value={formatBdt(summary.losses)}
-            hint="Disposed or lost, at buying price"
+            value={formatMoney(sumMoney(data.losses.map((row) => row.value)))}
+            hint={`${formatCount(data.losses.length)} disposals and count corrections`}
+            isProblem={data.losses.length > 0}
+          />
+        </li>
+        <li>
+          <StatCard
+            label="Transfer differences"
+            value={formatMoney(sumMoney(data.transferDifferences.map((row) => row.value)))}
+            hint={`${formatCount(data.transferDifferences.length)} transfers with a difference`}
+            href={`${base}/transfers`}
           />
         </li>
       </ul>
 
-      <div className="grid gap-6 xl:grid-cols-3">
-        <div className={canCompare ? "min-w-0 xl:col-span-2" : "min-w-0 xl:col-span-3"}>
-          <MonthlyChart rows={data.months} asOf={data.asOf} />
-        </div>
-        {canCompare && (
-          <WarehouseComparison
-            warehouses={summary.warehouses}
-            period={period}
-            onOpenLosses={() => openReport("losses")}
-          />
-        )}
-      </div>
-
-      <TopSellersTable rows={data.topSellers[period]} />
+      {canCompare && (
+        <WarehouseComparison warehouses={warehouses} onOpenLosses={() => openReport("losses")} />
+      )}
 
       <ReportLibrary
         openReportRef={openReportRef}
         data={data}
-        period={period}
         selectedId={reportId}
         onSelect={openReport}
       />

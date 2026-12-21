@@ -18,20 +18,19 @@ import {
 import { formatDate } from "@/lib/formatDate";
 import { getInitials } from "@/modules/company/workspace-shell/workspace-labels";
 import { describeRole } from "../employee-access";
-import type { TEmployee, TWarehouseOption } from "../employees.types";
+import type { TMember } from "../employees.types";
 
-type TEmployeesTableProps = {
-  employees: TEmployee[];
-  warehouses: TWarehouseOption[];
-  onEditAccess: (employee: TEmployee) => void;
-  onResend: (employee: TEmployee) => void;
-  onCancelInvitation: (employee: TEmployee) => void;
-  onMakeInactive: (employee: TEmployee) => void;
-  onMakeActive: (employee: TEmployee) => void;
+type TMembersTableProps = {
+  employees: TMember[];
+  onEditAccess: (employee: TMember) => void;
+  onResend: (employee: TMember) => void;
+  onCancelInvitation: (employee: TMember) => void;
+  onMakeInactive: (employee: TMember) => void;
+  onMakeActive: (employee: TMember) => void;
 };
 
-export function EmployeesTable(props: TEmployeesTableProps) {
-  const { employees, warehouses, ...actions } = props;
+export function EmployeesTable(props: TMembersTableProps) {
+  const { employees, ...actions } = props;
 
   return (
     <Table>
@@ -49,28 +48,21 @@ export function EmployeesTable(props: TEmployeesTableProps) {
       </TableHeader>
       <TableBody>
         {employees.map((employee) => (
-          <EmployeeRow key={employee.id} employee={employee} warehouses={warehouses} {...actions} />
+          <EmployeeRow key={employee.id} employee={employee} {...actions} />
         ))}
       </TableBody>
     </Table>
   );
 }
 
-type TEmployeeRowProps = Omit<TEmployeesTableProps, "employees"> & { employee: TEmployee };
+type TMemberRowProps = Omit<TMembersTableProps, "employees"> & { employee: TMember };
 
-function EmployeeRow(props: TEmployeeRowProps) {
-  const {
-    employee,
-    warehouses,
-    onEditAccess,
-    onResend,
-    onCancelInvitation,
-    onMakeInactive,
-    onMakeActive,
-  } = props;
-  const warehouseNames = employee.warehouseIds
-    .map((id) => warehouses.find((warehouse) => warehouse.id === id)?.name ?? id)
-    .join(", ");
+function EmployeeRow(props: TMemberRowProps) {
+  const { employee, onEditAccess, onResend, onCancelInvitation, onMakeInactive, onMakeActive } =
+    props;
+  const warehouseNames = employee.warehouses.map((warehouse) => warehouse.name).join(", ");
+  // The owner role cannot be edited or made inactive from the screen (the owner is whoever created the company).
+  const isOwner = employee.role === "OWNER";
 
   return (
     <TableRow>
@@ -90,68 +82,72 @@ function EmployeeRow(props: TEmployeeRowProps) {
       </TableCell>
       <TableCell>{describeRole(employee)}</TableCell>
       <TableCell className="text-muted">{warehouseNames}</TableCell>
-      <TableCell className="whitespace-nowrap text-muted">{employee.lastActive}</TableCell>
+      <TableCell className="whitespace-nowrap text-muted">
+        {employee.lastActiveAt ? formatDate(employee.lastActiveAt) : "—"}
+      </TableCell>
       <TableCell>
         <StatusCell employee={employee} />
       </TableCell>
       <TableCell className="text-right">
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="icon" size="icon" aria-label={`Actions for ${employee.name}`}>
-              <MoreHorizontal aria-hidden="true" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            {employee.status !== "inactive" && (
-              <DropdownMenuItem onSelect={() => onEditAccess(employee)}>
-                View and edit access
-              </DropdownMenuItem>
-            )}
-            {employee.status === "invited" && (
-              <>
-                <DropdownMenuItem onSelect={() => onResend(employee)}>
-                  Resend invitation
+        {!isOwner && (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="icon" size="icon" aria-label={`Actions for ${employee.name}`}>
+                <MoreHorizontal aria-hidden="true" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              {employee.status !== "INACTIVE" && (
+                <DropdownMenuItem onSelect={() => onEditAccess(employee)}>
+                  View and edit access
                 </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => onCancelInvitation(employee)}>
-                  Cancel invitation
+              )}
+              {employee.status === "INVITED" && (
+                <>
+                  <DropdownMenuItem onSelect={() => onResend(employee)}>
+                    Resend invitation
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => onCancelInvitation(employee)}>
+                    Cancel invitation
+                  </DropdownMenuItem>
+                </>
+              )}
+              {employee.status === "ACTIVE" && (
+                <DropdownMenuItem onSelect={() => onMakeInactive(employee)}>
+                  Make inactive
                 </DropdownMenuItem>
-              </>
-            )}
-            {employee.status === "active" && (
-              <DropdownMenuItem onSelect={() => onMakeInactive(employee)}>
-                Make inactive
-              </DropdownMenuItem>
-            )}
-            {employee.status === "inactive" && (
-              <DropdownMenuItem onSelect={() => onMakeActive(employee)}>
-                Make active
-              </DropdownMenuItem>
-            )}
-          </DropdownMenuContent>
-        </DropdownMenu>
+              )}
+              {employee.status === "INACTIVE" && (
+                <DropdownMenuItem onSelect={() => onMakeActive(employee)}>
+                  Make active
+                </DropdownMenuItem>
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
       </TableCell>
     </TableRow>
   );
 }
 
-function StatusCell(props: { employee: TEmployee }) {
+function StatusCell(props: { employee: TMember }) {
   const { employee } = props;
 
-  if (employee.status === "invited") {
+  if (employee.status === "INVITED") {
     return (
       <div className="flex flex-col items-start gap-1">
         <Badge variant="primary">Invitation sent</Badge>
-        {employee.invitationExpiresAt && (
+        {employee.invitation?.expiresAt && (
           <span className="text-body-sm text-muted">
-            Valid until {formatDate(employee.invitationExpiresAt)}
+            Valid until {formatDate(employee.invitation.expiresAt.slice(0, 10))}
           </span>
         )}
       </div>
     );
   }
   return (
-    <Badge variant={employee.status === "active" ? "neutral" : "outline"}>
-      {employee.status === "active" ? "Active" : "Inactive"}
+    <Badge variant={employee.status === "ACTIVE" ? "neutral" : "outline"}>
+      {employee.status === "ACTIVE" ? "Active" : "Inactive"}
     </Badge>
   );
 }

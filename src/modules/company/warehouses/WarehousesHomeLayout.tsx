@@ -7,7 +7,8 @@ import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError } from "@/lib/apiError";
 import { formatCount } from "@/lib/formatNumber";
-import { placeholderPlanUsage } from "@/modules/company/workspace-shell/plan-usage.demo";
+import { useSubscription } from "@/modules/company/settings/subscription/services/subscription.service.hooks";
+import { toPlanUsage } from "@/modules/company/workspace-shell/plan-usage";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { WarehousesSection } from "./sections/WarehousesSection";
 import { useWarehouses } from "./services/warehouses.service.hooks";
@@ -31,7 +32,8 @@ function WarehousesContent(props: TWarehousesHomeLayoutProps) {
   const { companySlug } = use(params);
   const { role } = useWorkspaceSession();
   const warehousesQuery = useWarehouses();
-  const planUsage = placeholderPlanUsage;
+  const subscriptionQuery = useSubscription(role === "owner");
+  const planUsage = subscriptionQuery.data ? toPlanUsage(subscriptionQuery.data) : null;
   const base = `/workspace/${companySlug}`;
 
   // Only the owner creates and manages warehouses (PRD roles table). The backend enforces this too.
@@ -61,8 +63,8 @@ function WarehousesContent(props: TWarehousesHomeLayoutProps) {
       <WarehousesSection
         warehouses={warehouses}
         base={base}
-        planName={planUsage.planName}
-        warehousesLimit={planUsage.warehousesLimit}
+        planName={planUsage?.planName}
+        warehousesLimit={planUsage?.warehousesLimit}
       />
     </div>
   );
