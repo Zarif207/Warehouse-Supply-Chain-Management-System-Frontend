@@ -12,55 +12,66 @@ import { FieldError } from "@/components/ui/field-error";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
-type TSendBackDialogProps = {
+type TReasonDialogProps = {
   open: boolean;
-  onSend: (reason: string) => void;
+  title: string;
+  description: string;
+  confirmLabel: string;
+  saving: boolean;
+  onConfirm: (reason: string) => void;
   onClose: () => void;
 };
 
-export function SendBackDialog(props: TSendBackDialogProps) {
-  const { open, onSend, onClose } = props;
+// A reason is saved with the action: cancelling an order, confirming over the credit limit (F1), reversing a payment.
+export function ReasonDialog(props: TReasonDialogProps) {
+  const { open, title, description, confirmLabel, saving, onConfirm, onClose } = props;
 
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>Send back to draft</DialogTitle>
-          <DialogDescription>
-            The manager sees your reason and can change the order before sending it again.
-          </DialogDescription>
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
-        <SendBackForm onSend={onSend} onCancel={onClose} />
+        <ReasonForm
+          confirmLabel={confirmLabel}
+          saving={saving}
+          onConfirm={onConfirm}
+          onCancel={onClose}
+        />
       </DialogContent>
     </Dialog>
   );
 }
 
-type TSendBackFormProps = {
-  onSend: (reason: string) => void;
+type TReasonFormProps = {
+  confirmLabel: string;
+  saving: boolean;
+  onConfirm: (reason: string) => void;
   onCancel: () => void;
 };
 
-function SendBackForm(props: TSendBackFormProps) {
-  const { onSend, onCancel } = props;
+// Lives inside the dialog content, so it starts empty every time the dialog opens.
+function ReasonForm(props: TReasonFormProps) {
+  const { confirmLabel, saving, onConfirm, onCancel } = props;
   const [reason, setReason] = useState("");
   const [error, setError] = useState("");
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!reason.trim()) {
-      setError("Write a reason so the manager knows what to change.");
+      setError("Write a reason. It is saved with the order.");
       return;
     }
-    onSend(reason.trim());
+    onConfirm(reason.trim());
   };
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <Label htmlFor="po-send-back-reason">Reason</Label>
+        <Label htmlFor="reason-dialog-text">Reason</Label>
         <Textarea
-          id="po-send-back-reason"
+          id="reason-dialog-text"
           value={reason}
           aria-invalid={error ? true : undefined}
           onChange={(event) => setReason(event.target.value)}
@@ -69,9 +80,11 @@ function SendBackForm(props: TSendBackFormProps) {
       </div>
       <DialogFooter>
         <Button variant="secondary" onClick={onCancel}>
-          Cancel
+          Back
         </Button>
-        <Button type="submit">Send back</Button>
+        <Button type="submit" disabled={saving}>
+          {confirmLabel}
+        </Button>
       </DialogFooter>
     </form>
   );

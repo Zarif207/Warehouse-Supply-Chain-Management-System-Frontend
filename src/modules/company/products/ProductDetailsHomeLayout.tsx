@@ -1,17 +1,19 @@
+"use client";
+
 import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, use } from "react";
+import { AccessDenied } from "@/components/AccessDenied";
+import { ErrorState } from "@/components/ErrorState";
 import { Link } from "@/components/navigation/Link";
 import { Skeleton } from "@/components/ui/skeleton";
+import { isApiError } from "@/lib/apiError";
 import {
-  demoDailySales,
-  demoIncoming,
-  demoMovements,
-  demoQuarantineRows,
-  demoStockRows,
-  inventoryToday,
-} from "@/modules/company/inventory/inventory.demo";
-import { demoProducts } from "./products.demo";
+  useInventoryProduct,
+  useStockMovements,
+} from "@/modules/company/inventory/services/inventory.service.hooks";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
+import { useProduct } from "./services/products.service.hooks";
 import { ProductDetailsSection } from "./sections/ProductDetailsSection";
 
 type TProductDetailsHomeLayoutProps = {
@@ -28,31 +30,46 @@ export function ProductDetailsHomeLayout(props: TProductDetailsHomeLayoutProps) 
   );
 }
 
-async function DetailsContent(props: TProductDetailsHomeLayoutProps) {
+function DetailsContent(props: TProductDetailsHomeLayoutProps) {
   const { params } = props;
-  const { companySlug, productId } = await params;
-  const product = demoProducts.find((item) => item.id === productId);
-  if (!product) notFound();
+  const { companySlug, productId } = use(params);
+  const base = `/workspace/${companySlug}`;
+  const { role } = useWorkspaceSession();
+  const productQuery = useProduct(productId);
+  const stockQuery = useInventoryProduct(productId);
+  const movementsQuery = useStockMovements({
+    query: "",
+    warehouseId: "all",
+    type: "all",
+    productId,
+  });
+
+  const failed = productQuery.isError ? productQuery : stockQuery.isError ? stockQuery : null;
+  if (failed?.error) {
+    const error = failed.error;
+    if (isApiError(error) && error.kind === "not-found") notFound();
+    if (isApiError(error) && error.kind === "forbidden") {
+      return <AccessDenied backHref={`${base}/dashboard`} />;
+    }
+    return <ErrorState message={error.message} onRetry={() => failed.refetch()} />;
+  }
+  if (!productQuery.data || !stockQuery.data) return <DetailsSkeleton />;
 
   return (
     <div className="flex flex-col gap-6">
       <Link
-        href={`/workspace/${companySlug}/products`}
+        href={`${base}/products`}
         className="flex w-fit items-center gap-1 text-body-sm text-muted hover:text-ink"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />
         Products
       </Link>
       <ProductDetailsSection
-        initialProduct={product}
+        product={productQuery.data}
+        stock={stockQuery.data}
+        recentMovements={(movementsQuery.data?.pages[0]?.data ?? []).slice(0, 5)}
         companySlug={companySlug}
-        otherCodes={demoProducts.filter((item) => item.id !== product.id).map((item) => item.code)}
-        stockRows={demoStockRows.filter((row) => row.productId === product.id)}
-        quarantineRows={demoQuarantineRows.filter((row) => row.productId === product.id)}
-        movements={demoMovements.filter((movement) => movement.productId === product.id)}
-        incoming={demoIncoming[product.id] ?? null}
-        dailySales={demoDailySales[product.id] ?? 0}
-        today={inventoryToday}
+        canManage={role !== "staff"}
       />
     </div>
   );

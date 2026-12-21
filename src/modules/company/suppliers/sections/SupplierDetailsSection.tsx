@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { compareMoney, formatMoney } from "@/lib/money";
 import { getInitials } from "@/modules/company/workspace-shell/workspace-labels";
-import type { TPurchaseOrder } from "@/modules/company/purchase-orders/purchase-orders.types";
+import type { TPurchaseOrderRow } from "@/modules/company/purchase-orders/purchase-orders.types";
 import { useInviteSupplier, usePaySupplier } from "../services/suppliers.service.hooks";
 import { getDebitTotal, getGoodValue, getPaidTotal } from "../supplier-balance";
 import type {
@@ -23,8 +23,7 @@ import { SupplierPaymentDialog } from "./SupplierPaymentDialog";
 type TSupplierDetailsSectionProps = {
   supplier: TSupplierDetail;
   payables: TSupplierPayables;
-  // DEMO: purchase orders belong to the buying change (`integrate-stock-and-purchasing-api`).
-  orders: TPurchaseOrder[];
+  orders: TPurchaseOrderRow[];
   companySlug: string;
 };
 

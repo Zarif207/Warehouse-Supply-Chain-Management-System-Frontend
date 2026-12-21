@@ -2,42 +2,46 @@
 
 import { Download, Search, SearchX } from "lucide-react";
 import { useSearchParams } from "next/navigation";
+import { useDeferredValue } from "react";
+import { AccessDenied } from "@/components/AccessDenied";
 import { EmptyState } from "@/components/EmptyState";
-import { InfiniteScrollFooter } from "@/components/InfiniteScrollFooter";
+import { ErrorState } from "@/components/ErrorState";
 import { PageHeader } from "@/components/PageHeader";
 import { StatCard } from "@/components/StatCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
-import { useVisibleCount } from "@/hooks/useVisibleCount";
+import { Skeleton } from "@/components/ui/skeleton";
+import { isApiError } from "@/lib/apiError";
 import { formatCount } from "@/lib/formatNumber";
 import { clearUrlParams, setUrlParam } from "@/lib/urlFilters";
+import { useWarehouses } from "@/modules/company/warehouses/services/warehouses.service.hooks";
 import { getMovementTotals, movementLabels, toCsv } from "../../inventory-calc";
-import type { TMovement, TMovementType } from "../../inventory.types";
+import { useStockMovements } from "../../services/inventory.service.hooks";
+import { movementTypes } from "../../inventory.types";
 import { StockMovementsTable } from "./StockMovementsTable";
 
 type TStockMovementsSectionProps = {
   companySlug: string;
-  movements: TMovement[];
-  productNames: Record<string, string>;
-  warehouses: string[];
 };
 
 export function StockMovementsSection(props: TStockMovementsSectionProps) {
-  const { companySlug, movements, productNames, warehouses } = props;
+  const { companySlug } = props;
   const searchParams = useSearchParams();
+  const warehousesQuery = useWarehouses();
 
-  const query = (searchParams.get("q") ?? "").trim().toLowerCase();
-  const warehouse = searchParams.get("warehouse") ?? "all";
+  const query = searchParams.get("q") ?? "";
+  const warehouseId = searchParams.get("warehouse") ?? "all";
   const type = searchParams.get("type") ?? "all";
-
-  const visible = movements.filter((movement) => {
-    if (warehouse !== "all" && movement.warehouseName !== warehouse) return false;
-    if (type !== "all" && movement.type !== type) return false;
-    const text = `${productNames[movement.productId]} ${movement.batch} ${movement.place} ${movement.reference}`;
-    return !query || text.toLowerCase().includes(query);
+  const movementsQuery = useStockMovements({
+    query: useDeferredValue(query),
+    warehouseId,
+    type,
   });
-  const { count, showMore } = useVisibleCount(searchParams.toString());
+
+  const visible = movementsQuery.data?.pages.flatMap((page) => page.data) ?? [];
+  const warehouses = warehousesQuery.data ?? [];
+  // Totals of the rows loaded so far: the ledger has no totals for the whole list.
   const totals = getMovementTotals(visible);
 
   const exportCsv = () => {
@@ -53,15 +57,15 @@ export function StockMovementsSection(props: TStockMovementsSectionProps) {
       "By",
     ];
     const body = visible.map((m) => [
-      m.at.replace("T", " "),
-      movementLabels[m.type],
-      productNames[m.productId],
-      m.batch,
-      m.warehouseName,
-      m.place,
-      String(m.change),
-      m.reference,
-      m.by,
+      m.createdAt.slice(0, 16).replace("T", " "),
+      movementLabels[m.movementType],
+      m.product.name,
+      m.batch?.batchNumber ?? "",
+      m.warehouse.name,
+      m.shelf.code,
+      String(m.quantityDelta),
+      m.referenceNumber ?? "",
+      m.createdBy?.name ?? "",
     ]);
     const url = URL.createObjectURL(
       new Blob([toCsv([header, ...body])], { type: "text/csv;charset=utf-8" }),
@@ -135,13 +139,13 @@ export function StockMovementsSection(props: TStockMovementsSectionProps) {
         <div className="xl:w-56">
           <Select
             aria-label="Filter by warehouse"
-            value={warehouse}
+            value={warehouseId}
             onChange={(event) => setUrlParam("warehouse", event.target.value, "all")}
           >
             <option value="all">All warehouses</option>
-            {warehouses.map((name) => (
-              <option key={name} value={name}>
-                {name}
+            {warehouses.map((warehouse) => (
+              <option key={warehouse.id} value={warehouse.id}>
+                {warehouse.name}
               </option>
             ))}
           </Select>
@@ -153,7 +157,7 @@ export function StockMovementsSection(props: TStockMovementsSectionProps) {
             onChange={(event) => setUrlParam("type", event.target.value, "all")}
           >
             <option value="all">All types</option>
-            {(Object.keys(movementLabels) as TMovementType[]).map((key) => (
+            {movementTypes.map((key) => (
               <option key={key} value={key}>
                 {movementLabels[key]}
               </option>
@@ -163,31 +167,49 @@ export function StockMovementsSection(props: TStockMovementsSectionProps) {
       </div>
 
       <div className="rounded-md border border-hairline bg-canvas">
-        {visible.length === 0 ? (
-          <EmptyState
-            icon={SearchX}
-            title="No movements match your filters"
-            description="Try a different search or clear the filters."
-            action={
-              <Button variant="secondary" size="sm" onClick={clearUrlParams}>
-                Clear filters
-              </Button>
-            }
-          />
-        ) : (
-          <StockMovementsTable
-            movements={visible.slice(0, count)}
-            productNames={productNames}
-            companySlug={companySlug}
-          />
+        {movementsQuery.isPending && <Skeleton className="h-96 w-full" aria-busy="true" />}
+        {movementsQuery.isError &&
+          (isApiError(movementsQuery.error) && movementsQuery.error.kind === "forbidden" ? (
+            <AccessDenied backHref={`/workspace/${companySlug}/dashboard`} />
+          ) : (
+            <ErrorState
+              message={movementsQuery.error.message}
+              onRetry={() => movementsQuery.refetch()}
+            />
+          ))}
+        {movementsQuery.isSuccess &&
+          (visible.length === 0 ? (
+            <EmptyState
+              icon={SearchX}
+              title="No movements match your filters"
+              description="Try a different search or clear the filters."
+              action={
+                <Button variant="secondary" size="sm" onClick={clearUrlParams}>
+                  Clear filters
+                </Button>
+              }
+            />
+          ) : (
+            <StockMovementsTable movements={visible} companySlug={companySlug} />
+          ))}
+        {movementsQuery.isSuccess && movementsQuery.hasNextPage && (
+          <div className="flex justify-center border-t border-hairline p-4">
+            <Button
+              variant="secondary"
+              onClick={() => movementsQuery.fetchNextPage()}
+              disabled={movementsQuery.isFetchingNextPage}
+            >
+              {movementsQuery.isFetchingNextPage ? "Loading…" : "Load more"}
+            </Button>
+          </div>
         )}
-        <InfiniteScrollFooter
-          shown={Math.min(count, visible.length)}
-          total={visible.length}
-          onLoadMore={showMore}
-        />
+        {movementsQuery.isSuccess && !movementsQuery.hasNextPage && visible.length > 0 && (
+          <p className="border-t border-hairline p-4 text-center text-body-sm text-muted">
+            That is every movement.
+          </p>
+        )}
       </div>
-      <p className="text-body-sm text-muted">Read-only record. Sample data.</p>
+      <p className="text-body-sm text-muted">Read-only record.</p>
     </div>
   );
 }

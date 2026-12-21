@@ -1,7 +1,7 @@
-import { Suspense } from "react";
+"use client";
+
+import { Suspense, use } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
-import { demoProducts } from "@/modules/company/products/products.demo";
-import { demoMovements, demoWarehouseNames } from "../inventory.demo";
 import { StockMovementsSection } from "./sections/StockMovementsSection";
 
 type TStockMovementsHomeLayoutProps = {
@@ -18,21 +18,11 @@ export function StockMovementsHomeLayout(props: TStockMovementsHomeLayoutProps) 
   );
 }
 
-async function MovementsContent(props: TStockMovementsHomeLayoutProps) {
+function MovementsContent(props: TStockMovementsHomeLayoutProps) {
   const { params } = props;
-  const { companySlug } = await params;
-  const productNames = Object.fromEntries(
-    demoProducts.map((product) => [product.id, product.name]),
-  );
+  const { companySlug } = use(params);
 
-  return (
-    <StockMovementsSection
-      companySlug={companySlug}
-      movements={[...demoMovements].sort((a, b) => b.at.localeCompare(a.at))}
-      productNames={productNames}
-      warehouses={demoWarehouseNames}
-    />
-  );
+  return <StockMovementsSection companySlug={companySlug} />;
 }
 
 function MovementsSkeleton() {

@@ -14,9 +14,9 @@ export function PurchaseOrderStatusBadge(props: TPurchaseOrderStatusBadgeProps) 
 
 // The text always names the status; the colour only adds emphasis.
 function getVariant(status: TPurchaseOrderStatus) {
-  if (status === "declined" || status === "cancelled") return "error";
-  if (status === "partly_received") return "primary";
-  if (status === "draft" || status === "waiting_for_approval" || status === "closed") {
+  if (status === "DECLINED" || status === "CANCELLED") return "error";
+  if (status === "PARTLY_RECEIVED") return "primary";
+  if (status === "DRAFT" || status === "WAITING_FOR_APPROVAL" || status === "CLOSED") {
     return "outline";
   }
   return "neutral";

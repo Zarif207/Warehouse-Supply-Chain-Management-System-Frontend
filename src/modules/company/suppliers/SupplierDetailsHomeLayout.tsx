@@ -8,7 +8,7 @@ import { ErrorState } from "@/components/ErrorState";
 import { Link } from "@/components/navigation/Link";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError } from "@/lib/apiError";
-import { demoPurchaseOrders } from "@/modules/company/purchase-orders/purchase-orders.demo";
+import { usePurchaseOrders } from "@/modules/company/purchase-orders/services/purchase-orders.service.hooks";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { SupplierDetailsSection } from "./sections/SupplierDetailsSection";
 import { useSupplier, useSupplierPayables } from "./services/suppliers.service.hooks";
@@ -34,6 +34,8 @@ function DetailsContent(props: TSupplierDetailsHomeLayoutProps) {
   const { role } = useWorkspaceSession();
   const supplierQuery = useSupplier(supplierId);
   const payablesQuery = useSupplierPayables(supplierId);
+  // The first page is enough here: the page shows the latest orders of this supplier.
+  const ordersQuery = usePurchaseOrders({ query: "", status: "all", supplierId });
 
   // Suppliers and what is owed to them are for the owner and managers.
   if (role === "staff") {
@@ -67,7 +69,7 @@ function DetailsContent(props: TSupplierDetailsHomeLayoutProps) {
       <SupplierDetailsSection
         supplier={supplier}
         payables={payablesQuery.data}
-        orders={demoPurchaseOrders.filter((order) => order.supplierName === supplier.name)}
+        orders={ordersQuery.data?.pages.flatMap((page) => page.data) ?? []}
         companySlug={companySlug}
       />
     </div>

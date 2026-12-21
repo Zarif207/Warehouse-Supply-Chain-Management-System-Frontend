@@ -15,66 +15,89 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { toFieldErrors } from "@/lib/apiError";
 import { formatDate } from "@/lib/formatDate";
-import { formatBdt, formatCount } from "@/lib/formatNumber";
+import { formatCount } from "@/lib/formatNumber";
+import { formatMoney, multiplyMoney } from "@/lib/money";
 import {
   daysUntil,
   getPickOrder,
-  getRunOut,
   movementLabels,
 } from "@/modules/company/inventory/inventory-calc";
-import type {
-  TMovement,
-  TQuarantineRow,
-  TStockRow,
-} from "@/modules/company/inventory/inventory.types";
+import type { TInventoryProduct, TMovement } from "@/modules/company/inventory/inventory.types";
+import { useSetBatchBlocked } from "@/modules/company/inventory/services/inventory.service.hooks";
 import { getStockLevel } from "../product-stock";
-import type { TProduct, TProductFormValues } from "../products.types";
+import { useUpdateProduct } from "../services/products.service.hooks";
+import type { TProductDetail, TProductFormValues } from "../products.types";
+import { BatchBlockDialog } from "./BatchBlockDialog";
 import { ProductFormDialog } from "./ProductFormDialog";
 
 type TProductDetailsSectionProps = {
-  initialProduct: TProduct;
+  product: TProductDetail;
+  stock: TInventoryProduct;
+  recentMovements: TMovement[];
   companySlug: string;
-  otherCodes: string[];
-  stockRows: TStockRow[];
-  quarantineRows: TQuarantineRow[];
-  movements: TMovement[];
-  incoming: { quantity: number; reference: string; due: string } | null;
-  // Pieces sold on an average day in the last 30 days.
-  dailySales: number;
-  today: string;
+  // The owner and managers can edit the product and block batches.
+  canManage: boolean;
 };
 
 const stockLabels = { ok: "In stock", low: "Low stock", out: "Out of stock" } as const;
 
 export function ProductDetailsSection(props: TProductDetailsSectionProps) {
-  const {
-    initialProduct,
-    companySlug,
-    otherCodes,
-    stockRows,
-    quarantineRows,
-    movements,
-    incoming,
-    dailySales,
-    today,
-  } = props;
-  const [product, setProduct] = useState(initialProduct);
+  const { product, stock, recentMovements, companySlug, canManage } = props;
   const [isEditing, setIsEditing] = useState(false);
+  const [serverErrors, setServerErrors] = useState<Record<string, string>>({});
+  const [blockTarget, setBlockTarget] = useState<{
+    batchId: string;
+    batchNumber: string;
+    blocked: boolean;
+  } | null>(null);
+  const [today] = useState(() => new Date().toISOString().slice(0, 10));
+  const update = useUpdateProduct(product.id);
+  const setBatchBlocked = useSetBatchBlocked();
   const base = `/workspace/${companySlug}`;
 
-  const onHand = stockRows.reduce((sum, row) => sum + row.quantity, 0);
-  const available = Math.max(onHand - product.reserved, 0);
-  const quarantine = quarantineRows.reduce((sum, row) => sum + row.quantity, 0);
-  const level = getStockLevel({ ...product, onHand });
-  const runOut = getRunOut(available, dailySales);
-  const batches = getPickOrder(stockRows, today);
-  const recent = [...movements].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 5);
+  const { onHand, reserved, available, quarantined } = product.stock;
+  const level = getStockLevel(product);
+  const locations = stock.warehouses.flatMap((entry) =>
+    entry.locations.map((location) => ({ ...location, warehouse: entry.warehouse })),
+  );
+  const batches = getPickOrder(locations, today).map(({ location, position }) => ({
+    row: location,
+    position,
+  }));
 
   const handleSave = (values: TProductFormValues) => {
-    setProduct((current) => ({ ...current, ...values }));
-    toast.success("Product updated", { description: values.name });
-    setIsEditing(false);
+    update.mutate(values, {
+      onSuccess: () => {
+        toast.success("Product updated", { description: values.name });
+        setIsEditing(false);
+        setServerErrors({});
+      },
+      onError: (error) => {
+        const fields = toFieldErrors(error);
+        if (Object.keys(fields).length > 0) setServerErrors(fields);
+        else toast.error(error.message);
+      },
+    });
+  };
+
+  const handleBatchAction = (reason: string) => {
+    if (!blockTarget) return;
+    const { batchId, batchNumber, blocked } = blockTarget;
+    setBatchBlocked.mutate(
+      { batchId, blocked, reason },
+      {
+        onSuccess: () => {
+          toast.success(blocked ? "Batch blocked" : "Batch unblocked", {
+            description: batchNumber,
+          });
+          setBlockTarget(null);
+        },
+        // A 409 means another user changed the batch first; the message says so.
+        onError: (error) => toast.error(error.message),
+      },
+    );
   };
 
   return (
@@ -83,22 +106,26 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-display-lg">{product.name}</h1>
-            {product.status === "inactive" ? (
+            {!product.isActive ? (
               <Badge variant="outline">Inactive</Badge>
             ) : (
               <Badge variant={level === "ok" ? "neutral" : "error"}>{stockLabels[level]}</Badge>
             )}
-            {product.tracksBatches && <Badge variant="outline">Tracks expiry</Badge>}
+            {product.tracksBatch && <Badge variant="outline">Tracks expiry</Badge>}
           </div>
           <p className="text-body-sm text-muted">
-            {product.code} · carton of {formatCount(product.piecesPerCarton)} · selling price{" "}
-            {formatBdt(product.sellingPrice)}, buying price {formatBdt(product.buyingPrice)}
+            {product.sku} · carton of {formatCount(product.cartonSize)} · selling price{" "}
+            {formatMoney(product.sellingPrice)}
+            {product.buyingPrice ? `, buying price ${formatMoney(product.buyingPrice)}` : ""}
           </p>
+          {product.description && <p className="text-body-sm text-muted">{product.description}</p>}
         </div>
         <div className="flex flex-wrap gap-3">
-          <Button variant="secondary" onClick={() => setIsEditing(true)}>
-            Edit
-          </Button>
+          {canManage && (
+            <Button variant="secondary" onClick={() => setIsEditing(true)}>
+              Edit
+            </Button>
+          )}
           <Button variant="secondary" asChild>
             <Link href={`${base}/stock-adjustments`}>Count shelf</Link>
           </Button>
@@ -116,60 +143,78 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
           <StatCard
             label="On hand"
             value={formatCount(onHand)}
-            hint={`${batches.length} ${product.tracksBatches ? "batches" : "shelves"} · quarantine ${formatCount(quarantine)}`}
+            hint={`${stock.warehouses.length} warehouses`}
           />
         </li>
         <li>
-          <StatCard label="Reserved" value={formatCount(product.reserved)} hint="For open orders" />
+          <StatCard label="Reserved" value={formatCount(reserved)} hint="For open orders" />
         </li>
         <li>
           <StatCard label="Available" value={formatCount(available)} hint="Can still be sold" />
         </li>
         <li>
           <StatCard
-            label="Incoming"
-            value={formatCount(incoming?.quantity ?? 0)}
-            hint={
-              incoming
-                ? `${incoming.reference} · due ${formatDate(incoming.due)}`
-                : "No open orders"
-            }
+            label="Quarantine"
+            value={formatCount(quarantined)}
+            hint="Damaged or returned"
           />
         </li>
         <li>
           <StatCard
             label="Stock value"
-            value={formatBdt(onHand * product.buyingPrice)}
-            hint={`At ${formatBdt(product.buyingPrice)} a piece`}
+            value={
+              product.buyingPrice ? formatMoney(multiplyMoney(product.buyingPrice, onHand)) : "—"
+            }
+            hint={
+              product.buyingPrice
+                ? `At ${formatMoney(product.buyingPrice)} a piece`
+                : "Not shown for your role"
+            }
           />
         </li>
       </ul>
 
-      <section className="flex flex-col gap-2 rounded-md border border-hairline bg-canvas p-6">
-        <h2 className="text-title-md">When it runs out at today&apos;s sales rate</h2>
-        <p className="text-body-md">
-          {runOut.daysLeft === null
-            ? "This product has not sold in the last 30 days."
-            : `Selling about ${formatCount(runOut.dailySales)} pieces a day, the ${formatCount(available)} available pieces last about ${formatCount(runOut.daysLeft)} days.`}
-        </p>
-        {incoming && (
-          <p className="text-body-sm text-muted">
-            {formatCount(incoming.quantity)} more pieces arrive on {formatDate(incoming.due)} in{" "}
-            {incoming.reference}.
-          </p>
-        )}
-        {runOut.daysLeft !== null && runOut.daysLeft <= 14 && (
-          <p className="text-body-sm text-error-strong">
-            This is under two weeks of stock. Order more, or move pieces from another warehouse.
-          </p>
-        )}
+      <section className="flex flex-col gap-3">
+        <h2 className="text-title-md">By warehouse</h2>
+        <div className="rounded-md border border-hairline bg-canvas">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Warehouse</TableHead>
+                <TableHead className="text-right">On hand</TableHead>
+                <TableHead className="text-right">Reserved</TableHead>
+                <TableHead className="text-right">Available</TableHead>
+                <TableHead className="text-right">Quarantine</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {stock.warehouses.map((entry) => (
+                <TableRow key={entry.warehouse.id}>
+                  <TableCell>{entry.warehouse.name}</TableCell>
+                  <TableCell className="text-right tabular-nums">
+                    {formatCount(entry.onHand)}
+                  </TableCell>
+                  <TableCell className="text-right tabular-nums">
+                    {formatCount(entry.reserved)}
+                  </TableCell>
+                  <TableCell className="text-right tabular-nums">
+                    {formatCount(entry.available)}
+                  </TableCell>
+                  <TableCell className="text-right tabular-nums">
+                    {formatCount(entry.quarantined)}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       </section>
 
       <section className="flex flex-col gap-3">
         <h2 className="text-title-md">Where it is</h2>
         <div className="rounded-md border border-hairline bg-canvas">
           {batches.length === 0 ? (
-            <p className="p-6 text-body-sm text-muted">No pieces on any shelf right now.</p>
+            <p className="p-6 text-body-sm text-muted">No shelf detail for this product yet.</p>
           ) : (
             <Table>
               <TableHeader>
@@ -179,29 +224,58 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
                   <TableHead>Expires</TableHead>
                   <TableHead className="text-right">Pieces</TableHead>
                   <TableHead>Pick order</TableHead>
+                  {canManage && (
+                    <TableHead>
+                      <span className="sr-only">Actions</span>
+                    </TableHead>
+                  )}
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {batches.map(({ row, position }) => (
-                  <TableRow key={row.id}>
-                    <TableCell>{row.batch || "No batch"}</TableCell>
-                    <TableCell>
-                      {row.warehouseName} · {row.shelf}
-                    </TableCell>
-                    <TableCell>{row.expiry ? formatDate(row.expiry) : "—"}</TableCell>
-                    <TableCell className="text-right tabular-nums">
-                      {formatCount(row.quantity)}
-                    </TableCell>
-                    <TableCell>
-                      <PickBadge
-                        position={position}
-                        hasExpiry={row.expiry !== ""}
-                        today={today}
-                        expiry={row.expiry}
-                      />
-                    </TableCell>
-                  </TableRow>
-                ))}
+                {batches.map(({ row, position }) => {
+                  const isBlocked = row.batch?.status === "BLOCKED";
+                  return (
+                    <TableRow key={row.stockBalanceId}>
+                      <TableCell>{row.batch?.batchNumber ?? "No batch"}</TableCell>
+                      <TableCell>
+                        {row.warehouse.name} · {row.shelf.code}
+                      </TableCell>
+                      <TableCell>
+                        {row.batch?.expiryDate ? formatDate(row.batch.expiryDate) : "—"}
+                      </TableCell>
+                      <TableCell className="text-right tabular-nums">
+                        {formatCount(row.onHand)}
+                      </TableCell>
+                      <TableCell>
+                        <PickBadge
+                          position={position}
+                          blocked={isBlocked}
+                          expiry={row.batch?.expiryDate ?? null}
+                          today={today}
+                        />
+                      </TableCell>
+                      {canManage && (
+                        <TableCell className="text-right">
+                          {row.batch && (
+                            <Button
+                              variant="secondary"
+                              size="sm"
+                              onClick={() =>
+                                setBlockTarget({
+                                  batchId: row.batch!.id,
+                                  batchNumber: row.batch!.batchNumber,
+                                  blocked: !isBlocked,
+                                })
+                              }
+                            >
+                              {isBlocked ? "Unblock" : "Block"}
+                            </Button>
+                          )}
+                        </TableCell>
+                      )}
+                    </TableRow>
+                  );
+                })}
               </TableBody>
             </Table>
           )}
@@ -220,7 +294,7 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
           </Link>
         </div>
         <div className="rounded-md border border-hairline bg-canvas">
-          {recent.length === 0 ? (
+          {recentMovements.length === 0 ? (
             <p className="p-6 text-body-sm text-muted">No movements recorded yet.</p>
           ) : (
             <Table>
@@ -234,16 +308,16 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {recent.map((movement) => (
+                {recentMovements.map((movement) => (
                   <TableRow key={movement.id}>
-                    <TableCell>{formatDate(movement.at.slice(0, 10))}</TableCell>
-                    <TableCell>{movementLabels[movement.type]}</TableCell>
-                    <TableCell>{movement.reference}</TableCell>
+                    <TableCell>{formatDate(movement.createdAt.slice(0, 10))}</TableCell>
+                    <TableCell>{movementLabels[movement.movementType]}</TableCell>
+                    <TableCell>{movement.referenceNumber ?? "—"}</TableCell>
                     <TableCell className="text-right tabular-nums">
-                      {movement.type === "reserved" ? "" : movement.change > 0 ? "+" : "−"}
-                      {formatCount(Math.abs(movement.change))}
+                      {movement.quantityDelta > 0 ? "+" : "−"}
+                      {formatCount(Math.abs(movement.quantityDelta))}
                     </TableCell>
-                    <TableCell>{movement.by}</TableCell>
+                    <TableCell>{movement.createdBy?.name ?? "—"}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -255,9 +329,19 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
       <ProductFormDialog
         open={isEditing}
         product={product}
-        existingCodes={otherCodes}
+        saving={update.isPending}
+        serverErrors={serverErrors}
         onSave={handleSave}
-        onClose={() => setIsEditing(false)}
+        onClose={() => {
+          setIsEditing(false);
+          setServerErrors({});
+        }}
+      />
+      <BatchBlockDialog
+        target={blockTarget}
+        saving={setBatchBlocked.isPending}
+        onConfirm={handleBatchAction}
+        onClose={() => setBlockTarget(null)}
       />
     </div>
   );
@@ -265,14 +349,15 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
 
 type TPickBadgeProps = {
   position: number;
-  hasExpiry: boolean;
-  expiry: string;
+  blocked: boolean;
+  expiry: string | null;
   today: string;
 };
 
 function PickBadge(props: TPickBadgeProps) {
-  const { position, hasExpiry, expiry, today } = props;
-  if (hasExpiry && daysUntil(expiry, today) < 0) return <Badge variant="error">Expired</Badge>;
+  const { position, blocked, expiry, today } = props;
+  if (blocked) return <Badge variant="error">Blocked</Badge>;
+  if (expiry && daysUntil(expiry, today) < 0) return <Badge variant="error">Expired</Badge>;
   if (position === 1) return <Badge variant="primary">Ships first</Badge>;
   return <Badge variant="neutral">{`#${position}`}</Badge>;
 }

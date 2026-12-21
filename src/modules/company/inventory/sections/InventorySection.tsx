@@ -2,68 +2,53 @@
 
 import { Search, SearchX } from "lucide-react";
 import { useSearchParams } from "next/navigation";
+import { useDeferredValue } from "react";
+import { AccessDenied } from "@/components/AccessDenied";
 import { EmptyState } from "@/components/EmptyState";
+import { ErrorState } from "@/components/ErrorState";
 import { InfiniteScrollFooter } from "@/components/InfiniteScrollFooter";
 import { PageHeader } from "@/components/PageHeader";
 import { StatCard } from "@/components/StatCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
-import { useVisibleCount } from "@/hooks/useVisibleCount";
+import { Skeleton } from "@/components/ui/skeleton";
+import { isApiError } from "@/lib/apiError";
 import { formatCount } from "@/lib/formatNumber";
 import { clearUrlParams, setUrlParam } from "@/lib/urlFilters";
-import type { TProduct } from "@/modules/company/products/products.types";
-import { getProductStock } from "../inventory-calc";
-import type { TQuarantineRow, TStockRow } from "../inventory.types";
+import { useWarehouses } from "@/modules/company/warehouses/services/warehouses.service.hooks";
+import { useInventory } from "../services/inventory.service.hooks";
 import { InventoryTable } from "./InventoryTable";
 
 type TInventorySectionProps = {
   companySlug: string;
-  products: TProduct[];
-  stockRows: TStockRow[];
-  quarantineRows: TQuarantineRow[];
-  warehouses: string[];
-  today: string;
 };
 
 export function InventorySection(props: TInventorySectionProps) {
-  const { companySlug, products, stockRows, quarantineRows, warehouses, today } = props;
+  const { companySlug } = props;
   const searchParams = useSearchParams();
+  const warehousesQuery = useWarehouses();
 
-  const query = (searchParams.get("q") ?? "").trim().toLowerCase();
-  const warehouse = warehouses.includes(searchParams.get("warehouse") ?? "")
-    ? (searchParams.get("warehouse") as string)
-    : "all";
+  const query = searchParams.get("q") ?? "";
+  const warehouseId = searchParams.get("warehouse") ?? "all";
   const attention = searchParams.get("attention") === "1";
+  const inventoryQuery = useInventory({ query: useDeferredValue(query), warehouseId, attention });
 
-  const stocks = products.map((product) =>
-    getProductStock(product, stockRows, quarantineRows, warehouse, today),
-  );
-  const visible = stocks.filter((stock) => {
-    const { name, code } = stock.product;
-    if (query && !`${name} ${code}`.toLowerCase().includes(query)) return false;
-    // A product with no pieces in the chosen warehouse is not part of that warehouse's view.
-    if (warehouse !== "all" && stock.rows.length === 0 && stock.quarantine === 0) return false;
-    if (attention && !stock.needsAttention) return false;
-    return true;
-  });
-  const { count, showMore } = useVisibleCount(searchParams.toString());
+  const rows = inventoryQuery.data?.pages.flatMap((page) => page.data) ?? [];
+  const total = inventoryQuery.data?.pages[0]?.meta?.total ?? 0;
+  const warehouses = warehousesQuery.data ?? [];
 
-  const onHand = stocks.reduce((sum, stock) => sum + stock.onHand, 0);
-  const reserved = stocks.reduce((sum, stock) => sum + stock.reserved, 0);
-  const quarantine = stocks.reduce((sum, stock) => sum + stock.quarantine, 0);
-  const attentionCount = stocks.filter((stock) => stock.needsAttention).length;
-  const shelfCount = new Set(
-    stockRows
-      .filter((row) => warehouse === "all" || row.warehouseName === warehouse)
-      .map((row) => `${row.warehouseName}/${row.shelf}`),
-  ).size;
+  // Totals of the rows loaded so far: the backend sends no totals for the whole list.
+  const onHand = rows.reduce((sum, row) => sum + row.onHand, 0);
+  const reserved = rows.reduce((sum, row) => sum + row.reserved, 0);
+  const available = rows.reduce((sum, row) => sum + row.available, 0);
+  const quarantined = rows.reduce((sum, row) => sum + row.quarantined, 0);
 
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Inventory"
-        description={`${products.length} products across ${warehouses.length} warehouses and ${shelfCount} shelves`}
+        description={`${total} product and warehouse lines across ${warehouses.length} warehouses`}
       />
 
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -74,16 +59,12 @@ export function InventorySection(props: TInventorySectionProps) {
           <StatCard label="Reserved" value={formatCount(reserved)} hint="Promised to customers" />
         </li>
         <li>
-          <StatCard
-            label="Available"
-            value={formatCount(onHand - reserved)}
-            hint="Can still be sold"
-          />
+          <StatCard label="Available" value={formatCount(available)} hint="Can still be sold" />
         </li>
         <li>
           <StatCard
             label="Quarantine"
-            value={formatCount(quarantine)}
+            value={formatCount(quarantined)}
             hint="Damaged or returned, not sellable"
           />
         </li>
@@ -98,8 +79,8 @@ export function InventorySection(props: TInventorySectionProps) {
           <Input
             type="search"
             aria-label="Search stock"
-            placeholder="Search by name or code"
-            defaultValue={searchParams.get("q") ?? ""}
+            placeholder="Search by name or SKU"
+            defaultValue={query}
             className="pl-10"
             onChange={(event) => setUrlParam("q", event.target.value)}
           />
@@ -107,13 +88,13 @@ export function InventorySection(props: TInventorySectionProps) {
         <div className="xl:w-56">
           <Select
             aria-label="Filter by warehouse"
-            value={warehouse}
+            value={warehouseId}
             onChange={(event) => setUrlParam("warehouse", event.target.value, "all")}
           >
             <option value="all">All warehouses</option>
-            {warehouses.map((name) => (
-              <option key={name} value={name}>
-                {name}
+            {warehouses.map((warehouse) => (
+              <option key={warehouse.id} value={warehouse.id}>
+                {warehouse.name}
               </option>
             ))}
           </Select>
@@ -123,30 +104,47 @@ export function InventorySection(props: TInventorySectionProps) {
           aria-pressed={attention}
           onClick={() => setUrlParam("attention", attention ? "" : "1")}
         >
-          Needs attention · {attentionCount}
+          Needs attention
         </Button>
       </div>
 
       <div className="rounded-md border border-hairline bg-canvas">
-        {visible.length === 0 ? (
-          <EmptyState
-            icon={SearchX}
-            title="No stock matches your filters"
-            description="Try a different search or clear the filters."
-            action={
-              <Button variant="secondary" size="sm" onClick={clearUrlParams}>
-                Clear filters
-              </Button>
-            }
+        {inventoryQuery.isPending && <Skeleton className="h-96 w-full" aria-busy="true" />}
+        {inventoryQuery.isError &&
+          (isApiError(inventoryQuery.error) && inventoryQuery.error.kind === "forbidden" ? (
+            <AccessDenied backHref={`/workspace/${companySlug}/dashboard`} />
+          ) : (
+            <ErrorState
+              message={inventoryQuery.error.message}
+              onRetry={() => inventoryQuery.refetch()}
+            />
+          ))}
+        {inventoryQuery.isSuccess &&
+          (rows.length === 0 ? (
+            <EmptyState
+              icon={SearchX}
+              title="No stock matches your filters"
+              description="Try a different search or clear the filters."
+              action={
+                <Button variant="secondary" size="sm" onClick={clearUrlParams}>
+                  Clear filters
+                </Button>
+              }
+            />
+          ) : (
+            <InventoryTable rows={rows} companySlug={companySlug} />
+          ))}
+        {inventoryQuery.isSuccess && (
+          <InfiniteScrollFooter
+            shown={rows.length}
+            total={total}
+            onLoadMore={() => {
+              if (inventoryQuery.hasNextPage && !inventoryQuery.isFetchingNextPage) {
+                void inventoryQuery.fetchNextPage();
+              }
+            }}
           />
-        ) : (
-          <InventoryTable stocks={visible.slice(0, count)} companySlug={companySlug} />
         )}
-        <InfiniteScrollFooter
-          shown={Math.min(count, visible.length)}
-          total={visible.length}
-          onLoadMore={showMore}
-        />
       </div>
     </div>
   );

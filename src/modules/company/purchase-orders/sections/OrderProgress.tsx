@@ -14,11 +14,11 @@ export function OrderProgress(props: TOrderProgressProps) {
   return (
     <ol
       aria-label="Order progress"
-      className="grid gap-3 rounded-md border border-hairline bg-canvas p-4 sm:grid-cols-5"
+      className="grid gap-3 rounded-md border border-hairline bg-canvas p-4 sm:grid-cols-6"
     >
       {purchaseOrderProgressSteps.map((step, index) => {
-        const isDone = index < reached;
-        const isCurrent = index === reached;
+        const isDone = index < reached || (step === status && status === "RECEIVED");
+        const isCurrent = index === reached && !isDone;
         return (
           <li
             key={step}
@@ -49,12 +49,11 @@ export function OrderProgress(props: TOrderProgressProps) {
   );
 }
 
-// Statuses outside the happy path map to the step where the order stopped. "Waiting for approval"
-// sits between draft and approved, so draft stays the current step.
+// Statuses outside the happy path map to the step where the order stopped.
 function getReachedIndex(status: TPurchaseOrderStatus) {
-  if (status === "waiting_for_approval") return 0;
-  if (status === "declined" || status === "cancelled") return 1;
-  if (status === "closed") return 3;
+  if (status === "DECLINED") return 2;
+  if (status === "CANCELLED") return 1;
+  if (status === "CLOSED") return 4;
   const index = purchaseOrderProgressSteps.indexOf(status);
   return index === -1 ? 0 : index;
 }

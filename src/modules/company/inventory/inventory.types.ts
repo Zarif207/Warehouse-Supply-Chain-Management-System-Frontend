@@ -1,49 +1,112 @@
-// One place where pieces of one product sit: a warehouse, a shelf and (for tracked products) a
-// batch. The PRD records stock per product, batch, shelf and warehouse.
-export type TStockRow = {
-  id: string;
-  productId: string;
-  warehouseName: string;
-  shelf: string;
-  // Empty for a product without batch tracking.
-  batch: string;
-  // ISO date. Empty when the product has no expiry.
-  expiry: string;
-  // Good pieces on this shelf.
-  quantity: number;
+import { z } from "zod";
+import { moneySchema, refSchema } from "@/types/api/common";
+
+const warehouseRefSchema = z.object({ id: z.string(), name: z.string(), code: z.string() });
+const productRefSchema = z.object({ id: z.string(), name: z.string(), sku: z.string() });
+
+// One row of `GET /inventory`: one product in one warehouse.
+export const inventoryRowSchema = z.object({
+  product: productRefSchema,
+  warehouse: warehouseRefSchema,
+  onHand: z.number(),
+  reserved: z.number(),
+  // PRD: available = on hand - reserved (quarantine is already outside on hand).
+  available: z.number(),
+  quarantined: z.number(),
+  nextExpiryDate: z.string().nullable(),
+  isExpiringSoon: z.boolean(),
+  isLow: z.boolean(),
+});
+export type TInventoryRow = z.infer<typeof inventoryRowSchema>;
+
+export type TInventoryFilters = {
+  query: string;
+  // Warehouse id, or "all".
+  warehouseId: string;
+  // Only rows that are low, expiring soon or out.
+  attention: boolean;
 };
 
-// Pieces in the quarantine bin of one warehouse. They are not sellable.
-export type TQuarantineRow = {
-  productId: string;
-  warehouseName: string;
-  quantity: number;
-};
+export const batchStatuses = ["ACTIVE", "BLOCKED", "EXPIRED"] as const;
 
-// Names follow the Stock movements design. Every screen uses these names.
-export type TMovementType =
-  | "received"
-  | "to_quarantine"
-  | "reserved"
-  | "out_for_delivery"
-  | "transfer_in"
-  | "transfer_out"
-  | "count_correction"
-  | "shop_return";
+// One place where pieces of one product sit: a shelf and (for tracked products) a batch.
+const locationSchema = z.object({
+  stockBalanceId: z.string(),
+  product: productRefSchema,
+  batch: z
+    .object({
+      id: z.string(),
+      batchNumber: z.string(),
+      expiryDate: z.string().nullable(),
+      status: z.string(),
+    })
+    .nullable(),
+  shelf: z.object({ id: z.string(), code: z.string(), type: z.string() }),
+  onHand: z.number(),
+  reserved: z.number(),
+});
+export type TStockLocation = z.infer<typeof locationSchema>;
 
-export type TMovement = {
-  id: string;
-  // "2026-12-13T10:42"
-  at: string;
-  type: TMovementType;
-  productId: string;
-  batch: string;
-  warehouseName: string;
-  place: string;
+// `GET /inventory/products/{id}`: the stock of one product in every warehouse, shelf by shelf.
+export const inventoryProductSchema = z.object({
+  product: productRefSchema,
+  warehouses: z.array(
+    z.object({
+      warehouse: warehouseRefSchema,
+      onHand: z.number(),
+      reserved: z.number(),
+      available: z.number(),
+      quarantined: z.number(),
+      locations: z.array(locationSchema),
+    }),
+  ),
+});
+export type TInventoryProduct = z.infer<typeof inventoryProductSchema>;
+
+// The 12 `movement_type` values of the backend. `reserved` is not one of them: reservations are
+// shown in their own block, never as ledger rows (F19, DM-28).
+export const movementTypes = [
+  "OPENING",
+  "RECEIVE",
+  "PUTAWAY",
+  "RELOCATE",
+  "DISPATCH",
+  "RETURN_IN",
+  "PUT_BACK",
+  "DISPOSE",
+  "RETURN_TO_SUPPLIER",
+  "TRANSFER_OUT",
+  "TRANSFER_IN",
+  "COUNT_ADJUSTMENT",
+] as const;
+export type TMovementType = (typeof movementTypes)[number];
+
+export const movementSchema = z.object({
+  id: z.string(),
+  warehouse: warehouseRefSchema,
+  shelf: z.object({ id: z.string(), code: z.string(), type: z.string() }),
+  product: productRefSchema,
+  batch: z
+    .object({ id: z.string(), batchNumber: z.string(), expiryDate: z.string().nullable() })
+    .nullable(),
+  movementType: z.enum(movementTypes),
   // Positive adds pieces, negative removes them.
-  change: number;
-  reference: string;
-  // Where the reference opens, as a path after the workspace, or empty.
-  referencePath: string;
-  by: string;
+  quantityDelta: z.number(),
+  unitCost: moneySchema.nullish(),
+  movementGroupId: z.string().nullable(),
+  referenceType: z.string().nullable(),
+  referenceId: z.string().nullable(),
+  reason: z.string().nullable(),
+  createdBy: refSchema.nullable(),
+  createdAt: z.string(),
+  referenceNumber: z.string().nullable(),
+});
+export type TMovement = z.infer<typeof movementSchema>;
+
+export type TMovementFilters = {
+  query: string;
+  warehouseId: string;
+  // A movement type, or "all".
+  type: string;
+  productId?: string;
 };

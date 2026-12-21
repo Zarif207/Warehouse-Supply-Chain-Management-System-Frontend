@@ -9,17 +9,16 @@ import {
 } from "@/components/ui/table";
 import { formatDate } from "@/lib/formatDate";
 import { formatCount } from "@/lib/formatNumber";
-import { movementLabels } from "../../inventory-calc";
+import { getReferencePath, movementLabels } from "../../inventory-calc";
 import type { TMovement } from "../../inventory.types";
 
 type TStockMovementsTableProps = {
   movements: TMovement[];
-  productNames: Record<string, string>;
   companySlug: string;
 };
 
 export function StockMovementsTable(props: TStockMovementsTableProps) {
-  const { movements, productNames, companySlug } = props;
+  const { movements, companySlug } = props;
 
   return (
     <Table>
@@ -35,47 +34,50 @@ export function StockMovementsTable(props: TStockMovementsTableProps) {
         </TableRow>
       </TableHeader>
       <TableBody>
-        {movements.map((movement) => (
-          <TableRow key={movement.id}>
-            <TableCell className="whitespace-nowrap">
-              {formatDate(movement.at.slice(0, 10))} {movement.at.slice(11)}
-            </TableCell>
-            <TableCell>{movementLabels[movement.type]}</TableCell>
-            <TableCell>
-              <div className="flex flex-col">
-                <Link
-                  href={`/workspace/${companySlug}/products/${movement.productId}`}
-                  className="hover:underline"
-                >
-                  {productNames[movement.productId]}
-                </Link>
-                {movement.batch && (
-                  <span className="text-body-sm text-muted">{movement.batch}</span>
+        {movements.map((movement) => {
+          const referencePath = getReferencePath(movement.referenceType, movement.referenceId);
+          return (
+            <TableRow key={movement.id}>
+              <TableCell className="whitespace-nowrap">
+                {formatDate(movement.createdAt.slice(0, 10))} {movement.createdAt.slice(11, 16)}
+              </TableCell>
+              <TableCell>{movementLabels[movement.movementType]}</TableCell>
+              <TableCell>
+                <div className="flex flex-col">
+                  <Link
+                    href={`/workspace/${companySlug}/products/${movement.product.id}`}
+                    className="hover:underline"
+                  >
+                    {movement.product.name}
+                  </Link>
+                  {movement.batch && (
+                    <span className="text-body-sm text-muted">{movement.batch.batchNumber}</span>
+                  )}
+                </div>
+              </TableCell>
+              <TableCell>
+                {movement.warehouse.name} · {movement.shelf.code}
+              </TableCell>
+              <TableCell className="text-right tabular-nums">
+                {movement.quantityDelta > 0 ? "+" : "−"}
+                {formatCount(Math.abs(movement.quantityDelta))}
+              </TableCell>
+              <TableCell>
+                {referencePath ? (
+                  <Link
+                    href={`/workspace/${companySlug}/${referencePath}`}
+                    className="hover:underline"
+                  >
+                    {movement.referenceNumber}
+                  </Link>
+                ) : (
+                  (movement.referenceNumber ?? "—")
                 )}
-              </div>
-            </TableCell>
-            <TableCell>
-              {movement.warehouseName} · {movement.place}
-            </TableCell>
-            <TableCell className="text-right tabular-nums">
-              {movement.type === "reserved" ? "" : movement.change > 0 ? "+" : "−"}
-              {formatCount(Math.abs(movement.change))}
-            </TableCell>
-            <TableCell>
-              {movement.referencePath ? (
-                <Link
-                  href={`/workspace/${companySlug}/${movement.referencePath}`}
-                  className="hover:underline"
-                >
-                  {movement.reference}
-                </Link>
-              ) : (
-                movement.reference
-              )}
-            </TableCell>
-            <TableCell>{movement.by}</TableCell>
-          </TableRow>
-        ))}
+              </TableCell>
+              <TableCell>{movement.createdBy?.name ?? "—"}</TableCell>
+            </TableRow>
+          );
+        })}
       </TableBody>
     </Table>
   );
