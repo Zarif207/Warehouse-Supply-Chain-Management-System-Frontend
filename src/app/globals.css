@@ -231,3 +231,132 @@ body {
     transform: none;
   }
 }
+
+/* Public website (design canvas "Website" pages). Its red is the canvas red, not the app primary. */
+@theme {
+  --color-site: #ee0000;
+  --color-site-strong: #c50000;
+  --color-site-tint: #f7d4d6;
+  --color-site-amber: #fbbf24;
+  --color-site-amber-deep: #f59e0b;
+  --color-site-night: #0f0f11;
+  --color-site-wash: #eef2e8;
+
+  --text-hero: clamp(40px, 5vw, 64px);
+  --text-hero--line-height: 1.08;
+  --text-hero--letter-spacing: -0.02em;
+  --text-hero--font-weight: 700;
+  --text-page: clamp(36px, 4.4vw, 58px);
+  --text-page--line-height: 1.1;
+  --text-page--letter-spacing: -0.02em;
+  --text-page--font-weight: 700;
+  --text-section: clamp(30px, 3.4vw, 48px);
+  --text-section--line-height: 1.15;
+  --text-section--letter-spacing: -0.025em;
+  --text-section--font-weight: 700;
+  --text-lead: 19px;
+  --text-lead--line-height: 1.55;
+
+  --animate-rise: site-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-float: site-float 4.5s ease-in-out infinite;
+  --animate-marquee: site-marquee 46s linear infinite;
+  --animate-marquee-back: site-marquee 46s linear infinite reverse;
+  --animate-wave: site-wave 2.4s ease-in-out infinite;
+
+  @keyframes site-rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+  @keyframes site-float {
+    50% {
+      transform: translateY(-9px);
+    }
+  }
+  @keyframes site-marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes site-wave {
+    20% {
+      transform: rotate(14deg);
+    }
+    40% {
+      transform: rotate(-8deg);
+    }
+  }
+}
+
+/* Highlighter and hand-drawn underline used in the website headings */
+.site-mark {
+  background: linear-gradient(var(--color-site-tint), var(--color-site-tint)) 0 90% / 100% 46%
+    no-repeat;
+  box-decoration-break: clone;
+}
+
+.site-underline {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C45 3 95 2 128 6s52 5 69-1' fill='none' stroke='%23EE0000' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E")
+    0 100% / 100% 0.3em no-repeat;
+  padding-bottom: 0.14em;
+  box-decoration-break: clone;
+}
+
+.site-fade-x {
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+
+.site-dots {
+  background-image: radial-gradient(rgb(248 113 113 / 16%) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* The three demo screens take turns: 4s each */
+@keyframes site-turn {
+  0%,
+  30% {
+    opacity: 1;
+  }
+  33%,
+  97% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.site-turn {
+  opacity: 0;
+  animation: site-turn 12s infinite;
+}
+
+.site-turn:nth-child(2) {
+  animation-delay: -8s;
+}
+
+.site-turn:nth-child(3) {
+  animation-delay: -4s;
+}
+
+/* Laptop and phone tilted as if lying on a table */
+.site-tilt-laptop {
+  transform: rotateX(48deg) rotateZ(-30deg);
+}
+
+.site-tilt-phone {
+  transform: rotateX(30deg) rotateZ(-26deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site *,
+  .site *::before,
+  .site *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .site .site-turn:first-child {
+    opacity: 1;
+  }
+}
