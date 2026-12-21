@@ -1,18 +1,14 @@
 import { Suspense } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
-import { demoPortalCompanies, demoPortalOrders } from "../portal.demo";
 import { PortalOrdersSection } from "./sections/PortalOrdersSection";
 
 export function PortalOrdersHomeLayout() {
   return (
     <div className="flex flex-col gap-8">
-      <PageHeader
-        title="Purchase orders"
-        description="Orders sent to you. Orders of each company are shown separately."
-      />
+      <PageHeader title="Purchase orders" description="Orders the selected company sent to you." />
       <Suspense fallback={<OrdersSkeleton />}>
-        <PortalOrdersSection orders={demoPortalOrders} companies={demoPortalCompanies} />
+        <PortalOrdersSection />
       </Suspense>
     </div>
   );

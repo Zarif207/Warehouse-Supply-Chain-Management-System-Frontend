@@ -11,82 +11,58 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { formatBdt } from "@/lib/formatNumber";
+import { formatMoney } from "@/lib/money";
 import {
+  canChangeDate,
   formatOrderDate,
-  getOrderTotal,
-} from "@/modules/company/purchase-orders/purchase-order-status";
-import { canChangeDate, needsAnswer } from "../../portal-orders";
+  getExpectedDate,
+  needsAnswer,
+  todayInDhaka,
+} from "../../portal-orders";
 import type { TPortalOrder } from "../../portal.types";
+import { useAnswerPortalOrder } from "../../services/portal.service.hooks";
 import { DeclineOrderDialog } from "./DeclineOrderDialog";
 import { DeliveryDateDialog } from "./DeliveryDateDialog";
 import { PortalStatusBadge } from "./PortalStatusBadge";
 
 type TPortalOrderDetailsSectionProps = {
-  initialOrder: TPortalOrder;
-  today: string;
-  userName: string;
+  order: TPortalOrder;
+  companyName: string;
 };
 
 type TDialog = "accept" | "change" | "decline" | null;
 
 export function PortalOrderDetailsSection(props: TPortalOrderDetailsSectionProps) {
-  const { initialOrder, today, userName } = props;
-  const [order, setOrder] = useState(initialOrder);
+  const { order, companyName } = props;
   const [dialog, setDialog] = useState<TDialog>(null);
+  const answer = useAnswerPortalOrder(order.id);
 
-  const addActivity = (text: string) => [
-    { id: `a-${order.activity.length + 1}`, actor: userName, text, at: "Just now" },
-    ...order.activity,
-  ];
+  const send = (body: Parameters<typeof answer.mutate>[0], title: string, description: string) =>
+    answer.mutate(body, {
+      onSuccess: () => {
+        setDialog(null);
+        toast.success(title, { description });
+      },
+      onError: (error) => toast.error(error.message),
+    });
 
-  const handleAccept = (date: string) => {
-    setOrder({
-      ...order,
-      status: "accepted",
-      expectedOn: date,
-      activity: addActivity(`Accepted in the portal, delivery ${formatOrderDate(date)}`),
-    });
-    setDialog(null);
-    toast.success("Order accepted", { description: `${order.number} · the manager is told` });
-  };
-
-  const handleChangeDate = (date: string) => {
-    setOrder({
-      ...order,
-      expectedOn: date,
-      lateDays: 0,
-      activity: addActivity(`Changed the delivery date to ${formatOrderDate(date)}`),
-    });
-    setDialog(null);
-    toast.success("Delivery date changed", {
-      description: `${order.number} · the manager is told`,
-    });
-  };
-
-  const handleDecline = (reason: string) => {
-    setOrder({
-      ...order,
-      status: "declined",
-      activity: addActivity(`Declined in the portal: ${reason}`),
-    });
-    setDialog(null);
-    toast.success("Order declined", { description: order.number });
-  };
+  const expected = getExpectedDate(order);
 
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-display-lg">{order.number}</h1>
+            <h1 className="text-display-lg">{order.poNumber}</h1>
             <PortalStatusBadge status={order.status} />
           </div>
           <p className="text-body-sm text-muted">
-            From {order.companyName} · deliver to {order.warehouseName}
+            From {companyName} · deliver to {order.deliverTo.name}
+            {order.deliverTo.address ? `, ${order.deliverTo.address}` : ""}
           </p>
           <p className="text-body-sm text-muted">
-            Total {formatBdt(getOrderTotal(order))} · expected {formatOrderDate(order.expectedOn)}
+            Total {formatMoney(order.totalAmount)} ·{" "}
+            {order.promisedDeliveryDate ? "promised" : "asked for"} {formatOrderDate(expected)}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
@@ -108,8 +84,18 @@ export function PortalOrderDetailsSection(props: TPortalOrderDetailsSectionProps
 
       {needsAnswer(order) && (
         <p className="rounded-md border border-hairline bg-surface-soft p-4 text-body-sm">
-          {order.companyName} approved this order and waits for your answer. Accept it with a
-          delivery date, or decline it with a reason.
+          {companyName} approved this order and waits for your answer. Accept it with the date you
+          will deliver, or decline it with a reason.
+        </p>
+      )}
+      {order.status === "DECLINED" && order.declineReason && (
+        <p className="rounded-md border border-hairline bg-surface-soft p-4 text-body-sm">
+          You declined this order: {order.declineReason}
+        </p>
+      )}
+      {order.notes && (
+        <p className="rounded-md border border-hairline bg-surface-soft p-4 text-body-sm">
+          Note from {companyName}: {order.notes}
         </p>
       )}
 
@@ -124,26 +110,26 @@ export function PortalOrderDetailsSection(props: TPortalOrderDetailsSectionProps
                 <TableHead className="text-right">Price</TableHead>
                 <TableHead className="text-right">Good</TableHead>
                 <TableHead className="text-right">Damaged</TableHead>
-                <TableHead className="text-right">Missing</TableHead>
+                <TableHead className="text-right">Still to come</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {order.lines.map((line) => (
+              {order.items.map((line) => (
                 <TableRow key={line.id}>
                   <TableCell>
                     <div className="flex flex-col">
-                      <span className="text-title-sm">{line.productName}</span>
-                      <span className="text-body-sm text-muted">{line.sku}</span>
+                      <span className="text-title-sm">{line.product.name}</span>
+                      <span className="text-body-sm text-muted">{line.product.sku}</span>
                     </div>
                   </TableCell>
-                  <TableCell className="text-right tabular-nums">{line.ordered}</TableCell>
+                  <TableCell className="text-right tabular-nums">{line.quantityOrdered}</TableCell>
                   <TableCell className="text-right tabular-nums whitespace-nowrap">
-                    {formatBdt(line.unitCost)}
+                    {formatMoney(line.unitBuyingPrice)}
                   </TableCell>
-                  <TableCell className="text-right tabular-nums">{line.good}</TableCell>
-                  <TableCell className="text-right tabular-nums">{line.damaged}</TableCell>
+                  <TableCell className="text-right tabular-nums">{line.quantityGood}</TableCell>
+                  <TableCell className="text-right tabular-nums">{line.quantityDamaged}</TableCell>
                   <TableCell className="text-right tabular-nums">
-                    {line.received > 0 ? line.ordered - line.received : 0}
+                    {line.quantityOutstanding}
                   </TableCell>
                 </TableRow>
               ))}
@@ -152,17 +138,22 @@ export function PortalOrderDetailsSection(props: TPortalOrderDetailsSectionProps
         </section>
 
         <section className="flex min-w-0 flex-col gap-3 rounded-md border border-hairline bg-canvas p-6">
-          <h2 className="text-title-md">Activity</h2>
-          <ul className="flex flex-col gap-3">
-            {order.activity.map((item) => (
-              <li key={item.id} className="flex flex-col text-body-sm">
-                <span>{item.text}</span>
-                <span className="text-muted">
-                  {item.actor} · {item.at}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <h2 className="text-title-md">Deliveries received</h2>
+          {order.receipts.length === 0 ? (
+            <p className="text-body-sm text-muted">Nothing has arrived yet.</p>
+          ) : (
+            <ul className="flex flex-col gap-3">
+              {order.receipts.map((receipt) => (
+                <li key={receipt.grnNumber} className="flex flex-col text-body-sm">
+                  <span>
+                    {receipt.grnNumber} · {receipt.quantityGood} good, {receipt.quantityDamaged}{" "}
+                    damaged
+                  </span>
+                  <span className="text-muted">{formatOrderDate(receipt.receivedAt)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       </div>
 
@@ -170,16 +161,30 @@ export function PortalOrderDetailsSection(props: TPortalOrderDetailsSectionProps
         key={dialog === "change" ? "change" : "accept"}
         open={dialog === "accept" || dialog === "change"}
         mode={dialog === "change" ? "change" : "accept"}
-        orderNumber={order.number}
-        currentDate={order.expectedOn}
-        today={today}
-        onSave={dialog === "change" ? handleChangeDate : handleAccept}
+        orderNumber={order.poNumber}
+        currentDate={expected ?? ""}
+        today={todayInDhaka()}
+        isSaving={answer.isPending}
+        onSave={(date) =>
+          dialog === "change"
+            ? send(
+                { kind: "change-date", promisedDeliveryDate: date },
+                "Delivery date changed",
+                `${order.poNumber} · the manager is told`,
+              )
+            : send(
+                { kind: "accept", promisedDeliveryDate: date },
+                "Order accepted",
+                `${order.poNumber} · the manager is told`,
+              )
+        }
         onClose={() => setDialog(null)}
       />
       <DeclineOrderDialog
         open={dialog === "decline"}
-        orderNumber={order.number}
-        onDecline={handleDecline}
+        orderNumber={order.poNumber}
+        isSaving={answer.isPending}
+        onDecline={(reason) => send({ kind: "decline", reason }, "Order declined", order.poNumber)}
         onClose={() => setDialog(null)}
       />
     </div>

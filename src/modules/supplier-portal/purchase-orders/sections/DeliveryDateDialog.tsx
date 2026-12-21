@@ -20,11 +20,12 @@ type TDeliveryDateDialogProps = {
   currentDate: string;
   today: string;
   onSave: (date: string) => void;
+  isSaving: boolean;
   onClose: () => void;
 };
 
 export function DeliveryDateDialog(props: TDeliveryDateDialogProps) {
-  const { open, mode, orderNumber, currentDate, today, onSave, onClose } = props;
+  const { open, mode, orderNumber, currentDate, today, onSave, isSaving, onClose } = props;
 
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
@@ -46,6 +47,7 @@ export function DeliveryDateDialog(props: TDeliveryDateDialogProps) {
           currentDate={currentDate}
           today={today}
           onSave={onSave}
+          isSaving={isSaving}
           onCancel={onClose}
         />
       </DialogContent>
@@ -55,13 +57,13 @@ export function DeliveryDateDialog(props: TDeliveryDateDialogProps) {
 
 type TDateFormProps = Pick<
   TDeliveryDateDialogProps,
-  "mode" | "currentDate" | "today" | "onSave"
+  "mode" | "currentDate" | "today" | "onSave" | "isSaving"
 > & {
   onCancel: () => void;
 };
 
 function DateForm(props: TDateFormProps) {
-  const { mode, currentDate, today, onSave, onCancel } = props;
+  const { mode, currentDate, today, onSave, isSaving, onCancel } = props;
   const [date, setDate] = useState(currentDate >= today ? currentDate : "");
   const [error, setError] = useState("");
 
@@ -90,7 +92,9 @@ function DateForm(props: TDateFormProps) {
         <Button variant="secondary" onClick={onCancel}>
           Cancel
         </Button>
-        <Button type="submit">{mode === "accept" ? "Accept order" : "Save date"}</Button>
+        <Button type="submit" disabled={isSaving}>
+          {mode === "accept" ? "Accept order" : "Save date"}
+        </Button>
       </DialogFooter>
     </form>
   );
