@@ -4,11 +4,13 @@ import {
   BookOpenCheck,
   Boxes,
   ClipboardCheck,
+  CalendarClock,
   ClipboardList,
   FileText,
   History,
   LayoutDashboard,
   ListChecks,
+  Layers,
   type LucideIcon,
   Package,
   PackageCheck,
@@ -46,7 +48,7 @@ const MANAGEMENT: TWorkspaceRole[] = ["owner", "manager"];
 
 // Groups and labels follow docs/design Sidebar. Visibility follows the PRD "Roles and permissions"
 // table. This only shapes the menu; the backend authorizes every request. Design items whose page
-// does not exist yet (Reorder planner, Warehouse map, Batches, Stock movements) join when their
+// does not exist yet (Warehouse map, Stock movements) join when their
 // feature is built.
 export const workspaceNav: TWorkspaceNavGroup[] = [
   {
@@ -64,6 +66,12 @@ export const workspaceNav: TWorkspaceNavGroup[] = [
         label: "Purchase orders",
         segment: "purchase-orders",
         icon: ClipboardList,
+        roles: MANAGEMENT,
+      },
+      {
+        label: "Reorder planner",
+        segment: "reorder-planner",
+        icon: CalendarClock,
         roles: MANAGEMENT,
       },
       { label: "Receiving", segment: "receiving", icon: PackageCheck, roles: ALL },
@@ -103,6 +111,7 @@ export const workspaceNav: TWorkspaceNavGroup[] = [
     items: [
       { label: "Products", segment: "products", icon: Package, roles: MANAGEMENT },
       { label: "Inventory", segment: "inventory", icon: Boxes, roles: ALL },
+      { label: "Batches", segment: "batches", icon: Layers, roles: MANAGEMENT },
       { label: "Transfers", segment: "transfers", icon: ArrowLeftRight, roles: ALL },
       { label: "Stock counts", segment: "stock-adjustments", icon: ClipboardCheck, roles: ALL },
       {
