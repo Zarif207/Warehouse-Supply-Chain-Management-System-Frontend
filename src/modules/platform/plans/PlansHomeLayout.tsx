@@ -1,30 +1,40 @@
+"use client";
+
+import { ErrorState } from "@/components/ErrorState";
 import { PageHeader } from "@/components/PageHeader";
-import { demoCompanies } from "../companies/companies.demo";
-import { demoAiQuestionsPerDay, demoPlans, trialDays } from "./plans.demo";
-import type { TPlanId } from "./plans.types";
+import { Skeleton } from "@/components/ui/skeleton";
 import { PlansSection } from "./sections/PlansSection";
+import { usePlatformPlans, usePlatformSettings } from "./services/plans.service.hooks";
 
 export function PlansHomeLayout() {
+  const plansQuery = usePlatformPlans();
+  const settingsQuery = usePlatformSettings();
+  const error = plansQuery.error ?? settingsQuery.error;
+  const plans = plansQuery.data;
+  const settings = settingsQuery.data;
+
   return (
     <div className="flex flex-col gap-8">
       <PageHeader
         title="Plans"
         description="The prices and limits every company sees on the landing page and in its settings."
       />
-      <PlansSection
-        initialPlans={demoPlans}
-        initialAiQuestionsPerDay={demoAiQuestionsPerDay}
-        trialDays={trialDays}
-        companiesPerPlan={countCompaniesPerPlan()}
-      />
+      {error ? (
+        <ErrorState
+          message={error.message}
+          onRetry={() => {
+            void plansQuery.refetch();
+            void settingsQuery.refetch();
+          }}
+        />
+      ) : !plans || !settings ? (
+        <div className="flex flex-col gap-4" aria-hidden="true">
+          <Skeleton className="h-60 w-full" />
+          <Skeleton className="h-48 w-full" />
+        </div>
+      ) : (
+        <PlansSection plans={plans} settings={settings} />
+      )}
     </div>
   );
-}
-
-function countCompaniesPerPlan(): Record<TPlanId, number> {
-  const counts: Record<TPlanId, number> = { starter: 0, business: 0 };
-  for (const company of demoCompanies) {
-    if (company.plan !== "trial") counts[company.plan] += 1;
-  }
-  return counts;
 }

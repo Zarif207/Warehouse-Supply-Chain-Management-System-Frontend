@@ -27,11 +27,12 @@ type TLimitsDialogProps = {
   fields: TLimitField[];
   values: TLimitValues;
   onSave: (values: TLimitValues) => void;
+  isSaving: boolean;
   onClose: () => void;
 };
 
 export function LimitsDialog(props: TLimitsDialogProps) {
-  const { open, title, description, fields, values, onSave, onClose } = props;
+  const { open, title, description, fields, values, onSave, isSaving, onClose } = props;
 
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
@@ -40,7 +41,13 @@ export function LimitsDialog(props: TLimitsDialogProps) {
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
-        <LimitsForm fields={fields} values={values} onSave={onSave} onCancel={onClose} />
+        <LimitsForm
+          fields={fields}
+          values={values}
+          onSave={onSave}
+          isSaving={isSaving}
+          onCancel={onClose}
+        />
       </DialogContent>
     </Dialog>
   );
@@ -50,12 +57,13 @@ type TLimitsFormProps = {
   fields: TLimitField[];
   values: TLimitValues;
   onSave: (values: TLimitValues) => void;
+  isSaving: boolean;
   onCancel: () => void;
 };
 
 // The form lives inside the dialog content, so it starts fresh every time the dialog opens.
 function LimitsForm(props: TLimitsFormProps) {
-  const { fields, values, onSave, onCancel } = props;
+  const { fields, values, onSave, isSaving, onCancel } = props;
   const [draft, setDraft] = useState<Record<string, string>>(() =>
     Object.fromEntries(fields.map((field) => [field.name, String(values[field.name] ?? "")])),
   );
@@ -96,7 +104,9 @@ function LimitsForm(props: TLimitsFormProps) {
         <Button variant="secondary" onClick={onCancel}>
           Cancel
         </Button>
-        <Button type="submit">Save</Button>
+        <Button type="submit" disabled={isSaving}>
+          {isSaving ? "Saving…" : "Save"}
+        </Button>
       </DialogFooter>
     </form>
   );
