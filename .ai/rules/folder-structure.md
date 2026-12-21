@@ -15,7 +15,8 @@ src/
     platform/{dashboard,companies,plans}/
     company/{dashboard,employees,warehouses,products,suppliers,customers,purchase-orders,
       receiving/{quality-inspection,putaway},inventory,sales-orders,fulfillment/{picking,packing,dispatch},
-      transfers,stock-adjustments,tasks,alerts,reports,ai-assistant,settings}/
+      transfers,stock-adjustments,tasks,alerts,reports,ai-assistant,settings,
+      activity,help,opening-balances,onboarding}/
     shared/
 ```
 

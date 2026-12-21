@@ -1,10 +1,12 @@
 import {
   ArrowLeftRight,
   BarChart3,
+  BookOpenCheck,
   Boxes,
   ClipboardCheck,
   ClipboardList,
   FileText,
+  History,
   LayoutDashboard,
   ListChecks,
   type LucideIcon,
@@ -44,8 +46,8 @@ const MANAGEMENT: TWorkspaceRole[] = ["owner", "manager"];
 
 // Groups and labels follow docs/design Sidebar. Visibility follows the PRD "Roles and permissions"
 // table. This only shapes the menu; the backend authorizes every request. Design items whose page
-// does not exist yet (Reorder planner, Returns, Warehouse map, Batches, Stock movements, Activity)
-// join when their feature is built.
+// does not exist yet (Reorder planner, Warehouse map, Batches, Stock movements) join when their
+// feature is built.
 export const workspaceNav: TWorkspaceNavGroup[] = [
   {
     label: "Overview",
@@ -103,12 +105,19 @@ export const workspaceNav: TWorkspaceNavGroup[] = [
       { label: "Inventory", segment: "inventory", icon: Boxes, roles: ALL },
       { label: "Transfers", segment: "transfers", icon: ArrowLeftRight, roles: ALL },
       { label: "Stock counts", segment: "stock-adjustments", icon: ClipboardCheck, roles: ALL },
+      {
+        label: "Opening stock",
+        segment: "opening-balances",
+        icon: BookOpenCheck,
+        roles: MANAGEMENT,
+      },
     ],
   },
   {
     label: "Company",
     items: [
       { label: "Reports", segment: "reports", icon: BarChart3, roles: MANAGEMENT },
+      { label: "Activity", segment: "activity", icon: History, roles: MANAGEMENT },
       { label: "Warehouses", segment: "warehouses", icon: Warehouse, roles: ["owner"] },
       { label: "Employees", segment: "employees", icon: Users, roles: ["owner"] },
       { label: "Settings", segment: "settings", icon: Settings, roles: ["owner"] },
