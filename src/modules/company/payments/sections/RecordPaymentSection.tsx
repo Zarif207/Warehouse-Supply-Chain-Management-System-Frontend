@@ -50,12 +50,15 @@ export function RecordPaymentSection(props: TRecordPaymentSectionProps) {
   const due = ledger.due;
   const parsed = Number(amount);
   const typed = !saved && parsed > 0 ? parsed.toFixed(2) : "0.00";
-  const allocation = previewAllocation(ledger.bills, typed);
+  // The backend refuses money above the due (409 PAYMENT_EXCEEDS_DUE).
+  const isTooMuch = compareMoney(typed, due) === 1;
+  const rows = previewAllocation(ledger.bills, isTooMuch ? "0.00" : typed);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const next: Record<string, string> = {};
     if (!(parsed > 0)) next.amount = "Enter the amount the shop paid, above 0.";
+    else if (isTooMuch) next.amount = tooMuchMessage(due);
     if (!date || date > today) next.date = "Pick today or an earlier date.";
     setErrors(next);
     if (Object.keys(next).length > 0) return;
@@ -163,9 +166,9 @@ export function RecordPaymentSection(props: TRecordPaymentSectionProps) {
               </div>
 
               <p className="text-body-sm text-muted">
-                {ledger.bills.some((bill) => compareMoney(bill.totalAmount, bill.amountPaid) === 1)
+                {compareMoney(due, "0.00") === 1
                   ? "The money pays the oldest unpaid order first."
-                  : "Nothing is due, so the money stays as this shop's balance for its next order."}
+                  : "This shop owes nothing now, so there is no payment to record."}
               </p>
 
               <div className="flex flex-col gap-1">
@@ -193,7 +196,7 @@ export function RecordPaymentSection(props: TRecordPaymentSectionProps) {
         <aside className="flex flex-col gap-6">
           <section className="flex flex-col gap-3 rounded-md border border-hairline bg-canvas p-6">
             <h2 className="text-title-md">What changes</h2>
-            {allocation.rows.map((row) => (
+            {rows.map((row) => (
               <div key={row.bill.id} className="flex justify-between gap-3 text-body-sm">
                 <span className="text-muted">{row.bill.soNumber} due</span>
                 <strong className="tabular-nums">
@@ -206,17 +209,12 @@ export function RecordPaymentSection(props: TRecordPaymentSectionProps) {
               <span className="text-muted">Total due</span>
               <strong className="tabular-nums">
                 {formatMoney(due)}
-                {compareMoney(typed, "0.00") === 1 && ` → ${formatMoney(getDueAfter(due, typed))}`}
+                {compareMoney(typed, "0.00") === 1 &&
+                  !isTooMuch &&
+                  ` → ${formatMoney(subtractMoney(due, typed))}`}
               </strong>
             </div>
-            {compareMoney(allocation.extra, "0.00") === 1 && (
-              <p className="text-body-sm">
-                {formatMoney(allocation.extra)} is more than the shop owes. It stays as its balance.
-              </p>
-            )}
-            <p className="text-body-sm text-muted">
-              If a shop pays more than it owes, the extra stays as its balance for the next order.
-            </p>
+            {isTooMuch && <p className="text-body-sm">{tooMuchMessage(due)}</p>}
           </section>
           {canConfirm && <CollectorsPanel groups={collections} canConfirm={canConfirm} />}
         </aside>
@@ -225,7 +223,6 @@ export function RecordPaymentSection(props: TRecordPaymentSectionProps) {
   );
 }
 
-// The shop's due after this payment; money above the due becomes balance, not negative due.
-function getDueAfter(due: string, paid: string) {
-  return compareMoney(paid, due) === 1 ? "0.00" : subtractMoney(due, paid);
+function tooMuchMessage(due: string) {
+  return `The shop owes ${formatMoney(due)}. Enter that amount or less.`;
 }

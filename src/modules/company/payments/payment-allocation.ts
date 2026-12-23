@@ -7,12 +7,6 @@ export type TAllocationRow = {
   dueAfter: string;
 };
 
-export type TAllocation = {
-  rows: TAllocationRow[];
-  // Money above what all unpaid orders need stays as the shop's balance for the next order.
-  extra: string;
-};
-
 export function getBillDue(bill: TShopBill) {
   return subtractMoney(bill.totalAmount, bill.amountPaid);
 }
@@ -25,13 +19,12 @@ export function getUnpaidBills(bills: TShopBill[]) {
 
 // Preview of the server rule: a payment goes to the oldest unpaid order first. The server decides
 // the real split; this only shows what the user can expect.
-export function previewAllocation(bills: TShopBill[], amount: string): TAllocation {
+export function previewAllocation(bills: TShopBill[], amount: string): TAllocationRow[] {
   let left = amount;
-  const rows = getUnpaidBills(bills).map((bill) => {
+  return getUnpaidBills(bills).map((bill) => {
     const dueBefore = getBillDue(bill);
     const applies = compareMoney(left, dueBefore) === 1 ? dueBefore : left;
     left = subtractMoney(left, applies);
     return { bill, dueBefore, dueAfter: subtractMoney(dueBefore, applies) };
   });
-  return { rows, extra: left };
 }
