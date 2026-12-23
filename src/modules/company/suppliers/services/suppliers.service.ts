@@ -51,7 +51,7 @@ export async function getSuppliers(
     query: {
       page,
       limit: SUPPLIERS_PAGE_SIZE,
-      q: query.trim() || undefined,
+      search: query.trim() || undefined,
       access: access === "all" ? undefined : access,
       owing: owing === "all" ? undefined : owing,
     },

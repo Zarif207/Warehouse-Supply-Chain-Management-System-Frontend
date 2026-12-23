@@ -46,7 +46,7 @@ export async function getBatches(
     query: {
       page,
       limit: PAGE_SIZE,
-      q: filters.query || undefined,
+      search: filters.query || undefined,
       status: filters.status === "all" ? undefined : filters.status,
       expiry: filters.expiry === "all" ? undefined : filters.expiry,
     },

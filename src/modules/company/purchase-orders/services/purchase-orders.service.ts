@@ -47,7 +47,7 @@ export async function getPurchaseOrders(
     query: {
       page,
       limit: PAGE_SIZE,
-      q: query.trim() || undefined,
+      search: query.trim() || undefined,
       status: status === "all" ? undefined : status,
       supplierId,
     },

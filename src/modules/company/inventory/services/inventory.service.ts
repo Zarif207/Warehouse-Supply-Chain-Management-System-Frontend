@@ -45,7 +45,7 @@ export async function getInventory(
     query: {
       page,
       limit: INVENTORY_PAGE_SIZE,
-      q: query.trim() || undefined,
+      search: query.trim() || undefined,
       warehouseId: warehouseId === "all" ? undefined : warehouseId,
       attention: attention || undefined,
     },
@@ -127,7 +127,7 @@ export async function getStockMovements(
     query: {
       cursor: cursor ?? undefined,
       limit: MOVEMENTS_PAGE_SIZE,
-      q: query.trim() || undefined,
+      search: query.trim() || undefined,
       warehouseId: warehouseId === "all" ? undefined : warehouseId,
       movementType: type === "all" ? undefined : type,
       productId,
