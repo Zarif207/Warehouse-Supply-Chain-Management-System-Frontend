@@ -7,7 +7,8 @@ Precedence: The Vercel skill wins over a conflicting pattern; finish the task an
 ```text
 src/app/
   layout.tsx
-  (public)/ layout.tsx, page.tsx, pricing/page.tsx, features/page.tsx, contact/page.tsx, login/page.tsx, register-company/page.tsx
+  (public)/ layout.tsx, page.tsx, pricing/page.tsx, features/page.tsx, contact/page.tsx, login/page.tsx, register-company/page.tsx,
+    forgot-password/page.tsx, reset-password/page.tsx
   (platform)/platform/layout.tsx, dashboard/page.tsx, companies/page.tsx, plans/page.tsx
   (company)/workspace/[companySlug]/layout.tsx
     dashboard, employees, warehouses[/[warehouseId]], products, suppliers, customers, purchase-orders,
@@ -27,6 +28,8 @@ src/app/
 | `/contact` |
 | `/login` |
 | `/register-company` |
+| `/forgot-password` |
+| `/reset-password` |
 | `/platform/dashboard` |
 | `/platform/companies` |
 | `/platform/plans` |
@@ -72,8 +75,6 @@ These screens are in `docs/PRD.md` but have no page yet. The route file is the U
 | `/solutions` | None: public marketing page from the design |
 | `/track/[trackingCode]` | 5. Picking, packing and delivery (shows one order, never the delivery code) |
 | `/invitations/[token]` | Registration and free trial (employees and suppliers join by invitation) |
-| `/forgot-password` | Emails (password reset) |
-| `/reset-password` | Emails (password reset) |
 | `/platform/problem-reports` | Help and support |
 | `/platform/system-health` | Screens to design in Figma |
 | `/workspace/[companySlug]/suppliers/[supplierId]` | 2. Receiving (amount owed, payments, debit notes) |

@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useState, type FormEvent } from "react";
 import { AuthArrowIcon } from "@/modules/public/auth/components/AuthArrowIcon";
 import { AuthDivider } from "@/modules/public/auth/components/AuthDivider";
 import {
@@ -31,7 +31,9 @@ export function LoginSection() {
       {
         onSuccess: (me) => {
           const next = safeNextPath(new URLSearchParams(window.location.search).get("next"));
-          router.replace(next ?? getHomeRoute(me));
+          const home = getHomeRoute(me);
+          if (home === "/login") setFeedback({ variant: "info", message: AUTH_MESSAGES.noCompany });
+          else router.replace(next ?? home);
         },
         onError: (error) => setFeedback({ variant: "error", message: error.message }),
       },
@@ -69,6 +71,10 @@ export function LoginSection() {
           Enter your account details to access your inventory, purchasing and warehouse operations.
         </p>
       </div>
+
+      <Suspense fallback={null}>
+        <EmailLinkNotice />
+      </Suspense>
 
       <form onSubmit={handleSubmit} className="space-y-5">
         <AuthField
@@ -124,5 +130,20 @@ export function LoginSection() {
 
       {feedback ? <AuthFeedback {...feedback} /> : null}
     </section>
+  );
+}
+
+// The confirmation email returns here with `?verified=1`, plus `&error=` when the link is too old.
+function EmailLinkNotice() {
+  const searchParams = useSearchParams();
+  if (!searchParams.has("verified")) return null;
+  const failed = searchParams.has("error");
+  return (
+    <div className="-mt-3 mb-6">
+      <AuthFeedback
+        variant={failed ? "error" : "success"}
+        message={failed ? AUTH_MESSAGES.emailLinkInvalid : AUTH_MESSAGES.emailConfirmed}
+      />
+    </div>
   );
 }
