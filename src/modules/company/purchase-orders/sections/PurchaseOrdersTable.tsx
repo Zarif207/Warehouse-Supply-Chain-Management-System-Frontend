@@ -64,7 +64,7 @@ export function PurchaseOrdersTable(props: TPurchaseOrdersTableProps) {
             <TableCell>
               <PurchaseOrderStatusBadge status={order.status} />
             </TableCell>
-            <TableCell>{order.createdBy.name}</TableCell>
+            <TableCell>{order.createdBy?.name ?? "System"}</TableCell>
           </TableRow>
         ))}
       </TableBody>

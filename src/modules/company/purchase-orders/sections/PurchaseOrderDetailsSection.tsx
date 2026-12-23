@@ -145,7 +145,7 @@ export function PurchaseOrderDetailsSection(props: TPurchaseOrderDetailsSectionP
           </div>
           <p className="text-body-sm text-muted">
             {order.supplier.name} → {order.warehouse.name} · created{" "}
-            {formatDate(order.createdAt.slice(0, 10))} by {order.createdBy.name}
+            {formatDate(order.createdAt.slice(0, 10))} by {order.createdBy?.name ?? "System"}
             {order.approvedBy && ` · approved by ${order.approvedBy.name}`}
           </p>
           <p className="text-body-sm text-muted">
