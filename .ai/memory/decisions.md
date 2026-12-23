@@ -57,3 +57,4 @@
 - 2026-12-21 | scope:domain | Alerts (/alerts) and Activity (/activity) are for owner and manager; a manager sees their own warehouses, shop dues stay company-wide; an alert has no read state and leaves when the problem is solved | why: PRD "Dashboard and alerts"
 - 2026-12-21 | scope:domain | Help (/help) is for every role and opens from the topbar, which passes the current page to the report; a reply to a Solved report opens it again | why: PRD "Help and support"
 - 2026-12-21 | scope:domain | AI assistant: ready-made questions have no limit, typed questions do; a question without a match gets "I could not find an answer", never a guess; a PDF stays "Waiting to be read" until the backend reads it | why: PRD "AI assistant"
+- 2026-12-23 | scope:design | Use the shared `Select` with `<option>` children and `<Input type="date">`; never a raw `<select>` or native date field | why: both draw our own list and calendar, so every browser looks the same

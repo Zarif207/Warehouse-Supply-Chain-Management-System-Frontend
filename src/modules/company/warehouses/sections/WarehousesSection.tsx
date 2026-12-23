@@ -4,6 +4,7 @@ import { MapPin, Plus, UserRound } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Link } from "@/components/navigation/Link";
+import { PageHeader } from "@/components/PageHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -15,6 +16,7 @@ import type { TWarehouse, TWarehouseFormValues } from "../warehouses.types";
 import { WarehouseFormDialog } from "./WarehouseFormDialog";
 
 type TWarehousesSectionProps = {
+  description: string;
   warehouses: TWarehouse[];
   base: string;
   // Both are missing during a trial that has no plan yet; the server then sets the limit.
@@ -23,7 +25,7 @@ type TWarehousesSectionProps = {
 };
 
 export function WarehousesSection(props: TWarehousesSectionProps) {
-  const { warehouses, base, planName, warehousesLimit } = props;
+  const { description, warehouses, base, planName, warehousesLimit } = props;
   const [isAdding, setIsAdding] = useState(false);
   const [serverErrors, setServerErrors] = useState<Record<string, string>>({});
   const create = useCreateWarehouse();
@@ -50,13 +52,17 @@ export function WarehousesSection(props: TWarehousesSectionProps) {
   };
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex justify-end">
-        <Button onClick={() => setIsAdding(true)} disabled={remaining === 0}>
-          <Plus aria-hidden="true" />
-          Add warehouse
-        </Button>
-      </div>
+    <div className="flex flex-col gap-8">
+      <PageHeader
+        title="Warehouses"
+        description={description}
+        actions={
+          <Button onClick={() => setIsAdding(true)} disabled={remaining === 0}>
+            <Plus aria-hidden="true" />
+            Add warehouse
+          </Button>
+        }
+      />
 
       <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {warehouses.map((warehouse) => (
@@ -143,8 +149,10 @@ function WarehouseCard(props: TWarehouseCardProps) {
             <div className="h-full rounded-full bg-ink" style={{ width: `${share}%` }} />
           </div>
         </div>
-        <dl className="grid grid-cols-3 gap-2 text-center">
-          <Figure label="Stock value" value={formatMoney(warehouse.stockValue)} />
+        <dl className="grid grid-cols-2 gap-2 text-center">
+          <div className="col-span-2">
+            <Figure label="Stock value" value={formatMoney(warehouse.stockValue)} />
+          </div>
           <Figure label="Code" value={warehouse.code} />
           <Figure label="Shelves" value={formatCount(total)} />
         </dl>

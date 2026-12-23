@@ -72,6 +72,7 @@ function ReasonForm(props: TReasonFormProps) {
         <Label htmlFor="po-reason">Reason</Label>
         <Textarea
           id="po-reason"
+          placeholder="Write a short reason"
           value={reason}
           aria-invalid={error ? true : undefined}
           onChange={(event) => setReason(event.target.value)}

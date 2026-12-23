@@ -11,10 +11,7 @@ const nextConfig: NextConfig = {
   // Same-origin proxy: the browser only talks to the frontend origin, so the session cookie is
   // first-party. The same rule must exist in production hosting.
   async rewrites() {
-    return [
-      { source: "/api/v1/:path*", destination: `${apiProxyTarget}/api/v1/:path*` },
-      { source: "/api/auth/:path*", destination: `${apiProxyTarget}/api/auth/:path*` },
-    ];
+    return [{ source: "/api/v1/:path*", destination: `${apiProxyTarget}/api/v1/:path*` }];
   },
   turbopack: {
     rules: {

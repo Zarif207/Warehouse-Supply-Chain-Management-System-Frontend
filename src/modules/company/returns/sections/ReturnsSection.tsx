@@ -5,6 +5,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { AccessDenied } from "@/components/AccessDenied";
 import { EmptyState } from "@/components/EmptyState";
+import { PageHeader } from "@/components/PageHeader";
 import { ErrorState } from "@/components/ErrorState";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -60,12 +61,16 @@ export function ReturnsSection(props: TReturnsSectionProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex justify-end">
-        <Button onClick={() => setRecording(true)}>
-          <Plus aria-hidden="true" />
-          Record a return
-        </Button>
-      </div>
+      <PageHeader
+        title="Returns"
+        description="Returned pieces wait in quarantine. A manager checks each one and decides: put back, dispose, or send back to the supplier."
+        actions={
+          <Button onClick={() => setRecording(true)}>
+            <Plus aria-hidden="true" />
+            Record a return
+          </Button>
+        }
+      />
       <ReturnsSummary returns={returns} />
       {!selected ? (
         <div className="rounded-md border border-hairline bg-canvas">

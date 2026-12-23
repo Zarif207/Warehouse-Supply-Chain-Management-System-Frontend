@@ -67,7 +67,7 @@ function DetailsContent(props: TShopDetailsHomeLayoutProps) {
         className="flex w-fit items-center gap-1 text-body-sm text-muted hover:text-ink"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />
-        Shops and dues
+        Shops & dues
       </Link>
       <ShopDetailsSection
         shop={shop}

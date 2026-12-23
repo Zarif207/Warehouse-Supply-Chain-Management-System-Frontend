@@ -85,7 +85,7 @@ export function StockMovementsSection(props: TStockMovementsSectionProps) {
         actions={
           <Button variant="secondary" onClick={exportCsv} disabled={visible.length === 0}>
             <Download aria-hidden="true" />
-            Export CSV
+            Download CSV
           </Button>
         }
       />

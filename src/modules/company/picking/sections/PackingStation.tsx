@@ -138,7 +138,7 @@ function PackForm(props: TPackFormProps) {
           {packing.salesOrder.soNumber} · {packing.shop.name}
         </span>
         <span className="text-body-sm text-muted">
-          {lines.length} lines · {getPackUnits(lines)} units ·{" "}
+          {lines.length} lines · {getPackUnits(lines)} pieces ·{" "}
           {packing.assignedTo
             ? `delivery assigned to ${packing.assignedTo.name}`
             : "delivery not assigned yet"}
@@ -205,7 +205,7 @@ function PackForm(props: TPackFormProps) {
         Mark packed
       </Button>
       <p className="text-body-sm text-muted">
-        Mark packed turns on when every unit has been picked and scanned. A wrong product is not
+        Mark packed turns on when every piece has been picked and scanned. A wrong product is not
         accepted. The invoice is created when the order is packed.
       </p>
     </div>

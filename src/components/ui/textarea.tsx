@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
-import { fieldStyles } from "@/components/ui/input";
+import { fieldStyles } from "@/components/ui/field-styles";
 
 export function Textarea(props: ComponentProps<"textarea">) {
   const { className, ...rest } = props;

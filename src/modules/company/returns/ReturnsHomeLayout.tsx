@@ -2,7 +2,6 @@
 
 import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
-import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { ReturnsSection } from "./sections/ReturnsSection";
@@ -31,15 +30,7 @@ function ReturnsContent(props: TReturnsHomeLayoutProps) {
     return <AccessDenied backHref={`/workspace/${companySlug}/dashboard`} />;
   }
 
-  return (
-    <div className="flex flex-col gap-8">
-      <PageHeader
-        title="Returns"
-        description="Returned pieces wait in quarantine. A manager checks each one and decides: put back, dispose, or send back to the supplier."
-      />
-      <ReturnsSection companySlug={companySlug} />
-    </div>
-  );
+  return <ReturnsSection companySlug={companySlug} />;
 }
 
 function ReturnsSkeleton() {

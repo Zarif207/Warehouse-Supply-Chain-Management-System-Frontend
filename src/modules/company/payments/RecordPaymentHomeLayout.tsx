@@ -64,7 +64,7 @@ function PaymentContent(props: TRecordPaymentHomeLayoutProps) {
     <div className="flex flex-col gap-6">
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-body-sm">
         <Link href={`${base}/customers`} className="text-muted hover:text-ink">
-          Shops and dues
+          Shops & dues
         </Link>
         <span className="text-muted" aria-hidden="true">
           /

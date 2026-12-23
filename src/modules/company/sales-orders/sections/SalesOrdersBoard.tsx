@@ -75,7 +75,7 @@ function BoardCard(props: TBoardCardProps) {
       </span>
       <span className="text-body-md">{order.shop.name}</span>
       <span className="text-body-sm text-muted">
-        {order.lineCount} {order.lineCount === 1 ? "line" : "lines"} · {order.pieces} units
+        {order.lineCount} {order.lineCount === 1 ? "line" : "lines"} · {order.pieces} pieces
       </span>
       <span className="flex items-center justify-between gap-2">
         {order.creditOverrideReason ? (

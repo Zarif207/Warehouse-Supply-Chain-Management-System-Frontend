@@ -36,6 +36,7 @@ export function CompanyStep(props: TCompanyStepProps) {
       <TextField
         idPrefix="company"
         name="name"
+        placeholder="City Traders"
         label="Company name"
         value={draft.name}
         error={errors.name}

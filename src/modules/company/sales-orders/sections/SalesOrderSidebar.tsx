@@ -19,7 +19,7 @@ export function SalesOrderSidebar(props: TSalesOrderSidebarProps) {
   return (
     <aside className="flex flex-col gap-4">
       <section className="flex flex-col gap-3 rounded-md border border-hairline bg-canvas p-6">
-        <h2 className="text-title-md">Customer</h2>
+        <h2 className="text-title-md">Shop</h2>
         <div className="flex flex-col">
           <span className="text-title-sm">{order.shop.name}</span>
           <span className="text-body-sm text-muted">

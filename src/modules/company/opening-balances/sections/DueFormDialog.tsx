@@ -84,6 +84,7 @@ function DueForm(props: TDueFormProps) {
       <TextField
         idPrefix="due"
         name="amount"
+        placeholder="5000"
         type="number"
         label="Amount in BDT"
         value={draft.amount}

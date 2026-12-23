@@ -80,6 +80,7 @@ function WarehouseForm(props: TWarehouseFormProps) {
       <TextField
         idPrefix="warehouse"
         name="name"
+        placeholder="Dhaka Main"
         label="Warehouse name"
         value={draft.name}
         error={errors.name ?? serverErrors.name}
@@ -88,6 +89,7 @@ function WarehouseForm(props: TWarehouseFormProps) {
       <TextField
         idPrefix="warehouse"
         name="code"
+        placeholder="DHK"
         label="Code"
         hint="A short unique code, for example DHK."
         value={draft.code}
@@ -97,6 +99,7 @@ function WarehouseForm(props: TWarehouseFormProps) {
       <TextField
         idPrefix="warehouse"
         name="city"
+        placeholder="Dhaka"
         label="City"
         value={draft.city}
         error={errors.city ?? serverErrors.city}
@@ -105,6 +108,7 @@ function WarehouseForm(props: TWarehouseFormProps) {
       <TextField
         idPrefix="warehouse"
         name="address"
+        placeholder="Plot 12, Tejgaon Industrial Area"
         label="Address"
         value={draft.address}
         error={errors.address ?? serverErrors.address}

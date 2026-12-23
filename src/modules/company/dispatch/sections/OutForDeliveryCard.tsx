@@ -42,7 +42,7 @@ export function OutForDeliveryCard(props: TOutForDeliveryCardProps) {
         <span className="text-title-sm">{delivery.shop.name}</span>
         <span className="text-muted">{delivery.shop.address}</span>
         <span className="text-muted">
-          {formatCount(delivery.pieces)} units · {formatMoney(delivery.totalAmount)} · delivery by{" "}
+          {formatCount(delivery.pieces)} pieces · {formatMoney(delivery.totalAmount)} · delivery by{" "}
           {delivery.assignedTo?.name ?? "a manager"}
         </span>
       </div>

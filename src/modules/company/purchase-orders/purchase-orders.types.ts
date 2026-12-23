@@ -34,7 +34,8 @@ export const purchaseOrderRowSchema = z.object({
   acceptedVia: z.string().nullable(),
   responseRecordedBy: refSchema.nullable(),
   declineReason: z.string().nullable(),
-  createdBy: refSchema,
+  // Null when the system made the order, for example from imported data.
+  createdBy: refSchema.nullable(),
   approvedBy: refSchema.nullable(),
   approvedAt: z.string().nullable(),
   sentAt: z.string().nullable(),

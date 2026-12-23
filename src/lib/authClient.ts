@@ -1,12 +1,12 @@
 import { ofetch } from "ofetch";
 import { ApiError } from "@/lib/apiError";
 
-// Better Auth lives under `/api/auth` and answers in its own shape, not the `/api/v1` envelope, so
+// Better Auth lives under `/api/v1/auth` and answers in its own shape, not the envelope of the other endpoints, so
 // it has its own thin client. Same-origin cookies; no token is read or stored by hand.
 // Endpoint names depend on the Better Auth version (backend DM-33 is still pending): keep every
 // path in `auth.service.ts` so a rename touches one file.
 const http = ofetch.create({
-  baseURL: "/api/auth",
+  baseURL: "/api/v1/auth",
   credentials: "same-origin",
   timeout: 15_000,
   retry: 0,

@@ -96,6 +96,7 @@ function SupplierForm(props: TSupplierFormProps) {
       <TextField
         idPrefix="supplier"
         name="name"
+        placeholder="Fresh Foods Ltd"
         label="Business name"
         value={text("name")}
         error={fieldError("name")}
@@ -105,6 +106,7 @@ function SupplierForm(props: TSupplierFormProps) {
         <TextField
           idPrefix="supplier"
           name="contactPerson"
+          placeholder="Rahim Uddin"
           label="Contact person"
           value={text("contactPerson")}
           error={fieldError("contactPerson")}
@@ -113,6 +115,7 @@ function SupplierForm(props: TSupplierFormProps) {
         <TextField
           idPrefix="supplier"
           name="phone"
+          placeholder="01700000001"
           type="tel"
           label="Phone"
           value={text("phone")}
@@ -123,6 +126,7 @@ function SupplierForm(props: TSupplierFormProps) {
       <TextField
         idPrefix="supplier"
         name="email"
+        placeholder="orders@example.com"
         type="email"
         label="Email"
         value={text("email")}
@@ -133,6 +137,7 @@ function SupplierForm(props: TSupplierFormProps) {
       <TextField
         idPrefix="supplier"
         name="address"
+        placeholder="Tejgaon, Dhaka"
         label="Address (optional)"
         value={text("address")}
         error={fieldError("address")}
@@ -142,6 +147,7 @@ function SupplierForm(props: TSupplierFormProps) {
         <TextField
           idPrefix="supplier"
           name="leadTimeDays"
+          placeholder="3"
           type="number"
           label="Delivery days"
           value={text("leadTimeDays")}
