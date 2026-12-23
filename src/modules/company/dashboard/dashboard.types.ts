@@ -37,15 +37,18 @@ export const managementDashboardSchema = z.object({
 });
 export type TManagementDashboard = z.infer<typeof managementDashboardSchema>;
 
-// `GET /dashboard/sales` for a sales rep: this month's work and the open orders.
-export const salesDashboardSchema = z.object({
-  month: z.string(),
-  ordersDelivered: z.number(),
-  salesAmount: moneySchema,
-  uncollectedCash: moneySchema,
+// `GET /dashboard` for staff: the open work in their warehouses and their own open orders.
+export const staffDashboardSchema = z.object({
+  dataAsOf: z.string(),
+  counts: z.object({
+    goodsToReceive: z.number(),
+    ordersToPick: z.number(),
+    myDeliveries: z.number(),
+    myOpenSalesOrders: z.number(),
+  }),
   openOrders: z.array(salesOrderRowSchema),
 });
-export type TSalesDashboard = z.infer<typeof salesDashboardSchema>;
+export type TStaffDashboard = z.infer<typeof staffDashboardSchema>;
 
 // The shapes the dashboard sections draw. `dashboard-view.ts` builds them from the payloads.
 export type TDashboardStat = {

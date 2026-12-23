@@ -1,0 +1,198 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Dashboard loaded",
+  "requestId": "00000000-0000-4000-8000-000000000066",
+  "data": {
+    "dataAsOf": "2026-12-19T09:00:00.000Z",
+    "counts": {
+      "goodsToReceive": 2,
+      "ordersToPick": 3,
+      "myDeliveries": 1,
+      "myOpenSalesOrders": 4
+    },
+    "openOrders": [
+      {
+        "id": "63f738c4-80d2-4d89-a5e3-3650c3711b63",
+        "soNumber": "SO-5605",
+        "shop": {
+          "id": "9ea9365a-805a-40db-a916-4b230fafa631",
+          "name": "Mayer Doa Store"
+        },
+        "warehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "status": "PENDING",
+        "enteredBy": {
+          "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+          "name": "Rafi"
+        },
+        "salesRep": {
+          "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+          "name": "Rafi"
+        },
+        "confirmedBy": null,
+        "confirmedAt": null,
+        "creditOverrideReason": null,
+        "subtotalAmount": "6576.00",
+        "discountType": null,
+        "discountValue": null,
+        "discountAmount": "0.00",
+        "discountGivenBy": null,
+        "totalAmount": "6576.00",
+        "amountPaid": "0.00",
+        "paymentStatus": "UNPAID",
+        "dueDate": null,
+        "requestedDeliveryDate": "2026-12-20",
+        "deliveredAt": null,
+        "createdAt": "2026-12-19T06:13:00.000Z",
+        "updatedAt": "2026-12-19T06:13:00.000Z",
+        "isOverdue": false,
+        "lineCount": 8,
+        "pieces": 103,
+        "area": "Azimpur"
+      },
+      {
+        "id": "92509476-6a51-416b-ad63-2a835e08b56b",
+        "soNumber": "SO-5602",
+        "shop": {
+          "id": "2b43ddf3-cb2a-4653-b718-73f1b2b41a3a",
+          "name": "Shuvo Departmental"
+        },
+        "warehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "status": "PICKING",
+        "enteredBy": {
+          "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+          "name": "Rafi"
+        },
+        "salesRep": {
+          "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+          "name": "Rafi"
+        },
+        "confirmedBy": {
+          "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+          "name": "Sadia"
+        },
+        "confirmedAt": "2026-12-18T08:34:00.000Z",
+        "creditOverrideReason": null,
+        "subtotalAmount": "17177.00",
+        "discountType": "PERCENT",
+        "discountValue": "5.00",
+        "discountAmount": "858.85",
+        "discountGivenBy": {
+          "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+          "name": "Sadia"
+        },
+        "totalAmount": "16318.15",
+        "amountPaid": "0.00",
+        "paymentStatus": "UNPAID",
+        "dueDate": null,
+        "requestedDeliveryDate": "2026-12-19",
+        "deliveredAt": null,
+        "createdAt": "2026-12-18T06:54:00.000Z",
+        "updatedAt": "2026-12-18T09:04:00.000Z",
+        "isOverdue": false,
+        "lineCount": 17,
+        "pieces": 303,
+        "area": "Farmgate"
+      },
+      {
+        "id": "0fccce7a-3cc9-4741-ba49-c9d4a769b84e",
+        "soNumber": "SO-5597",
+        "shop": {
+          "id": "4c57232e-7c2c-4cd8-808b-599a3b223a0c",
+          "name": "Bhai Bhai Store"
+        },
+        "warehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "status": "PACKED",
+        "enteredBy": {
+          "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+          "name": "Rafi"
+        },
+        "salesRep": {
+          "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+          "name": "Rafi"
+        },
+        "confirmedBy": {
+          "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+          "name": "Sadia"
+        },
+        "confirmedAt": "2026-12-18T07:40:00.000Z",
+        "creditOverrideReason": null,
+        "subtotalAmount": "13156.00",
+        "discountType": null,
+        "discountValue": null,
+        "discountAmount": "0.00",
+        "discountGivenBy": null,
+        "totalAmount": "13156.00",
+        "amountPaid": "0.00",
+        "paymentStatus": "UNPAID",
+        "dueDate": null,
+        "requestedDeliveryDate": "2026-12-19",
+        "deliveredAt": null,
+        "createdAt": "2026-12-18T05:18:00.000Z",
+        "updatedAt": "2026-12-18T09:00:00.000Z",
+        "isOverdue": false,
+        "lineCount": 18,
+        "pieces": 173,
+        "area": "Mirpur"
+      },
+      {
+        "id": "aab9afde-11d1-47c0-ae37-6a40f66c8f60",
+        "soNumber": "SO-5540",
+        "shop": {
+          "id": "4c57232e-7c2c-4cd8-808b-599a3b223a0c",
+          "name": "Bhai Bhai Store"
+        },
+        "warehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "status": "CONFIRMED",
+        "enteredBy": {
+          "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+          "name": "Rafi"
+        },
+        "salesRep": {
+          "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+          "name": "Rafi"
+        },
+        "confirmedBy": {
+          "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+          "name": "Sadia"
+        },
+        "confirmedAt": "2026-12-08T05:00:00.000Z",
+        "creditOverrideReason": null,
+        "subtotalAmount": "700.00",
+        "discountType": null,
+        "discountValue": null,
+        "discountAmount": "0.00",
+        "discountGivenBy": null,
+        "totalAmount": "700.00",
+        "amountPaid": "0.00",
+        "paymentStatus": "UNPAID",
+        "dueDate": null,
+        "requestedDeliveryDate": "2026-11-27",
+        "deliveredAt": null,
+        "createdAt": "2026-11-26T10:46:00.000Z",
+        "updatedAt": "2026-12-08T05:00:00.000Z",
+        "isOverdue": false,
+        "lineCount": 1,
+        "pieces": 10,
+        "area": "Mirpur"
+      }
+    ]
+  }
+}

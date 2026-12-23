@@ -3,7 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { createApiKeys } from "@/configs/api_keys";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
-import { getDashboard, getSalesDashboard } from "./dashboard.service";
+import { getDashboard, getStaffDashboard } from "./dashboard.service";
 
 function useDashboardKeys() {
   const { activeCompany, role } = useWorkspaceSession();
@@ -18,10 +18,10 @@ export function useDashboard(role: "owner" | "manager") {
   });
 }
 
-export function useSalesDashboard() {
+export function useStaffDashboard() {
   const keys = useDashboardKeys();
   return useQuery({
-    queryKey: keys.custom("dashboard", "sales"),
-    queryFn: ({ signal }) => getSalesDashboard(signal),
+    queryKey: keys.custom("dashboard", "staff"),
+    queryFn: ({ signal }) => getStaffDashboard(signal),
   });
 }
