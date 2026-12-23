@@ -107,6 +107,7 @@ function ShopForm(props: TShopFormProps) {
       <TextField
         idPrefix="shop"
         name="name"
+        placeholder="Karim Store"
         label="Shop name"
         value={draft.name}
         error={errors.name ?? serverErrors.name}
@@ -116,6 +117,7 @@ function ShopForm(props: TShopFormProps) {
         <TextField
           idPrefix="shop"
           name="contactPerson"
+          placeholder="Abdul Karim"
           label="Contact person"
           value={draft.contactPerson}
           error={errors.contactPerson ?? serverErrors.contactPerson}
@@ -124,6 +126,7 @@ function ShopForm(props: TShopFormProps) {
         <TextField
           idPrefix="shop"
           name="phone"
+          placeholder="01700000001"
           type="tel"
           label="Phone"
           value={draft.phone}
@@ -135,6 +138,7 @@ function ShopForm(props: TShopFormProps) {
         <TextField
           idPrefix="shop"
           name="area"
+          placeholder="Mirpur"
           label="Area"
           value={draft.area}
           error={errors.area ?? serverErrors.area}
@@ -143,6 +147,7 @@ function ShopForm(props: TShopFormProps) {
         <TextField
           idPrefix="shop"
           name="email"
+          placeholder="shop@example.com"
           type="email"
           label="Email (optional)"
           value={draft.email}
@@ -176,6 +181,7 @@ function ShopForm(props: TShopFormProps) {
           <TextField
             idPrefix="shop"
             name="creditLimit"
+            placeholder="30000"
             type="number"
             label="Credit limit (BDT)"
             value={draft.creditLimit}
@@ -185,6 +191,7 @@ function ShopForm(props: TShopFormProps) {
           <TextField
             idPrefix="shop"
             name="paymentDays"
+            placeholder="15"
             type="number"
             label="Payment days after delivery"
             value={draft.paymentDays}

@@ -147,6 +147,7 @@ function GoodsForm(props: TGoodsFormProps) {
           <TextField
             idPrefix="goods"
             name="batch"
+            placeholder="MJ-2412"
             label="Batch"
             value={draft.batch}
             error={errors.batch}
@@ -175,6 +176,7 @@ function GoodsForm(props: TGoodsFormProps) {
         <TextField
           idPrefix="goods"
           name="quantity"
+          placeholder="240"
           type="number"
           label="Quantity"
           value={draft.quantity}
@@ -202,6 +204,7 @@ function GoodsForm(props: TGoodsFormProps) {
         <TextField
           idPrefix="goods"
           name="buyingPrice"
+          placeholder="50"
           type="number"
           label="Buying price per piece"
           value={draft.buyingPrice}

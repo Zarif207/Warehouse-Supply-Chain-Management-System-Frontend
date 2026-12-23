@@ -80,6 +80,7 @@ export function CompanyDetailsSection(props: TCompanyDetailsSectionProps) {
             <TextField
               idPrefix="company"
               name="name"
+              placeholder="City Traders"
               label="Company name"
               value={draft.name}
               error={errors.name}
@@ -89,6 +90,7 @@ export function CompanyDetailsSection(props: TCompanyDetailsSectionProps) {
               <TextField
                 idPrefix="company"
                 name="address"
+                placeholder="House 24, Road 7, Mirpur"
                 label="Address (optional)"
                 value={draft.address}
                 error={errors.address}
@@ -97,6 +99,7 @@ export function CompanyDetailsSection(props: TCompanyDetailsSectionProps) {
               <TextField
                 idPrefix="company"
                 name="city"
+                placeholder="Dhaka"
                 label="City (optional)"
                 value={draft.city}
                 error={errors.city}
@@ -105,6 +108,7 @@ export function CompanyDetailsSection(props: TCompanyDetailsSectionProps) {
               <TextField
                 idPrefix="company"
                 name="phone"
+                placeholder="01700000001"
                 type="tel"
                 label="Phone (optional)"
                 value={draft.phone}
@@ -114,6 +118,7 @@ export function CompanyDetailsSection(props: TCompanyDetailsSectionProps) {
               <TextField
                 idPrefix="company"
                 name="email"
+                placeholder="accounts@example.com"
                 type="email"
                 label="Email (optional)"
                 value={draft.email}

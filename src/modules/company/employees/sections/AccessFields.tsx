@@ -89,6 +89,7 @@ export function AccessFields(props: TAccessFieldsProps) {
             <TextField
               idPrefix={idPrefix}
               name="approvalLimitAmount"
+              placeholder="50000"
               type="number"
               label="Approval limit (BDT)"
               value={draft.approvalLimitAmount}

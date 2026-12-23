@@ -109,6 +109,7 @@ function ProductForm(props: TProductFormProps) {
         idPrefix="product"
         label="Product name"
         name="name"
+        placeholder="Mango Juice 250 ml"
         value={draft.name}
         error={fieldError("name")}
         onChange={setField}
@@ -120,6 +121,7 @@ function ProductForm(props: TProductFormProps) {
             idPrefix="product"
             label="SKU (optional)"
             name="sku"
+            placeholder="MJ-250"
             value={draft.sku}
             error={fieldError("sku")}
             hint="Leave it empty and the system makes one."
@@ -130,6 +132,7 @@ function ProductForm(props: TProductFormProps) {
           idPrefix="product"
           label="Barcode (optional)"
           name="barcode"
+          placeholder="2000000010007"
           value={draft.barcode}
           error={fieldError("barcode")}
           onChange={setField}
@@ -173,6 +176,7 @@ function ProductForm(props: TProductFormProps) {
           idPrefix="product"
           label="Buying price (BDT)"
           name="buyingPrice"
+          placeholder="50"
           type="number"
           value={draft.buyingPrice}
           error={fieldError("buyingPrice")}
@@ -182,6 +186,7 @@ function ProductForm(props: TProductFormProps) {
           idPrefix="product"
           label="Selling price (BDT)"
           name="sellingPrice"
+          placeholder="60"
           type="number"
           value={draft.sellingPrice}
           error={fieldError("sellingPrice")}
@@ -191,6 +196,7 @@ function ProductForm(props: TProductFormProps) {
           idPrefix="product"
           label="Pieces in one carton"
           name="cartonSize"
+          placeholder="24"
           type="number"
           value={draft.cartonSize}
           error={fieldError("cartonSize")}
@@ -200,6 +206,7 @@ function ProductForm(props: TProductFormProps) {
           idPrefix="product"
           label="Reorder point (pieces)"
           name="reorderPoint"
+          placeholder="100"
           type="number"
           value={draft.reorderPoint}
           error={fieldError("reorderPoint")}

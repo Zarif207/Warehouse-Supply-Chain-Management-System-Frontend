@@ -10,12 +10,13 @@ type TTextFieldProps<TName extends string> = {
   value: string;
   error?: string;
   hint?: string;
+  placeholder?: string;
   type?: "text" | "number" | "email" | "tel";
   onChange: (name: TName, value: string) => void;
 };
 
 export function TextField<TName extends string>(props: TTextFieldProps<TName>) {
-  const { idPrefix, name, label, value, error, hint, type = "text", onChange } = props;
+  const { idPrefix, name, label, value, error, hint, placeholder, type = "text", onChange } = props;
   const id = `${idPrefix}-${name}`;
   const describedBy = error ? `${id}-error` : hint ? `${id}-hint` : undefined;
 
@@ -27,6 +28,7 @@ export function TextField<TName extends string>(props: TTextFieldProps<TName>) {
         type={type}
         inputMode={type === "number" ? "decimal" : undefined}
         value={value}
+        placeholder={placeholder}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
         onChange={(event) => onChange(name, event.target.value)}

@@ -90,6 +90,7 @@ function InviteForm(props: TInviteFormProps) {
         <TextField
           idPrefix="invite"
           name="name"
+          placeholder="Sadia Rahman"
           label="Full name"
           value={name}
           error={errors.name}
@@ -98,6 +99,7 @@ function InviteForm(props: TInviteFormProps) {
         <TextField
           idPrefix="invite"
           name="email"
+          placeholder="sadia@example.com"
           type="email"
           label="Email"
           value={email}

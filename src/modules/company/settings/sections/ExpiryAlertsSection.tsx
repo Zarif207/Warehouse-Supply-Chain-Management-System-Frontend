@@ -62,6 +62,7 @@ export function ExpiryAlertsSection(props: TExpiryAlertsSectionProps) {
               <TextField
                 idPrefix="expiry"
                 name="days"
+                placeholder="30"
                 type="number"
                 label="Days before the expiry date"
                 value={draft}
