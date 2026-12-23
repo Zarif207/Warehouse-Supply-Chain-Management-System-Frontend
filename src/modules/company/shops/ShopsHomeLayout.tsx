@@ -31,7 +31,7 @@ function ShopsContent(props: TShopsHomeLayoutProps) {
   return (
     <div className="flex flex-col gap-8">
       <PageHeader
-        title="Shops and dues"
+        title="Shops & dues"
         description="Money that shops still have to pay. Orders can be delivered and still unpaid."
       />
       <ShopsSection companySlug={companySlug} canAdd={canAdd} canEdit={isManagement} />

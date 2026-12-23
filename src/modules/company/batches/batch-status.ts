@@ -11,6 +11,6 @@ export function getBatchLabel(batch: Pick<TBatch, "status" | "isExpired" | "isEx
 
 export function getBatchVariant(batch: Pick<TBatch, "status" | "isExpired" | "isExpiringSoon">) {
   if (batch.status === "BLOCKED" || batch.isExpired || batch.status === "EXPIRED") return "error";
-  if (batch.isExpiringSoon) return "primary";
+  if (batch.isExpiringSoon) return "error";
   return "neutral";
 }

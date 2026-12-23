@@ -21,7 +21,7 @@ type TInventoryTableProps = {
 function getStatus(row: TInventoryRow) {
   if (row.onHand === 0) return "Out of stock";
   if (row.isLow) return "Low stock";
-  if (row.isExpiringSoon) return "Expires soon";
+  if (row.isExpiringSoon) return "Expiring soon";
   return "In stock";
 }
 

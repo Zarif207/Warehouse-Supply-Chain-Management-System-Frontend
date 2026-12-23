@@ -3,7 +3,6 @@
 import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
 import { ErrorState } from "@/components/ErrorState";
-import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError } from "@/lib/apiError";
 import { formatCount } from "@/lib/formatNumber";
@@ -55,18 +54,13 @@ function WarehousesContent(props: TWarehousesHomeLayoutProps) {
   const share = total === 0 ? 0 : Math.round((used / total) * 100);
 
   return (
-    <div className="flex flex-col gap-8">
-      <PageHeader
-        title="Warehouses"
-        description={`${warehouses.length} warehouses · ${formatCount(total)} shelves · ${share}% of shelves in use`}
-      />
-      <WarehousesSection
-        warehouses={warehouses}
-        base={base}
-        planName={planUsage?.planName}
-        warehousesLimit={planUsage?.warehousesLimit}
-      />
-    </div>
+    <WarehousesSection
+      description={`${warehouses.length} warehouses · ${formatCount(total)} shelves · ${share}% of shelves in use`}
+      warehouses={warehouses}
+      base={base}
+      planName={planUsage?.planName}
+      warehousesLimit={planUsage?.warehousesLimit}
+    />
   );
 }
 

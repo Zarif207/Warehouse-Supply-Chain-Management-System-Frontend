@@ -53,7 +53,7 @@ export function PackedCard(props: TPackedCardProps) {
         <span className="text-title-sm">{delivery.shop.name}</span>
         <span className="text-muted">{delivery.shop.address}</span>
         <span className="text-muted">
-          {formatCount(delivery.pieces)} units · {formatMoney(delivery.totalAmount)} · attempt{" "}
+          {formatCount(delivery.pieces)} pieces · {formatMoney(delivery.totalAmount)} · attempt{" "}
           {delivery.attemptNo}
         </span>
       </div>
