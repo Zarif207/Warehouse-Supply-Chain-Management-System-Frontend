@@ -15,8 +15,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError, toFieldErrors } from "@/lib/apiError";
 import { clearUrlParams, setUrlParam } from "@/lib/urlFilters";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
-import { useCreateShop, useShops, useUpdateShop } from "../services/shops.service.hooks";
+import { useCreateShop, useShops } from "../services/shops.service.hooks";
 import type { TShop, TShopFormValues } from "../shops.types";
+import { CreditTermsDialog } from "./CreditTermsDialog";
 import { ShopFormDialog } from "./ShopFormDialog";
 import { ShopsSummary } from "./ShopsSummary";
 import { ShopsTable } from "./ShopsTable";
@@ -25,38 +26,34 @@ type TShopsSectionProps = {
   companySlug: string;
   // Owner and manager, and staff with `canAddShops`, can add shops.
   canAdd: boolean;
-  // Only the owner and managers can edit a shop or set its credit terms.
+  // Only the owner and managers set credit terms.
   canEdit: boolean;
 };
-
-// null: closed, "add": new shop, otherwise the shop being edited.
-type TFormTarget = "add" | TShop | null;
 
 export function ShopsSection(props: TShopsSectionProps) {
   const { companySlug, canAdd, canEdit } = props;
   const searchParams = useSearchParams();
   const { membership } = useWorkspaceSession();
-  const [formTarget, setFormTarget] = useState<TFormTarget>(null);
+  const [adding, setAdding] = useState(false);
+  const [creditShop, setCreditShop] = useState<TShop | null>(null);
   const [serverErrors, setServerErrors] = useState<Record<string, string>>({});
 
   const query = searchParams.get("q") ?? "";
   const dues = searchParams.get("dues") ?? "all";
   const shopsQuery = useShops({ query: useDeferredValue(query), dues });
-  const edited = formTarget !== null && formTarget !== "add" ? formTarget : null;
   const create = useCreateShop();
-  const update = useUpdateShop(edited?.id ?? "");
 
   const shops = shopsQuery.data?.pages.flatMap((page) => page.data) ?? [];
   const total = shopsQuery.data?.pages[0]?.meta?.total ?? 0;
 
   const closeForm = () => {
-    setFormTarget(null);
+    setAdding(false);
     setServerErrors({});
   };
 
   const handleSave = (values: TShopFormValues) => {
-    const done = (message: string) => {
-      toast.success(message, { description: values.name });
+    const done = () => {
+      toast.success("Shop added", { description: values.name });
       closeForm();
     };
     const fail = (error: Error) => {
@@ -69,8 +66,7 @@ export function ShopsSection(props: TShopsSectionProps) {
       if (Object.keys(fields).length > 0) setServerErrors(fields);
       else toast.error(error.message);
     };
-    if (edited) update.mutate(values, { onSuccess: () => done("Shop updated"), onError: fail });
-    else create.mutate(values, { onSuccess: () => done("Shop added"), onError: fail });
+    create.mutate(values, { onSuccess: done, onError: fail });
   };
 
   return (
@@ -105,7 +101,7 @@ export function ShopsSection(props: TShopsSectionProps) {
           </Select>
         </div>
         {canAdd && (
-          <Button onClick={() => setFormTarget("add")}>
+          <Button onClick={() => setAdding(true)}>
             <Plus aria-hidden="true" />
             Add shop
           </Button>
@@ -143,7 +139,7 @@ export function ShopsSection(props: TShopsSectionProps) {
               shops={shops}
               companySlug={companySlug}
               canEdit={canEdit}
-              onEdit={setFormTarget}
+              onChangeCredit={setCreditShop}
             />
           ))}
         {shopsQuery.isSuccess && (
@@ -160,15 +156,15 @@ export function ShopsSection(props: TShopsSectionProps) {
       </div>
 
       <ShopFormDialog
-        open={formTarget !== null}
-        shop={edited}
+        open={adding}
         warehouses={membership.warehouses}
         canSetCredit={canEdit}
-        saving={create.isPending || update.isPending}
+        saving={create.isPending}
         serverErrors={serverErrors}
         onSave={handleSave}
         onClose={closeForm}
       />
+      <CreditTermsDialog shop={creditShop} onClose={() => setCreditShop(null)} />
     </div>
   );
 }

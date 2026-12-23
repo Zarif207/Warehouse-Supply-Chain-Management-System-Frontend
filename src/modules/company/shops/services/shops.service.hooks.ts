@@ -3,7 +3,8 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createApiKeys } from "@/configs/api_keys";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
-import { createShop, getShop, getShops, updateCreditTerms, updateShop } from "./shops.service";
+import type { TCreditTerms } from "@/schemas/shops/credit-terms.update.schema";
+import { createShop, getShop, getShops, updateCreditTerms } from "./shops.service";
 import type { TShopFilters, TShopFormValues } from "../shops.types";
 
 function useShopKeys() {
@@ -45,19 +46,10 @@ export function useCreateShop() {
   });
 }
 
-export function useUpdateShop(shopId: string) {
-  const refresh = useRefreshShops();
-  return useMutation({
-    mutationFn: (values: TShopFormValues) => updateShop(shopId, values),
-    onSuccess: refresh,
-  });
-}
-
 export function useUpdateCreditTerms(shopId: string) {
   const refresh = useRefreshShops();
   return useMutation({
-    mutationFn: (terms: { creditLimit: string; paymentTermsDays: number }) =>
-      updateCreditTerms(shopId, terms),
+    mutationFn: (terms: TCreditTerms) => updateCreditTerms(shopId, terms),
     onSuccess: refresh,
   });
 }

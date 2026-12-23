@@ -40,7 +40,7 @@ export type TShopFilters = {
 
 export const duesFilters = ["overdue", "due", "over", "balance"] as const;
 
-// What the add and edit form collects. Credit terms are only sent by the owner and managers.
+// What the add form collects. Credit terms are only sent by the owner and managers.
 export type TShopFormValues = {
   name: string;
   contactPerson: string;

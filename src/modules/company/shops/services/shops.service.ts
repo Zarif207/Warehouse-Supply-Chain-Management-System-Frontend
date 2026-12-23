@@ -3,6 +3,7 @@ import { env } from "@/configs/env_config";
 import { apiClient } from "@/lib/apiClient";
 import { ApiError } from "@/lib/apiError";
 import { loadMockCommand, loadMockRecords } from "@/lib/mockAdapter";
+import type { TCreditTerms } from "@/schemas/shops/credit-terms.update.schema";
 import type { TApiResult, TOffsetMeta } from "@/types/api/envelope";
 import { isOverdue, isOverLimit, hasAdvance, hasDue } from "../shop-credit";
 import { shopSchema, type TShop, type TShopFilters, type TShopFormValues } from "../shops.types";
@@ -25,7 +26,7 @@ function matchesFilters(shop: TShop, filters: TShopFilters) {
   );
 }
 
-// Lists shops, one page at a time. `q` and `dues` filter on the server.
+// Lists shops, one page at a time. `search` and `dues` filter on the server.
 export async function getShops(
   params: TShopListParams,
   signal?: AbortSignal,
@@ -42,7 +43,7 @@ export async function getShops(
     query: {
       page,
       limit: SHOPS_PAGE_SIZE,
-      q: query.trim() || undefined,
+      search: query.trim() || undefined,
       dues: dues === "all" ? undefined : dues,
     },
     signal,
@@ -83,23 +84,8 @@ export async function createShop(values: TShopFormValues): Promise<TShop> {
   ).data;
 }
 
-// Profile fields only. Credit terms have their own endpoint and their own permission.
-export async function updateShop(shopId: string, values: TShopFormValues): Promise<TShop> {
-  if (env.apiMocks) return (await loadMockCommand<TShop>("shops.update")).data;
-  const profile = toBody({ ...values, creditLimit: undefined, paymentTermsDays: undefined });
-  return (
-    await apiClient<TShop>(`/shops/${shopId}`, {
-      method: "PATCH",
-      body: profile,
-      schema: shopSchema,
-    })
-  ).data;
-}
-
-export async function updateCreditTerms(
-  shopId: string,
-  terms: { creditLimit: string; paymentTermsDays: number },
-): Promise<TShop> {
+// The shop profile has no update endpoint; only the credit terms can change.
+export async function updateCreditTerms(shopId: string, terms: TCreditTerms): Promise<TShop> {
   if (env.apiMocks) return (await loadMockCommand<TShop>("shops.credit-terms")).data;
   return (
     await apiClient<TShop>(`/shops/${shopId}/credit-terms`, {

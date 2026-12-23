@@ -6,20 +6,18 @@ import { PageHeader } from "@/components/PageHeader";
 import { StatCard } from "@/components/StatCard";
 import { Link } from "@/components/navigation/Link";
 import { Button } from "@/components/ui/button";
-import { isApiError, toFieldErrors } from "@/lib/apiError";
 import { formatMoney, subtractMoney } from "@/lib/money";
 import { formatDate } from "@/lib/formatDate";
 import { getBalanceDue, hasAdvance, hasDue, isOverLimit } from "../shop-credit";
-import { useUpdateCreditTerms, useUpdateShop } from "../services/shops.service.hooks";
 import { ReasonDialog } from "@/components/ReasonDialog";
 import {
   collectionStatusLabels,
   type TShopLedger,
 } from "@/modules/company/payments/payments.types";
 import { useReversePayment } from "@/modules/company/payments/services/payments.service.hooks";
-import type { TShop, TShopFormValues } from "../shops.types";
+import type { TShop } from "../shops.types";
+import { CreditTermsDialog } from "./CreditTermsDialog";
 import { ShopBillsTable } from "./ShopBillsTable";
-import { ShopFormDialog } from "./ShopFormDialog";
 import { ShopStatusBadge } from "./ShopStatusBadge";
 
 type TShopDetailsSectionProps = {
@@ -29,41 +27,13 @@ type TShopDetailsSectionProps = {
   canEdit: boolean;
   // Only the owner and managers reverse a payment.
   canReverse: boolean;
-  warehouses: { id: string; name: string; code: string }[];
 };
 
 export function ShopDetailsSection(props: TShopDetailsSectionProps) {
-  const { shop, ledger, companySlug, canEdit, canReverse, warehouses } = props;
+  const { shop, ledger, companySlug, canEdit, canReverse } = props;
   const [reversingId, setReversingId] = useState<string | null>(null);
   const reverse = useReversePayment();
   const [editing, setEditing] = useState(false);
-  const [serverErrors, setServerErrors] = useState<Record<string, string>>({});
-  const updateShop = useUpdateShop(shop.id);
-  const updateTerms = useUpdateCreditTerms(shop.id);
-
-  // Profile fields and credit terms are two endpoints with two permissions: save them in turn.
-  const handleSave = async (values: TShopFormValues) => {
-    try {
-      await updateShop.mutateAsync(values);
-      if (values.creditLimit !== undefined && values.paymentTermsDays !== undefined) {
-        await updateTerms.mutateAsync({
-          creditLimit: values.creditLimit,
-          paymentTermsDays: values.paymentTermsDays,
-        });
-      }
-      toast.success("Shop updated", { description: values.name });
-      setEditing(false);
-      setServerErrors({});
-    } catch (error) {
-      if (isApiError(error) && error.code === "DUPLICATE_PHONE") {
-        setServerErrors({ phone: error.message });
-        return;
-      }
-      const fields = toFieldErrors(error);
-      if (Object.keys(fields).length > 0) setServerErrors(fields);
-      else toast.error(error instanceof Error ? error.message : "Could not save the shop.");
-    }
-  };
 
   const entries = buildEntries(ledger);
 
@@ -181,19 +151,7 @@ export function ShopDetailsSection(props: TShopDetailsSectionProps) {
         onClose={() => setReversingId(null)}
       />
 
-      <ShopFormDialog
-        open={editing}
-        shop={shop}
-        warehouses={warehouses}
-        canSetCredit={canEdit}
-        saving={updateShop.isPending || updateTerms.isPending}
-        serverErrors={serverErrors}
-        onSave={handleSave}
-        onClose={() => {
-          setEditing(false);
-          setServerErrors({});
-        }}
-      />
+      <CreditTermsDialog shop={editing ? shop : null} onClose={() => setEditing(false)} />
     </div>
   );
 }
