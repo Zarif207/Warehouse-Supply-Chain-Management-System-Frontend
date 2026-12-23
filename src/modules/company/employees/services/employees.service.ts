@@ -47,7 +47,7 @@ export async function getMembers(
     query: {
       page,
       limit: PAGE_SIZE,
-      q: q || undefined,
+      search: q || undefined,
       role: role === "all" || role === "SR" ? (role === "SR" ? "STAFF" : undefined) : role,
       isSalesRep: role === "SR" ? true : undefined,
       status: status === "all" || status === "current" ? undefined : status,

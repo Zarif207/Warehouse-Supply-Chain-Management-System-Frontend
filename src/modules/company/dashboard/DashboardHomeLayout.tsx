@@ -19,7 +19,7 @@ import {
   buildSuggestions,
 } from "./dashboard-view";
 import { DashboardSkeleton } from "./DashboardSkeleton";
-import { useDashboard, useSalesDashboard } from "./services/dashboard.service.hooks";
+import { useDashboard, useStaffDashboard } from "./services/dashboard.service.hooks";
 import { ApprovalsSection } from "./sections/ApprovalsSection";
 import { MovementsSection } from "./sections/MovementsSection";
 import { SalesDashboardSection } from "./sections/SalesDashboardSection";
@@ -44,7 +44,7 @@ export function DashboardHomeLayout(props: TDashboardHomeLayoutProps) {
 }
 
 // The server answers a different payload for each role: the owner and the manager get the company
-// figures, a sales rep gets the month's own sales, other staff get their open jobs.
+// figures, staff who sell get their open work and orders, other staff get their open jobs.
 function DashboardContent(props: TDashboardHomeLayoutProps) {
   const { params } = props;
   const { companySlug } = use(params);
@@ -83,11 +83,11 @@ function StaffDashboard(props: TBaseProps) {
 
 function SalesDashboard(props: TBaseProps) {
   const { base } = props;
-  const salesQuery = useSalesDashboard();
+  const salesQuery = useStaffDashboard();
 
   return (
     <div className="flex flex-col gap-8">
-      <PageHeader title="Dashboard" description="Your sales this month." />
+      <PageHeader title="Dashboard" description="Your work and open orders for today." />
       {salesQuery.isPending ? (
         <DashboardSkeleton />
       ) : salesQuery.isError ? (

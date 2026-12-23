@@ -9,6 +9,8 @@ import { getMe } from "@/modules/shared/session/services/session.service";
 export function useSignIn() {
   const queryClient = useQueryClient();
   return useMutation({
+    // A 401 here means a wrong password: the form shows it, there is no session to renew.
+    meta: { skipAuthRedirect: true },
     mutationFn: async (input: { email: string; password: string }) => {
       await signIn(input);
       queryClient.removeQueries({ queryKey: sessionKey });

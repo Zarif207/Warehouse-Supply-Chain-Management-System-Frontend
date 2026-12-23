@@ -24,11 +24,11 @@ type TShopsTableProps = {
   shops: TShop[];
   companySlug: string;
   canEdit: boolean;
-  onEdit: (shop: TShop) => void;
+  onChangeCredit: (shop: TShop) => void;
 };
 
 export function ShopsTable(props: TShopsTableProps) {
-  const { shops, companySlug, canEdit, onEdit } = props;
+  const { shops, companySlug, canEdit, onChangeCredit } = props;
 
   return (
     <Table>
@@ -83,7 +83,9 @@ export function ShopsTable(props: TShopsTableProps) {
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
-                    <DropdownMenuItem onSelect={() => onEdit(shop)}>Edit shop</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => onChangeCredit(shop)}>
+                      Change credit limit
+                    </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               )}

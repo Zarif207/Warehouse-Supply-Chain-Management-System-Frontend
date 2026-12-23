@@ -35,7 +35,7 @@ export async function getInvoices(
     });
   }
   return apiClient<TInvoiceRow[], TOffsetMeta>("/invoices", {
-    query: { page, limit: PAGE_SIZE, q: query.trim() || undefined },
+    query: { page, limit: PAGE_SIZE, search: query.trim() || undefined },
     signal,
     schema: z.array(invoiceRowSchema),
   });

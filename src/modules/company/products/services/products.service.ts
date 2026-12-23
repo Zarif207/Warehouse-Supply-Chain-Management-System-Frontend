@@ -49,7 +49,7 @@ export async function getProducts(
     query: {
       page,
       limit: PRODUCTS_PAGE_SIZE,
-      q: query.trim() || undefined,
+      search: query.trim() || undefined,
       status: status === "active" ? undefined : status,
       stock: stock === "all" ? undefined : stock,
     },

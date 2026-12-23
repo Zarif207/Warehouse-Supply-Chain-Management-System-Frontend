@@ -3,50 +3,57 @@ import { StatCard } from "@/components/StatCard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatMoney } from "@/lib/money";
 import { salesOrderStatusLabels } from "../../sales-orders/sales-order-status";
-import type { TSalesDashboard } from "../dashboard.types";
+import type { TStaffDashboard } from "../dashboard.types";
 
 type TSalesDashboardSectionProps = {
-  data: TSalesDashboard;
+  data: TStaffDashboard;
   base: string;
 };
 
-// What a sales rep sees: this month's own figures and the orders still open.
+// What staff who sell see: the open work in their warehouses and their own open orders.
 export function SalesDashboardSection(props: TSalesDashboardSectionProps) {
   const { data, base } = props;
-  // The server sends the month as 2026-12.
-  const monthLabel = new Date(`${data.month}-01T00:00:00Z`).toLocaleDateString("en-GB", {
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
+  const { counts } = data;
+  const cards = [
+    {
+      label: "Goods to receive",
+      value: counts.goodsToReceive,
+      hint: "Waiting at the dock",
+      segment: "receiving",
+    },
+    {
+      label: "Orders to pick",
+      value: counts.ordersToPick,
+      hint: "In your warehouses",
+      segment: "picking",
+    },
+    {
+      label: "Your deliveries",
+      value: counts.myDeliveries,
+      hint: "Not finished yet",
+      segment: "dispatch",
+    },
+    {
+      label: "Your open orders",
+      value: counts.myOpenSalesOrders,
+      hint: "Not delivered yet",
+      segment: "sales-orders",
+    },
+  ];
 
   return (
     <div className="flex flex-col gap-8">
-      <ul className="grid gap-4 sm:grid-cols-3">
-        <li>
-          <StatCard
-            label="Orders delivered"
-            value={String(data.ordersDelivered)}
-            hint={`This month · ${monthLabel}`}
-            href={`${base}/sales-orders`}
-          />
-        </li>
-        <li>
-          <StatCard
-            label="Sales this month"
-            value={formatMoney(data.salesAmount)}
-            hint="Delivered orders"
-          />
-        </li>
-        <li>
-          <StatCard
-            label="Cash you still hold"
-            value={formatMoney(data.uncollectedCash)}
-            hint="Hand it in to a manager"
-            href={`${base}/customers`}
-            isProblem={Number(data.uncollectedCash) > 0}
-          />
-        </li>
+      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {cards.map((card) => (
+          <li key={card.segment}>
+            <StatCard
+              label={card.label}
+              value={String(card.value)}
+              hint={card.hint}
+              href={`${base}/${card.segment}`}
+            />
+          </li>
+        ))}
       </ul>
       <Card>
         <CardHeader>

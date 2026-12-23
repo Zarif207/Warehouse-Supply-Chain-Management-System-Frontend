@@ -31,7 +31,7 @@ function DetailsContent(props: TShopDetailsHomeLayoutProps) {
   const { params } = props;
   const { companySlug, shopId } = use(params);
   const base = `/workspace/${companySlug}`;
-  const { role, permissions, membership } = useWorkspaceSession();
+  const { role, permissions } = useWorkspaceSession();
 
   const canView = role !== "staff" || permissions.includes("take-sales-orders");
   // The hook runs for every role; `enabled` is not needed because the backend answers 403 anyway.
@@ -76,7 +76,6 @@ function DetailsContent(props: TShopDetailsHomeLayoutProps) {
         companySlug={companySlug}
         // Only the owner and managers change the credit terms of a shop.
         canEdit={role !== "staff"}
-        warehouses={membership.warehouses}
       />
     </div>
   );

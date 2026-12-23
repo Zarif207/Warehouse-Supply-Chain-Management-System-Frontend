@@ -69,7 +69,7 @@ Generated in the backend repository. Do not edit.
 | `GET /dashboard (owner)` | api/dashboard.owner.json |  |
 | `GET /dashboard (manager, Dhaka only)` | api/dashboard.manager.json |  |
 | `GET /tasks (Jamal)` | api/tasks.json |  |
-| `GET /dashboard/sales (Rafi)` | api/dashboard.sales.json |  |
+| `GET /dashboard (staff, Rafi)` | api/dashboard.staff.json |  |
 | `GET /alerts` | api/alerts.json | records/alerts.json (37) |
 | `GET /reports` | api/reports.json |  |
 | `GET /reorder-suggestions` | api/reorder-suggestions.json | records/reorder-suggestions.json (98) |

@@ -2,13 +2,16 @@
   "success": true,
   "statusCode": 200,
   "code": "OK",
-  "message": "Sales summary loaded",
+  "message": "Dashboard loaded",
   "requestId": "00000000-0000-4000-8000-000000000066",
   "data": {
-    "month": "2026-12",
-    "ordersDelivered": 9,
-    "salesAmount": "105006.00",
-    "uncollectedCash": "3000.00",
+    "dataAsOf": "2026-12-19T09:00:00.000Z",
+    "counts": {
+      "goodsToReceive": 2,
+      "ordersToPick": 3,
+      "myDeliveries": 1,
+      "myOpenSalesOrders": 4
+    },
     "openOrders": [
       {
         "id": "63f738c4-80d2-4d89-a5e3-3650c3711b63",
@@ -189,101 +192,6 @@
         "lineCount": 1,
         "pieces": 10,
         "area": "Mirpur"
-      }
-    ],
-    "shopsWithDue": [
-      {
-        "id": "56b1a10e-f42c-488e-a598-1dfa1471716e",
-        "name": "Shapla General Store",
-        "contactPerson": "Moriom",
-        "phone": "01700002004",
-        "email": "shapla-general-store@shops.example.com",
-        "area": "Dhanmondi",
-        "address": "Dhanmondi Bazar, Dhaka",
-        "homeWarehouse": {
-          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
-          "name": "Dhaka",
-          "code": "DHK"
-        },
-        "assignedSr": {
-          "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
-          "name": "Rafi"
-        },
-        "creditLimit": "30000.00",
-        "paymentTermsDays": 7,
-        "addedBy": {
-          "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
-          "name": "Rafi"
-        },
-        "isActive": true,
-        "createdAt": "2026-10-20T09:00:00.000Z",
-        "updatedAt": "2026-12-19T05:00:00.000Z",
-        "due": "15408.00",
-        "balance": "0.00",
-        "oldestUnpaidDays": 3,
-        "isOverdue": false
-      },
-      {
-        "id": "f3196109-b7e2-4a40-9570-4ba3707b9639",
-        "name": "Sonar Bangla Store",
-        "contactPerson": "Liton",
-        "phone": "01700002009",
-        "email": "sonar-bangla-store@shops.example.com",
-        "area": "Tejgaon",
-        "address": "Tejgaon Bazar, Dhaka",
-        "homeWarehouse": {
-          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
-          "name": "Dhaka",
-          "code": "DHK"
-        },
-        "assignedSr": {
-          "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
-          "name": "Rafi"
-        },
-        "creditLimit": "15000.00",
-        "paymentTermsDays": 15,
-        "addedBy": {
-          "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
-          "name": "Rafi"
-        },
-        "isActive": true,
-        "createdAt": "2026-10-20T09:00:00.000Z",
-        "updatedAt": "2026-11-25T06:29:00.000Z",
-        "due": "4932.00",
-        "balance": "0.00",
-        "oldestUnpaidDays": 24,
-        "isOverdue": true
-      },
-      {
-        "id": "e0bdaa4e-0418-4380-aa56-5e81ef34a8fb",
-        "name": "Monihar Store",
-        "contactPerson": "Kohinoor",
-        "phone": "01700002012",
-        "email": null,
-        "area": "Lalbagh",
-        "address": "Lalbagh Bazar, Dhaka",
-        "homeWarehouse": {
-          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
-          "name": "Dhaka",
-          "code": "DHK"
-        },
-        "assignedSr": {
-          "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
-          "name": "Rafi"
-        },
-        "creditLimit": "30000.00",
-        "paymentTermsDays": 7,
-        "addedBy": {
-          "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
-          "name": "Rafi"
-        },
-        "isActive": true,
-        "createdAt": "2026-10-20T09:00:00.000Z",
-        "updatedAt": "2026-12-12T07:22:00.000Z",
-        "due": "12617.00",
-        "balance": "0.00",
-        "oldestUnpaidDays": 7,
-        "isOverdue": false
       }
     ]
   }

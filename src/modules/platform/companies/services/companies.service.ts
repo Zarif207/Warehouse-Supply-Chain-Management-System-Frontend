@@ -34,7 +34,7 @@ export async function getCompanies(
     query: {
       page,
       limit: PAGE_SIZE,
-      q: filters.q || undefined,
+      search: filters.q || undefined,
       status: filters.status === "all" ? undefined : filters.status,
       plan: filters.plan === "all" ? undefined : filters.plan,
     },

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { z } from "zod";
 import { AuthArrowIcon } from "@/modules/public/auth/components/AuthArrowIcon";
 import { AuthDivider } from "@/modules/public/auth/components/AuthDivider";
 import {
@@ -13,30 +14,33 @@ import { AuthGoogleButton } from "@/modules/public/auth/components/AuthGoogleBut
 import { AuthPasswordField } from "@/modules/public/auth/components/AuthPasswordField";
 import { AuthSubmitButton } from "@/modules/public/auth/components/AuthSubmitButton";
 import { AUTH_MESSAGES } from "@/modules/public/auth/constants/auth-messages";
+import { useSignUp } from "@/modules/public/auth/register-company/services/register-company.service.hooks";
+import { passwordMinLength } from "@/schemas/auth/password.schema";
+import { signUpSchema } from "@/schemas/auth/sign-up.create.schema";
 
+type TErrors = Partial<Record<"name" | "email" | "password" | "confirmPassword", string[]>>;
+
+// Creates the user account. The company comes after the first sign-in, so it is not asked for here.
 export function RegisterCompanySection() {
-  const [importDemoData, setImportDemoData] = useState(false);
-  const [confirmPasswordError, setConfirmPasswordError] = useState<string>();
+  const [errors, setErrors] = useState<TErrors>({});
   const [feedback, setFeedback] = useState<AuthFeedbackProps | null>(null);
+  const signUp = useSignUp();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
-    const formData = new FormData(event.currentTarget);
-    const password = formData.get("password");
-    const confirmPassword = formData.get("confirmPassword");
-
-    if (password !== confirmPassword) {
-      setConfirmPasswordError(AUTH_MESSAGES.passwordMismatch);
-      setFeedback(null);
+    const values = Object.fromEntries(new FormData(event.currentTarget));
+    const result = signUpSchema.safeParse(values);
+    if (!result.success) {
+      setErrors(z.flattenError(result.error).fieldErrors);
       return;
     }
+    setErrors({});
 
-    setConfirmPasswordError(undefined);
-    setFeedback({
-      variant: "info",
-      message: AUTH_MESSAGES.registrationUnavailable(importDemoData),
-    });
+    const { name, email, password } = result.data;
+    signUp.mutate(
+      { name, email, password },
+      { onError: (error) => setFeedback({ variant: "error", message: error.message }) },
+    );
   }
 
   function handleGoogleRegistration() {
@@ -46,18 +50,9 @@ export function RegisterCompanySection() {
     });
   }
 
-  function clearFeedback() {
-    if (feedback) {
-      setFeedback(null);
-    }
-  }
-
-  function handlePasswordChange() {
-    if (confirmPasswordError) {
-      setConfirmPasswordError(undefined);
-    }
-
-    clearFeedback();
+  function clearErrors() {
+    setErrors({});
+    setFeedback(null);
   }
 
   return (
@@ -71,11 +66,11 @@ export function RegisterCompanySection() {
           id="register-heading"
           className="mt-3 text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-3xl"
         >
-          Create your company account
+          Create your account
         </h1>
 
         <p className="mt-3 text-sm leading-relaxed text-muted">
-          Set up your company workspace and manage your warehouse operations from one place.
+          Confirm your email and sign in. Your company workspace is the next step.
         </p>
       </div>
 
@@ -92,84 +87,74 @@ export function RegisterCompanySection() {
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <AuthField
-          id="companyName"
-          name="companyName"
-          label="Company name"
-          placeholder="Enter your company name"
-          autoComplete="organization"
-          onChange={clearFeedback}
-          required
+      {signUp.isSuccess ? (
+        <AuthFeedback
+          variant="success"
+          title="Check your email"
+          message={AUTH_MESSAGES.checkEmail}
         />
+      ) : (
+        <>
+          <form onSubmit={handleSubmit} noValidate className="space-y-4">
+            <AuthField
+              id="name"
+              name="name"
+              label="Your name"
+              placeholder="Enter your full name"
+              autoComplete="name"
+              maxLength={120}
+              error={errors.name?.[0]}
+              onChange={clearErrors}
+              required
+            />
 
-        <AuthField
-          id="email"
-          name="email"
-          label="Work email"
-          type="email"
-          placeholder="you@company.com"
-          autoComplete="email"
-          autoCapitalize="none"
-          spellCheck={false}
-          onChange={clearFeedback}
-          required
-        />
+            <AuthField
+              id="email"
+              name="email"
+              label="Work email"
+              type="email"
+              placeholder="you@company.com"
+              autoComplete="email"
+              autoCapitalize="none"
+              spellCheck={false}
+              error={errors.email?.[0]}
+              onChange={clearErrors}
+              required
+            />
 
-        <AuthPasswordField
-          id="password"
-          name="password"
-          label="Create password"
-          placeholder="At least 8 characters"
-          autoComplete="new-password"
-          minLength={8}
-          hint="Use at least 8 characters."
-          onChange={handlePasswordChange}
-          required
-        />
+            <AuthPasswordField
+              id="password"
+              name="password"
+              label="Create password"
+              placeholder={`At least ${passwordMinLength} characters`}
+              autoComplete="new-password"
+              hint={`Use at least ${passwordMinLength} characters.`}
+              error={errors.password?.[0]}
+              onChange={clearErrors}
+              required
+            />
 
-        <AuthPasswordField
-          id="confirmPassword"
-          name="confirmPassword"
-          label="Confirm password"
-          placeholder="Re-enter your password"
-          autoComplete="new-password"
-          minLength={8}
-          error={confirmPasswordError}
-          onChange={handlePasswordChange}
-          required
-        />
+            <AuthPasswordField
+              id="confirmPassword"
+              name="confirmPassword"
+              label="Confirm password"
+              placeholder="Re-enter your password"
+              autoComplete="new-password"
+              error={errors.confirmPassword?.[0]}
+              onChange={clearErrors}
+              required
+            />
 
-        <label
-          htmlFor="importDemoData"
-          className="flex cursor-pointer items-start gap-3 rounded-md border border-hairline p-4 transition-colors hover:bg-surface-soft"
-        >
-          <input
-            id="importDemoData"
-            name="importDemoData"
-            type="checkbox"
-            checked={importDemoData}
-            onChange={(event) => {
-              setImportDemoData(event.target.checked);
-              setFeedback(null);
-            }}
-            className="mt-1 size-4 shrink-0 accent-primary focus-visible:outline-2 focus-visible:outline-primary"
-          />
+            <AuthSubmitButton icon={<AuthArrowIcon />} loading={signUp.isPending}>
+              Create account
+            </AuthSubmitButton>
+          </form>
 
-          <span>
-            <span className="block text-sm font-semibold text-ink">Import demo data</span>
-            <span className="mt-1 block text-xs leading-relaxed text-muted">
-              Start with sample products and inventory data to explore the workspace.
-            </span>
-          </span>
-        </label>
+          <AuthDivider />
 
-        <AuthSubmitButton icon={<AuthArrowIcon />}>Create company account</AuthSubmitButton>
-      </form>
-
-      <AuthDivider />
-
-      <AuthGoogleButton onClick={handleGoogleRegistration} label="Sign up with Google" />
+          <AuthGoogleButton onClick={handleGoogleRegistration} label="Sign up with Google" />
+        </>
+      )}
 
       <p className="mt-7 text-center text-sm text-muted">
         Already have an account?

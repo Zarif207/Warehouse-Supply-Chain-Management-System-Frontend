@@ -54,7 +54,7 @@ export async function getSalesOrders(
     query: {
       page,
       limit: PAGE_SIZE,
-      q: filters.query.trim() || undefined,
+      search: filters.query.trim() || undefined,
       warehouseId: filters.warehouseId === "all" ? undefined : filters.warehouseId,
       status: filters.status === "all" ? undefined : filters.status,
       due: filters.due === "all" ? undefined : filters.due,

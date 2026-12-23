@@ -12,12 +12,10 @@ import {
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { isEmail, isNumberAtLeast, isPhone, isWholeNumberAtLeast } from "@/lib/validation";
-import { defaultPaymentDays, type TShop, type TShopFormValues } from "../shops.types";
+import { defaultPaymentDays, type TShopFormValues } from "../shops.types";
 
 type TShopFormDialogProps = {
   open: boolean;
-  // The shop being edited, or null when adding a new one.
-  shop: TShop | null;
   // Warehouses the user works in; the new shop gets one of them as its home warehouse.
   warehouses: { id: string; name: string; code: string }[];
   // Only the owner and managers set credit terms. An SR adds the shop with default terms.
@@ -30,20 +28,19 @@ type TShopFormDialogProps = {
 };
 
 export function ShopFormDialog(props: TShopFormDialogProps) {
-  const { open, shop, warehouses, canSetCredit, saving, serverErrors, onSave, onClose } = props;
+  const { open, warehouses, canSetCredit, saving, serverErrors, onSave, onClose } = props;
 
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
       <DialogContent className="max-w-xl">
         <DialogHeader>
-          <DialogTitle>{shop ? "Edit shop" : "Add shop"}</DialogTitle>
+          <DialogTitle>Add shop</DialogTitle>
           <DialogDescription>
             A shop buys from you but does not log in. Its phone number must be different from every
             other shop.
           </DialogDescription>
         </DialogHeader>
         <ShopForm
-          shop={shop}
           warehouses={warehouses}
           canSetCredit={canSetCredit}
           saving={saving}
@@ -73,8 +70,8 @@ type TShopFormProps = Omit<TShopFormDialogProps, "open" | "onClose"> & { onCance
 
 // The form lives inside the dialog content, so it starts fresh every time the dialog opens.
 function ShopForm(props: TShopFormProps) {
-  const { shop, warehouses, canSetCredit, saving, serverErrors, onSave, onCancel } = props;
-  const [draft, setDraft] = useState<TDraft>(() => toDraft(shop, warehouses));
+  const { warehouses, canSetCredit, saving, serverErrors, onSave, onCancel } = props;
+  const [draft, setDraft] = useState<TDraft>(() => emptyDraft(warehouses));
   const [errors, setErrors] = useState<TErrors>({});
 
   const setField = (field: keyof TDraft, value: string) =>
@@ -205,23 +202,23 @@ function ShopForm(props: TShopFormProps) {
           Cancel
         </Button>
         <Button type="submit" disabled={saving}>
-          {shop ? "Save changes" : "Add shop"}
+          Add shop
         </Button>
       </DialogFooter>
     </form>
   );
 }
 
-function toDraft(shop: TShop | null, warehouses: { id: string }[]): TDraft {
+function emptyDraft(warehouses: { id: string }[]): TDraft {
   return {
-    name: shop?.name ?? "",
-    contactPerson: shop?.contactPerson ?? "",
-    phone: shop?.phone ?? "",
-    email: shop?.email ?? "",
-    area: shop?.area ?? "",
-    homeWarehouseId: shop?.homeWarehouse?.id ?? warehouses[0]?.id ?? "",
-    creditLimit: shop?.creditLimit ?? "0.00",
-    paymentDays: String(shop?.paymentTermsDays ?? defaultPaymentDays),
+    name: "",
+    contactPerson: "",
+    phone: "",
+    email: "",
+    area: "",
+    homeWarehouseId: warehouses[0]?.id ?? "",
+    creditLimit: "0.00",
+    paymentDays: String(defaultPaymentDays),
   };
 }
 

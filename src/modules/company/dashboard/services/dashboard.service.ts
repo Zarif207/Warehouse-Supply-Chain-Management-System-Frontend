@@ -3,9 +3,9 @@ import { apiClient } from "@/lib/apiClient";
 import { loadMock } from "@/lib/mockAdapter";
 import {
   managementDashboardSchema,
-  salesDashboardSchema,
+  staffDashboardSchema,
   type TManagementDashboard,
-  type TSalesDashboard,
+  type TStaffDashboard,
 } from "../dashboard.types";
 
 // The mock has one file per role, like the real server answers one payload per role.
@@ -22,9 +22,8 @@ export async function getDashboard(
   ).data;
 }
 
-export async function getSalesDashboard(signal?: AbortSignal): Promise<TSalesDashboard> {
-  if (env.apiMocks) return (await loadMock<TSalesDashboard>("dashboard.sales")).data;
-  return (
-    await apiClient<TSalesDashboard>("/dashboard/sales", { signal, schema: salesDashboardSchema })
-  ).data;
+export async function getStaffDashboard(signal?: AbortSignal): Promise<TStaffDashboard> {
+  if (env.apiMocks) return (await loadMock<TStaffDashboard>("dashboard.staff")).data;
+  return (await apiClient<TStaffDashboard>("/dashboard", { signal, schema: staffDashboardSchema }))
+    .data;
 }
