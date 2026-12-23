@@ -11,12 +11,12 @@ src/
     (platform)/platform/       platform area
     (company)/workspace/[companySlug]/ company workspace routes
   modules/
-    public/{landing,pricing,auth/{login,register-company}}/
+    public/{layout,ui,data,landing,pricing,auth/{login,register-company}}/
     platform/{dashboard,companies,plans}/
     company/{dashboard,employees,warehouses,products,suppliers,customers,purchase-orders,
       receiving/{quality-inspection,putaway},inventory,sales-orders,fulfillment/{picking,packing,dispatch},
       transfers,stock-adjustments,tasks,alerts,reports,ai-assistant,settings}/
-    shared/{loading,feedback,layout,status}/
+    shared/{brand,loading,feedback,layout,status}/
 ```
 
 - Planned PRD routes (see `routing.md`) get modules by the same domain names when their feature starts, for example `company/batches`, `company/returns`, `company/invoices`, `company/payments`, and a top-level `supplier-portal/` beside `company/` for the `(portal)` routes.

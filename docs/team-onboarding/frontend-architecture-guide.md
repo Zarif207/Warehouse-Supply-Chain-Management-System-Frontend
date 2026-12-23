@@ -60,17 +60,19 @@ src/app/
     purchase-orders, receiving/quality-inspection, receiving/putaway, inventory,
     sales-orders, picking, packing, dispatch, transfers, stock-adjustments,
     my-tasks, alerts, reports, ai-assistant, settings
-src/components/                     Hero.tsx, Logo.tsx, Navbar.tsx, RackView.tsx
+src/components/                     navigation/Link.tsx, ui/skeleton.tsx (nothing loose at the top level)
 src/lib/                            api.ts
 src/modules/
-  public/auth/login/                the only module with example source files
-  public/landing, public/pricing, public/auth/register-company/
+  public/auth/login/                login example
+  public/layout, ui, data/          site header and footer, small public UI, plan prices
+  public/landing/                   home page: sections/ and previews/
+  public/pricing, public/auth/register-company/
   platform/dashboard, companies, plans/
   company/                          domain directories, tracked with .gitkeep files
-  shared/                           empty shared-module placeholder
+  shared/                           brand logo, loading, feedback, layout and status UI
 ```
 
-Some locations described by the rules do **not** exist yet: `src/configs/`, `src/types/`, `src/schemas/`, `src/components/ui/`, `src/components/navigation/` and `src/components/reusable-components/`. They are intended homes for future work, not current implementations. The reusable-component copies are under `.ai/reference/`; read their README before copying a piece into the app.
+Some locations described by the rules do **not** exist yet: `src/configs/`, `src/types/`, `src/schemas/` and `src/components/reusable-components/`. They are intended homes for future work, not current implementations. The reusable-component copies are under `.ai/reference/`; read their README before copying a piece into the app.
 
 ## 3. Routing architecture
 

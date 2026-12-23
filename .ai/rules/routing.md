@@ -101,7 +101,7 @@ These screens are in `docs/PRD.md` but have no page yet. The route file is the U
 
 ## Route rules
 
-Route groups do not add URL segments. Role names never appear in URLs. The company slug selects a workspace path but does not authorize access; see `multi-tenancy.md`. Keep one route owner per URL across groups and nested routes; check the URL map before adding a route. The root page belongs inside `(public)`; do not keep a competing `src/app/page.tsx`. Each route page is a thin plain-text placeholder, except Login which renders its module home layout. Layouts only render children; this skeleton intentionally has no guards, navigation or dashboard UI.
+Route groups do not add URL segments. Role names never appear in URLs. The company slug selects a workspace path but does not authorize access; see `multi-tenancy.md`. Keep one route owner per URL across groups and nested routes; check the URL map before adding a route. The root page belongs inside `(public)`; do not keep a competing `src/app/page.tsx`. Each route page is a thin plain-text placeholder until its feature starts; then it renders its module home layout, as Home and Login do. The `(public)` layout renders the public shell from `modules/public/layout/`; the other layouts only render children for now, without guards or navigation.
 
 ## Authentication and route access
 

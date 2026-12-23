@@ -53,6 +53,10 @@ These are the token names in `src/app/globals.css`; use them as Tailwind classes
 | body on surface-strong | `#3F3F3F` on `#F2F2F2` | neutral status (`.chip neu`) |
 | luxe | `#460479` | AI assistant accent only |
 | page-title, section-title | 28px, 17px | `text-page-title` (`.h1`), `text-section-title` (`.h2`) |
+| highlight | `#FBBF24` | amber accent on public pages, always with ink text on it |
+| on-dark | `#C1C1C1` | secondary text on an ink background |
+| display, headline | 40–64px, 30–48px | `text-display` (public `h1`), `text-headline` (public `h2`) |
+| page width, float shadow | 1240px | `max-w-page`, `shadow-float` on public pages |
 | radius | 8px, 14px, full | `rounded-sm` buttons and inputs, `rounded-md` cards, `rounded-full` pills |
 
 The artboards differ from the team's decisions in one place: some screens write short money as "৳31.2L". Always write "৳31.2 lakh" (`formatTakaShort`).

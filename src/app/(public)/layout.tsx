@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { PublicShell } from "@/modules/public/layout/PublicShell";
 
 type PublicLayoutProps = {
   children: ReactNode;
@@ -6,5 +7,5 @@ type PublicLayoutProps = {
 
 export default function PublicLayout(props: PublicLayoutProps) {
   const { children } = props;
-  return children;
+  return <PublicShell>{children}</PublicShell>;
 }
