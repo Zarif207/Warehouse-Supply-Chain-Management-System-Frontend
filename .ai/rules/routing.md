@@ -8,7 +8,7 @@ Precedence: The Vercel skill wins over a conflicting pattern; finish the task an
 src/app/
   layout.tsx
   (public)/ layout.tsx, page.tsx, pricing/page.tsx, features/page.tsx, contact/page.tsx, login/page.tsx, register-company/page.tsx,
-    forgot-password/page.tsx, reset-password/page.tsx
+    forgot-password/page.tsx, reset-password/page.tsx, verify-email/page.tsx
   (platform)/platform/layout.tsx, dashboard/page.tsx, companies/page.tsx, plans/page.tsx
   (company)/workspace/[companySlug]/layout.tsx
     dashboard, employees, warehouses[/[warehouseId]], products, suppliers, customers, purchase-orders,
@@ -30,6 +30,7 @@ src/app/
 | `/register-company` |
 | `/forgot-password` |
 | `/reset-password` |
+| `/verify-email` |
 | `/platform/dashboard` |
 | `/platform/companies` |
 | `/platform/plans` |
