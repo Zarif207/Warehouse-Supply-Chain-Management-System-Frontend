@@ -1,0 +1,37 @@
+{
+  "endpoint": "POST /api/v1/platform/companies/{id}/reactivate",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/platform/companies/1037d153-1e4a-4872-9084-bbd01dffc22c/reactivate",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Company reactivated",
+    "requestId": "00000000-0000-4000-8000-000000000227",
+    "data": {
+      "id": "1037d153-1e4a-4872-9084-bbd01dffc22c",
+      "name": "Surma Trading",
+      "slug": "surma-trading",
+      "status": "ACTIVE",
+      "owner": {
+        "name": "Owner 3",
+        "email": "owner@surma-trading.example.com"
+      },
+      "subscriptionStatus": "ACTIVE",
+      "plan": {
+        "id": "b26df938-86a2-41da-b39b-1445ece6988e",
+        "code": "STARTER",
+        "name": "Starter"
+      },
+      "trialEndsAt": "2026-08-31T05:00:00.000Z",
+      "warehousesUsed": 1,
+      "usersUsed": 1,
+      "warehousesLimit": 1,
+      "usersLimit": 5,
+      "createdAt": "2026-08-01T05:00:00.000Z"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "endpoint": "DELETE /api/v1/zones/{id}",
+  "request": {
+    "method": "DELETE",
+    "url": "/api/v1/zones/00000000-0000-4000-9000-000000000002",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Zone removed",
+    "requestId": "00000000-0000-4000-8000-000000000133",
+    "data": null
+  }
+}

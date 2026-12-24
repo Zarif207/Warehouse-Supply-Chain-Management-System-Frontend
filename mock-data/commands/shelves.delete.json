@@ -1,0 +1,16 @@
+{
+  "endpoint": "DELETE /api/v1/shelves/{id}",
+  "request": {
+    "method": "DELETE",
+    "url": "/api/v1/shelves/d221dc42-73d9-495e-8f11-997d4208887d",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Shelf removed",
+    "requestId": "00000000-0000-4000-8000-000000000131",
+    "data": null
+  }
+}

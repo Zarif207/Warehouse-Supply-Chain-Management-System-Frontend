@@ -4,50 +4,65 @@ import { MapPin, Plus, UserRound } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Link } from "@/components/navigation/Link";
+import { PageHeader } from "@/components/PageHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { formatBdt, formatCount } from "@/lib/formatNumber";
-import { countShelves, countUsedShelves } from "../warehouse-structure";
+import { formatCount } from "@/lib/formatNumber";
+import { formatMoney } from "@/lib/money";
+import { toFieldErrors } from "@/lib/apiError";
+import { useCreateWarehouse } from "../services/warehouses.service.hooks";
 import type { TWarehouse, TWarehouseFormValues } from "../warehouses.types";
 import { WarehouseFormDialog } from "./WarehouseFormDialog";
 
 type TWarehousesSectionProps = {
-  initialWarehouses: TWarehouse[];
+  description: string;
+  warehouses: TWarehouse[];
   base: string;
-  planName: string;
-  warehousesLimit: number;
+  // Both are missing during a trial that has no plan yet; the server then sets the limit.
+  planName?: string;
+  warehousesLimit?: number;
 };
 
 export function WarehousesSection(props: TWarehousesSectionProps) {
-  const { initialWarehouses, base, planName, warehousesLimit } = props;
-  const [warehouses, setWarehouses] = useState(initialWarehouses);
+  const { description, warehouses, base, planName, warehousesLimit } = props;
   const [isAdding, setIsAdding] = useState(false);
-  const remaining = Math.max(0, warehousesLimit - warehouses.length);
+  const [serverErrors, setServerErrors] = useState<Record<string, string>>({});
+  const create = useCreateWarehouse();
+  const remaining =
+    warehousesLimit === undefined ? null : Math.max(0, warehousesLimit - warehouses.length);
+
+  const closeForm = () => {
+    setIsAdding(false);
+    setServerErrors({});
+  };
 
   const handleSave = (values: TWarehouseFormValues) => {
-    const created: TWarehouse = {
-      ...values,
-      id: `w-${Date.now()}`,
-      managers: [],
-      stockValue: 0,
-      staffOnShift: 0,
-      zones: [],
-      hasDetails: false,
-    };
-    setWarehouses((current) => [created, ...current]);
-    setIsAdding(false);
-    toast.success("Warehouse added", { description: values.name });
+    create.mutate(values, {
+      onSuccess: () => {
+        closeForm();
+        toast.success("Warehouse added", { description: values.name });
+      },
+      onError: (error) => {
+        const fields = toFieldErrors(error);
+        if (Object.keys(fields).length > 0) setServerErrors(fields);
+        else toast.error(error.message);
+      },
+    });
   };
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex justify-end">
-        <Button onClick={() => setIsAdding(true)} disabled={remaining === 0}>
-          <Plus aria-hidden="true" />
-          Add warehouse
-        </Button>
-      </div>
+    <div className="flex flex-col gap-8">
+      <PageHeader
+        title="Warehouses"
+        description={description}
+        actions={
+          <Button onClick={() => setIsAdding(true)} disabled={remaining === 0}>
+            <Plus aria-hidden="true" />
+            Add warehouse
+          </Button>
+        }
+      />
 
       <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {warehouses.map((warehouse) => (
@@ -64,9 +79,11 @@ export function WarehousesSection(props: TWarehousesSectionProps) {
           >
             <span className="text-title-md">+ Add a warehouse</span>
             <span className="text-body-sm text-muted">
-              {remaining === 0
-                ? `The ${planName} plan allows ${warehousesLimit} warehouses`
-                : `${remaining} more on the ${planName} plan`}
+              {remaining === null
+                ? "Choose a plan to see how many fit"
+                : remaining === 0
+                  ? `The ${planName} plan allows ${warehousesLimit} warehouses`
+                  : `${remaining} more on the ${planName} plan`}
             </span>
           </button>
         </li>
@@ -74,9 +91,10 @@ export function WarehousesSection(props: TWarehousesSectionProps) {
 
       <WarehouseFormDialog
         open={isAdding}
-        existingNames={warehouses.map((warehouse) => warehouse.name)}
+        saving={create.isPending}
+        serverErrors={serverErrors}
         onSave={handleSave}
-        onClose={() => setIsAdding(false)}
+        onClose={closeForm}
       />
     </div>
   );
@@ -89,34 +107,29 @@ type TWarehouseCardProps = {
 
 function WarehouseCard(props: TWarehouseCardProps) {
   const { warehouse, base } = props;
-  const shelves = countShelves(warehouse.zones);
-  const used = countUsedShelves(warehouse.zones);
-  const needsAttention = shelves.expiring + shelves.blocked;
-  const share = shelves.total === 0 ? 0 : Math.round((used / shelves.total) * 100);
+  const used = warehouse.shelvesUsed;
+  const total = warehouse.shelvesTotal;
+  const share = total === 0 ? 0 : Math.round((used / total) * 100);
 
   return (
     <Card className="h-full">
       <CardHeader>
         <CardTitle>
-          {warehouse.hasDetails ? (
-            <Link href={`${base}/warehouses/${warehouse.id}`} className="hover:underline">
-              {warehouse.name}
-            </Link>
-          ) : (
-            warehouse.name
-          )}
+          <Link href={`${base}/warehouses/${warehouse.id}`} className="hover:underline">
+            {warehouse.name}
+          </Link>
         </CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <div className="flex flex-col gap-1 text-body-sm text-muted">
           <span className="flex items-center gap-2">
             <MapPin className="size-4 shrink-0" aria-hidden="true" />
-            {warehouse.address}, {warehouse.city}
+            {warehouse.address}
           </span>
           <span className="flex items-center gap-2">
             <UserRound className="size-4 shrink-0" aria-hidden="true" />
             {warehouse.managers.length > 0
-              ? warehouse.managers.join(", ")
+              ? warehouse.managers.map((manager) => manager.name).join(", ")
               : "No manager assigned yet"}
           </span>
         </div>
@@ -136,22 +149,18 @@ function WarehouseCard(props: TWarehouseCardProps) {
             <div className="h-full rounded-full bg-ink" style={{ width: `${share}%` }} />
           </div>
         </div>
-        <dl className="grid grid-cols-3 gap-2 text-center">
-          <Figure label="Stock value" value={formatBdt(warehouse.stockValue)} />
-          <Figure label="Staff on shift" value={formatCount(warehouse.staffOnShift)} />
-          <Figure label="Shelves" value={formatCount(shelves.total)} />
+        <dl className="grid grid-cols-2 gap-2 text-center">
+          <div className="col-span-2">
+            <Figure label="Stock value" value={formatMoney(warehouse.stockValue)} />
+          </div>
+          <Figure label="Code" value={warehouse.code} />
+          <Figure label="Shelves" value={formatCount(total)} />
         </dl>
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="neutral">
-            {formatCount(used)} of {formatCount(shelves.total)} shelves in use
+            {formatCount(used)} of {formatCount(total)} shelves in use
           </Badge>
-          {needsAttention > 0 && <Badge variant="error">{needsAttention} need attention</Badge>}
         </div>
-        {!warehouse.hasDetails && (
-          <p className="text-body-sm text-muted">
-            Details open after the backend saves this warehouse.
-          </p>
-        )}
       </CardContent>
     </Card>
   );

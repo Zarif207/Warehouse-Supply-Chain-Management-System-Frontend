@@ -1,0 +1,8 @@
+{
+  "success": false,
+  "statusCode": 409,
+  "code": "CODE_LOCKED",
+  "message": "Too many wrong codes. A manager has to finish this delivery.",
+  "requestId": "00000000-0000-4000-8000-000000000102",
+  "data": null
+}

@@ -1,0 +1,15 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Sample data loaded",
+  "requestId": "00000000-0000-4000-8000-000000000230",
+  "data": [
+    {
+      "id": "3cc45f7b-a58d-469f-8077-c454b8482115",
+      "kind": "DEMO_DATA",
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "removedAt": null
+    }
+  ]
+}

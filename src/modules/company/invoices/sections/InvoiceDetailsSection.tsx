@@ -1,34 +1,33 @@
 "use client";
 
 import { Printer } from "lucide-react";
-import { useState } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { Link } from "@/components/navigation/Link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
-import { formatBdt } from "@/lib/formatNumber";
-import { getTotal } from "../invoice-totals";
-import type { TInvoice, TInvoiceCompany } from "../invoices.types";
+import { formatMoney } from "@/lib/money";
+import type { TInvoiceDetail } from "../invoices.types";
+import { useInvoiceRevisions } from "../services/invoices.service.hooks";
 import { InvoiceDocument } from "./InvoiceDocument";
 
 type TInvoiceDetailsSectionProps = {
-  invoice: TInvoice;
-  company: TInvoiceCompany;
+  invoice: TInvoiceDetail;
   returnsHref: string;
   orderHref: string;
+  invoiceHref: (id: string) => string;
 };
 
 export function InvoiceDetailsSection(props: TInvoiceDetailsSectionProps) {
-  const { invoice, company, returnsHref, orderHref } = props;
-  const [shown, setShown] = useState(invoice.versions[0].version);
-  const version = invoice.versions.find((item) => item.version === shown) ?? invoice.versions[0];
-  const isRevised = invoice.versions.length > 1;
-  const first = invoice.versions[invoice.versions.length - 1];
+  const { invoice, returnsHref, orderHref, invoiceHref } = props;
+  const revisionsQuery = useInvoiceRevisions(invoice.salesOrder.id, invoice.invoiceNumber);
+  // Newest version first.
+  const revisions = [...(revisionsQuery.data ?? [])].sort((a, b) => b.revisionNo - a.revisionNo);
+  const isRevised = revisions.length > 1 || invoice.revisionNo > 1;
 
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title={`Invoice ${invoice.number}`}
+        title={`Invoice ${invoice.invoiceNumber}`}
         description="Created when the order was packed. A return at delivery makes a revised version with the same number, and the first one is kept."
         actions={
           <Button variant="secondary" onClick={() => window.print()}>
@@ -38,30 +37,34 @@ export function InvoiceDetailsSection(props: TInvoiceDetailsSectionProps) {
         }
       />
 
-      {isRevised && (
-        <div role="tablist" aria-label="Invoice version" className="flex flex-wrap gap-2">
-          {invoice.versions.map((item) => (
+      {isRevised && revisions.length > 0 && (
+        <nav aria-label="Invoice version" className="flex flex-wrap gap-2">
+          {revisions.map((item) => (
             <Button
-              key={item.version}
-              role="tab"
-              aria-selected={item.version === shown}
-              variant={item.version === shown ? "primary" : "secondary"}
+              key={item.id}
+              asChild
+              variant={item.id === invoice.id ? "primary" : "secondary"}
               size="sm"
-              onClick={() => setShown(item.version)}
             >
-              {item.label}
+              <Link
+                href={invoiceHref(item.id)}
+                aria-current={item.id === invoice.id ? "page" : undefined}
+              >
+                Version {item.revisionNo}
+                {item.isCurrent ? " (current)" : ""}
+              </Link>
             </Button>
           ))}
-        </div>
+        </nav>
       )}
 
       <div
         className={cn("grid gap-6", isRevised && "xl:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]")}
       >
-        <InvoiceDocument invoice={invoice} version={version} company={company} />
+        <InvoiceDocument invoice={invoice} />
         <aside className="flex flex-col gap-4 print:hidden">
           <section className="flex flex-col gap-3 rounded-md border border-hairline bg-canvas p-6">
-            <h2 className="text-title-md">Order {invoice.orderNumber}</h2>
+            <h2 className="text-title-md">Order {invoice.salesOrder.soNumber}</h2>
             <Link href={orderHref} className="text-body-sm underline">
               Open the sales order
             </Link>
@@ -70,20 +73,17 @@ export function InvoiceDetailsSection(props: TInvoiceDetailsSectionProps) {
             <section className="flex flex-col gap-3 rounded-md border border-hairline bg-canvas p-6">
               <h2 className="text-title-md">Why there are two versions</h2>
               <p className="text-body-sm text-muted">
-                The shop sent some pieces back at delivery. They went to quarantine as{" "}
-                {invoice.returnNumber}, and the shop pays only for what it kept.
+                {invoice.revisionReason ?? "The shop sent some pieces back at delivery."} The
+                returned pieces went to quarantine, and the shop pays only for what it kept.
               </p>
-              {invoice.versions.map((item) => (
-                <div key={item.version} className="flex justify-between text-body-sm">
-                  <span className="text-muted">Version {item.version}</span>
-                  <strong className="tabular-nums">{formatBdt(getTotal(item))}</strong>
+              {revisions.map((item) => (
+                <div key={item.id} className="flex justify-between text-body-sm">
+                  <span className="text-muted">Version {item.revisionNo}</span>
+                  <strong className="tabular-nums">{formatMoney(item.totalAmount)}</strong>
                 </div>
               ))}
-              <p className="text-body-sm text-muted">
-                Version 1 had {first.items.reduce((sum, item) => sum + item.quantity, 0)} pieces.
-              </p>
               <Link href={returnsHref} className="text-body-sm underline">
-                Open {invoice.returnNumber}
+                Open the returns
               </Link>
             </section>
           )}

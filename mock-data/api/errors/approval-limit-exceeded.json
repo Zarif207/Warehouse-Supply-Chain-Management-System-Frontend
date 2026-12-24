@@ -1,0 +1,12 @@
+{
+  "success": false,
+  "statusCode": 403,
+  "code": "APPROVAL_LIMIT_EXCEEDED",
+  "message": "This order is above your approval limit.",
+  "requestId": "00000000-0000-4000-8000-000000000095",
+  "data": null,
+  "details": {
+    "approvalLimitAmount": "50000.00",
+    "totalAmount": "60000.00"
+  }
+}

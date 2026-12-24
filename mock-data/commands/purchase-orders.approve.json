@@ -1,0 +1,142 @@
+{
+  "endpoint": "POST /api/v1/purchase-orders/{id}/approve",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/purchase-orders/7080ea63-5bf2-41b6-a248-51726a519962/approve",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Purchase order approved",
+    "requestId": "00000000-0000-4000-8000-000000000161",
+    "data": {
+      "id": "7080ea63-5bf2-41b6-a248-51726a519962",
+      "poNumber": "PO-1067",
+      "supplier": {
+        "id": "f3c75fbe-0960-4123-bd02-ac6cc0eb8a77",
+        "name": "Fresh Foods",
+        "email": "orders@fresh-foods.example.com",
+        "phone": "01800001001",
+        "usesPortal": true
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "APPROVED",
+      "source": "MANUAL",
+      "totalAmount": "13248.00",
+      "requestedDeliveryDate": "2026-12-25",
+      "promisedDeliveryDate": null,
+      "acceptedVia": null,
+      "responseRecordedBy": null,
+      "declineReason": null,
+      "createdBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "approvedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "approvedAt": "2026-12-17T04:52:00.000Z",
+      "sentAt": "2026-12-17T04:52:00.000Z",
+      "respondedAt": null,
+      "closedAt": null,
+      "createdAt": "2026-12-17T03:22:00.000Z",
+      "updatedAt": "2026-12-17T04:52:00.000Z",
+      "lineCount": 3,
+      "piecesOrdered": 540,
+      "paidAmount": "0.00",
+      "lateDays": 0,
+      "notes": null,
+      "supplierNote": null,
+      "items": [
+        {
+          "id": "0cc50856-3169-4a57-af56-e25570a5d8a5",
+          "product": {
+            "id": "431689f0-b949-49a3-98ab-d43647871220",
+            "name": "Drinking Water 500 ml",
+            "sku": "DW-500"
+          },
+          "quantityOrdered": 216,
+          "unitBuyingPrice": "11.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 216,
+          "lineTotal": "2376.00"
+        },
+        {
+          "id": "2e96b1e2-beb1-4529-a95b-acf5171b76b2",
+          "product": {
+            "id": "51da472d-de79-4f41-8beb-6517f64258ff",
+            "name": "Orange Juice 250 ml",
+            "sku": "OJ-250"
+          },
+          "quantityOrdered": 144,
+          "unitBuyingPrice": "48.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 144,
+          "lineTotal": "6912.00"
+        },
+        {
+          "id": "04063644-4847-4ed5-a2ab-1b8380523d3b",
+          "product": {
+            "id": "07b1d20c-cc8c-45f1-8e32-6930cacc82c2",
+            "name": "Lychee Drink 200 ml",
+            "sku": "LD-200"
+          },
+          "quantityOrdered": 180,
+          "unitBuyingPrice": "22.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 180,
+          "lineTotal": "3960.00"
+        }
+      ],
+      "receipts": [],
+      "statusHistory": [
+        {
+          "id": "807ef6c5-6c2a-47cb-b1a4-ee881a576186",
+          "fromStatus": null,
+          "toStatus": "DRAFT",
+          "reason": null,
+          "changedBy": {
+            "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+            "name": "Sadia"
+          },
+          "changedBySupplierAccountId": null,
+          "createdAt": "2026-12-17T03:22:00.000Z"
+        },
+        {
+          "id": "2974a283-2871-41ec-a769-4d44d4dfbbed",
+          "fromStatus": "DRAFT",
+          "toStatus": "WAITING_FOR_APPROVAL",
+          "reason": null,
+          "changedBy": {
+            "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+            "name": "Sadia"
+          },
+          "changedBySupplierAccountId": null,
+          "createdAt": "2026-12-17T03:42:00.000Z"
+        },
+        {
+          "id": "199d2030-9925-41d3-ac60-dafd0c9c59de",
+          "fromStatus": "WAITING_FOR_APPROVAL",
+          "toStatus": "APPROVED",
+          "reason": null,
+          "changedBy": {
+            "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+            "name": "Sadia"
+          },
+          "changedBySupplierAccountId": null,
+          "createdAt": "2026-12-17T04:52:00.000Z"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Settings loaded",
+  "requestId": "00000000-0000-4000-8000-000000000086",
+  "data": {
+    "trialDays": 30,
+    "aiDailyTypedLimit": 10
+  }
+}

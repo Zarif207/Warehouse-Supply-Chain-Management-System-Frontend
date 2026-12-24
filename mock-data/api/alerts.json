@@ -1,0 +1,115 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Alerts loaded",
+  "requestId": "00000000-0000-4000-8000-000000000067",
+  "data": [
+    {
+      "kind": "PO_LATE",
+      "title": "PO-1063 is 2 day(s) late",
+      "linkPath": "/purchase-orders/2b73c733-13f4-4e7f-9a61-b6bc09ecd934"
+    },
+    {
+      "kind": "PO_LATE",
+      "title": "PO-1064 is 2 day(s) late",
+      "linkPath": "/purchase-orders/ef17d293-b93c-4bdd-ae6a-479aa7988d11"
+    },
+    {
+      "kind": "BATCH_EXPIRED",
+      "title": "Coconut Water 330 ml, batch CW330-OP1: 2026-12-15",
+      "linkPath": "/inventory?batch=d46228a1-5d01-4fbe-abfa-7372159674c4"
+    },
+    {
+      "kind": "BATCH_EXPIRING",
+      "title": "Coconut Water 330 ml, batch CW330-OP2: 2027-01-12",
+      "linkPath": "/inventory?batch=8706fdb6-c516-4db5-b9e4-20a03d0a3143"
+    },
+    {
+      "kind": "BATCH_EXPIRING",
+      "title": "Milk Powder 500 g, batch MP500-OP1: 2027-01-14",
+      "linkPath": "/inventory?batch=8fdb3fa0-b1df-42ab-b98e-508fb48c09bf"
+    },
+    {
+      "kind": "BATCH_EXPIRING",
+      "title": "Mustard Oil 500 ml, batch MO500-OP1: 2026-12-28",
+      "linkPath": "/inventory?batch=e1f8b89a-7501-4990-889e-1072a073905a"
+    },
+    {
+      "kind": "BATCH_EXPIRED",
+      "title": "Garam Masala 50 g, batch GM50-OP1: 2026-12-15",
+      "linkPath": "/inventory?batch=53d7a795-ab15-431f-864f-521e291b74c5"
+    },
+    {
+      "kind": "BATCH_EXPIRING",
+      "title": "Garam Masala 50 g, batch GM50-OP2: 2027-01-12",
+      "linkPath": "/inventory?batch=3f822934-8d66-46a0-b083-9d3516d64f47"
+    },
+    {
+      "kind": "BATCH_EXPIRING",
+      "title": "Instant Noodles 62 g, batch IN62-OP1: 2026-12-29",
+      "linkPath": "/inventory?batch=9472241b-3f7d-494f-a541-fb1e071d7039"
+    },
+    {
+      "kind": "BATCH_EXPIRING",
+      "title": "Beauty Soap 100 g, batch BS100-OP1: 2027-01-14",
+      "linkPath": "/inventory?batch=99892e50-45d6-42ae-a7f3-6e72dd046d47"
+    },
+    {
+      "kind": "BATCH_EXPIRING",
+      "title": "Coconut Hair Oil 200 ml, batch HO200-OP1: 2026-12-28",
+      "linkPath": "/inventory?batch=bacb3e5b-6f5e-4802-8b59-ba8b85666d2d"
+    },
+    {
+      "kind": "BATCH_EXPIRED",
+      "title": "Talcum Powder 100 g, batch TC100-OP1: 2026-12-15",
+      "linkPath": "/inventory?batch=1e21b710-535d-4c02-8b07-02638d68d82f"
+    },
+    {
+      "kind": "BATCH_EXPIRING",
+      "title": "Talcum Powder 100 g, batch TC100-OP2: 2027-01-12",
+      "linkPath": "/inventory?batch=0698a6e8-3bd4-4573-a1e2-bd2f1109e727"
+    },
+    {
+      "kind": "BATCH_EXPIRING",
+      "title": "Black Tea 400 g, batch BT400-OP1: 2027-01-01",
+      "linkPath": "/inventory?batch=fd680552-8c7d-4613-8d59-b4a714628ad2"
+    },
+    {
+      "kind": "BATCH_EXPIRING",
+      "title": "Drinking Water 500 ml, batch DW500-OP1: 2027-01-07",
+      "linkPath": "/inventory?batch=45533c5b-684e-4b1c-879d-2a476e2589ce"
+    },
+    {
+      "kind": "BATCH_EXPIRING",
+      "title": "Condensed Milk 390 g, batch CM390-OP1: 2027-01-02",
+      "linkPath": "/inventory?batch=4f30f56d-8878-4700-a4a3-d006b114acbc"
+    },
+    {
+      "kind": "BATCH_EXPIRING",
+      "title": "Semolina 500 g, batch SM500-OP1: 2027-01-05",
+      "linkPath": "/inventory?batch=f7931ef1-05a7-4e6b-85f9-7e70b28ac5cc"
+    },
+    {
+      "kind": "BATCH_EXPIRING",
+      "title": "Cumin Powder 100 g, batch CU100-OP1: 2026-12-31",
+      "linkPath": "/inventory?batch=d2b1d964-c79f-4042-a949-14f5103840f3"
+    },
+    {
+      "kind": "BATCH_EXPIRING",
+      "title": "Toast Biscuit 300 g, batch TB300-OP1: 2027-01-10",
+      "linkPath": "/inventory?batch=f6220a93-77da-4b87-8df8-b2cc5685bdc4"
+    },
+    {
+      "kind": "BATCH_EXPIRING",
+      "title": "Toothpaste 100 g, batch TH-2701B: 2027-01-15",
+      "linkPath": "/inventory?batch=1d534b32-7ed5-4198-bdd9-a1bba9cddb7b"
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 20,
+    "total": 37,
+    "totalPages": 2
+  }
+}

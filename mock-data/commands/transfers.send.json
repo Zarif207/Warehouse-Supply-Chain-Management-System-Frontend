@@ -1,0 +1,131 @@
+{
+  "endpoint": "POST /api/v1/transfers/{id}/send",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/transfers/9da05849-56db-42d1-9389-8ca9736be016/send",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Transfer sent",
+    "requestId": "00000000-0000-4000-8000-000000000198",
+    "data": {
+      "id": "9da05849-56db-42d1-9389-8ca9736be016",
+      "transferNumber": "TR-24",
+      "fromWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "toWarehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "status": "IN_TRANSIT",
+      "source": "MANUAL",
+      "createdBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "sentBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "receivedBy": null,
+      "sentAt": "2026-12-18T06:22:00.000Z",
+      "receivedAt": null,
+      "differenceValue": "0.00",
+      "createdAt": "2026-12-18T04:22:00.000Z",
+      "updatedAt": "2026-12-18T06:22:00.000Z",
+      "items": [
+        {
+          "id": "739af973-85fd-4a37-af6c-6d4462cf386b",
+          "product": {
+            "id": "0493228d-1dc1-4be6-90a8-a2b15c8bdde5",
+            "name": "Hand Wash 200 ml",
+            "sku": "HW-200"
+          },
+          "batch": {
+            "id": "14bd72bc-545d-4c4c-adca-dc14af961adf",
+            "batchNumber": "HW-2712A",
+            "expiryDate": "2027-12-20"
+          },
+          "fromShelf": {
+            "id": "d424d33c-9935-41c9-9fed-fea4951c7a3d",
+            "code": "A-01-01",
+            "type": "SHELF"
+          },
+          "quantitySent": 24,
+          "quantityReceivedGood": null,
+          "quantityReceivedDamaged": null,
+          "unitCost": "64.00",
+          "quantityMissing": null
+        },
+        {
+          "id": "6184843d-6a05-4e9d-bffe-62dca0e5fbcf",
+          "product": {
+            "id": "ac350d62-3538-4612-a106-b6172dc1ab32",
+            "name": "Flattened Rice 1 kg",
+            "sku": "FR-1K"
+          },
+          "batch": null,
+          "fromShelf": {
+            "id": "de3b44a5-30c9-4250-9756-e81ac5e2a797",
+            "code": "B-03-04",
+            "type": "SHELF"
+          },
+          "quantitySent": 24,
+          "quantityReceivedGood": null,
+          "quantityReceivedDamaged": null,
+          "unitCost": "58.00",
+          "quantityMissing": null
+        },
+        {
+          "id": "682c0f1e-c299-4d63-abcf-422caa1d45b0",
+          "product": {
+            "id": "6d424ecb-3f0b-44e5-b403-3d8fb9be59df",
+            "name": "Soybean Oil 1 L",
+            "sku": "SO-1L"
+          },
+          "batch": {
+            "id": "5cccaaa7-2037-4b12-abe1-7b34b22edc92",
+            "batchNumber": "SO-2705B",
+            "expiryDate": "2027-05-08"
+          },
+          "fromShelf": {
+            "id": "6d25295a-97ce-4744-a490-e43208a2ae0c",
+            "code": "C-01-03",
+            "type": "SHELF"
+          },
+          "quantitySent": 24,
+          "quantityReceivedGood": null,
+          "quantityReceivedDamaged": null,
+          "unitCost": "162.00",
+          "quantityMissing": null
+        },
+        {
+          "id": "c211810c-6529-464b-8e4b-f41f7193aa19",
+          "product": {
+            "id": "792b5821-3829-4807-aa6f-63a6ad95f691",
+            "name": "Laundry Powder 500 g",
+            "sku": "LP-500"
+          },
+          "batch": null,
+          "fromShelf": {
+            "id": "d29d64e2-2c6d-4163-92d9-374704df90da",
+            "code": "C-04-01",
+            "type": "SHELF"
+          },
+          "quantitySent": 24,
+          "quantityReceivedGood": null,
+          "quantityReceivedDamaged": null,
+          "unitCost": "68.00",
+          "quantityMissing": null
+        }
+      ]
+    }
+  }
+}

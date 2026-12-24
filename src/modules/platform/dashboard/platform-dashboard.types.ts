@@ -1,18 +1,12 @@
-import type { TCompany } from "../companies/companies.types";
-import type { THealthCheck } from "../system-health/system-health.types";
+import { z } from "zod";
+import { companySchema } from "../companies/companies.types";
+import { healthCheckSchema } from "../system-health/system-health.types";
 
-export type TPlatformDashboard = {
-  companies: {
-    total: number;
-    active: number;
-    suspended: number;
-  };
-  plansInUse: {
-    starter: number;
-    business: number;
-    trial: number;
-  };
-  openProblemReports: number;
-  health: THealthCheck[];
-  recentCompanies: TCompany[];
-};
+export const platformDashboardSchema = z.object({
+  companies: z.object({ total: z.number(), active: z.number(), suspended: z.number() }),
+  plansInUse: z.object({ starter: z.number(), business: z.number(), trial: z.number() }),
+  openProblemReports: z.number(),
+  health: z.array(healthCheckSchema),
+  recentCompanies: z.array(companySchema),
+});
+export type TPlatformDashboard = z.infer<typeof platformDashboardSchema>;

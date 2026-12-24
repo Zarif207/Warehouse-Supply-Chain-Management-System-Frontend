@@ -1,0 +1,835 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Deliveries loaded",
+  "requestId": "00000000-0000-4000-8000-000000000049",
+  "data": [
+    {
+      "id": "7a234da3-ca4a-4944-81ab-4826e58fa8a1",
+      "salesOrder": {
+        "id": "92509476-6a51-416b-ad63-2a835e08b56b",
+        "soNumber": "SO-5602"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "status": "ASSIGNED",
+      "trackingToken": "XxNQaMF1dsTZe-g0sLBGG_WpEL2KbTeOu9T6VedPXEc",
+      "codeSentAt": null,
+      "wrongCodeCount": 0,
+      "dispatchedAt": null,
+      "completedAt": null,
+      "failureReason": null,
+      "failureOutcome": null,
+      "overrideBy": null,
+      "note": null,
+      "createdAt": "2026-12-18T08:34:00.000Z",
+      "updatedAt": "2026-12-18T08:34:00.000Z",
+      "shop": {
+        "id": "2b43ddf3-cb2a-4653-b718-73f1b2b41a3a",
+        "name": "Shuvo Departmental",
+        "phone": "01700002016",
+        "email": "shuvo-departmental@shops.example.com",
+        "address": "Farmgate Bazar, Dhaka",
+        "area": "Farmgate"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "orderStatus": "PICKING",
+      "pieces": 303,
+      "totalAmount": "16318.15",
+      "codeTriesLeft": 5
+    },
+    {
+      "id": "6f78f8de-0f4e-4801-81db-aa788844784e",
+      "salesOrder": {
+        "id": "7ff3d23d-3362-4d45-95e9-af72c7928691",
+        "soNumber": "SO-5601"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "status": "OUT",
+      "trackingToken": "AxlHHwzPxlW7-Hp-xkqvNNbZtp95N3aMqUW5rJHxi4Y",
+      "codeSentAt": "2026-12-18T10:20:00.000Z",
+      "wrongCodeCount": 0,
+      "dispatchedAt": "2026-12-18T10:20:00.000Z",
+      "completedAt": null,
+      "failureReason": null,
+      "failureOutcome": null,
+      "overrideBy": null,
+      "note": null,
+      "createdAt": "2026-12-18T08:30:00.000Z",
+      "updatedAt": "2026-12-18T10:20:00.000Z",
+      "shop": {
+        "id": "03d7a788-c7dd-443e-aee0-b1e02571cb10",
+        "name": "Friends Grocery",
+        "phone": "01700002014",
+        "email": "friends-grocery@shops.example.com",
+        "address": "Malibagh Bazar, Dhaka",
+        "area": "Malibagh"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "orderStatus": "OUT_FOR_DELIVERY",
+      "pieces": 178,
+      "totalAmount": "10984.00",
+      "codeTriesLeft": 5
+    },
+    {
+      "id": "d665dd79-8f0b-45c2-ba0a-1f2f2eefe7a5",
+      "salesOrder": {
+        "id": "40e6aa0b-33c0-4cb0-bc74-2c55743d1e75",
+        "soNumber": "SO-5600"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "status": "ASSIGNED",
+      "trackingToken": "otZcfTvvaa06HJGnq_XP4I8iT1NwwNECgV_pQVK08Ys",
+      "codeSentAt": null,
+      "wrongCodeCount": 0,
+      "dispatchedAt": null,
+      "completedAt": null,
+      "failureReason": null,
+      "failureOutcome": null,
+      "overrideBy": null,
+      "note": null,
+      "createdAt": "2026-12-18T08:07:00.000Z",
+      "updatedAt": "2026-12-18T08:07:00.000Z",
+      "shop": {
+        "id": "0498a159-1ed0-467c-ab06-c25730d456fd",
+        "name": "Asha Super Shop",
+        "phone": "01700002020",
+        "email": "asha-super-shop@shops.example.com",
+        "address": "Bashundhara Bazar, Dhaka",
+        "area": "Bashundhara"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "orderStatus": "PACKED",
+      "pieces": 160,
+      "totalAmount": "14187.00",
+      "codeTriesLeft": 5
+    },
+    {
+      "id": "8a26de77-f3df-42a3-8d19-07e063e19c10",
+      "salesOrder": {
+        "id": "eda9b06d-2c9f-4491-ae2c-3403e7e16f39",
+        "soNumber": "SO-5599"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "status": "OUT",
+      "trackingToken": "yvQClemsXQHHHRWmxbzDEw38Q1esNQS-kcixGilBljc",
+      "codeSentAt": "2026-12-18T09:44:00.000Z",
+      "wrongCodeCount": 0,
+      "dispatchedAt": "2026-12-18T09:44:00.000Z",
+      "completedAt": null,
+      "failureReason": null,
+      "failureOutcome": null,
+      "overrideBy": null,
+      "note": null,
+      "createdAt": "2026-12-18T07:54:00.000Z",
+      "updatedAt": "2026-12-18T09:44:00.000Z",
+      "shop": {
+        "id": "0498a159-1ed0-467c-ab06-c25730d456fd",
+        "name": "Asha Super Shop",
+        "phone": "01700002020",
+        "email": "asha-super-shop@shops.example.com",
+        "address": "Bashundhara Bazar, Dhaka",
+        "area": "Bashundhara"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "orderStatus": "OUT_FOR_DELIVERY",
+      "pieces": 152,
+      "totalAmount": "10261.00",
+      "codeTriesLeft": 5
+    },
+    {
+      "id": "933ffea3-1bf5-402c-86c4-22051cd0aa13",
+      "salesOrder": {
+        "id": "0fccce7a-3cc9-4741-ba49-c9d4a769b84e",
+        "soNumber": "SO-5597"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "status": "ASSIGNED",
+      "trackingToken": "ce5Q5Gb2q5-1apq1-u3Ziq5nxg_orvnPrRcP1ScUGCQ",
+      "codeSentAt": null,
+      "wrongCodeCount": 0,
+      "dispatchedAt": null,
+      "completedAt": null,
+      "failureReason": null,
+      "failureOutcome": null,
+      "overrideBy": null,
+      "note": null,
+      "createdAt": "2026-12-18T07:40:00.000Z",
+      "updatedAt": "2026-12-18T07:40:00.000Z",
+      "shop": {
+        "id": "4c57232e-7c2c-4cd8-808b-599a3b223a0c",
+        "name": "Bhai Bhai Store",
+        "phone": "01700002001",
+        "email": "bhai-bhai-store@shops.example.com",
+        "address": "Mirpur Bazar, Dhaka",
+        "area": "Mirpur"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "orderStatus": "PACKED",
+      "pieces": 173,
+      "totalAmount": "13156.00",
+      "codeTriesLeft": 5
+    },
+    {
+      "id": "5296aa27-dc62-4d69-aa60-f0549ebc6a7f",
+      "salesOrder": {
+        "id": "77772fa7-25b7-4346-83a3-d17fcd125b62",
+        "soNumber": "SO-5598"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "status": "ASSIGNED",
+      "trackingToken": "w2PIyhIcqj7Y4kBk9ecNNP4qTRDb4hGQ38EXk60g36U",
+      "codeSentAt": null,
+      "wrongCodeCount": 0,
+      "dispatchedAt": null,
+      "completedAt": null,
+      "failureReason": null,
+      "failureOutcome": null,
+      "overrideBy": null,
+      "note": null,
+      "createdAt": "2026-12-18T06:25:00.000Z",
+      "updatedAt": "2026-12-18T06:25:00.000Z",
+      "shop": {
+        "id": "220af259-5e60-411c-8649-b5adf034ddbf",
+        "name": "Al-Amin Store",
+        "phone": "01700002006",
+        "email": null,
+        "address": "Rampura Bazar, Dhaka",
+        "area": "Rampura"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "orderStatus": "PACKED",
+      "pieces": 339,
+      "totalAmount": "18390.00",
+      "codeTriesLeft": 5
+    },
+    {
+      "id": "5b96cbe7-c26b-4750-9c64-bbbebf54aed0",
+      "salesOrder": {
+        "id": "b56c805b-bc8a-4ced-a8c0-2c77ff4b652a",
+        "soNumber": "SO-5589"
+      },
+      "attemptNo": 2,
+      "assignedTo": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "status": "ASSIGNED",
+      "trackingToken": "S-ZxuGZWVftMn19mxn_CN4Buu3sPFOx8ManfQ6E4UWw",
+      "codeSentAt": null,
+      "wrongCodeCount": 0,
+      "dispatchedAt": null,
+      "completedAt": null,
+      "failureReason": null,
+      "failureOutcome": null,
+      "overrideBy": null,
+      "note": null,
+      "createdAt": "2026-12-18T06:20:00.000Z",
+      "updatedAt": "2026-12-18T06:20:00.000Z",
+      "shop": {
+        "id": "e561d346-c197-41c2-886f-4daf1547f978",
+        "name": "Tista Store",
+        "phone": "01700002017",
+        "email": "tista-store@shops.example.com",
+        "address": "Motijheel Bazar, Dhaka",
+        "area": "Motijheel"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "orderStatus": "PACKED",
+      "pieces": 136,
+      "totalAmount": "8715.00",
+      "codeTriesLeft": 5
+    },
+    {
+      "id": "b599ec4e-ff49-46fc-8348-6a9287640751",
+      "salesOrder": {
+        "id": "73b86687-0b8b-48e8-bafa-97dc400939ec",
+        "soNumber": "SO-5594"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "status": "OUT",
+      "trackingToken": "FZ2Zedzb4qLZFTkWraCobu3VIEQSE5ZgJvsJXSMLCXY",
+      "codeSentAt": "2026-12-18T08:03:00.000Z",
+      "wrongCodeCount": 0,
+      "dispatchedAt": "2026-12-18T08:03:00.000Z",
+      "completedAt": null,
+      "failureReason": null,
+      "failureOutcome": null,
+      "overrideBy": null,
+      "note": null,
+      "createdAt": "2026-12-18T06:13:00.000Z",
+      "updatedAt": "2026-12-18T08:03:00.000Z",
+      "shop": {
+        "id": "44cec4fc-0176-4187-8d02-ab2c189088f8",
+        "name": "Janata Grocery",
+        "phone": "01700002005",
+        "email": "janata-grocery@shops.example.com",
+        "address": "Badda Bazar, Dhaka",
+        "area": "Badda"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "orderStatus": "OUT_FOR_DELIVERY",
+      "pieces": 72,
+      "totalAmount": "7803.00",
+      "codeTriesLeft": 5
+    },
+    {
+      "id": "db771fa6-7d34-48a6-aca4-77a4006bcaa4",
+      "salesOrder": {
+        "id": "389678b2-745c-428e-ad94-2e01aaab047e",
+        "soNumber": "SO-5591"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "status": "ASSIGNED",
+      "trackingToken": "IuD5PccURDdTe2ZvSrtSyoHgsbj_tU2A8XMfEHOccaw",
+      "codeSentAt": null,
+      "wrongCodeCount": 0,
+      "dispatchedAt": null,
+      "completedAt": null,
+      "failureReason": null,
+      "failureOutcome": null,
+      "overrideBy": null,
+      "note": null,
+      "createdAt": "2026-12-18T05:33:00.000Z",
+      "updatedAt": "2026-12-18T05:33:00.000Z",
+      "shop": {
+        "id": "b36c9986-8274-4ff9-992c-dadefcb26e6b",
+        "name": "Bismillah Enterprise",
+        "phone": "01700002008",
+        "email": "bismillah-enterprise@shops.example.com",
+        "address": "Jatrabari Bazar, Dhaka",
+        "area": "Jatrabari"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "orderStatus": "PICKING",
+      "pieces": 119,
+      "totalAmount": "7727.00",
+      "codeTriesLeft": 5
+    },
+    {
+      "id": "f47d4a16-d8e7-4988-9cb2-3289a93ca856",
+      "salesOrder": {
+        "id": "d3c466e9-4954-4b46-9b38-9b9377130b60",
+        "soNumber": "SO-5592"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "status": "ASSIGNED",
+      "trackingToken": "JMLjVesRi0_oGtTL8xEcPyNrtyZJnVxUjAQh3Agj88k",
+      "codeSentAt": null,
+      "wrongCodeCount": 0,
+      "dispatchedAt": null,
+      "completedAt": null,
+      "failureReason": null,
+      "failureOutcome": null,
+      "overrideBy": null,
+      "note": null,
+      "createdAt": "2026-12-18T04:23:00.000Z",
+      "updatedAt": "2026-12-18T04:23:00.000Z",
+      "shop": {
+        "id": "ce8e59b3-ddc2-4a67-93a6-41eba641f4ee",
+        "name": "Bhorer Alo Store",
+        "phone": "01700002015",
+        "email": "bhorer-alo-store@shops.example.com",
+        "address": "Savar Bazar, Dhaka",
+        "area": "Savar"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "orderStatus": "PICKING",
+      "pieces": 228,
+      "totalAmount": "10962.00",
+      "codeTriesLeft": 5
+    },
+    {
+      "id": "57b1d2df-b6bf-4958-bdb7-36180ec40c07",
+      "salesOrder": {
+        "id": "b56c805b-bc8a-4ced-a8c0-2c77ff4b652a",
+        "soNumber": "SO-5589"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "status": "FAILED",
+      "trackingToken": "snW4O4SaY2KL_5KhUZN9YXIwzx3r3_q8squG7wkxw9U",
+      "codeSentAt": "2026-12-18T04:37:00.000Z",
+      "wrongCodeCount": 0,
+      "dispatchedAt": "2026-12-18T04:37:00.000Z",
+      "completedAt": "2026-12-18T06:20:00.000Z",
+      "failureReason": "SHOP_CLOSED",
+      "failureOutcome": "RETRY",
+      "overrideBy": null,
+      "note": "Could not hand over the goods",
+      "createdAt": "2026-12-17T06:00:00.000Z",
+      "updatedAt": "2026-12-18T06:20:00.000Z",
+      "shop": {
+        "id": "e561d346-c197-41c2-886f-4daf1547f978",
+        "name": "Tista Store",
+        "phone": "01700002017",
+        "email": "tista-store@shops.example.com",
+        "address": "Motijheel Bazar, Dhaka",
+        "area": "Motijheel"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "orderStatus": "PACKED",
+      "pieces": 136,
+      "totalAmount": "8715.00",
+      "codeTriesLeft": 5
+    },
+    {
+      "id": "aea2f06d-324a-41b0-a32a-bf1bebbe3f24",
+      "salesOrder": {
+        "id": "414d7947-6792-4c7b-840a-bb9240eb8d98",
+        "soNumber": "SO-5588"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "status": "DELIVERED",
+      "trackingToken": "wLt5HN2B7qEQekhZGZwhV7CjHj_Vd3E57nDMIjmqY3Y",
+      "codeSentAt": "2026-12-17T05:48:00.000Z",
+      "wrongCodeCount": 0,
+      "dispatchedAt": "2026-12-17T05:48:00.000Z",
+      "completedAt": "2026-12-17T08:15:00.000Z",
+      "failureReason": null,
+      "failureOutcome": null,
+      "overrideBy": null,
+      "note": null,
+      "createdAt": "2026-12-16T06:24:00.000Z",
+      "updatedAt": "2026-12-17T08:15:00.000Z",
+      "shop": {
+        "id": "44cec4fc-0176-4187-8d02-ab2c189088f8",
+        "name": "Janata Grocery",
+        "phone": "01700002005",
+        "email": "janata-grocery@shops.example.com",
+        "address": "Badda Bazar, Dhaka",
+        "area": "Badda"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "orderStatus": "DELIVERED",
+      "pieces": 97,
+      "totalAmount": "8449.00",
+      "codeTriesLeft": 5
+    },
+    {
+      "id": "8f07cce6-0872-4696-9b6f-b9435397daa0",
+      "salesOrder": {
+        "id": "04d3102b-78eb-4e2d-893a-c6deb45edd3b",
+        "soNumber": "SO-5587"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "status": "DELIVERED",
+      "trackingToken": "LamCCfX8lG18pq10rvDKWLDfNpWULw2lIrRcTscoQjw",
+      "codeSentAt": "2026-12-17T04:29:00.000Z",
+      "wrongCodeCount": 0,
+      "dispatchedAt": "2026-12-17T04:29:00.000Z",
+      "completedAt": "2026-12-17T05:35:00.000Z",
+      "failureReason": null,
+      "failureOutcome": null,
+      "overrideBy": null,
+      "note": null,
+      "createdAt": "2026-12-16T05:16:00.000Z",
+      "updatedAt": "2026-12-17T05:35:00.000Z",
+      "shop": {
+        "id": "ef3713c5-eabd-4a32-8457-4bcdc9d77fe3",
+        "name": "Nodi Variety Store",
+        "phone": "01700002007",
+        "email": "nodi-variety-store@shops.example.com",
+        "address": "Khilgaon Bazar, Dhaka",
+        "area": "Khilgaon"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "orderStatus": "DELIVERED",
+      "pieces": 234,
+      "totalAmount": "14255.00",
+      "codeTriesLeft": 5
+    },
+    {
+      "id": "2d8bf3a9-a6db-424a-8b1d-77a0d67d8b9f",
+      "salesOrder": {
+        "id": "20e77cf5-acf0-4137-a46e-3f8e9d62924b",
+        "soNumber": "SO-5586"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "status": "PARTLY_DELIVERED",
+      "trackingToken": "D2xCoUlv5sJQvR3UtRTO94W1mSD8md7iISTQt4I7Dq0",
+      "codeSentAt": "2026-12-16T05:41:00.000Z",
+      "wrongCodeCount": 0,
+      "dispatchedAt": "2026-12-16T05:41:00.000Z",
+      "completedAt": "2026-12-16T07:37:00.000Z",
+      "failureReason": null,
+      "failureOutcome": null,
+      "overrideBy": null,
+      "note": "Some pieces came back with the rider",
+      "createdAt": "2026-12-15T09:01:00.000Z",
+      "updatedAt": "2026-12-16T07:37:00.000Z",
+      "shop": {
+        "id": "56b1a10e-f42c-488e-a598-1dfa1471716e",
+        "name": "Shapla General Store",
+        "phone": "01700002004",
+        "email": "shapla-general-store@shops.example.com",
+        "address": "Dhanmondi Bazar, Dhaka",
+        "area": "Dhanmondi"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "orderStatus": "PARTLY_DELIVERED",
+      "pieces": 220,
+      "totalAmount": "14959.00",
+      "codeTriesLeft": 5
+    },
+    {
+      "id": "b4c69ae1-52e8-4e4a-8be8-df9eb16947e0",
+      "salesOrder": {
+        "id": "7f541c1b-ea7f-4bb3-9076-dd6489a1cc4b",
+        "soNumber": "SO-5585"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "status": "DELIVERED",
+      "trackingToken": "ZNOrRLElhAC8gS79c0nls60qBbvoBm0I0CmuSSGmJ-M",
+      "codeSentAt": "2026-12-16T04:39:00.000Z",
+      "wrongCodeCount": 0,
+      "dispatchedAt": "2026-12-16T04:39:00.000Z",
+      "completedAt": "2026-12-16T06:36:00.000Z",
+      "failureReason": null,
+      "failureOutcome": null,
+      "overrideBy": null,
+      "note": null,
+      "createdAt": "2026-12-15T05:47:00.000Z",
+      "updatedAt": "2026-12-16T06:36:00.000Z",
+      "shop": {
+        "id": "56b1a10e-f42c-488e-a598-1dfa1471716e",
+        "name": "Shapla General Store",
+        "phone": "01700002004",
+        "email": "shapla-general-store@shops.example.com",
+        "address": "Dhanmondi Bazar, Dhaka",
+        "area": "Dhanmondi"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "orderStatus": "DELIVERED",
+      "pieces": 269,
+      "totalAmount": "20449.00",
+      "codeTriesLeft": 5
+    },
+    {
+      "id": "429e04b7-f4aa-43cd-b506-458174cdab05",
+      "salesOrder": {
+        "id": "b19a8460-dd19-44a6-8336-f11e9341a296",
+        "soNumber": "SO-5584"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+        "name": "Babul"
+      },
+      "status": "DELIVERED",
+      "trackingToken": "wKSjPen7knZ-i61PapHbVqgcwIaMmCbWgReaJ1SQ1vM",
+      "codeSentAt": "2026-12-15T05:01:00.000Z",
+      "wrongCodeCount": 0,
+      "dispatchedAt": "2026-12-15T05:01:00.000Z",
+      "completedAt": "2026-12-15T06:43:00.000Z",
+      "failureReason": null,
+      "failureOutcome": null,
+      "overrideBy": null,
+      "note": null,
+      "createdAt": "2026-12-14T12:51:00.000Z",
+      "updatedAt": "2026-12-15T06:43:00.000Z",
+      "shop": {
+        "id": "221b5416-f1f1-4d11-8191-5179c6a82371",
+        "name": "Foy's Lake Store",
+        "phone": "01700002032",
+        "email": "foy-s-lake-store@shops.example.com",
+        "address": "Khulshi Bazar, Chattogram",
+        "area": "Khulshi"
+      },
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "orderStatus": "DELIVERED",
+      "pieces": 223,
+      "totalAmount": "13211.00",
+      "codeTriesLeft": 5
+    },
+    {
+      "id": "bbc4b6cb-a9bc-408e-843d-3677382c37a1",
+      "salesOrder": {
+        "id": "1e661ebd-fde1-40b2-9ff5-236db0f70f63",
+        "soNumber": "SO-5583"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+        "name": "Babul"
+      },
+      "status": "DELIVERED",
+      "trackingToken": "sjPgCx3IsEwu9nXvSCpwMPXiARJ3t4_XJK7CUZmUOfA",
+      "codeSentAt": "2026-12-15T04:43:00.000Z",
+      "wrongCodeCount": 0,
+      "dispatchedAt": "2026-12-15T04:43:00.000Z",
+      "completedAt": "2026-12-15T06:49:00.000Z",
+      "failureReason": null,
+      "failureOutcome": null,
+      "overrideBy": null,
+      "note": null,
+      "createdAt": "2026-12-14T11:20:00.000Z",
+      "updatedAt": "2026-12-15T06:49:00.000Z",
+      "shop": {
+        "id": "bc524d5b-744a-4c60-9a26-8e33b875b8bb",
+        "name": "Batighar Store",
+        "phone": "01700002030",
+        "email": null,
+        "address": "Bakalia Bazar, Chattogram",
+        "area": "Bakalia"
+      },
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "orderStatus": "DELIVERED",
+      "pieces": 184,
+      "totalAmount": "14479.00",
+      "codeTriesLeft": 5
+    },
+    {
+      "id": "cf3a4d48-11c4-43e5-a274-ec2b37703598",
+      "salesOrder": {
+        "id": "4500cffb-e9cb-477f-9a6b-bcdc245d4abf",
+        "soNumber": "SO-5582"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "status": "DELIVERED",
+      "trackingToken": "3U0I6OAgmDGdc9lfmPve881zRoKpZAqDsY-fDZLewP0",
+      "codeSentAt": "2026-12-15T05:20:00.000Z",
+      "wrongCodeCount": 0,
+      "dispatchedAt": "2026-12-15T05:20:00.000Z",
+      "completedAt": "2026-12-15T08:39:00.000Z",
+      "failureReason": null,
+      "failureOutcome": null,
+      "overrideBy": null,
+      "note": null,
+      "createdAt": "2026-12-14T05:21:00.000Z",
+      "updatedAt": "2026-12-15T08:39:00.000Z",
+      "shop": {
+        "id": "1f7555ac-e45c-4e11-b1aa-99cd4f1dbb67",
+        "name": "Haque Mart",
+        "phone": "01700002010",
+        "email": "haque-mart@shops.example.com",
+        "address": "Banani Bazar, Dhaka",
+        "area": "Banani"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "orderStatus": "DELIVERED",
+      "pieces": 279,
+      "totalAmount": "18712.00",
+      "codeTriesLeft": 5
+    },
+    {
+      "id": "8373f54c-0b39-4f62-a680-5097af1b17c2",
+      "salesOrder": {
+        "id": "f47ef7b5-295c-4288-951b-ec822a3ab33b",
+        "soNumber": "SO-5581"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "status": "DELIVERED",
+      "trackingToken": "KB-u0f6qg4g3vyyXCLwlGtsIZw7HUn5eGeQ8CnOSTw0",
+      "codeSentAt": "2026-12-14T05:19:00.000Z",
+      "wrongCodeCount": 0,
+      "dispatchedAt": "2026-12-14T05:19:00.000Z",
+      "completedAt": "2026-12-14T06:42:00.000Z",
+      "failureReason": null,
+      "failureOutcome": null,
+      "overrideBy": null,
+      "note": null,
+      "createdAt": "2026-12-13T11:01:00.000Z",
+      "updatedAt": "2026-12-14T06:42:00.000Z",
+      "shop": {
+        "id": "9ea9365a-805a-40db-a916-4b230fafa631",
+        "name": "Mayer Doa Store",
+        "phone": "01700002021",
+        "email": "mayer-doa-store@shops.example.com",
+        "address": "Azimpur Bazar, Dhaka",
+        "area": "Azimpur"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "orderStatus": "DELIVERED",
+      "pieces": 94,
+      "totalAmount": "6110.00",
+      "codeTriesLeft": 5
+    },
+    {
+      "id": "dfb5ab84-4c51-4ed7-9486-e89ab20f3654",
+      "salesOrder": {
+        "id": "12d118e3-fa39-4458-820d-2fc717a5929d",
+        "soNumber": "SO-5579"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "status": "DELIVERED",
+      "trackingToken": "89TG28TSe-OQhsRe3U9HdKpqm0aWN3CfDutnm4lu54s",
+      "codeSentAt": "2026-12-13T04:26:00.000Z",
+      "wrongCodeCount": 0,
+      "dispatchedAt": "2026-12-13T04:26:00.000Z",
+      "completedAt": "2026-12-13T06:32:00.000Z",
+      "failureReason": null,
+      "failureOutcome": null,
+      "overrideBy": null,
+      "note": null,
+      "createdAt": "2026-12-12T10:05:00.000Z",
+      "updatedAt": "2026-12-13T06:32:00.000Z",
+      "shop": {
+        "id": "b36c9986-8274-4ff9-992c-dadefcb26e6b",
+        "name": "Bismillah Enterprise",
+        "phone": "01700002008",
+        "email": "bismillah-enterprise@shops.example.com",
+        "address": "Jatrabari Bazar, Dhaka",
+        "area": "Jatrabari"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "orderStatus": "DELIVERED",
+      "pieces": 221,
+      "totalAmount": "13090.00",
+      "codeTriesLeft": 5
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 20,
+    "total": 138,
+    "totalPages": 7
+  }
+}

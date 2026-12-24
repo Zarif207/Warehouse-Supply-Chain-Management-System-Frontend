@@ -1,0 +1,162 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Shop payments loaded",
+  "requestId": "00000000-0000-4000-8000-000000000041",
+  "data": {
+    "shop": {
+      "id": "abe812a1-77fe-4105-9ff6-b7ac9c046899",
+      "name": "Chawkbazar Mart",
+      "creditLimit": "60000.00",
+      "paymentTermsDays": 7
+    },
+    "due": "36741.00",
+    "balance": "0.00",
+    "openingDue": "0.00",
+    "bills": [
+      {
+        "id": "ea1511b1-5b4e-47a8-9c75-2aff3a2724e9",
+        "soNumber": "SO-5572",
+        "deliveredAt": "2026-12-10T06:59:00.000Z",
+        "dueDate": "2026-12-17",
+        "totalAmount": "12984.00",
+        "amountPaid": "6000.00",
+        "paymentStatus": "PARTLY_PAID",
+        "isOverdue": true,
+        "createdAt": "2026-12-09T09:18:00.000Z"
+      },
+      {
+        "id": "554165bd-29c3-4d10-9710-4857cca3a420",
+        "soNumber": "SO-5564",
+        "deliveredAt": "2026-12-07T05:49:00.000Z",
+        "dueDate": "2026-12-14",
+        "totalAmount": "13471.00",
+        "amountPaid": "6000.00",
+        "paymentStatus": "PARTLY_PAID",
+        "isOverdue": true,
+        "createdAt": "2026-12-06T04:38:00.000Z"
+      },
+      {
+        "id": "43a67765-a237-4a59-ac72-0f387a7a50c4",
+        "soNumber": "SO-5551",
+        "deliveredAt": "2026-12-02T06:40:00.000Z",
+        "dueDate": "2026-12-09",
+        "totalAmount": "8117.00",
+        "amountPaid": "0.00",
+        "paymentStatus": "UNPAID",
+        "isOverdue": true,
+        "createdAt": "2026-12-01T04:04:00.000Z"
+      },
+      {
+        "id": "3ca4ab11-d480-4ec7-a4e1-5d1c6962b4fe",
+        "soNumber": "SO-5498",
+        "deliveredAt": "2026-11-10T08:02:00.000Z",
+        "dueDate": "2026-11-17",
+        "totalAmount": "14169.00",
+        "amountPaid": "0.00",
+        "paymentStatus": "UNPAID",
+        "isOverdue": true,
+        "createdAt": "2026-11-09T08:41:00.000Z"
+      },
+      {
+        "id": "12713b12-afc2-48c3-8110-dc81c5dc7fa6",
+        "soNumber": "SO-5496",
+        "deliveredAt": "2026-11-09T06:40:00.000Z",
+        "dueDate": "2026-11-16",
+        "totalAmount": "16672.00",
+        "amountPaid": "16672.00",
+        "paymentStatus": "PAID",
+        "isOverdue": false,
+        "createdAt": "2026-11-08T09:15:00.000Z"
+      }
+    ],
+    "payments": [
+      {
+        "id": "6f832f9a-df7c-48d8-beda-24c3489488d8",
+        "amount": "6000.00",
+        "method": "CASH",
+        "paidOn": "2026-12-10",
+        "reference": null,
+        "deliveryId": "395ccf2c-cb38-4e88-87ba-db46f61d2a90",
+        "receivedBy": {
+          "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+          "name": "Babul"
+        },
+        "collectionStatus": "HANDED_IN",
+        "handedInConfirmedBy": {
+          "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+          "name": "Imran"
+        },
+        "handedInAt": "2026-12-11T05:59:00.000Z",
+        "reversesPaymentId": null,
+        "createdAt": "2026-12-10T06:59:00.000Z",
+        "allocations": [
+          {
+            "salesOrder": {
+              "id": "ea1511b1-5b4e-47a8-9c75-2aff3a2724e9",
+              "soNumber": "SO-5572"
+            },
+            "amount": "6000.00"
+          }
+        ]
+      },
+      {
+        "id": "a55d9e42-0d7c-496f-b195-8ee2313a9dcd",
+        "amount": "6000.00",
+        "method": "CASH",
+        "paidOn": "2026-12-07",
+        "reference": null,
+        "deliveryId": "109efbe6-e6e6-45ff-8575-ba2c669a0a5e",
+        "receivedBy": {
+          "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+          "name": "Babul"
+        },
+        "collectionStatus": "HANDED_IN",
+        "handedInConfirmedBy": {
+          "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+          "name": "Imran"
+        },
+        "handedInAt": "2026-12-08T02:49:00.000Z",
+        "reversesPaymentId": null,
+        "createdAt": "2026-12-07T05:49:00.000Z",
+        "allocations": [
+          {
+            "salesOrder": {
+              "id": "554165bd-29c3-4d10-9710-4857cca3a420",
+              "soNumber": "SO-5564"
+            },
+            "amount": "6000.00"
+          }
+        ]
+      },
+      {
+        "id": "078067ff-3a2d-4f71-87ac-f635ddaaa4ec",
+        "amount": "16672.00",
+        "method": "NAGAD",
+        "paidOn": "2026-11-09",
+        "reference": "TX19110175",
+        "deliveryId": "10cb172c-e0db-4655-b896-c59e3a815221",
+        "receivedBy": {
+          "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+          "name": "Babul"
+        },
+        "collectionStatus": "HANDED_IN",
+        "handedInConfirmedBy": null,
+        "handedInAt": null,
+        "reversesPaymentId": null,
+        "createdAt": "2026-11-09T06:40:00.000Z",
+        "allocations": [
+          {
+            "salesOrder": {
+              "id": "12713b12-afc2-48c3-8110-dc81c5dc7fa6",
+              "soNumber": "SO-5496"
+            },
+            "amount": "16672.00"
+          }
+        ]
+      }
+    ],
+    "returns": []
+  }
+}

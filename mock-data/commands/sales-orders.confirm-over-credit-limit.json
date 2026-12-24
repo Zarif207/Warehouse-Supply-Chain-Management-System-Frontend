@@ -1,0 +1,499 @@
+{
+  "endpoint": "POST /api/v1/sales-orders/{id}/confirm",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/sales-orders/1c7332f1-7dd3-4276-957a-b7835603e882/confirm",
+    "body": {
+      "creditOverrideReason": "Regular shop, pays every month"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Sales order confirmed",
+    "requestId": "00000000-0000-4000-8000-000000000179",
+    "data": {
+      "id": "1c7332f1-7dd3-4276-957a-b7835603e882",
+      "soNumber": "SO-5455",
+      "shop": {
+        "id": "3282ef45-5ba5-4ebd-85b5-8943dae74d40",
+        "name": "Nasirabad Store",
+        "contactPerson": "Parvin",
+        "phone": "01700002028",
+        "email": "nasirabad-store@shops.example.com",
+        "area": "Nasirabad",
+        "address": "Nasirabad Bazar, Chattogram",
+        "homeWarehouse": {
+          "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+          "name": "Chattogram",
+          "code": "CTG"
+        },
+        "assignedSr": {
+          "id": "f3107841-74c7-4e46-8bd9-c67cd41f7275",
+          "name": "Tania"
+        },
+        "creditLimit": "15000.00",
+        "paymentTermsDays": 15,
+        "addedBy": {
+          "id": "f3107841-74c7-4e46-8bd9-c67cd41f7275",
+          "name": "Tania"
+        },
+        "isActive": true,
+        "createdAt": "2026-10-20T09:00:00.000Z",
+        "updatedAt": "2026-12-03T06:37:00.000Z",
+        "due": "9854.35",
+        "balance": "0.00",
+        "oldestUnpaidDays": 16,
+        "isOverdue": true
+      },
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "status": "DELIVERED",
+      "enteredBy": {
+        "id": "f3107841-74c7-4e46-8bd9-c67cd41f7275",
+        "name": "Tania"
+      },
+      "salesRep": {
+        "id": "f3107841-74c7-4e46-8bd9-c67cd41f7275",
+        "name": "Tania"
+      },
+      "confirmedBy": {
+        "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+        "name": "Imran"
+      },
+      "confirmedAt": "2026-10-22T09:08:00.000Z",
+      "creditOverrideReason": "Regular shop, pays every month",
+      "subtotalAmount": "6613.00",
+      "discountType": null,
+      "discountValue": null,
+      "discountAmount": "0.00",
+      "discountGivenBy": null,
+      "totalAmount": "6613.00",
+      "amountPaid": "6613.00",
+      "paymentStatus": "PAID",
+      "dueDate": "2026-11-07",
+      "requestedDeliveryDate": "2026-10-23",
+      "deliveredAt": "2026-10-23T07:44:00.000Z",
+      "createdAt": "2026-10-22T08:07:00.000Z",
+      "updatedAt": "2026-10-27T07:44:00.000Z",
+      "isOverdue": false,
+      "lineCount": 9,
+      "pieces": 85,
+      "area": "Nasirabad",
+      "deliveryAddress": "Nasirabad Bazar, Chattogram",
+      "notes": null,
+      "items": [
+        {
+          "id": "7b2e832e-b309-40c6-8e96-5f4479bf9d13",
+          "product": {
+            "id": "67cb1ac6-4ed0-425a-93ac-f6efbe67a626",
+            "name": "Condensed Milk 390 g",
+            "sku": "CM-390"
+          },
+          "quantityOrdered": 6,
+          "unitSellingPrice": "95.00",
+          "unitBuyingCost": "78.00",
+          "quantityAccepted": 6,
+          "lineTotal": "570.00",
+          "available": 854,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "16b2ac8c-1045-4568-8145-fd1688d2a158",
+              "shelf": {
+                "id": "48bfa0d5-544f-4336-b6cb-6807d53ef07a",
+                "code": "A-03-03",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "4f30f56d-8878-4700-a4a3-d006b114acbc",
+                "batchNumber": "CM390-OP1",
+                "expiryDate": "2027-01-02"
+              },
+              "quantity": 6,
+              "pickedQuantity": 6,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "2cfa0bf0-305d-4d9b-9ebe-df90844805de",
+          "product": {
+            "id": "2867180a-da0a-4d17-bc87-11e08673ff59",
+            "name": "Beauty Soap 100 g",
+            "sku": "BS-100"
+          },
+          "quantityOrdered": 12,
+          "unitSellingPrice": "55.00",
+          "unitBuyingCost": "42.00",
+          "quantityAccepted": 12,
+          "lineTotal": "660.00",
+          "available": 660,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "053e5e76-d91f-4437-8714-f30cdc6e9543",
+              "shelf": {
+                "id": "cbaac4b5-162c-4721-bcac-529c8011aa44",
+                "code": "A-02-01",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "99892e50-45d6-42ae-a7f3-6e72dd046d47",
+                "batchNumber": "BS100-OP1",
+                "expiryDate": "2027-01-14"
+              },
+              "quantity": 12,
+              "pickedQuantity": 12,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "80a100ff-f122-4d60-83eb-5db2db70af14",
+          "product": {
+            "id": "2cc53ea0-5de3-4116-945c-7c1a892cd4d7",
+            "name": "Miniket Rice 5 kg",
+            "sku": "MR-5K"
+          },
+          "quantityOrdered": 1,
+          "unitSellingPrice": "385.00",
+          "unitBuyingCost": "335.00",
+          "quantityAccepted": 1,
+          "lineTotal": "385.00",
+          "available": 755,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "eb1e7046-2b2b-4a7d-be37-7c9f4b04687f",
+              "shelf": {
+                "id": "57a20282-3f12-4d4a-be1b-43669dbc3573",
+                "code": "B-03-01",
+                "type": "SHELF"
+              },
+              "batch": null,
+              "quantity": 1,
+              "pickedQuantity": 1,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "1e5c801c-8e9a-4deb-a31c-739303fb8760",
+          "product": {
+            "id": "5ce5c0ba-ae08-4286-802b-f5c53b4b8234",
+            "name": "Chocolate Milk 200 ml",
+            "sku": "CH-200"
+          },
+          "quantityOrdered": 12,
+          "unitSellingPrice": "45.00",
+          "unitBuyingCost": "33.00",
+          "quantityAccepted": 12,
+          "lineTotal": "540.00",
+          "available": 677,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "b0f9f223-8994-4c3d-af82-a10c51028479",
+              "shelf": {
+                "id": "1c782e83-4754-406a-8278-99b33f087d24",
+                "code": "B-01-02",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "8cb758b3-086b-49ee-8480-3001ab66f7f6",
+                "batchNumber": "CH200-OP1",
+                "expiryDate": "2027-12-31"
+              },
+              "quantity": 12,
+              "pickedQuantity": 12,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "475b344f-9330-4192-8d32-74ed111eef17",
+          "product": {
+            "id": "ba551014-7255-4d19-968a-e0d3d5d15601",
+            "name": "Chanachur 150 g",
+            "sku": "CN-150"
+          },
+          "quantityOrdered": 6,
+          "unitSellingPrice": "45.00",
+          "unitBuyingCost": "33.00",
+          "quantityAccepted": 6,
+          "lineTotal": "270.00",
+          "available": 546,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "d7485ba9-fd48-4aae-a7a3-057f0d8875d2",
+              "shelf": {
+                "id": "d3c8d464-1fb4-4c9d-b18e-f4ea1b2b64ab",
+                "code": "B-02-02",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "b04d1297-6ab3-43c0-886b-318fea0b91f3",
+                "batchNumber": "CN150-OP1",
+                "expiryDate": "2027-07-15"
+              },
+              "quantity": 6,
+              "pickedQuantity": 6,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "1ac47882-abc7-4873-9717-6823f67d46cc",
+          "product": {
+            "id": "f92b5789-e0f9-4a2f-b187-8bb9c40ef26a",
+            "name": "Plain Cake 60 g",
+            "sku": "CK-60"
+          },
+          "quantityOrdered": 6,
+          "unitSellingPrice": "20.00",
+          "unitBuyingCost": "14.00",
+          "quantityAccepted": 6,
+          "lineTotal": "120.00",
+          "available": 627,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "513c58d3-c5db-43b5-ad01-f117690f8520",
+              "shelf": {
+                "id": "f9603f4a-7f63-4a9e-8c6a-def86bb332d1",
+                "code": "A-04-04",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "88943f7f-8597-49c8-b8cc-40b87574db23",
+                "batchNumber": "CK60-OP1",
+                "expiryDate": "2027-06-15"
+              },
+              "quantity": 6,
+              "pickedQuantity": 6,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "cb07d68a-8783-43d7-a8b7-7e5c6510febc",
+          "product": {
+            "id": "e53db332-6754-4bc6-a798-3e3784c2b28b",
+            "name": "Semolina 500 g",
+            "sku": "SM-500"
+          },
+          "quantityOrdered": 12,
+          "unitSellingPrice": "44.00",
+          "unitBuyingCost": "34.00",
+          "quantityAccepted": 12,
+          "lineTotal": "528.00",
+          "available": 718,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "87861b92-922c-492d-a673-6a2c95758bc7",
+              "shelf": {
+                "id": "18d791cd-0d64-4e8c-ba59-48e024ab26c5",
+                "code": "B-03-02",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "f7931ef1-05a7-4e6b-85f9-7e70b28ac5cc",
+                "batchNumber": "SM500-OP1",
+                "expiryDate": "2027-01-05"
+              },
+              "quantity": 12,
+              "pickedQuantity": 12,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "b9fc97b2-62b4-42c7-8d1f-14e257c67b6f",
+          "product": {
+            "id": "29e3dfb8-d9cb-4713-ae3e-9ed2bc0c4986",
+            "name": "Cumin Powder 100 g",
+            "sku": "CU-100"
+          },
+          "quantityOrdered": 24,
+          "unitSellingPrice": "95.00",
+          "unitBuyingCost": "74.00",
+          "quantityAccepted": 24,
+          "lineTotal": "2280.00",
+          "available": 798,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "a604913d-af78-422a-94de-36c43644a7eb",
+              "shelf": {
+                "id": "3eda8862-03ea-4149-abaf-b79279bf35b1",
+                "code": "A-04-02",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "d2b1d964-c79f-4042-a949-14f5103840f3",
+                "batchNumber": "CU100-OP1",
+                "expiryDate": "2026-12-31"
+              },
+              "quantity": 24,
+              "pickedQuantity": 24,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "c22d6471-b438-4597-899f-87c133004932",
+          "product": {
+            "id": "b3a60bc2-b1d0-4816-aebc-f26ee750fba2",
+            "name": "Floor Cleaner 1 L",
+            "sku": "FC-1L"
+          },
+          "quantityOrdered": 6,
+          "unitSellingPrice": "210.00",
+          "unitBuyingCost": "168.00",
+          "quantityAccepted": 6,
+          "lineTotal": "1260.00",
+          "available": 776,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "28484c88-9d86-48c7-8131-ec15dd16378c",
+              "shelf": {
+                "id": "9d660f47-bac9-4bc6-a4c6-6da38a959f43",
+                "code": "A-01-04",
+                "type": "SHELF"
+              },
+              "batch": null,
+              "quantity": 6,
+              "pickedQuantity": 6,
+              "status": "FULFILLED"
+            }
+          ]
+        }
+      ],
+      "delivery": {
+        "id": "5071452f-ce22-4366-955f-b5523026b04e",
+        "salesOrder": {
+          "id": "1c7332f1-7dd3-4276-957a-b7835603e882",
+          "soNumber": "SO-5455"
+        },
+        "attemptNo": 1,
+        "assignedTo": {
+          "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+          "name": "Babul"
+        },
+        "status": "DELIVERED",
+        "trackingToken": "i2LUC1QUWT7-9TjcriDireVq5hqRjLR7v5lR-628-GY",
+        "codeSentAt": "2026-10-23T05:39:00.000Z",
+        "wrongCodeCount": 0,
+        "dispatchedAt": "2026-10-23T05:39:00.000Z",
+        "completedAt": "2026-10-23T07:44:00.000Z",
+        "failureReason": null,
+        "failureOutcome": null,
+        "overrideBy": null,
+        "note": null,
+        "createdAt": "2026-10-22T09:08:00.000Z",
+        "updatedAt": "2026-10-23T07:44:00.000Z",
+        "shop": {
+          "id": "3282ef45-5ba5-4ebd-85b5-8943dae74d40",
+          "name": "Nasirabad Store",
+          "phone": "01700002028",
+          "email": "nasirabad-store@shops.example.com",
+          "address": "Nasirabad Bazar, Chattogram",
+          "area": "Nasirabad"
+        },
+        "warehouse": {
+          "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+          "name": "Chattogram",
+          "code": "CTG"
+        },
+        "orderStatus": "DELIVERED",
+        "pieces": 85,
+        "totalAmount": "6613.00",
+        "codeTriesLeft": 5
+      },
+      "invoices": [
+        {
+          "id": "0d9e4d0b-564c-43d1-b9ab-cda3da2139be",
+          "invoiceNumber": "INV-5455",
+          "revisionNo": 1,
+          "isCurrent": true
+        }
+      ],
+      "statusHistory": [
+        {
+          "id": "6b2e0cdf-fba5-437e-8c8c-2d78c7f7e934",
+          "fromStatus": null,
+          "toStatus": "PENDING",
+          "reason": null,
+          "changedBy": {
+            "id": "f3107841-74c7-4e46-8bd9-c67cd41f7275",
+            "name": "Tania"
+          },
+          "createdAt": "2026-10-22T08:07:00.000Z"
+        },
+        {
+          "id": "98de1876-8607-43f6-960c-b0fad795b067",
+          "fromStatus": "PENDING",
+          "toStatus": "CONFIRMED",
+          "reason": null,
+          "changedBy": {
+            "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+            "name": "Imran"
+          },
+          "createdAt": "2026-10-22T09:08:00.000Z"
+        },
+        {
+          "id": "b8f82fdd-bb40-41eb-a976-e311ed7c1972",
+          "fromStatus": "CONFIRMED",
+          "toStatus": "PICKING",
+          "reason": null,
+          "changedBy": {
+            "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+            "name": "Babul"
+          },
+          "createdAt": "2026-10-23T04:19:00.000Z"
+        },
+        {
+          "id": "d7d99fb4-7ddb-4a29-bee9-db2627fdf1aa",
+          "fromStatus": "PICKING",
+          "toStatus": "PACKED",
+          "reason": null,
+          "changedBy": {
+            "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+            "name": "Babul"
+          },
+          "createdAt": "2026-10-23T05:09:00.000Z"
+        },
+        {
+          "id": "dec195c6-ac45-406a-9bf8-5f4726ca9960",
+          "fromStatus": "PACKED",
+          "toStatus": "OUT_FOR_DELIVERY",
+          "reason": null,
+          "changedBy": {
+            "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+            "name": "Babul"
+          },
+          "createdAt": "2026-10-23T05:39:00.000Z"
+        },
+        {
+          "id": "19c2b9fb-3dec-4b93-914e-8aeb0f374cf8",
+          "fromStatus": "OUT_FOR_DELIVERY",
+          "toStatus": "DELIVERED",
+          "reason": null,
+          "changedBy": {
+            "id": "48ddf9e5-acfc-4b83-8c5c-a2debdef4b53",
+            "name": "Babul"
+          },
+          "createdAt": "2026-10-23T07:44:00.000Z"
+        }
+      ]
+    }
+  }
+}

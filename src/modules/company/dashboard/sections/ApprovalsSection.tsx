@@ -15,7 +15,7 @@ export function ApprovalsSection(props: TApprovalsSectionProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Waiting for your approval</CardTitle>
+        <CardTitle>Waiting for you</CardTitle>
       </CardHeader>
       <CardContent className="pt-2">
         {approvals.length === 0 ? (

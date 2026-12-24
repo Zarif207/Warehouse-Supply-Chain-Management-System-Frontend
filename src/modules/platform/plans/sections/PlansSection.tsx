@@ -2,19 +2,20 @@
 
 import { Check } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import type { TPlan, TPlanId } from "../plans.types";
+import { formatMoney } from "@/lib/money";
+import type { TPlatformPlan, TPlatformSettings } from "../plans.types";
+import { useUpdatePlan, useUpdatePlatformSettings } from "../services/plans.service.hooks";
 import { LimitsDialog, type TLimitField, type TLimitValues } from "./LimitsDialog";
 
 type TPlansSectionProps = {
-  initialPlans: TPlan[];
-  initialAiQuestionsPerDay: number;
-  trialDays: number;
-  companiesPerPlan: Record<TPlanId, number>;
+  plans: TPlatformPlan[];
+  settings: TPlatformSettings;
 };
 
-type TEditing = { kind: "plan"; id: TPlanId } | { kind: "ai" } | null;
+type TEditing = { kind: "plan"; id: string } | { kind: "ai" } | { kind: "trial" } | null;
 
 const planFields: TLimitField[] = [
   { name: "price", label: "Price per month (BDT)", min: 0 },
@@ -26,39 +27,62 @@ const aiFields: TLimitField[] = [
   { name: "questions", label: "Typed questions per company per day", min: 1 },
 ];
 
+const trialFields: TLimitField[] = [{ name: "days", label: "Trial length in days", min: 1 }];
+
 export function PlansSection(props: TPlansSectionProps) {
-  const { initialPlans, initialAiQuestionsPerDay, trialDays, companiesPerPlan } = props;
-  const [plans, setPlans] = useState(initialPlans);
-  const [aiQuestions, setAiQuestions] = useState(initialAiQuestionsPerDay);
+  const { plans, settings } = props;
   const [editing, setEditing] = useState<TEditing>(null);
+  const updatePlan = useUpdatePlan();
+  const updateSettings = useUpdatePlatformSettings();
 
   const editedPlan =
     editing?.kind === "plan" ? plans.find((plan) => plan.id === editing.id) : undefined;
 
-  const handleSave = (values: TLimitValues) => {
-    if (editing?.kind === "plan") {
-      setPlans((current) =>
-        current.map((plan) => (plan.id === editing.id ? { ...plan, ...values } : plan)),
-      );
-    }
-    if (editing?.kind === "ai") {
-      setAiQuestions(values.questions);
-    }
+  const done = (message: string) => {
     setEditing(null);
+    toast.success(message);
   };
+
+  const handleSavePlan = (values: TLimitValues) => {
+    if (!editedPlan) return;
+    updatePlan.mutate(
+      {
+        id: editedPlan.id,
+        change: {
+          monthlyPrice: `${values.price}.00`,
+          maxWarehouses: values.warehouses,
+          maxUsers: values.users,
+        },
+      },
+      {
+        onSuccess: () => done(`${editedPlan.name} plan saved`),
+        onError: (e) => toast.error(e.message),
+      },
+    );
+  };
+
+  const handleSaveAi = (values: TLimitValues) =>
+    updateSettings.mutate(
+      { aiDailyTypedLimit: values.questions },
+      { onSuccess: () => done("AI limit saved"), onError: (e) => toast.error(e.message) },
+    );
+
+  const handleSaveTrial = (values: TLimitValues) =>
+    updateSettings.mutate(
+      { trialDays: values.days },
+      { onSuccess: () => done("Trial length saved"), onError: (e) => toast.error(e.message) },
+    );
 
   return (
     <div className="flex flex-col gap-8">
       <ul className="grid gap-4 lg:grid-cols-2">
-        {plans.map((plan) => (
-          <li key={plan.id}>
-            <PlanCard
-              plan={plan}
-              companies={companiesPerPlan[plan.id]}
-              onEdit={() => setEditing({ kind: "plan", id: plan.id })}
-            />
-          </li>
-        ))}
+        {plans
+          .filter((plan) => plan.isActive)
+          .map((plan) => (
+            <li key={plan.id}>
+              <PlanCard plan={plan} onEdit={() => setEditing({ kind: "plan", id: plan.id })} />
+            </li>
+          ))}
       </ul>
 
       <Card>
@@ -71,15 +95,18 @@ export function PlansSection(props: TPlansSectionProps) {
             <div className="flex flex-col">
               <span className="text-title-sm">Free trial</span>
               <span className="text-body-sm text-muted">
-                {trialDays} days, starts when the company registers
+                {settings.trialDays} days, starts when the company registers
               </span>
             </div>
+            <Button variant="secondary" size="sm" onClick={() => setEditing({ kind: "trial" })}>
+              Edit
+            </Button>
           </div>
           <div className="flex items-center justify-between gap-4 py-4">
             <div className="flex flex-col">
               <span className="text-title-sm">AI assistant</span>
               <span className="text-body-sm text-muted">
-                {aiQuestions} typed questions per company per day
+                {settings.aiDailyTypedLimit} typed questions per company per day
               </span>
             </div>
             <Button variant="secondary" size="sm" onClick={() => setEditing({ kind: "ai" })}>
@@ -97,13 +124,14 @@ export function PlansSection(props: TPlansSectionProps) {
         values={
           editedPlan
             ? {
-                price: editedPlan.price,
-                warehouses: editedPlan.warehouses,
-                users: editedPlan.users,
+                price: Number(editedPlan.monthlyPrice),
+                warehouses: editedPlan.maxWarehouses,
+                users: editedPlan.maxUsers,
               }
             : {}
         }
-        onSave={handleSave}
+        isSaving={updatePlan.isPending}
+        onSave={handleSavePlan}
         onClose={() => setEditing(null)}
       />
       <LimitsDialog
@@ -111,8 +139,19 @@ export function PlansSection(props: TPlansSectionProps) {
         title="Edit AI question limit"
         description="The free AI service allows about 50 requests a day for the whole application."
         fields={aiFields}
-        values={{ questions: aiQuestions }}
-        onSave={handleSave}
+        values={{ questions: settings.aiDailyTypedLimit }}
+        isSaving={updateSettings.isPending}
+        onSave={handleSaveAi}
+        onClose={() => setEditing(null)}
+      />
+      <LimitsDialog
+        open={editing?.kind === "trial"}
+        title="Edit trial length"
+        description="Applies to companies that register from now on."
+        fields={trialFields}
+        values={{ days: settings.trialDays }}
+        isSaving={updateSettings.isPending}
+        onSave={handleSaveTrial}
         onClose={() => setEditing(null)}
       />
     </div>
@@ -120,29 +159,29 @@ export function PlansSection(props: TPlansSectionProps) {
 }
 
 type TPlanCardProps = {
-  plan: TPlan;
-  companies: number;
+  plan: TPlatformPlan;
   onEdit: () => void;
 };
 
 function PlanCard(props: TPlanCardProps) {
-  const { plan, companies, onEdit } = props;
+  const { plan, onEdit } = props;
+  const companies = plan.companyCount ?? 0;
 
   return (
     <Card className="h-full">
       <CardHeader>
         <CardTitle className="text-display-sm">{plan.name}</CardTitle>
         <p className="text-display-lg">
-          BDT {plan.price.toLocaleString("en-US")}{" "}
+          {formatMoney(plan.monthlyPrice)}{" "}
           <span className="text-body-sm text-muted">per month</span>
         </p>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <ul className="flex flex-col gap-2 text-body-sm">
           <PlanFeature>
-            {plan.warehouses === 1 ? "1 warehouse" : `${plan.warehouses} warehouses`}
+            {plan.maxWarehouses === 1 ? "1 warehouse" : `${plan.maxWarehouses} warehouses`}
           </PlanFeature>
-          <PlanFeature>{plan.users} users</PlanFeature>
+          <PlanFeature>{plan.maxUsers} users</PlanFeature>
           <PlanFeature>Suppliers do not count as users</PlanFeature>
         </ul>
         <p className="text-body-sm text-muted">

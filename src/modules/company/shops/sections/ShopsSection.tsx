@@ -2,69 +2,76 @@
 
 import { Plus, Search, SearchX } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useDeferredValue, useState } from "react";
 import { toast } from "sonner";
+import { AccessDenied } from "@/components/AccessDenied";
 import { EmptyState } from "@/components/EmptyState";
+import { ErrorState } from "@/components/ErrorState";
 import { InfiniteScrollFooter } from "@/components/InfiniteScrollFooter";
-import { useVisibleCount } from "@/hooks/useVisibleCount";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
+import { isApiError, toFieldErrors } from "@/lib/apiError";
 import { clearUrlParams, setUrlParam } from "@/lib/urlFilters";
-import { isOverdue, isOverLimit } from "../shop-credit";
-import { defaultPaymentDays, type TShop, type TShopFormValues } from "../shops.types";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
+import { useCreateShop, useShops } from "../services/shops.service.hooks";
+import type { TShop, TShopFormValues } from "../shops.types";
+import { CreditTermsDialog } from "./CreditTermsDialog";
 import { ShopFormDialog } from "./ShopFormDialog";
+import { ShopsSummary } from "./ShopsSummary";
 import { ShopsTable } from "./ShopsTable";
 
 type TShopsSectionProps = {
-  initialShops: TShop[];
   companySlug: string;
-  // Owner, manager and an SR (staff with the sales permission) can add shops.
+  // Owner and manager, and staff with `canAddShops`, can add shops.
   canAdd: boolean;
-  // Only the owner and managers can edit a shop or set its credit terms.
+  // Only the owner and managers set credit terms.
   canEdit: boolean;
 };
 
-// null: closed, "add": new shop, otherwise the shop being edited.
-type TFormTarget = "add" | TShop | null;
-
 export function ShopsSection(props: TShopsSectionProps) {
-  const { initialShops, companySlug, canAdd, canEdit } = props;
+  const { companySlug, canAdd, canEdit } = props;
   const searchParams = useSearchParams();
-  const [shops, setShops] = useState(initialShops);
-  const [formTarget, setFormTarget] = useState<TFormTarget>(null);
+  const { membership } = useWorkspaceSession();
+  const [adding, setAdding] = useState(false);
+  const [creditShop, setCreditShop] = useState<TShop | null>(null);
+  const [serverErrors, setServerErrors] = useState<Record<string, string>>({});
 
   const query = searchParams.get("q") ?? "";
   const dues = searchParams.get("dues") ?? "all";
-  const visible = filterShops(shops, { query, dues });
-  const { count, showMore } = useVisibleCount(searchParams.toString());
-  const edited = formTarget !== null && formTarget !== "add" ? formTarget : null;
-  const otherPhones = shops.filter((shop) => shop.id !== edited?.id).map((shop) => shop.phone);
+  const shopsQuery = useShops({ query: useDeferredValue(query), dues });
+  const create = useCreateShop();
+
+  const shops = shopsQuery.data?.pages.flatMap((page) => page.data) ?? [];
+  const total = shopsQuery.data?.pages[0]?.meta?.total ?? 0;
+
+  const closeForm = () => {
+    setAdding(false);
+    setServerErrors({});
+  };
 
   const handleSave = (values: TShopFormValues) => {
-    if (edited) {
-      setShops((current) =>
-        current.map((item) => (item.id === edited.id ? { ...item, ...values } : item)),
-      );
-    } else {
-      // An SR cannot set credit terms, so the form sends the defaults: no credit, 15 days.
-      const created: TShop = {
-        ...values,
-        paymentDays: values.paymentDays || defaultPaymentDays,
-        id: `c-${Date.now()}`,
-        due: 0,
-        balance: 0,
-        salesRep: "Not assigned",
-        oldestUnpaidDays: null,
-      };
-      setShops((current) => [created, ...current]);
-    }
-    toast.success(edited ? "Shop updated" : "Shop added", { description: values.name });
-    setFormTarget(null);
+    const done = () => {
+      toast.success("Shop added", { description: values.name });
+      closeForm();
+    };
+    const fail = (error: Error) => {
+      // A duplicate phone is a field error; every other failure keeps the form open with a toast.
+      if (isApiError(error) && error.code === "DUPLICATE_PHONE") {
+        setServerErrors({ phone: error.message });
+        return;
+      }
+      const fields = toFieldErrors(error);
+      if (Object.keys(fields).length > 0) setServerErrors(fields);
+      else toast.error(error.message);
+    };
+    create.mutate(values, { onSuccess: done, onError: fail });
   };
 
   return (
     <div className="flex flex-col gap-4">
+      {shopsQuery.isSuccess && <ShopsSummary shops={shops} />}
       <div className="flex flex-col gap-3 xl:flex-row">
         <div className="relative flex-1">
           <Search
@@ -86,80 +93,78 @@ export function ShopsSection(props: TShopsSectionProps) {
             value={dues}
             onChange={(event) => setUrlParam("dues", event.target.value, "all")}
           >
-            <option value="all">All shops · {shops.length}</option>
-            <option value="overdue">Overdue · {shops.filter(isOverdue).length}</option>
-            <option value="due">Unpaid · {shops.filter((shop) => shop.due > 0).length}</option>
-            <option value="over">Over credit limit · {shops.filter(isOverLimit).length}</option>
-            <option value="balance">
-              Has balance · {shops.filter((shop) => shop.balance > 0).length}
-            </option>
+            <option value="all">All shops</option>
+            <option value="overdue">Overdue</option>
+            <option value="due">Unpaid</option>
+            <option value="over">Over credit limit</option>
+            <option value="balance">Has balance</option>
           </Select>
         </div>
         {canAdd && (
-          <Button onClick={() => setFormTarget("add")}>
+          <Button onClick={() => setAdding(true)}>
             <Plus aria-hidden="true" />
             Add shop
           </Button>
         )}
       </div>
 
-      <p className="text-body-sm text-muted" aria-live="polite">
-        Showing {visible.length} of {shops.length} shops
-      </p>
+      {shopsQuery.isSuccess && (
+        <p className="text-body-sm text-muted" aria-live="polite">
+          Showing {shops.length} of {total} shops
+        </p>
+      )}
 
       <div className="overflow-x-auto rounded-md border border-hairline bg-canvas">
-        {visible.length === 0 ? (
-          <EmptyState
-            icon={SearchX}
-            title="No shops match your filters"
-            description="Try a different search or clear the filters."
-            action={
-              <Button variant="secondary" size="sm" onClick={clearUrlParams}>
-                Clear filters
-              </Button>
-            }
-          />
-        ) : (
-          <ShopsTable
-            shops={visible.slice(0, count)}
-            companySlug={companySlug}
-            canEdit={canEdit}
-            onEdit={setFormTarget}
+        {shopsQuery.isPending && <Skeleton className="h-96 w-full" aria-busy="true" />}
+        {shopsQuery.isError &&
+          (isApiError(shopsQuery.error) && shopsQuery.error.kind === "forbidden" ? (
+            <AccessDenied backHref={`/workspace/${companySlug}/dashboard`} />
+          ) : (
+            <ErrorState message={shopsQuery.error.message} onRetry={() => shopsQuery.refetch()} />
+          ))}
+        {shopsQuery.isSuccess &&
+          (shops.length === 0 ? (
+            <EmptyState
+              icon={SearchX}
+              title="No shops match your filters"
+              description="Try a different search or clear the filters."
+              action={
+                <Button variant="secondary" size="sm" onClick={clearUrlParams}>
+                  Clear filters
+                </Button>
+              }
+            />
+          ) : (
+            <ShopsTable
+              shops={shops}
+              companySlug={companySlug}
+              canEdit={canEdit}
+              onChangeCredit={setCreditShop}
+            />
+          ))}
+        {shopsQuery.isSuccess && (
+          <InfiniteScrollFooter
+            shown={shops.length}
+            total={total}
+            onLoadMore={() => {
+              if (shopsQuery.hasNextPage && !shopsQuery.isFetchingNextPage) {
+                void shopsQuery.fetchNextPage();
+              }
+            }}
           />
         )}
-        <InfiniteScrollFooter
-          shown={Math.min(count, visible.length)}
-          total={visible.length}
-          onLoadMore={showMore}
-        />
       </div>
 
       <ShopFormDialog
-        open={formTarget !== null}
-        shop={edited}
-        otherPhones={otherPhones}
+        open={adding}
+        warehouses={membership.warehouses}
         canSetCredit={canEdit}
+        saving={create.isPending}
+        serverErrors={serverErrors}
         onSave={handleSave}
-        onClose={() => setFormTarget(null)}
+        onClose={closeForm}
       />
+      <CreditTermsDialog shop={creditShop} onClose={() => setCreditShop(null)} />
     </div>
   );
-}
-
-type TFilters = { query: string; dues: string };
-
-function filterShops(shops: TShop[], filters: TFilters) {
-  const { query, dues } = filters;
-  const needle = query.trim().toLowerCase();
-
-  return shops.filter((shop) => {
-    if (dues === "due" && shop.due === 0) return false;
-    if (dues === "over" && !isOverLimit(shop)) return false;
-    if (dues === "overdue" && !isOverdue(shop)) return false;
-    if (dues === "balance" && shop.balance === 0) return false;
-    if (!needle) return true;
-    return [shop.name, shop.area, shop.phone, shop.contactPerson].some((value) =>
-      value.toLowerCase().includes(needle),
-    );
-  });
 }

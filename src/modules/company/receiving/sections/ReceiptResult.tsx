@@ -1,15 +1,17 @@
 import { Button } from "@/components/ui/button";
-import { formatBdt, formatCount } from "@/lib/formatNumber";
-import type { TArrival, TReceiptSummary } from "../receiving.types";
+import { formatCount } from "@/lib/formatNumber";
+import { formatMoney } from "@/lib/money";
+import type { TReceiptSummary } from "../receiving.types";
 
 type TReceiptResultProps = {
-  arrival: TArrival;
+  supplierName: string;
   summary: TReceiptSummary;
+  saving: boolean;
   onConfirm: () => void;
 };
 
 export function ReceiptResult(props: TReceiptResultProps) {
-  const { arrival, summary, onConfirm } = props;
+  const { supplierName, summary, saving, onConfirm } = props;
   const orderStatus =
     summary.stillExpected > 0
       ? `Partly received · ${formatCount(summary.stillExpected)} still expected`
@@ -34,11 +36,15 @@ export function ReceiptResult(props: TReceiptResultProps) {
           <dd className="text-title-sm">{orderStatus}</dd>
         </div>
         <div className="flex flex-col">
-          <dt className="text-muted">Owed to {arrival.supplierName}</dt>
-          <dd className="text-title-sm tabular-nums">{formatBdt(summary.owed)} for good pieces</dd>
+          <dt className="text-muted">Owed to {supplierName}</dt>
+          <dd className="text-title-sm tabular-nums">
+            {formatMoney(summary.owed)} for good pieces
+          </dd>
         </div>
       </dl>
-      <Button onClick={onConfirm}>Confirm receipt</Button>
+      <Button onClick={onConfirm} disabled={saving}>
+        {saving ? "Saving…" : "Confirm receipt"}
+      </Button>
       <p className="text-body-sm text-muted">
         Good pieces become available only on a shelf. Damaged pieces are never owed to the supplier.
       </p>

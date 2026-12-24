@@ -1,0 +1,82 @@
+{
+  "endpoint": "POST /api/v1/products",
+  "note": "An empty sku asks the server to make one.",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/products",
+    "body": {
+      "name": "Soy Milk 500 ml",
+      "sku": "",
+      "barcode": null,
+      "categoryId": "2d1cc5ce-19e6-432f-80d5-bd15e5daf9c8",
+      "mainSupplierId": "80359e05-f2fb-4ff6-b7ce-16e827455bf6",
+      "cartonSize": 12,
+      "buyingPrice": "52.00",
+      "sellingPrice": "62.00",
+      "tracksBatch": true,
+      "reorderPoint": 36
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Product created",
+    "requestId": "00000000-0000-4000-8000-000000000134",
+    "data": {
+      "id": "00000000-0000-4000-9000-000000000006",
+      "name": "Soy Milk 500 ml",
+      "sku": "P-00051",
+      "barcode": null,
+      "category": {
+        "id": "2d1cc5ce-19e6-432f-80d5-bd15e5daf9c8",
+        "name": "Dairy"
+      },
+      "mainSupplier": {
+        "id": "80359e05-f2fb-4ff6-b7ce-16e827455bf6",
+        "name": "Padma Dairy Supply"
+      },
+      "cartonSize": 12,
+      "cartonLabel": "carton",
+      "buyingPrice": "52.00",
+      "sellingPrice": "62.00",
+      "tracksBatch": true,
+      "reorderPoint": 36,
+      "imagePath": null,
+      "isActive": true,
+      "createdAt": "2026-12-19T08:00:00.000Z",
+      "updatedAt": "2026-12-19T08:00:00.000Z",
+      "stock": {
+        "onHand": 0,
+        "reserved": 0,
+        "available": 0,
+        "quarantined": 0
+      },
+      "description": null,
+      "stockByWarehouse": [
+        {
+          "warehouse": {
+            "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+            "name": "Dhaka",
+            "code": "DHK"
+          },
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0,
+          "quarantined": 0
+        },
+        {
+          "warehouse": {
+            "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+            "name": "Chattogram",
+            "code": "CTG"
+          },
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0,
+          "quarantined": 0
+        }
+      ]
+    }
+  }
+}

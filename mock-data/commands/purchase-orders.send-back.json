@@ -1,0 +1,183 @@
+{
+  "endpoint": "POST /api/v1/purchase-orders/{id}/send-back",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/purchase-orders/8386f9b2-51fa-43a0-9dd0-9c4e41e4559b/send-back",
+    "body": {
+      "reason": "Order fewer cartons this month"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Sent back to draft",
+    "requestId": "00000000-0000-4000-8000-000000000162",
+    "data": {
+      "id": "8386f9b2-51fa-43a0-9dd0-9c4e41e4559b",
+      "poNumber": "PO-1068",
+      "supplier": {
+        "id": "80359e05-f2fb-4ff6-b7ce-16e827455bf6",
+        "name": "Padma Dairy Supply",
+        "email": "orders@padma-dairy-supply.example.com",
+        "phone": "01800001002",
+        "usesPortal": true
+      },
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "status": "DRAFT",
+      "source": "MANUAL",
+      "totalAmount": "168676.00",
+      "requestedDeliveryDate": "2026-12-22",
+      "promisedDeliveryDate": null,
+      "acceptedVia": null,
+      "responseRecordedBy": null,
+      "declineReason": null,
+      "createdBy": {
+        "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+        "name": "Imran"
+      },
+      "approvedBy": null,
+      "approvedAt": null,
+      "sentAt": null,
+      "respondedAt": null,
+      "closedAt": null,
+      "createdAt": "2026-12-18T04:43:00.000Z",
+      "updatedAt": "2026-12-18T05:43:00.000Z",
+      "lineCount": 6,
+      "piecesOrdered": 1184,
+      "paidAmount": "0.00",
+      "lateDays": 0,
+      "notes": null,
+      "supplierNote": null,
+      "items": [
+        {
+          "id": "9769ebaa-5d55-4b40-a3d4-046447c74358",
+          "product": {
+            "id": "5ce5c0ba-ae08-4286-802b-f5c53b4b8234",
+            "name": "Chocolate Milk 200 ml",
+            "sku": "CH-200"
+          },
+          "quantityOrdered": 120,
+          "unitBuyingPrice": "33.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 120,
+          "lineTotal": "3960.00"
+        },
+        {
+          "id": "173ccf82-8267-429a-8f75-ea077131f8c2",
+          "product": {
+            "id": "40e06ec5-569d-457f-8c93-a5a54da26b39",
+            "name": "UHT Milk 500 ml",
+            "sku": "UM-500"
+          },
+          "quantityOrdered": 192,
+          "unitBuyingPrice": "52.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 192,
+          "lineTotal": "9984.00"
+        },
+        {
+          "id": "a4d8a984-0813-4597-8d57-0e4d2c1b5cb7",
+          "product": {
+            "id": "67cb1ac6-4ed0-425a-93ac-f6efbe67a626",
+            "name": "Condensed Milk 390 g",
+            "sku": "CM-390"
+          },
+          "quantityOrdered": 120,
+          "unitBuyingPrice": "78.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 120,
+          "lineTotal": "9360.00"
+        },
+        {
+          "id": "fd9c5e3a-9fbd-43df-b169-6c33eda6e44e",
+          "product": {
+            "id": "07724f19-76eb-47ba-9685-bdaa280b2fbb",
+            "name": "Milk Powder 500 g",
+            "sku": "MP-500"
+          },
+          "quantityOrdered": 228,
+          "unitBuyingPrice": "360.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 228,
+          "lineTotal": "82080.00"
+        },
+        {
+          "id": "d69c7675-6192-4341-af1c-e0b7c67330e2",
+          "product": {
+            "id": "7a4a7073-b408-44eb-9892-9a14bb602450",
+            "name": "Butter 200 g",
+            "sku": "BT-200"
+          },
+          "quantityOrdered": 260,
+          "unitBuyingPrice": "215.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 260,
+          "lineTotal": "55900.00"
+        },
+        {
+          "id": "f870ea1c-113b-48af-a605-f98834805640",
+          "product": {
+            "id": "df46d3fb-cbd3-4edf-8376-13bc723e5288",
+            "name": "Sweet Yogurt Cup 100 g",
+            "sku": "SY-100"
+          },
+          "quantityOrdered": 264,
+          "unitBuyingPrice": "28.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 264,
+          "lineTotal": "7392.00"
+        }
+      ],
+      "receipts": [],
+      "statusHistory": [
+        {
+          "id": "b99fab96-3b61-48e9-9838-e1109932e56f",
+          "fromStatus": null,
+          "toStatus": "DRAFT",
+          "reason": null,
+          "changedBy": {
+            "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+            "name": "Imran"
+          },
+          "changedBySupplierAccountId": null,
+          "createdAt": "2026-12-18T04:43:00.000Z"
+        },
+        {
+          "id": "d2ee2c16-5aac-4fd1-a333-8c30b7f84937",
+          "fromStatus": "DRAFT",
+          "toStatus": "WAITING_FOR_APPROVAL",
+          "reason": null,
+          "changedBy": {
+            "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+            "name": "Imran"
+          },
+          "changedBySupplierAccountId": null,
+          "createdAt": "2026-12-18T05:03:00.000Z"
+        },
+        {
+          "id": "12a3824a-770c-4af2-96a0-eb00667e1ce8",
+          "fromStatus": "WAITING_FOR_APPROVAL",
+          "toStatus": "DRAFT",
+          "reason": "Order fewer cartons this month",
+          "changedBy": {
+            "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+            "name": "Shakil"
+          },
+          "changedBySupplierAccountId": null,
+          "createdAt": "2026-12-18T05:43:00.000Z"
+        }
+      ]
+    }
+  }
+}

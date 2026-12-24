@@ -1,9 +1,9 @@
-import { Suspense } from "react";
+"use client";
+
+import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
-import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
-import { demoReturns } from "./returns.demo";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { ReturnsSection } from "./sections/ReturnsSection";
 
 type TReturnsHomeLayoutProps = {
@@ -20,25 +20,17 @@ export function ReturnsHomeLayout(props: TReturnsHomeLayoutProps) {
   );
 }
 
-async function ReturnsContent(props: TReturnsHomeLayoutProps) {
+function ReturnsContent(props: TReturnsHomeLayoutProps) {
   const { params } = props;
-  const { companySlug } = await params;
-  const { role } = placeholderSession;
+  const { companySlug } = use(params);
+  const { role } = useWorkspaceSession();
 
   // A manager checks returned pieces, so staff do not see this page.
   if (role === "staff") {
     return <AccessDenied backHref={`/workspace/${companySlug}/dashboard`} />;
   }
 
-  return (
-    <div className="flex flex-col gap-8">
-      <PageHeader
-        title="Returns"
-        description="Returned pieces wait in quarantine. A manager checks each one and decides: put back, dispose, or send back to the supplier."
-      />
-      <ReturnsSection initialReturns={demoReturns} />
-    </div>
-  );
+  return <ReturnsSection companySlug={companySlug} />;
 }
 
 function ReturnsSkeleton() {

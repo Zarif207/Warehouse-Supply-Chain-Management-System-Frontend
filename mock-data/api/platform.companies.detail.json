@@ -1,0 +1,29 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Company loaded",
+  "requestId": "00000000-0000-4000-8000-000000000084",
+  "data": {
+    "id": "3f6a06a9-7e10-452d-af14-963d7eef36d9",
+    "name": "City Traders",
+    "slug": "city-traders",
+    "status": "ACTIVE",
+    "owner": {
+      "name": "Shakil",
+      "email": "shakil@example.com"
+    },
+    "subscriptionStatus": "ACTIVE",
+    "plan": {
+      "id": "f06c05c5-faae-4492-9a51-c50b2bd5e841",
+      "code": "BUSINESS",
+      "name": "Business"
+    },
+    "trialEndsAt": "2026-11-17T03:00:00.000Z",
+    "warehousesUsed": 2,
+    "usersUsed": 11,
+    "warehousesLimit": 5,
+    "usersLimit": 30,
+    "createdAt": "2026-10-18T03:00:00.000Z"
+  }
+}

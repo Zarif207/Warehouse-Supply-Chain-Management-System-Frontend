@@ -5,72 +5,122 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import { EmptyState } from "@/components/EmptyState";
+import { ErrorState } from "@/components/ErrorState";
 import { InfiniteScrollFooter } from "@/components/InfiniteScrollFooter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
-import { useVisibleCount } from "@/hooks/useVisibleCount";
+import { Skeleton } from "@/components/ui/skeleton";
 import { clearUrlParams, setUrlParam } from "@/lib/urlFilters";
+import type { TWarehouse } from "@/modules/company/warehouses/warehouses.types";
 import {
   invitationValidDays,
   type TAccess,
-  type TEmployee,
   type TInviteValues,
-  type TWarehouseOption,
+  type TMember,
+  type TMemberFilters,
 } from "../employees.types";
+import {
+  useInvitationCommand,
+  useInviteMember,
+  useMemberCommand,
+  useMembers,
+  useUpdateMember,
+} from "../services/employees.service.hooks";
 import { DeactivateEmployeeDialog } from "./DeactivateEmployeeDialog";
 import { EmployeeAccessDialog } from "./EmployeeAccessDialog";
 import { EmployeesTable } from "./EmployeesTable";
 import { InviteEmployeeDialog } from "./InviteEmployeeDialog";
 
 type TEmployeesSectionProps = {
-  initialEmployees: TEmployee[];
-  warehouses: TWarehouseOption[];
+  warehouses: Pick<TWarehouse, "id" | "name">[];
 };
 
+const roleFilters: TMemberFilters["role"][] = ["all", "MANAGER", "STAFF", "SR"];
+const statusFilters: TMemberFilters["status"][] = [
+  "current",
+  "ACTIVE",
+  "INVITED",
+  "INACTIVE",
+  "all",
+];
+
+function toFilters(searchParams: URLSearchParams): TMemberFilters {
+  const role = searchParams.get("role");
+  const status = searchParams.get("status");
+  return {
+    q: searchParams.get("q") ?? "",
+    role: roleFilters.find((item) => item === role) ?? "all",
+    status: statusFilters.find((item) => item === status) ?? "current",
+  };
+}
+
 export function EmployeesSection(props: TEmployeesSectionProps) {
-  const { initialEmployees, warehouses } = props;
+  const { warehouses } = props;
   const searchParams = useSearchParams();
-  const [employees, setEmployees] = useState(initialEmployees);
+  const filters = toFilters(searchParams);
+  const membersQuery = useMembers(filters);
   const [isInviting, setIsInviting] = useState(false);
-  const [accessTarget, setAccessTarget] = useState<TEmployee | null>(null);
-  const [inactiveTarget, setInactiveTarget] = useState<TEmployee | null>(null);
+  const [accessTarget, setAccessTarget] = useState<TMember | null>(null);
+  const [inactiveTarget, setInactiveTarget] = useState<TMember | null>(null);
 
-  const query = searchParams.get("q") ?? "";
-  const role = searchParams.get("role") ?? "all";
-  const status = searchParams.get("status") ?? "current";
-  const visible = filterEmployees(employees, { query, role, status });
-  const { count, showMore } = useVisibleCount(searchParams.toString());
+  const invite = useInviteMember();
+  const update = useUpdateMember(accessTarget?.id ?? "");
+  const memberCommand = useMemberCommand();
+  const invitationCommand = useInvitationCommand();
 
-  const update = (id: string, change: Partial<TEmployee>) =>
-    setEmployees((current) =>
-      current.map((employee) => (employee.id === id ? { ...employee, ...change } : employee)),
+  const members = membersQuery.data?.pages.flatMap((page) => page.data) ?? [];
+  const total = membersQuery.data?.pages.at(-1)?.meta?.total ?? members.length;
+
+  const handleInvite = (values: TInviteValues) =>
+    invite.mutate(values, {
+      onSuccess: () => {
+        setIsInviting(false);
+        toast.success("Invitation sent", {
+          description: `${values.email} has ${invitationValidDays} days to join.`,
+        });
+      },
+      // PLAN_LIMIT_REACHED arrives here with the server's own sentence, for example
+      // "Your plan allows 30 users."
+      onError: (error) => toast.error(error.message),
+    });
+
+  const handleSaveAccess = (member: TMember, access: TAccess) =>
+    update.mutate(access, {
+      onSuccess: () => {
+        setAccessTarget(null);
+        toast.success("Access saved", { description: member.name });
+      },
+      onError: (error) => toast.error(error.message),
+    });
+
+  const runMember = (member: TMember, command: "deactivate" | "reactivate") =>
+    memberCommand.mutate(
+      { id: member.id, command },
+      {
+        onSuccess: () => {
+          setInactiveTarget(null);
+          toast.success(
+            command === "deactivate" ? "Account is now inactive" : "Account is active again",
+            { description: member.name },
+          );
+        },
+        onError: (error) => toast.error(error.message),
+      },
     );
 
-  const handleInvite = (values: TInviteValues) => {
-    const expires = new Date(Date.now() + invitationValidDays * 24 * 60 * 60 * 1000)
-      .toISOString()
-      .slice(0, 10);
-    const created: TEmployee = {
-      ...values,
-      id: `e-${Date.now()}`,
-      status: "invited",
-      invitationExpiresAt: expires,
-      lastActive: "—",
-      openTasks: 0,
-      uncollectedCash: 0,
-    };
-    setEmployees((current) => [created, ...current]);
-    setIsInviting(false);
-    toast.success("Invitation sent", {
-      description: `${values.email} has ${invitationValidDays} days to join.`,
-    });
-  };
-
-  const handleSaveAccess = (employee: TEmployee, access: TAccess) => {
-    update(employee.id, access);
-    setAccessTarget(null);
-    toast.success("Access saved", { description: employee.name });
+  const runInvitation = (member: TMember, command: "resend" | "cancel") => {
+    if (!member.invitation) return;
+    invitationCommand.mutate(
+      { invitationId: member.invitation.id, command },
+      {
+        onSuccess: () =>
+          toast.success(command === "resend" ? "Invitation sent again" : "Invitation cancelled", {
+            description: member.email,
+          }),
+        onError: (error) => toast.error(error.message),
+      },
+    );
   };
 
   return (
@@ -85,7 +135,7 @@ export function EmployeesSection(props: TEmployeesSectionProps) {
             type="search"
             aria-label="Search employees"
             placeholder="Search by name or email"
-            defaultValue={query}
+            defaultValue={filters.q}
             className="pl-10"
             onChange={(event) => setUrlParam("q", event.target.value)}
           />
@@ -93,25 +143,25 @@ export function EmployeesSection(props: TEmployeesSectionProps) {
         <div className="xl:w-48">
           <Select
             aria-label="Filter by role"
-            value={role}
+            value={filters.role}
             onChange={(event) => setUrlParam("role", event.target.value, "all")}
           >
             <option value="all">All roles</option>
-            <option value="manager">Managers</option>
-            <option value="staff">Staff</option>
-            <option value="sr">Sales reps (SR)</option>
+            <option value="MANAGER">Managers</option>
+            <option value="STAFF">Staff</option>
+            <option value="SR">Sales reps (SR)</option>
           </Select>
         </div>
         <div className="xl:w-48">
           <Select
             aria-label="Filter by status"
-            value={status}
+            value={filters.status}
             onChange={(event) => setUrlParam("status", event.target.value, "current")}
           >
             <option value="current">Active and invited</option>
-            <option value="active">Active</option>
-            <option value="invited">Invited</option>
-            <option value="inactive">Inactive</option>
+            <option value="ACTIVE">Active</option>
+            <option value="INVITED">Invited</option>
+            <option value="INACTIVE">Inactive</option>
             <option value="all">Everyone</option>
           </Select>
         </div>
@@ -121,95 +171,69 @@ export function EmployeesSection(props: TEmployeesSectionProps) {
         </Button>
       </div>
 
-      <p className="text-body-sm text-muted" aria-live="polite">
-        Showing {visible.length} of {employees.length} people
-      </p>
-
-      <div className="rounded-md border border-hairline bg-canvas">
-        {visible.length === 0 ? (
-          <EmptyState
-            icon={SearchX}
-            title="No employees match your filters"
-            description="Try a different search or clear the filters."
-            action={
-              <Button variant="secondary" size="sm" onClick={clearUrlParams}>
-                Clear filters
-              </Button>
-            }
-          />
-        ) : (
-          <EmployeesTable
-            employees={visible.slice(0, count)}
-            warehouses={warehouses}
-            onEditAccess={setAccessTarget}
-            onResend={(employee) =>
-              toast.success("Invitation sent again", {
-                description: `${employee.email} has ${invitationValidDays} more days.`,
-              })
-            }
-            onCancelInvitation={(employee) => {
-              setEmployees((current) => current.filter((item) => item.id !== employee.id));
-              toast.success("Invitation cancelled", { description: employee.email });
-            }}
-            onMakeInactive={setInactiveTarget}
-            onMakeActive={(employee) => {
-              update(employee.id, { status: "active" });
-              toast.success("Account is active again", { description: employee.name });
-            }}
-          />
-        )}
-        <InfiniteScrollFooter
-          shown={Math.min(count, visible.length)}
-          total={visible.length}
-          onLoadMore={showMore}
-        />
-      </div>
+      {membersQuery.isPending ? (
+        <Skeleton className="h-96 w-full" />
+      ) : membersQuery.isError ? (
+        <ErrorState message={membersQuery.error.message} onRetry={() => membersQuery.refetch()} />
+      ) : (
+        <>
+          <p className="text-body-sm text-muted" aria-live="polite">
+            Showing {members.length} of {total} people
+          </p>
+          <div className="rounded-md border border-hairline bg-canvas">
+            {members.length === 0 ? (
+              <EmptyState
+                icon={SearchX}
+                title="No employees match your filters"
+                description="Try a different search or clear the filters."
+                action={
+                  <Button variant="secondary" size="sm" onClick={clearUrlParams}>
+                    Clear filters
+                  </Button>
+                }
+              />
+            ) : (
+              <EmployeesTable
+                employees={members}
+                onEditAccess={setAccessTarget}
+                onResend={(member) => runInvitation(member, "resend")}
+                onCancelInvitation={(member) => runInvitation(member, "cancel")}
+                onMakeInactive={setInactiveTarget}
+                onMakeActive={(member) => runMember(member, "reactivate")}
+              />
+            )}
+            <InfiniteScrollFooter
+              shown={members.length}
+              total={total}
+              onLoadMore={() => {
+                if (!membersQuery.isFetchingNextPage) void membersQuery.fetchNextPage();
+              }}
+            />
+          </div>
+        </>
+      )}
 
       <InviteEmployeeDialog
         open={isInviting}
         warehouses={warehouses}
-        existingEmails={employees.map((employee) => employee.email)}
+        existingEmails={members.map((member) => member.email)}
+        isSaving={invite.isPending}
         onInvite={handleInvite}
         onClose={() => setIsInviting(false)}
       />
       <EmployeeAccessDialog
         employee={accessTarget}
         warehouses={warehouses}
+        isSaving={update.isPending}
         onSave={handleSaveAccess}
         onClose={() => setAccessTarget(null)}
       />
       <DeactivateEmployeeDialog
         employee={inactiveTarget}
+        isSaving={memberCommand.isPending}
         onCancel={() => setInactiveTarget(null)}
-        onConfirm={(employee) => {
-          update(employee.id, { status: "inactive", openTasks: 0 });
-          setInactiveTarget(null);
-          toast.success("Account is now inactive", { description: employee.name });
-        }}
+        onConfirm={(member) => runMember(member, "deactivate")}
       />
     </div>
   );
-}
-
-type TFilters = { query: string; role: string; status: string };
-
-function filterEmployees(employees: TEmployee[], filters: TFilters) {
-  const { query, role, status } = filters;
-  const needle = query.trim().toLowerCase();
-
-  return employees.filter((employee) => {
-    if (
-      status === "current"
-        ? employee.status === "inactive"
-        : status !== "all" && employee.status !== status
-    )
-      return false;
-    if (role === "manager" && employee.role !== "manager") return false;
-    if (role === "staff" && employee.role !== "staff") return false;
-    if (role === "sr" && !(employee.role === "staff" && employee.takeSalesOrders)) return false;
-    if (!needle) return true;
-    return (
-      employee.name.toLowerCase().includes(needle) || employee.email.toLowerCase().includes(needle)
-    );
-  });
 }

@@ -1,0 +1,223 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Sales order loaded",
+  "requestId": "00000000-0000-4000-8000-000000000045",
+  "data": {
+    "id": "7889cacf-4423-44c4-a541-fc285cc7df82",
+    "soNumber": "SO-5607",
+    "shop": {
+      "id": "220af259-5e60-411c-8649-b5adf034ddbf",
+      "name": "Al-Amin Store",
+      "contactPerson": "Rokeya",
+      "phone": "01700002006",
+      "email": null,
+      "area": "Rampura",
+      "address": "Rampura Bazar, Dhaka",
+      "homeWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "assignedSr": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "creditLimit": "30000.00",
+      "paymentTermsDays": 15,
+      "addedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "isActive": true,
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-12-12T08:22:00.000Z",
+      "due": "9259.00",
+      "balance": "0.00",
+      "oldestUnpaidDays": 7,
+      "isOverdue": false
+    },
+    "warehouse": {
+      "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+      "name": "Dhaka",
+      "code": "DHK"
+    },
+    "status": "PENDING",
+    "enteredBy": {
+      "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+      "name": "Lima"
+    },
+    "salesRep": {
+      "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+      "name": "Lima"
+    },
+    "confirmedBy": null,
+    "confirmedAt": null,
+    "creditOverrideReason": null,
+    "subtotalAmount": "12209.00",
+    "discountType": null,
+    "discountValue": null,
+    "discountAmount": "0.00",
+    "discountGivenBy": null,
+    "totalAmount": "12209.00",
+    "amountPaid": "0.00",
+    "paymentStatus": "UNPAID",
+    "dueDate": null,
+    "requestedDeliveryDate": "2026-12-20",
+    "deliveredAt": null,
+    "createdAt": "2026-12-19T07:40:00.000Z",
+    "updatedAt": "2026-12-19T07:40:00.000Z",
+    "isOverdue": false,
+    "lineCount": 8,
+    "pieces": 170,
+    "area": "Rampura",
+    "deliveryAddress": "Rampura Bazar, Dhaka",
+    "notes": null,
+    "items": [
+      {
+        "id": "67d7d30a-1a94-4148-b5e0-8a4730671a1a",
+        "product": {
+          "id": "9f9144c9-c27f-41c4-a604-d2bc93589730",
+          "name": "Toothpaste 100 g",
+          "sku": "TH-100"
+        },
+        "quantityOrdered": 6,
+        "unitSellingPrice": "92.00",
+        "unitBuyingCost": "72.00",
+        "quantityAccepted": null,
+        "lineTotal": "552.00",
+        "available": 1212,
+        "quantityShort": 0,
+        "reservations": []
+      },
+      {
+        "id": "e5fbd6b5-c545-4e1c-9339-616fb8ad4040",
+        "product": {
+          "id": "2867180a-da0a-4d17-bc87-11e08673ff59",
+          "name": "Beauty Soap 100 g",
+          "sku": "BS-100"
+        },
+        "quantityOrdered": 24,
+        "unitSellingPrice": "55.00",
+        "unitBuyingCost": "42.00",
+        "quantityAccepted": null,
+        "lineTotal": "1320.00",
+        "available": 1474,
+        "quantityShort": 0,
+        "reservations": []
+      },
+      {
+        "id": "feef30fc-dfca-4562-a060-ffe19d581eba",
+        "product": {
+          "id": "0493228d-1dc1-4be6-90a8-a2b15c8bdde5",
+          "name": "Hand Wash 200 ml",
+          "sku": "HW-200"
+        },
+        "quantityOrdered": 48,
+        "unitSellingPrice": "82.00",
+        "unitBuyingCost": "64.00",
+        "quantityAccepted": null,
+        "lineTotal": "3936.00",
+        "available": 1394,
+        "quantityShort": 0,
+        "reservations": []
+      },
+      {
+        "id": "9667a58f-a0f4-4b1a-a980-4f228d179308",
+        "product": {
+          "id": "47bb8c65-9adc-4d9b-9d2f-810011ee5e1f",
+          "name": "Toast Biscuit 300 g",
+          "sku": "TB-300"
+        },
+        "quantityOrdered": 24,
+        "unitSellingPrice": "75.00",
+        "unitBuyingCost": "58.00",
+        "quantityAccepted": null,
+        "lineTotal": "1800.00",
+        "available": 52,
+        "quantityShort": 0,
+        "reservations": []
+      },
+      {
+        "id": "b0499212-17db-488e-b02a-76c1884479ed",
+        "product": {
+          "id": "a77484c4-f539-414f-b8df-4d67d0ce16df",
+          "name": "Atta Flour 2 kg",
+          "sku": "AF-2K"
+        },
+        "quantityOrdered": 5,
+        "unitSellingPrice": "112.00",
+        "unitBuyingCost": "92.00",
+        "quantityAccepted": null,
+        "lineTotal": "560.00",
+        "available": 792,
+        "quantityShort": 0,
+        "reservations": []
+      },
+      {
+        "id": "5bcb4272-9504-4704-8913-dd42a68488bc",
+        "product": {
+          "id": "40e06ec5-569d-457f-8c93-a5a54da26b39",
+          "name": "UHT Milk 500 ml",
+          "sku": "UM-500"
+        },
+        "quantityOrdered": 48,
+        "unitSellingPrice": "62.00",
+        "unitBuyingCost": "52.00",
+        "quantityAccepted": null,
+        "lineTotal": "2976.00",
+        "available": 531,
+        "quantityShort": 0,
+        "reservations": []
+      },
+      {
+        "id": "6e865c43-7509-4b2c-bd8b-c001059a2aa4",
+        "product": {
+          "id": "e02573a2-d59e-4c89-9cbf-31ca763fb478",
+          "name": "Coconut Hair Oil 200 ml",
+          "sku": "HO-200"
+        },
+        "quantityOrdered": 3,
+        "unitSellingPrice": "135.00",
+        "unitBuyingCost": "108.00",
+        "quantityAccepted": null,
+        "lineTotal": "405.00",
+        "available": 1618,
+        "quantityShort": 0,
+        "reservations": []
+      },
+      {
+        "id": "6d16287f-b453-4947-a343-02d01e100d67",
+        "product": {
+          "id": "b0165384-b51c-462f-b506-146f1f7a7869",
+          "name": "Mosquito Coil 10 pc",
+          "sku": "MC-10"
+        },
+        "quantityOrdered": 12,
+        "unitSellingPrice": "55.00",
+        "unitBuyingCost": "42.00",
+        "quantityAccepted": null,
+        "lineTotal": "660.00",
+        "available": 402,
+        "quantityShort": 0,
+        "reservations": []
+      }
+    ],
+    "delivery": null,
+    "invoices": [],
+    "statusHistory": [
+      {
+        "id": "b8fba7ee-f7aa-4b94-ab46-a972ddf95891",
+        "fromStatus": null,
+        "toStatus": "PENDING",
+        "reason": null,
+        "changedBy": {
+          "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+          "name": "Lima"
+        },
+        "createdAt": "2026-12-19T07:40:00.000Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Reorder suggestion loaded",
+  "requestId": "00000000-0000-4000-8000-000000000235",
+  "data": {
+    "product": {
+      "id": "47bb8c65-9adc-4d9b-9d2f-810011ee5e1f",
+      "name": "Toast Biscuit 300 g",
+      "sku": "TB-300"
+    },
+    "warehouse": {
+      "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+      "name": "Dhaka",
+      "code": "DHK"
+    },
+    "supplier": {
+      "id": "b11cb1a3-c9a0-40cf-81ed-638e3410d2b5",
+      "name": "Sunrise Snacks"
+    },
+    "leadTimeDays": 4,
+    "averageDailySales": 8.8,
+    "available": 52,
+    "onOrder": 0,
+    "daysLeft": 5,
+    "hasEnoughData": true,
+    "orderNow": true,
+    "cartonSize": 20,
+    "suggestedQuantity": 260,
+    "salesWindowDays": 30,
+    "safetyDays": 7,
+    "targetDays": 30,
+    "dataAsOf": "2026-12-19T08:00:00.000Z"
+  }
+}

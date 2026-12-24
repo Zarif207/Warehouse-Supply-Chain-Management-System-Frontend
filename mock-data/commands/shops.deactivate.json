@@ -1,0 +1,46 @@
+{
+  "endpoint": "POST /api/v1/shops/{id}/deactivate",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/shops/480245af-f64f-4d95-84bf-37e2fcc15e07/deactivate",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Shop deactivated",
+    "requestId": "00000000-0000-4000-8000-000000000172",
+    "data": {
+      "id": "480245af-f64f-4d95-84bf-37e2fcc15e07",
+      "name": "Karim Store",
+      "contactPerson": "Karim",
+      "phone": "01711000000",
+      "email": "karim-store@shops.example.com",
+      "area": "Mirpur",
+      "address": "Mirpur Bazar, Dhaka",
+      "homeWarehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "assignedSr": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "creditLimit": "10000.00",
+      "paymentTermsDays": 15,
+      "addedBy": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "isActive": false,
+      "createdAt": "2026-11-23T05:00:00.000Z",
+      "updatedAt": "2026-12-04T10:00:00.000Z",
+      "due": "0.00",
+      "balance": "0.00",
+      "oldestUnpaidDays": null,
+      "isOverdue": false
+    }
+  }
+}

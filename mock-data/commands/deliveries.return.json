@@ -1,0 +1,56 @@
+{
+  "endpoint": "POST /api/v1/deliveries/{id}/return",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/deliveries/29880acc-2f4f-4d7b-b03a-dbebcc0bbb66/return",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Goods returned to quarantine",
+    "requestId": "00000000-0000-4000-8000-000000000195",
+    "data": {
+      "id": "29880acc-2f4f-4d7b-b03a-dbebcc0bbb66",
+      "salesOrder": {
+        "id": "4b1984ee-76ce-4da5-8c0f-9ced9753dede",
+        "soNumber": "SO-5485"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "453863a5-b175-43bb-878c-69168069cc62",
+        "name": "Nasima"
+      },
+      "status": "FAILED",
+      "trackingToken": "5FLgu35_BO5inwe9ruqo2n2pC2JXb4qR0MjJJh7kJ0w",
+      "codeSentAt": "2026-11-05T04:21:00.000Z",
+      "wrongCodeCount": 0,
+      "dispatchedAt": "2026-11-05T04:21:00.000Z",
+      "completedAt": "2026-11-05T06:08:00.000Z",
+      "failureReason": "SHOP_REFUSED",
+      "failureOutcome": "RETURNED_TO_QUARANTINE",
+      "overrideBy": null,
+      "note": "Could not hand over the goods",
+      "createdAt": "2026-11-04T06:34:00.000Z",
+      "updatedAt": "2026-11-05T06:08:00.000Z",
+      "shop": {
+        "id": "56b1a10e-f42c-488e-a598-1dfa1471716e",
+        "name": "Shapla General Store",
+        "phone": "01700002004",
+        "email": "shapla-general-store@shops.example.com",
+        "address": "Dhanmondi Bazar, Dhaka",
+        "area": "Dhanmondi"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "orderStatus": "RETURNED",
+      "pieces": 197,
+      "totalAmount": "13819.00",
+      "codeTriesLeft": 5
+    }
+  }
+}

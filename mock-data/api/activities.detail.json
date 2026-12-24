@@ -1,0 +1,138 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Activity loaded",
+  "requestId": "00000000-0000-4000-8000-000000000234",
+  "data": {
+    "id": "a9b30200-968c-4e9c-8d75-522db0128352",
+    "actor": {
+      "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+      "name": "Sadia"
+    },
+    "actorRoleLabel": "Manager",
+    "warehouse": {
+      "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+      "name": "Dhaka",
+      "code": "DHK"
+    },
+    "action": "sales_order.reduced",
+    "entityType": "sales_order",
+    "entity": {
+      "id": "f23b2f07-2b44-4d3a-9e98-10ba508336fc",
+      "soNumber": "SO-5475"
+    },
+    "summary": "Reduced SO-5475 to available stock",
+    "createdAt": "2026-10-30T09:27:00.000Z",
+    "change": {
+      "before": [
+        {
+          "sku": "CU-100",
+          "quantity": 771
+        },
+        {
+          "sku": "BS-100",
+          "quantity": 12
+        },
+        {
+          "sku": "LD-200",
+          "quantity": 12
+        },
+        {
+          "sku": "PN-35",
+          "quantity": 6
+        },
+        {
+          "sku": "BP-12",
+          "quantity": 12
+        },
+        {
+          "sku": "MR-5K",
+          "quantity": 6
+        },
+        {
+          "sku": "TC-750",
+          "quantity": 3
+        },
+        {
+          "sku": "PC-25",
+          "quantity": 24
+        },
+        {
+          "sku": "DL-500",
+          "quantity": 1
+        },
+        {
+          "sku": "CP-200",
+          "quantity": 6
+        },
+        {
+          "sku": "IN-62",
+          "quantity": 24
+        },
+        {
+          "sku": "FR-1K",
+          "quantity": 24
+        },
+        {
+          "sku": "CH-200",
+          "quantity": 12
+        }
+      ],
+      "after": [
+        {
+          "sku": "CU-100",
+          "quantity": 756
+        },
+        {
+          "sku": "BS-100",
+          "quantity": 12
+        },
+        {
+          "sku": "LD-200",
+          "quantity": 12
+        },
+        {
+          "sku": "PN-35",
+          "quantity": 6
+        },
+        {
+          "sku": "BP-12",
+          "quantity": 12
+        },
+        {
+          "sku": "MR-5K",
+          "quantity": 6
+        },
+        {
+          "sku": "TC-750",
+          "quantity": 3
+        },
+        {
+          "sku": "PC-25",
+          "quantity": 24
+        },
+        {
+          "sku": "DL-500",
+          "quantity": 1
+        },
+        {
+          "sku": "CP-200",
+          "quantity": 6
+        },
+        {
+          "sku": "IN-62",
+          "quantity": 24
+        },
+        {
+          "sku": "FR-1K",
+          "quantity": 24
+        },
+        {
+          "sku": "CH-200",
+          "quantity": 12
+        }
+      ]
+    }
+  }
+}

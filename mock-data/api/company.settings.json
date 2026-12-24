@@ -1,0 +1,21 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Company settings loaded",
+  "requestId": "00000000-0000-4000-8000-000000000008",
+  "data": {
+    "id": "3f6a06a9-7e10-452d-af14-963d7eef36d9",
+    "name": "City Traders",
+    "slug": "city-traders",
+    "address": "House 24, Road 7, Mirpur, Dhaka",
+    "city": "Dhaka",
+    "phone": "01700000001",
+    "email": "accounts@city-traders.example.com",
+    "expiringSoonDays": 30,
+    "openingLockedAt": "2026-10-21T12:00:00.000Z",
+    "onboardingStep": 4,
+    "createdAt": "2026-10-18T03:00:00.000Z",
+    "updatedAt": "2026-10-18T03:00:00.000Z"
+  }
+}

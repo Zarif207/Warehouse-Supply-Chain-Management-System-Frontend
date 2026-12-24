@@ -1,0 +1,39 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Collections loaded",
+  "requestId": "00000000-0000-4000-8000-000000000056",
+  "data": [
+    {
+      "collector": {
+        "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+        "name": "Rafi"
+      },
+      "amount": "3000.00",
+      "payments": [
+        {
+          "id": "6e8f0e3f-d3e2-4f8d-9edc-6ad803c92d95",
+          "shop": {
+            "id": "56b1a10e-f42c-488e-a598-1dfa1471716e",
+            "name": "Shapla General Store"
+          },
+          "amount": "3000.00",
+          "method": "CASH",
+          "paidOn": "2026-12-19",
+          "reference": null,
+          "deliveryId": null,
+          "receivedBy": {
+            "id": "080eb4b6-32da-44eb-9c6e-c5023307a91b",
+            "name": "Rafi"
+          },
+          "collectionStatus": "WITH_COLLECTOR",
+          "handedInConfirmedBy": null,
+          "handedInAt": null,
+          "reversesPaymentId": null,
+          "createdAt": "2026-12-19T05:00:00.000Z"
+        }
+      ]
+    }
+  ]
+}

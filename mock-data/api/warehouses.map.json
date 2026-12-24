@@ -1,0 +1,585 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Warehouse map loaded",
+  "requestId": "00000000-0000-4000-8000-000000000015",
+  "data": {
+    "warehouse": {
+      "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+      "name": "Dhaka",
+      "code": "DHK"
+    },
+    "zones": [
+      {
+        "id": "7344180f-25ef-4a70-a87a-bbd226029033",
+        "name": "Zone A",
+        "sortOrder": 1,
+        "racks": [
+          {
+            "id": "2b46c7b1-c6e4-41b8-96d8-9d2316a6fb92",
+            "code": "A-01",
+            "gridX": 0,
+            "gridY": 0,
+            "shelves": [
+              {
+                "id": "d424d33c-9935-41c9-9fed-fea4951c7a3d",
+                "code": "A-01-01",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 1394
+              },
+              {
+                "id": "5143c3de-a460-4cbd-83f1-2baf7860c382",
+                "code": "A-01-02",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 402
+              },
+              {
+                "id": "54f49a5f-c4d7-4f29-8c0b-4a551e5af90a",
+                "code": "A-01-03",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": "2026-12-07T11:30:00.000Z",
+                "state": "BLOCKED",
+                "pieces": 28
+              },
+              {
+                "id": "c99e7cd3-464d-4be6-8960-6356affb89ae",
+                "code": "A-01-04",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "EMPTY",
+                "pieces": 0
+              }
+            ]
+          },
+          {
+            "id": "78e5c472-6e70-4ce3-a958-f959266c49c6",
+            "code": "A-02",
+            "gridX": 1,
+            "gridY": 0,
+            "shelves": [
+              {
+                "id": "771c2c0a-34da-4e0a-b062-33edd5e3305a",
+                "code": "A-02-01",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 324
+              },
+              {
+                "id": "50fc9d31-91bd-4e6c-aeaf-8855160cea29",
+                "code": "A-02-02",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 990
+              },
+              {
+                "id": "02ab6a4f-8d49-4cee-97a6-ca585feb8d6f",
+                "code": "A-02-03",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 581
+              },
+              {
+                "id": "d768793e-1ca7-46e4-99d8-55825e5963fc",
+                "code": "A-02-04",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 450
+              }
+            ]
+          },
+          {
+            "id": "a4a4e12a-f5d5-448c-8262-fd7427cad750",
+            "code": "A-03",
+            "gridX": 0,
+            "gridY": 1,
+            "shelves": [
+              {
+                "id": "f643b1a1-ff8e-4022-b6e0-88c68781e970",
+                "code": "A-03-01",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "EXPIRING",
+                "pieces": 584
+              },
+              {
+                "id": "d66412f5-55c3-46d2-8dee-56e94cd877dc",
+                "code": "A-03-02",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 705
+              },
+              {
+                "id": "df87fc39-7f7a-423a-912d-de8241004340",
+                "code": "A-03-03",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "EMPTY",
+                "pieces": 0
+              },
+              {
+                "id": "b2b2d4ef-9640-4311-8077-95c0feca4119",
+                "code": "A-03-04",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 414
+              }
+            ]
+          },
+          {
+            "id": "5905ceee-1133-4d26-ac44-941b1973e078",
+            "code": "A-04",
+            "gridX": 1,
+            "gridY": 1,
+            "shelves": [
+              {
+                "id": "608924c3-ac5d-43a3-a0d8-78658a5dd726",
+                "code": "A-04-01",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 823
+              },
+              {
+                "id": "af8df805-b397-42b8-ad62-f20ec1c5b8d2",
+                "code": "A-04-02",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 594
+              },
+              {
+                "id": "8a10f2b0-8ca4-4f6b-9752-cee3af5bf613",
+                "code": "A-04-03",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 713
+              },
+              {
+                "id": "9dad33d4-0524-4246-84ab-694b72d74ea8",
+                "code": "A-04-04",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "EXPIRING",
+                "pieces": 808
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "3233fc4f-05af-4d88-8616-5414fba5b692",
+        "name": "Zone B",
+        "sortOrder": 2,
+        "racks": [
+          {
+            "id": "be595e45-21bb-41b2-89ae-8f3c4c878b3d",
+            "code": "B-01",
+            "gridX": 0,
+            "gridY": 0,
+            "shelves": [
+              {
+                "id": "4a61f2df-ef64-4b08-8d0e-7c11f575d4bc",
+                "code": "B-01-01",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "EXPIRING",
+                "pieces": 926
+              },
+              {
+                "id": "0afd3c13-4774-4b69-9000-1c12b51593c0",
+                "code": "B-01-02",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 417
+              },
+              {
+                "id": "3a7f3286-d4df-4c4b-9961-b38d2c81e3be",
+                "code": "B-01-03",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "EXPIRING",
+                "pieces": 512
+              },
+              {
+                "id": "5e59f85e-c907-4828-af04-5c1f2524f3e3",
+                "code": "B-01-04",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 451
+              }
+            ]
+          },
+          {
+            "id": "49bb11b4-2589-456d-a7d7-077cb2bffcfc",
+            "code": "B-02",
+            "gridX": 1,
+            "gridY": 0,
+            "shelves": [
+              {
+                "id": "8f793dc7-5879-4c16-84ad-3f889fa942e4",
+                "code": "B-02-01",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 436
+              },
+              {
+                "id": "239da022-6ce0-4083-bf17-ee9443c17706",
+                "code": "B-02-02",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 472
+              },
+              {
+                "id": "c737f367-40e3-4091-a39a-4ee157679cb1",
+                "code": "B-02-03",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": "2026-12-11T14:30:00.000Z",
+                "state": "IN_USE",
+                "pieces": 673
+              },
+              {
+                "id": "d8a52209-6cb4-4047-906b-72fe82e84aea",
+                "code": "B-02-04",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 1749
+              }
+            ]
+          },
+          {
+            "id": "ecb48ccc-910e-4abb-ad6f-6e20f2899728",
+            "code": "B-03",
+            "gridX": 0,
+            "gridY": 1,
+            "shelves": [
+              {
+                "id": "54216033-ad23-4d0e-b51a-97c37a148502",
+                "code": "B-03-01",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 711
+              },
+              {
+                "id": "a09c47f1-bb75-4423-be02-7089b326adda",
+                "code": "B-03-02",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 496
+              },
+              {
+                "id": "d62e5b7e-f046-4dc8-ab57-2c1255ac8ec5",
+                "code": "B-03-03",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 926
+              },
+              {
+                "id": "de3b44a5-30c9-4250-9756-e81ac5e2a797",
+                "code": "B-03-04",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 582
+              }
+            ]
+          },
+          {
+            "id": "23d998b5-5e3b-47ad-bffc-d2e948c4d3c8",
+            "code": "B-04",
+            "gridX": 1,
+            "gridY": 1,
+            "shelves": [
+              {
+                "id": "ac4a9bf6-5397-43df-8368-3bc04e4ab5c3",
+                "code": "B-04-01",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 437
+              },
+              {
+                "id": "8439ca44-6602-49eb-b7a0-c095cf923778",
+                "code": "B-04-02",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "EXPIRING",
+                "pieces": 408
+              },
+              {
+                "id": "06adf0db-ae2a-4c8e-a682-7fedad194930",
+                "code": "B-04-03",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "EXPIRING",
+                "pieces": 1320
+              },
+              {
+                "id": "4c8721fe-5840-4b6c-a10f-04f2f03f917e",
+                "code": "B-04-04",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 688
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "57707301-a821-452b-95f5-fc44329c179c",
+        "name": "Zone C",
+        "sortOrder": 3,
+        "racks": [
+          {
+            "id": "4a38e5ff-6a64-42f8-bdb1-f1ef2956cd05",
+            "code": "C-01",
+            "gridX": 0,
+            "gridY": 0,
+            "shelves": [
+              {
+                "id": "2d4e081a-e631-4c94-bc08-68c4d9655abe",
+                "code": "C-01-01",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 183
+              },
+              {
+                "id": "d5a5f57c-6c5e-49b8-a491-865a8ae7c949",
+                "code": "C-01-02",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "EXPIRING",
+                "pieces": 288
+              },
+              {
+                "id": "6d25295a-97ce-4744-a490-e43208a2ae0c",
+                "code": "C-01-03",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 897
+              },
+              {
+                "id": "3bca1119-90b9-43f9-9d9f-033a10331826",
+                "code": "C-01-04",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": "2026-11-15T14:30:00.000Z",
+                "state": "IN_USE",
+                "pieces": 787
+              }
+            ]
+          },
+          {
+            "id": "668a5e8f-6184-47b1-b84c-6ffe0922752b",
+            "code": "C-02",
+            "gridX": 1,
+            "gridY": 0,
+            "shelves": [
+              {
+                "id": "73536600-ff2d-4b84-9d90-f41f63e0e3cc",
+                "code": "C-02-01",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": "2026-11-15T14:30:00.000Z",
+                "state": "IN_USE",
+                "pieces": 853
+              },
+              {
+                "id": "022a29fa-defe-43ea-a8de-4bbbbf266bc2",
+                "code": "C-02-02",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "EXPIRING",
+                "pieces": 1622
+              },
+              {
+                "id": "ecdf8e52-6b78-4a8d-9671-b68fbb478a86",
+                "code": "C-02-03",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 689
+              },
+              {
+                "id": "1b91473b-3979-4ff8-9ae7-8ba08b8e0490",
+                "code": "C-02-04",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 88
+              }
+            ]
+          },
+          {
+            "id": "a3eecb76-1a18-4a56-87f9-f5595c30411e",
+            "code": "C-03",
+            "gridX": 0,
+            "gridY": 1,
+            "shelves": [
+              {
+                "id": "4179fb66-1ec8-48bf-932e-7db3ee046a90",
+                "code": "C-03-01",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 312
+              },
+              {
+                "id": "df3a631a-a8e3-4060-a262-6934edc2a23f",
+                "code": "C-03-02",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "EXPIRING",
+                "pieces": 1397
+              },
+              {
+                "id": "2ef074bd-1d1b-4d1f-a426-978df2ca4d0b",
+                "code": "C-03-03",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 764
+              },
+              {
+                "id": "53a09c87-1b9e-4473-bcbb-525c38a4bcfa",
+                "code": "C-03-04",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": "2026-11-15T14:30:00.000Z",
+                "state": "EXPIRING",
+                "pieces": 756
+              }
+            ]
+          },
+          {
+            "id": "9d9dab87-0673-4e15-8af1-9cfa1a6bce6e",
+            "code": "C-04",
+            "gridX": 1,
+            "gridY": 1,
+            "shelves": [
+              {
+                "id": "d29d64e2-2c6d-4163-92d9-374704df90da",
+                "code": "C-04-01",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 677
+              },
+              {
+                "id": "d221dc42-73d9-495e-8f11-997d4208887d",
+                "code": "C-04-02",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "EMPTY",
+                "pieces": 0
+              },
+              {
+                "id": "63dacb60-dbb9-4d66-b534-a0f087fcc3e9",
+                "code": "C-04-03",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "IN_USE",
+                "pieces": 930
+              },
+              {
+                "id": "d836b2ab-27d1-490c-a8d5-5d0918ad0d8d",
+                "code": "C-04-04",
+                "type": "SHELF",
+                "isActive": true,
+                "lastCountedAt": null,
+                "state": "EMPTY",
+                "pieces": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "specialLocations": [
+      {
+        "id": "8020fc04-4811-4917-9e58-b24d1c11ed28",
+        "code": "RCV",
+        "type": "RECEIVING",
+        "isActive": true,
+        "lastCountedAt": null,
+        "state": "IN_USE",
+        "pieces": 923
+      },
+      {
+        "id": "c5b1360f-11bd-48ab-a4b5-777c69f5a257",
+        "code": "Q-01",
+        "type": "QUARANTINE",
+        "isActive": true,
+        "lastCountedAt": null,
+        "state": "BLOCKED",
+        "pieces": 19
+      }
+    ]
+  }
+}

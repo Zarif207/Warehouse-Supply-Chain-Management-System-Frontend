@@ -1,0 +1,56 @@
+{
+  "endpoint": "POST /api/v1/deliveries/{id}/dispatch",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/deliveries/b599ec4e-ff49-46fc-8348-6a9287640751/dispatch",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Goods sent out",
+    "requestId": "00000000-0000-4000-8000-000000000189",
+    "data": {
+      "id": "b599ec4e-ff49-46fc-8348-6a9287640751",
+      "salesOrder": {
+        "id": "73b86687-0b8b-48e8-bafa-97dc400939ec",
+        "soNumber": "SO-5594"
+      },
+      "attemptNo": 1,
+      "assignedTo": {
+        "id": "73250fee-b41a-4211-9ae0-8a337f2b9651",
+        "name": "Jamal"
+      },
+      "status": "OUT",
+      "trackingToken": "FZ2Zedzb4qLZFTkWraCobu3VIEQSE5ZgJvsJXSMLCXY",
+      "codeSentAt": "2026-12-18T08:03:00.000Z",
+      "wrongCodeCount": 0,
+      "dispatchedAt": "2026-12-18T08:03:00.000Z",
+      "completedAt": null,
+      "failureReason": null,
+      "failureOutcome": null,
+      "overrideBy": null,
+      "note": null,
+      "createdAt": "2026-12-18T06:13:00.000Z",
+      "updatedAt": "2026-12-18T08:03:00.000Z",
+      "shop": {
+        "id": "44cec4fc-0176-4187-8d02-ab2c189088f8",
+        "name": "Janata Grocery",
+        "phone": "01700002005",
+        "email": "janata-grocery@shops.example.com",
+        "address": "Badda Bazar, Dhaka",
+        "area": "Badda"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "orderStatus": "OUT_FOR_DELIVERY",
+      "pieces": 72,
+      "totalAmount": "7803.00",
+      "codeTriesLeft": 5
+    }
+  }
+}

@@ -1,11 +1,16 @@
 "use client";
 
-import { Search } from "lucide-react";
+import { Search, SearchX } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { toast } from "sonner";
+import { EmptyState } from "@/components/EmptyState";
+import { ErrorState } from "@/components/ErrorState";
+import { InfiniteScrollFooter } from "@/components/InfiniteScrollFooter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
   TableBody,
@@ -14,35 +19,59 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { formatDate } from "@/lib/formatDate";
+import { formatMoney } from "@/lib/money";
 import { clearUrlParams, setUrlParam } from "@/lib/urlFilters";
+import type { TPlatformPlan } from "../../plans/plans.types";
 import { CompanyStatusBadge } from "../CompanyStatusBadge";
-import { formatBdt } from "@/lib/formatNumber";
-import { planLabels, planMonthly } from "../company-labels";
-import type { TCompany, TCompanyPlan, TCompanyStatus } from "../companies.types";
+import { describeSubscription, getPlanName } from "../company-labels";
+import { companyStatuses, type TCompany, type TCompanyFilters } from "../companies.types";
+import { useCompanies, useCompanyCommand } from "../services/companies.service.hooks";
 import { StatusChangeDialog } from "./StatusChangeDialog";
 
 type TCompaniesSectionProps = {
-  initialCompanies: TCompany[];
+  plans: TPlatformPlan[];
 };
 
+function toFilters(searchParams: URLSearchParams): TCompanyFilters {
+  const status = searchParams.get("status");
+  return {
+    q: searchParams.get("q") ?? "",
+    status: companyStatuses.find((item) => item === status) ?? "all",
+    plan: searchParams.get("plan") ?? "all",
+  };
+}
+
+const monthFormat = new Intl.DateTimeFormat("en-GB", {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
 export function CompaniesSection(props: TCompaniesSectionProps) {
-  const { initialCompanies } = props;
+  const { plans } = props;
   const searchParams = useSearchParams();
-  const [companies, setCompanies] = useState(initialCompanies);
+  const filters = toFilters(searchParams);
+  const companiesQuery = useCompanies(filters);
+  const command = useCompanyCommand();
   const [pending, setPending] = useState<TCompany | null>(null);
 
-  const query = searchParams.get("q") ?? "";
-  const status = searchParams.get("status") ?? "all";
-  const plan = searchParams.get("plan") ?? "all";
-  const visible = filterCompanies(companies, { query, status, plan });
+  const companies = companiesQuery.data?.pages.flatMap((page) => page.data) ?? [];
+  const total = companiesQuery.data?.pages.at(-1)?.meta?.total ?? companies.length;
 
   const confirmChange = (company: TCompany) => {
-    const next: TCompanyStatus = company.status === "suspended" ? "active" : "suspended";
-    setCompanies((current) =>
-      current.map((item) => (item.id === company.id ? { ...item, status: next } : item)),
+    const isSuspended = company.status === "SUSPENDED";
+    command.mutate(
+      { id: company.id, command: isSuspended ? "reactivate" : "suspend" },
+      {
+        onSuccess: () => {
+          setPending(null);
+          toast.success(isSuspended ? "Company is active again" : "Company suspended", {
+            description: company.name,
+          });
+        },
+        onError: (error) => toast.error(error.message),
+      },
     );
-    setPending(null);
   };
 
   return (
@@ -57,7 +86,7 @@ export function CompaniesSection(props: TCompaniesSectionProps) {
             type="search"
             aria-label="Search companies"
             placeholder="Search by company or owner"
-            defaultValue={query}
+            defaultValue={filters.q}
             className="pl-10"
             onChange={(event) => setUrlParam("q", event.target.value)}
           />
@@ -65,37 +94,49 @@ export function CompaniesSection(props: TCompaniesSectionProps) {
         <div className="sm:w-48">
           <Select
             aria-label="Filter by status"
-            value={status}
+            value={filters.status}
             onChange={(event) => setUrlParam("status", event.target.value, "all")}
           >
             <option value="all">All statuses</option>
-            <option value="active">Active</option>
-            <option value="suspended">Suspended</option>
-            <option value="ended">Ended</option>
+            <option value="ACTIVE">Active</option>
+            <option value="SUSPENDED">Suspended</option>
           </Select>
         </div>
         <div className="sm:w-48">
           <Select
             aria-label="Filter by plan"
-            value={plan}
+            value={filters.plan}
             onChange={(event) => setUrlParam("plan", event.target.value, "all")}
           >
             <option value="all">All plans</option>
-            <option value="trial">Free trial</option>
-            <option value="starter">Starter</option>
-            <option value="business">Business</option>
+            <option value="TRIAL">Free trial</option>
+            {plans.map((plan) => (
+              <option key={plan.id} value={plan.code}>
+                {plan.name}
+              </option>
+            ))}
           </Select>
         </div>
       </div>
 
       <div className="rounded-md border border-hairline bg-canvas">
-        {visible.length === 0 ? (
-          <div className="flex flex-col items-center gap-3 px-6 py-16 text-center">
-            <p className="text-title-md">No companies match your filters</p>
-            <Button variant="secondary" size="sm" onClick={clearUrlParams}>
-              Clear filters
-            </Button>
-          </div>
+        {companiesQuery.isPending ? (
+          <Skeleton className="h-96 w-full" />
+        ) : companiesQuery.isError ? (
+          <ErrorState
+            message={companiesQuery.error.message}
+            onRetry={() => companiesQuery.refetch()}
+          />
+        ) : companies.length === 0 ? (
+          <EmptyState
+            icon={SearchX}
+            title="No companies match your filters"
+            action={
+              <Button variant="secondary" size="sm" onClick={clearUrlParams}>
+                Clear filters
+              </Button>
+            }
+          />
         ) : (
           <Table>
             <TableHeader>
@@ -112,16 +153,29 @@ export function CompaniesSection(props: TCompaniesSectionProps) {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {visible.map((company) => (
-                <CompanyRow key={company.id} company={company} onChangeStatus={setPending} />
+              {companies.map((company) => (
+                <CompanyRow
+                  key={company.id}
+                  company={company}
+                  price={plans.find((plan) => plan.code === company.plan?.code)?.monthlyPrice}
+                  onChangeStatus={setPending}
+                />
               ))}
             </TableBody>
           </Table>
         )}
+        <InfiniteScrollFooter
+          shown={companies.length}
+          total={total}
+          onLoadMore={() => {
+            if (!companiesQuery.isFetchingNextPage) void companiesQuery.fetchNextPage();
+          }}
+        />
       </div>
 
       <StatusChangeDialog
         company={pending}
+        isSaving={command.isPending}
         onCancel={() => setPending(null)}
         onConfirm={confirmChange}
       />
@@ -131,12 +185,15 @@ export function CompaniesSection(props: TCompaniesSectionProps) {
 
 type TCompanyRowProps = {
   company: TCompany;
+  // Monthly price of the plan, or undefined on a trial.
+  price?: string;
   onChangeStatus: (company: TCompany) => void;
 };
 
 function CompanyRow(props: TCompanyRowProps) {
-  const { company, onChangeStatus } = props;
-  const isSuspended = company.status === "suspended";
+  const { company, price, onChangeStatus } = props;
+  const isSuspended = company.status === "SUSPENDED";
+  const note = describeSubscription(company);
 
   return (
     <TableRow>
@@ -144,16 +201,14 @@ function CompanyRow(props: TCompanyRowProps) {
         <div className="flex flex-col">
           <span className="text-title-sm">{company.name}</span>
           <span className="text-body-sm text-muted">
-            {company.ownerEmail} · since {formatMonth(company.joinedOn)}
+            {company.owner.email} · since {monthFormat.format(new Date(company.createdAt))}
           </span>
         </div>
       </TableCell>
       <TableCell>
         <div className="flex flex-col">
-          <span>{planLabels[company.plan]}</span>
-          {company.trialEndsOn && (
-            <span className="text-body-sm text-muted">Ends {formatDate(company.trialEndsOn)}</span>
-          )}
+          <span>{getPlanName(company)}</span>
+          {note && <span className="text-body-sm text-muted">{note}</span>}
         </div>
       </TableCell>
       <TableCell className="text-right tabular-nums whitespace-nowrap">
@@ -163,7 +218,7 @@ function CompanyRow(props: TCompanyRowProps) {
         {company.usersUsed} / {company.usersLimit}
       </TableCell>
       <TableCell className="text-right tabular-nums whitespace-nowrap">
-        {formatBdt(planMonthly[company.plan])}
+        {formatMoney(price ?? "0")}
       </TableCell>
       <TableCell>
         <CompanyStatusBadge status={company.status} />
@@ -175,34 +230,4 @@ function CompanyRow(props: TCompanyRowProps) {
       </TableCell>
     </TableRow>
   );
-}
-
-type TFilters = {
-  query: string;
-  status: string;
-  plan: string;
-};
-
-const monthFormat = new Intl.DateTimeFormat("en-GB", {
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC",
-});
-
-function formatMonth(isoDate: string) {
-  return monthFormat.format(new Date(isoDate));
-}
-
-function filterCompanies(companies: TCompany[], filters: TFilters) {
-  const { query, status, plan } = filters;
-  const needle = query.trim().toLowerCase();
-
-  return companies.filter((company) => {
-    if (status !== "all" && company.status !== status) return false;
-    if (plan !== "all" && company.plan !== (plan as TCompanyPlan)) return false;
-    if (!needle) return true;
-    return [company.name, company.ownerName, company.ownerEmail].some((value) =>
-      value.toLowerCase().includes(needle),
-    );
-  });
 }

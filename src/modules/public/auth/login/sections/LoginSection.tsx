@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useState, type FormEvent } from "react";
 import { isEmail } from "@/lib/validation";
 import {
   DemoRoleSelector,
@@ -10,10 +11,11 @@ import {
 import { WelcomeMascot } from "@/modules/public/auth/components/WelcomeMascot";
 import styles from "@/modules/public/auth/components/auth-split.module.css";
 import { AUTH_MESSAGES } from "@/modules/public/auth/constants/auth-messages";
-import { signInWithPassword } from "@/modules/public/auth/login/services/login.service";
+import { useSignIn } from "@/modules/public/auth/login/services/login.service.hooks";
+import { getHomeRoute, safeNextPath } from "@/modules/shared/session/home-route";
 
 type TFeedback = {
-  variant: "info" | "error";
+  variant: "info" | "success" | "error";
   message: string;
 };
 
@@ -29,7 +31,8 @@ export function LoginSection() {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<TFieldErrors>({});
   const [feedback, setFeedback] = useState<TFeedback | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const router = useRouter();
+  const signIn = useSignIn();
 
   function validate(): TFieldErrors {
     const errors: TFieldErrors = {};
@@ -44,9 +47,9 @@ export function LoginSection() {
     return errors;
   }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (isSubmitting) {
+    if (signIn.isPending) {
       return;
     }
 
@@ -58,19 +61,23 @@ export function LoginSection() {
     }
 
     setFeedback(null);
-    setIsSubmitting(true);
-    try {
-      // Throws LoginUnavailableError until the backend contract is defined;
-      // no credentials are sent and no session is created.
-      await signInWithPassword({ email: email.trim(), password, rememberMe });
-    } catch (error) {
-      setFeedback({
-        variant: "info",
-        message: error instanceof Error ? error.message : AUTH_MESSAGES.loginUnavailable,
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
+    signIn.mutate(
+      { email: email.trim(), password },
+      {
+        onSuccess: (me) => {
+          const next = safeNextPath(new URLSearchParams(window.location.search).get("next"));
+          const home = getHomeRoute(me);
+          if (home === "/login") {
+            setFeedback({ variant: "info", message: AUTH_MESSAGES.noCompany });
+          } else {
+            router.replace(next ?? home);
+          }
+        },
+        onError: (error) => {
+          setFeedback({ variant: "error", message: error.message });
+        },
+      },
+    );
   }
 
   function handleGoogleSignIn() {
@@ -99,6 +106,10 @@ export function LoginSection() {
             <p className={styles.subtitle}>Sign in to pick up where your team left off.</p>
           </div>
 
+          <Suspense fallback={null}>
+            <EmailLinkNotice />
+          </Suspense>
+
           <div className={styles.fields}>
             <div className={styles.field}>
               <label htmlFor="email">Email</label>
@@ -115,6 +126,9 @@ export function LoginSection() {
                     setEmail(event.target.value);
                     if (fieldErrors.email) {
                       setFieldErrors((current) => ({ ...current, email: undefined }));
+                    }
+                    if (feedback) {
+                      setFeedback(null);
                     }
                   }}
                   placeholder="you@company.com"
@@ -154,6 +168,9 @@ export function LoginSection() {
                     setPassword(event.target.value);
                     if (fieldErrors.password) {
                       setFieldErrors((current) => ({ ...current, password: undefined }));
+                    }
+                    if (feedback) {
+                      setFeedback(null);
                     }
                   }}
                   placeholder="Enter your password"
@@ -209,13 +226,13 @@ export function LoginSection() {
 
           <button
             type="submit"
-            disabled={isSubmitting}
-            aria-busy={isSubmitting || undefined}
+            disabled={signIn.isPending}
+            aria-busy={signIn.isPending || undefined}
             className={styles.submitButton}
           >
-            {isSubmitting ? "Signing in…" : "Sign in to StockFlow"}
+            {signIn.isPending ? "Signing in…" : "Sign in to StockFlow"}
             <span className={styles.submitArrow} aria-hidden="true">
-              {isSubmitting ? (
+              {signIn.isPending ? (
                 <svg
                   className={styles.spinner}
                   width="17"
@@ -254,7 +271,7 @@ export function LoginSection() {
           <button
             type="button"
             onClick={handleGoogleSignIn}
-            disabled={isSubmitting}
+            disabled={signIn.isPending}
             className={styles.googleButton}
           >
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
@@ -264,7 +281,7 @@ export function LoginSection() {
             Google
           </button>
 
-          <DemoRoleSelector onSelect={handleDemoRole} disabled={isSubmitting} />
+          <DemoRoleSelector onSelect={handleDemoRole} disabled={signIn.isPending} />
 
           {feedback ? (
             <p
@@ -273,7 +290,9 @@ export function LoginSection() {
               className={
                 feedback.variant === "error"
                   ? `${styles.feedback} ${styles.feedbackError}`
-                  : styles.feedback
+                  : feedback.variant === "success"
+                    ? `${styles.feedback} ${styles.feedbackSuccess}`
+                    : styles.feedback
               }
             >
               {feedback.message}
@@ -307,5 +326,25 @@ export function LoginSection() {
         </button>
       </p>
     </>
+  );
+}
+
+// The confirmation email returns here with `?verified=1`, plus `&error=` when the link is too old.
+function EmailLinkNotice() {
+  const searchParams = useSearchParams();
+  if (!searchParams.has("verified")) return null;
+  const failed = searchParams.has("error");
+  return (
+    <p
+      role={failed ? "alert" : "status"}
+      aria-live="polite"
+      className={
+        failed
+          ? `${styles.feedback} ${styles.feedbackError}`
+          : `${styles.feedback} ${styles.feedbackSuccess}`
+      }
+    >
+      {failed ? AUTH_MESSAGES.emailLinkInvalid : AUTH_MESSAGES.emailConfirmed}
+    </p>
   );
 }

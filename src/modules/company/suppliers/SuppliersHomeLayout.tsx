@@ -1,22 +1,37 @@
-import { Suspense } from "react";
+"use client";
+
+import { Suspense, use } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { SuppliersSection } from "./sections/SuppliersSection";
-import { demoSuppliers } from "./suppliers.demo";
 
-export function SuppliersHomeLayout() {
-  const { role } = placeholderSession;
+type TSuppliersHomeLayoutProps = {
+  params: Promise<{ companySlug: string }>;
+};
+
+export function SuppliersHomeLayout(props: TSuppliersHomeLayoutProps) {
+  const { params } = props;
+
+  return (
+    <Suspense fallback={<SuppliersSkeleton />}>
+      <SuppliersContent params={params} />
+    </Suspense>
+  );
+}
+
+function SuppliersContent(props: TSuppliersHomeLayoutProps) {
+  const { params } = props;
+  const { companySlug } = use(params);
+  const { role } = useWorkspaceSession();
 
   return (
     <div className="flex flex-col gap-8">
       <PageHeader
         title="Suppliers"
-        description={`${demoSuppliers.length} suppliers · you owe only for good pieces received, minus debit notes and payments`}
+        description="You owe only for good pieces received, minus debit notes and payments"
       />
-      <Suspense fallback={<SuppliersSkeleton />}>
-        <SuppliersSection initialSuppliers={demoSuppliers} canEdit={role !== "staff"} />
-      </Suspense>
+      <SuppliersSection companySlug={companySlug} canEdit={role !== "staff"} />
     </div>
   );
 }

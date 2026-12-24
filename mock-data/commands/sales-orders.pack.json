@@ -1,0 +1,717 @@
+{
+  "endpoint": "POST /api/v1/sales-orders/{id}/pack",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/sales-orders/b56c805b-bc8a-4ced-a8c0-2c77ff4b652a/pack",
+    "body": {
+      "lines": [
+        {
+          "salesOrderItemId": "28892051-7230-432f-a991-08ef2342e335",
+          "scanned": 3
+        },
+        {
+          "salesOrderItemId": "d9ad7cd4-3ef5-4b67-a520-3a3f9c118eb1",
+          "scanned": 12
+        },
+        {
+          "salesOrderItemId": "1586795a-f532-4c5d-a83d-a82ff2d054d5",
+          "scanned": 24
+        },
+        {
+          "salesOrderItemId": "cbb3ff29-2ce6-493c-9139-6a6561a1bffd",
+          "scanned": 6
+        },
+        {
+          "salesOrderItemId": "c9f35a68-da99-434a-b891-8f5a15cdb69c",
+          "scanned": 12
+        },
+        {
+          "salesOrderItemId": "f1b8a4e4-331d-4bde-8702-a183b8da3bda",
+          "scanned": 12
+        },
+        {
+          "salesOrderItemId": "958a1bb8-8f93-4a50-a12a-5a9baf9c0778",
+          "scanned": 3
+        },
+        {
+          "salesOrderItemId": "a32eb04c-5699-4691-a92f-aa689a94b916",
+          "scanned": 3
+        },
+        {
+          "salesOrderItemId": "7ba2a423-3ab0-40a4-b3bf-4363ac972d2b",
+          "scanned": 12
+        },
+        {
+          "salesOrderItemId": "881ee43d-6644-459e-8b34-6721778a782a",
+          "scanned": 6
+        },
+        {
+          "salesOrderItemId": "7cc6986a-a636-4c2f-b758-c711b428dea8",
+          "scanned": 5
+        },
+        {
+          "salesOrderItemId": "0d970389-787e-44fb-8de3-b63ed04893d1",
+          "scanned": 24
+        },
+        {
+          "salesOrderItemId": "260b9df4-b3ee-45d9-a3cb-6e4c63893518",
+          "scanned": 2
+        },
+        {
+          "salesOrderItemId": "e31d2517-43b2-46b7-b992-a8097fbb02a1",
+          "scanned": 12
+        }
+      ]
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Order packed",
+    "requestId": "00000000-0000-4000-8000-000000000184",
+    "data": {
+      "id": "b56c805b-bc8a-4ced-a8c0-2c77ff4b652a",
+      "soNumber": "SO-5589",
+      "shop": {
+        "id": "e561d346-c197-41c2-886f-4daf1547f978",
+        "name": "Tista Store",
+        "contactPerson": "Rubel",
+        "phone": "01700002017",
+        "email": "tista-store@shops.example.com",
+        "area": "Motijheel",
+        "address": "Motijheel Bazar, Dhaka",
+        "homeWarehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "assignedSr": {
+          "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+          "name": "Lima"
+        },
+        "creditLimit": "15000.00",
+        "paymentTermsDays": 15,
+        "addedBy": {
+          "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+          "name": "Sadia"
+        },
+        "isActive": true,
+        "createdAt": "2026-10-20T09:00:00.000Z",
+        "updatedAt": "2026-12-07T07:00:00.000Z",
+        "due": "0.00",
+        "balance": "0.00",
+        "oldestUnpaidDays": 47,
+        "isOverdue": true
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "PACKED",
+      "enteredBy": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "salesRep": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "confirmedAt": "2026-12-17T06:00:00.000Z",
+      "creditOverrideReason": null,
+      "subtotalAmount": "8715.00",
+      "discountType": null,
+      "discountValue": null,
+      "discountAmount": "0.00",
+      "discountGivenBy": null,
+      "totalAmount": "8715.00",
+      "amountPaid": "0.00",
+      "paymentStatus": "UNPAID",
+      "dueDate": null,
+      "requestedDeliveryDate": "2026-12-18",
+      "deliveredAt": null,
+      "createdAt": "2026-12-17T04:00:00.000Z",
+      "updatedAt": "2026-12-18T06:20:00.000Z",
+      "isOverdue": false,
+      "lineCount": 14,
+      "pieces": 136,
+      "area": "Motijheel",
+      "deliveryAddress": "Motijheel Bazar, Dhaka",
+      "notes": null,
+      "items": [
+        {
+          "id": "28892051-7230-432f-a991-08ef2342e335",
+          "product": {
+            "id": "6d424ecb-3f0b-44e5-b403-3d8fb9be59df",
+            "name": "Soybean Oil 1 L",
+            "sku": "SO-1L"
+          },
+          "quantityOrdered": 3,
+          "unitSellingPrice": "180.00",
+          "unitBuyingCost": "162.00",
+          "quantityAccepted": null,
+          "lineTotal": "540.00",
+          "available": 887,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "02600e1a-2bf2-4ce6-a151-a8e55b1d144a",
+              "shelf": {
+                "id": "6d25295a-97ce-4744-a490-e43208a2ae0c",
+                "code": "C-01-03",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "5cccaaa7-2037-4b12-abe1-7b34b22edc92",
+                "batchNumber": "SO-2705B",
+                "expiryDate": "2027-05-08"
+              },
+              "quantity": 3,
+              "pickedQuantity": 3,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "d9ad7cd4-3ef5-4b67-a520-3a3f9c118eb1",
+          "product": {
+            "id": "2867180a-da0a-4d17-bc87-11e08673ff59",
+            "name": "Beauty Soap 100 g",
+            "sku": "BS-100"
+          },
+          "quantityOrdered": 12,
+          "unitSellingPrice": "55.00",
+          "unitBuyingCost": "42.00",
+          "quantityAccepted": null,
+          "lineTotal": "660.00",
+          "available": 1474,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "6785b281-bec3-4010-9b89-5fb4796f0abd",
+              "shelf": {
+                "id": "4a61f2df-ef64-4b08-8d0e-7c11f575d4bc",
+                "code": "B-01-01",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "99892e50-45d6-42ae-a7f3-6e72dd046d47",
+                "batchNumber": "BS100-OP1",
+                "expiryDate": "2027-01-14"
+              },
+              "quantity": 12,
+              "pickedQuantity": 12,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "1586795a-f532-4c5d-a83d-a82ff2d054d5",
+          "product": {
+            "id": "ba551014-7255-4d19-968a-e0d3d5d15601",
+            "name": "Chanachur 150 g",
+            "sku": "CN-150"
+          },
+          "quantityOrdered": 24,
+          "unitSellingPrice": "45.00",
+          "unitBuyingCost": "33.00",
+          "quantityAccepted": null,
+          "lineTotal": "1080.00",
+          "available": 396,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "4b0b2647-9e50-46e8-9e01-abe41d641e59",
+              "shelf": {
+                "id": "b2b2d4ef-9640-4311-8077-95c0feca4119",
+                "code": "A-03-04",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "b04d1297-6ab3-43c0-886b-318fea0b91f3",
+                "batchNumber": "CN150-OP1",
+                "expiryDate": "2027-07-15"
+              },
+              "quantity": 24,
+              "pickedQuantity": 24,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "cbb3ff29-2ce6-493c-9139-6a6561a1bffd",
+          "product": {
+            "id": "51da472d-de79-4f41-8beb-6517f64258ff",
+            "name": "Orange Juice 250 ml",
+            "sku": "OJ-250"
+          },
+          "quantityOrdered": 6,
+          "unitSellingPrice": "68.00",
+          "unitBuyingCost": "48.00",
+          "quantityAccepted": null,
+          "lineTotal": "408.00",
+          "available": 188,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "89091bef-3f7b-407d-8c94-d7c022ad7747",
+              "shelf": {
+                "id": "f643b1a1-ff8e-4022-b6e0-88c68781e970",
+                "code": "A-03-01",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "150d3dbe-b58e-4ddf-ad83-3ce23d87fdd1",
+                "batchNumber": "OJ250-OP1",
+                "expiryDate": "2027-07-29"
+              },
+              "quantity": 6,
+              "pickedQuantity": 6,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "c9f35a68-da99-434a-b891-8f5a15cdb69c",
+          "product": {
+            "id": "9f9144c9-c27f-41c4-a604-d2bc93589730",
+            "name": "Toothpaste 100 g",
+            "sku": "TH-100"
+          },
+          "quantityOrdered": 12,
+          "unitSellingPrice": "92.00",
+          "unitBuyingCost": "72.00",
+          "quantityAccepted": null,
+          "lineTotal": "1104.00",
+          "available": 1212,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "2d51bbe4-83e6-4f30-8218-729ee0132843",
+              "shelf": {
+                "id": "06adf0db-ae2a-4c8e-a682-7fedad194930",
+                "code": "B-04-03",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "1d534b32-7ed5-4198-bdd9-a1bba9cddb7b",
+                "batchNumber": "TH-2701B",
+                "expiryDate": "2027-01-15"
+              },
+              "quantity": 12,
+              "pickedQuantity": 12,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "f1b8a4e4-331d-4bde-8702-a183b8da3bda",
+          "product": {
+            "id": "b0165384-b51c-462f-b506-146f1f7a7869",
+            "name": "Mosquito Coil 10 pc",
+            "sku": "MC-10"
+          },
+          "quantityOrdered": 12,
+          "unitSellingPrice": "55.00",
+          "unitBuyingCost": "42.00",
+          "quantityAccepted": null,
+          "lineTotal": "660.00",
+          "available": 402,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "dc89d9c9-e3ab-4e3d-97e0-f1d765556c45",
+              "shelf": {
+                "id": "5143c3de-a460-4cbd-83f1-2baf7860c382",
+                "code": "A-01-02",
+                "type": "SHELF"
+              },
+              "batch": null,
+              "quantity": 12,
+              "pickedQuantity": 12,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "958a1bb8-8f93-4a50-a12a-5a9baf9c0778",
+          "product": {
+            "id": "7a4a7073-b408-44eb-9892-9a14bb602450",
+            "name": "Butter 200 g",
+            "sku": "BT-200"
+          },
+          "quantityOrdered": 3,
+          "unitSellingPrice": "255.00",
+          "unitBuyingCost": "215.00",
+          "quantityAccepted": null,
+          "lineTotal": "765.00",
+          "available": 703,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "2596b025-3cbd-47b0-84ec-a48780307d8e",
+              "shelf": {
+                "id": "8a10f2b0-8ca4-4f6b-9752-cee3af5bf613",
+                "code": "A-04-03",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "5cc0dda7-8579-4d01-b8b2-f191cc8177be",
+                "batchNumber": "BT-2702B",
+                "expiryDate": "2027-02-05"
+              },
+              "quantity": 3,
+              "pickedQuantity": 3,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "a32eb04c-5699-4691-a92f-aa689a94b916",
+          "product": {
+            "id": "7e4823f3-e880-4055-b5ef-b8ef730a99d4",
+            "name": "Black Tea 400 g",
+            "sku": "BT-400"
+          },
+          "quantityOrdered": 3,
+          "unitSellingPrice": "210.00",
+          "unitBuyingCost": "178.00",
+          "quantityAccepted": null,
+          "lineTotal": "630.00",
+          "available": 515,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "9afb04d6-a159-4681-ac79-e8d1ef4c3092",
+              "shelf": {
+                "id": "9dad33d4-0524-4246-84ab-694b72d74ea8",
+                "code": "A-04-04",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "fd680552-8c7d-4613-8d59-b4a714628ad2",
+                "batchNumber": "BT400-OP1",
+                "expiryDate": "2027-01-01"
+              },
+              "quantity": 3,
+              "pickedQuantity": 3,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "7ba2a423-3ab0-40a4-b3bf-4363ac972d2b",
+          "product": {
+            "id": "55f9b964-908a-4a95-b5b0-b3a12fff97f1",
+            "name": "Cream Wafer 45 g",
+            "sku": "WF-45"
+          },
+          "quantityOrdered": 12,
+          "unitSellingPrice": "22.00",
+          "unitBuyingCost": "16.00",
+          "quantityAccepted": null,
+          "lineTotal": "264.00",
+          "available": 472,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "af32fce2-7456-4970-8d86-9fed47bf3b31",
+              "shelf": {
+                "id": "a09c47f1-bb75-4423-be02-7089b326adda",
+                "code": "B-03-02",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "faf5878f-70ac-4ad8-80a1-ca19defb87d1",
+                "batchNumber": "WF45-OP1",
+                "expiryDate": "2028-01-23"
+              },
+              "quantity": 12,
+              "pickedQuantity": 12,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "881ee43d-6644-459e-8b34-6721778a782a",
+          "product": {
+            "id": "ac350d62-3538-4612-a106-b6172dc1ab32",
+            "name": "Flattened Rice 1 kg",
+            "sku": "FR-1K"
+          },
+          "quantityOrdered": 6,
+          "unitSellingPrice": "75.00",
+          "unitBuyingCost": "58.00",
+          "quantityAccepted": null,
+          "lineTotal": "450.00",
+          "available": 510,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "90dde7ba-e332-422d-9f96-9663ba7ff58c",
+              "shelf": {
+                "id": "de3b44a5-30c9-4250-9756-e81ac5e2a797",
+                "code": "B-03-04",
+                "type": "SHELF"
+              },
+              "batch": null,
+              "quantity": 6,
+              "pickedQuantity": 6,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "7cc6986a-a636-4c2f-b758-c711b428dea8",
+          "product": {
+            "id": "a77484c4-f539-414f-b8df-4d67d0ce16df",
+            "name": "Atta Flour 2 kg",
+            "sku": "AF-2K"
+          },
+          "quantityOrdered": 5,
+          "unitSellingPrice": "112.00",
+          "unitBuyingCost": "92.00",
+          "quantityAccepted": null,
+          "lineTotal": "560.00",
+          "available": 792,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "67d02c0d-aeb3-40d6-9511-7eb39db823e5",
+              "shelf": {
+                "id": "02ab6a4f-8d49-4cee-97a6-ca585feb8d6f",
+                "code": "A-02-03",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "ddde7622-7b1d-4061-ab64-aa1bb0912a3d",
+                "batchNumber": "AF2K-OP1",
+                "expiryDate": "2027-09-01"
+              },
+              "quantity": 5,
+              "pickedQuantity": 5,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "0d970389-787e-44fb-8de3-b63ed04893d1",
+          "product": {
+            "id": "c5844a21-05ba-4af4-af08-3094aac11822",
+            "name": "Potato Chips 25 g",
+            "sku": "PC-25"
+          },
+          "quantityOrdered": 24,
+          "unitSellingPrice": "15.00",
+          "unitBuyingCost": "11.00",
+          "quantityAccepted": null,
+          "lineTotal": "360.00",
+          "available": 300,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "581169e5-399f-42f5-a9a4-64f95c05e072",
+              "shelf": {
+                "id": "771c2c0a-34da-4e0a-b062-33edd5e3305a",
+                "code": "A-02-01",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "0c231395-2677-417f-8b78-c9a8b42ce883",
+                "batchNumber": "PC25-OP1",
+                "expiryDate": "2027-12-22"
+              },
+              "quantity": 24,
+              "pickedQuantity": 24,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "260b9df4-b3ee-45d9-a3cb-6e4c63893518",
+          "product": {
+            "id": "6d7facf7-44b3-4c64-b5d4-d328eab29ec2",
+            "name": "Shampoo 180 ml",
+            "sku": "SH-180"
+          },
+          "quantityOrdered": 2,
+          "unitSellingPrice": "185.00",
+          "unitBuyingCost": "148.00",
+          "quantityAccepted": null,
+          "lineTotal": "370.00",
+          "available": 1734,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "22064b2d-5106-4daf-9e5c-c8a5262ba449",
+              "shelf": {
+                "id": "d8a52209-6cb4-4047-906b-72fe82e84aea",
+                "code": "B-02-04",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "4a081a69-8a61-49ed-9cb7-2d91d5173ba9",
+                "batchNumber": "SH180-OP1",
+                "expiryDate": "2027-05-23"
+              },
+              "quantity": 2,
+              "pickedQuantity": 2,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "e31d2517-43b2-46b7-b992-a8097fbb02a1",
+          "product": {
+            "id": "7765a45d-5c7a-4527-999e-b93d2a758fbc",
+            "name": "Ball Pen Blue, box of 12",
+            "sku": "BP-12"
+          },
+          "quantityOrdered": 12,
+          "unitSellingPrice": "72.00",
+          "unitBuyingCost": "54.00",
+          "quantityAccepted": null,
+          "lineTotal": "864.00",
+          "available": 196,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "c4f10367-d4e6-4109-9c6b-d3440a383fa8",
+              "shelf": {
+                "id": "73536600-ff2d-4b84-9d90-f41f63e0e3cc",
+                "code": "C-02-01",
+                "type": "SHELF"
+              },
+              "batch": null,
+              "quantity": 12,
+              "pickedQuantity": 12,
+              "status": "FULFILLED"
+            }
+          ]
+        }
+      ],
+      "delivery": {
+        "id": "5b96cbe7-c26b-4750-9c64-bbbebf54aed0",
+        "salesOrder": {
+          "id": "b56c805b-bc8a-4ced-a8c0-2c77ff4b652a",
+          "soNumber": "SO-5589"
+        },
+        "attemptNo": 2,
+        "assignedTo": {
+          "id": "453863a5-b175-43bb-878c-69168069cc62",
+          "name": "Nasima"
+        },
+        "status": "ASSIGNED",
+        "trackingToken": "S-ZxuGZWVftMn19mxn_CN4Buu3sPFOx8ManfQ6E4UWw",
+        "codeSentAt": null,
+        "wrongCodeCount": 0,
+        "dispatchedAt": null,
+        "completedAt": null,
+        "failureReason": null,
+        "failureOutcome": null,
+        "overrideBy": null,
+        "note": null,
+        "createdAt": "2026-12-18T06:20:00.000Z",
+        "updatedAt": "2026-12-18T06:20:00.000Z",
+        "shop": {
+          "id": "e561d346-c197-41c2-886f-4daf1547f978",
+          "name": "Tista Store",
+          "phone": "01700002017",
+          "email": "tista-store@shops.example.com",
+          "address": "Motijheel Bazar, Dhaka",
+          "area": "Motijheel"
+        },
+        "warehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "orderStatus": "PACKED",
+        "pieces": 136,
+        "totalAmount": "8715.00",
+        "codeTriesLeft": 5
+      },
+      "invoices": [
+        {
+          "id": "3e7c4055-c00a-4789-b35b-f7b655e46d85",
+          "invoiceNumber": "INV-5589",
+          "revisionNo": 1,
+          "isCurrent": true
+        }
+      ],
+      "statusHistory": [
+        {
+          "id": "ee176021-1911-49ee-8499-25091913bb09",
+          "fromStatus": null,
+          "toStatus": "PENDING",
+          "reason": null,
+          "changedBy": {
+            "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+            "name": "Lima"
+          },
+          "createdAt": "2026-12-17T04:00:00.000Z"
+        },
+        {
+          "id": "dbf40920-51ee-4b6f-9bb4-16fdc9430d50",
+          "fromStatus": "PENDING",
+          "toStatus": "CONFIRMED",
+          "reason": null,
+          "changedBy": {
+            "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+            "name": "Sadia"
+          },
+          "createdAt": "2026-12-17T06:00:00.000Z"
+        },
+        {
+          "id": "b18055cf-8fa0-4696-a2f9-777bea9ac38f",
+          "fromStatus": "CONFIRMED",
+          "toStatus": "PICKING",
+          "reason": null,
+          "changedBy": {
+            "id": "453863a5-b175-43bb-878c-69168069cc62",
+            "name": "Nasima"
+          },
+          "createdAt": "2026-12-18T03:17:00.000Z"
+        },
+        {
+          "id": "24f690f4-1581-49c1-a55f-5732738ddbb5",
+          "fromStatus": "PICKING",
+          "toStatus": "PACKED",
+          "reason": null,
+          "changedBy": {
+            "id": "453863a5-b175-43bb-878c-69168069cc62",
+            "name": "Nasima"
+          },
+          "createdAt": "2026-12-18T04:07:00.000Z"
+        },
+        {
+          "id": "7692dabe-3c77-409b-9eb3-9bedba7776f0",
+          "fromStatus": "PACKED",
+          "toStatus": "OUT_FOR_DELIVERY",
+          "reason": null,
+          "changedBy": {
+            "id": "453863a5-b175-43bb-878c-69168069cc62",
+            "name": "Nasima"
+          },
+          "createdAt": "2026-12-18T04:37:00.000Z"
+        },
+        {
+          "id": "a293c2ef-ee8a-47b8-9e0f-f5cbff92e893",
+          "fromStatus": "OUT_FOR_DELIVERY",
+          "toStatus": "PACKED",
+          "reason": "Delivery failed, will retry",
+          "changedBy": {
+            "id": "453863a5-b175-43bb-878c-69168069cc62",
+            "name": "Nasima"
+          },
+          "createdAt": "2026-12-18T06:20:00.000Z"
+        }
+      ]
+    }
+  }
+}

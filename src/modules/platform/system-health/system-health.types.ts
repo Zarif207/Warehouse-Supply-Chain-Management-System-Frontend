@@ -1,8 +1,9 @@
-export type THealthStatus = "operational" | "degraded";
+import { z } from "zod";
 
-export type THealthCheck = {
-  id: string;
-  name: string;
-  status: THealthStatus;
-  detail: string;
-};
+export const healthCheckSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  status: z.enum(["OPERATIONAL", "DEGRADED"]),
+  checkedAt: z.string(),
+});
+export type THealthCheck = z.infer<typeof healthCheckSchema>;

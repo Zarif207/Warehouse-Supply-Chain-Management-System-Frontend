@@ -5,14 +5,20 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { FieldError } from "@/components/ui/field-error";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { emptyDraft, summarizeReceipt, validateLine } from "../receiving-calc";
-import type { TArrival, TLineDraft, TLineErrors } from "../receiving.types";
+import { emptyPart, summarizeReceipt, validateLine } from "../receiving-calc";
+import type { TArrival, TPartDraft, TPartErrors, TPartField } from "../receiving.types";
 import { QualityCheckTable } from "./QualityCheckTable";
 import { ReceiptResult } from "./ReceiptResult";
 
 type TReceiptFormProps = {
   arrival: TArrival;
-  onConfirm: (arrival: TArrival, drafts: Record<string, TLineDraft>) => void;
+  saving: boolean;
+  onConfirm: (
+    arrival: TArrival,
+    drafts: Record<string, TPartDraft[]>,
+    damageNote: string,
+    idempotencyKey: string,
+  ) => void;
 };
 
 const checks = [
@@ -22,13 +28,21 @@ const checks = [
   "Seal and temperature checked",
 ];
 
-// The form is keyed by the arrival, so it starts fresh for each delivery.
+// The form is keyed by the arrival and the receipt count, so every receipt starts fresh. The
+// idempotency key is made once per form: confirming again after a timeout reuses it.
 export function ReceiptForm(props: TReceiptFormProps) {
-  const { arrival, onConfirm } = props;
-  const [drafts, setDrafts] = useState<Record<string, TLineDraft>>(() =>
-    Object.fromEntries(arrival.lines.map((line) => [line.id, emptyDraft(line)])),
+  const { arrival, saving, onConfirm } = props;
+  const [idempotencyKey] = useState(() => crypto.randomUUID());
+  const [drafts, setDrafts] = useState<Record<string, TPartDraft[]>>(() =>
+    Object.fromEntries(
+      arrival.lines.map((line) => [
+        line.purchaseOrderItemId,
+        [emptyPart(line.purchaseOrderItemId, 0)],
+      ]),
+    ),
   );
-  const [errors, setErrors] = useState<Record<string, TLineErrors>>({});
+  const [errors, setErrors] = useState<Record<string, TPartErrors>>({});
+  const [lineErrors, setLineErrors] = useState<Record<string, string>>({});
   const [note, setNote] = useState("");
   const [noteError, setNoteError] = useState("");
   const [formError, setFormError] = useState("");
@@ -36,9 +50,26 @@ export function ReceiptForm(props: TReceiptFormProps) {
 
   const summary = summarizeReceipt(arrival, drafts);
 
-  const handleChange = (lineId: string, field: keyof TLineDraft, value: string) => {
-    setDrafts((current) => ({ ...current, [lineId]: { ...current[lineId], [field]: value } }));
-  };
+  const handleChange = (itemId: string, partKey: string, field: TPartField, value: string) =>
+    setDrafts((current) => ({
+      ...current,
+      [itemId]: current[itemId].map((part) =>
+        part.key === partKey ? { ...part, [field]: value } : part,
+      ),
+    }));
+
+  const handleAddPart = (itemId: string) =>
+    setDrafts((current) => {
+      const parts = current[itemId];
+      const last = Math.max(...parts.map((part) => Number(part.key.split("-").pop())));
+      return { ...current, [itemId]: [...parts, emptyPart(itemId, last + 1)] };
+    });
+
+  const handleRemovePart = (itemId: string, partKey: string) =>
+    setDrafts((current) => ({
+      ...current,
+      [itemId]: current[itemId].filter((part) => part.key !== partKey),
+    }));
 
   const toggleCheck = (label: string) =>
     setTicked((current) =>
@@ -47,21 +78,27 @@ export function ReceiptForm(props: TReceiptFormProps) {
 
   const handleConfirm = () => {
     const today = new Date().toISOString().slice(0, 10);
-    const nextErrors: Record<string, TLineErrors> = {};
+    const nextErrors: Record<string, TPartErrors> = {};
+    const nextLineErrors: Record<string, string> = {};
     for (const line of arrival.lines) {
-      const lineErrors = validateLine(line, drafts[line.id], today);
-      if (Object.keys(lineErrors).length > 0) nextErrors[line.id] = lineErrors;
+      const result = validateLine(line, drafts[line.purchaseOrderItemId], today);
+      Object.assign(nextErrors, result.partErrors);
+      if (result.lineError) nextLineErrors[line.purchaseOrderItemId] = result.lineError;
     }
     setErrors(nextErrors);
+    setLineErrors(nextLineErrors);
 
     const hasDamage = summary.damaged > 0;
     setNoteError(hasDamage && !note.trim() ? "Write what happened to the damaged pieces." : "");
     const hasNothing = summary.good + summary.damaged === 0;
     setFormError(hasNothing ? "Enter the good and damaged pieces for at least one product." : "");
 
-    const isInvalid = Object.keys(nextErrors).length > 0 || (hasDamage && !note.trim());
+    const isInvalid =
+      Object.keys(nextErrors).length > 0 ||
+      Object.keys(nextLineErrors).length > 0 ||
+      (hasDamage && !note.trim());
     if (isInvalid || hasNothing) return;
-    onConfirm(arrival, drafts);
+    onConfirm(arrival, drafts, note, idempotencyKey);
   };
 
   return (
@@ -71,14 +108,17 @@ export function ReceiptForm(props: TReceiptFormProps) {
           <div className="flex flex-col gap-1 p-6 pb-3">
             <h2 className="text-title-md">Quality check</h2>
             <span className="text-body-sm text-muted">
-              {arrival.poNumber} · {arrival.supplierName} → {arrival.warehouseName}
+              {arrival.purchaseOrder.poNumber} · {arrival.supplier.name} → {arrival.warehouse.name}
             </span>
           </div>
           <QualityCheckTable
             lines={arrival.lines}
             drafts={drafts}
             errors={errors}
+            lineErrors={lineErrors}
             onChange={handleChange}
+            onAddPart={handleAddPart}
+            onRemovePart={handleRemovePart}
           />
           <FieldError className="px-6 pb-4">{formError}</FieldError>
           <fieldset className="grid gap-3 border-t border-hairline p-6 sm:grid-cols-2">
@@ -118,7 +158,12 @@ export function ReceiptForm(props: TReceiptFormProps) {
         </section>
       </div>
 
-      <ReceiptResult arrival={arrival} summary={summary} onConfirm={handleConfirm} />
+      <ReceiptResult
+        supplierName={arrival.supplier.name}
+        summary={summary}
+        saving={saving}
+        onConfirm={handleConfirm}
+      />
     </div>
   );
 }

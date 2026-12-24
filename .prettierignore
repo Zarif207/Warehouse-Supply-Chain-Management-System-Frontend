@@ -1,2 +1,5 @@
 .ai/
 public/
+
+# Generated in the backend repository
+mock-data

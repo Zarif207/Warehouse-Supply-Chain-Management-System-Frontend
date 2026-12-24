@@ -1,10 +1,10 @@
-import { Suspense } from "react";
+"use client";
+
+import { Suspense, use } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { ShopsSection } from "./sections/ShopsSection";
-import { ShopsSummary } from "./sections/ShopsSummary";
-import { demoShops } from "./shops.demo";
 
 type TShopsHomeLayoutProps = {
   params: Promise<{ companySlug: string }>;
@@ -20,26 +20,21 @@ export function ShopsHomeLayout(props: TShopsHomeLayoutProps) {
   );
 }
 
-async function ShopsContent(props: TShopsHomeLayoutProps) {
+function ShopsContent(props: TShopsHomeLayoutProps) {
   const { params } = props;
-  const { companySlug } = await params;
-  const { role, permissions } = placeholderSession;
+  const { companySlug } = use(params);
+  const { role, membership } = useWorkspaceSession();
   const isManagement = role !== "staff";
-  const canAdd = isManagement || permissions.includes("take-sales-orders");
+  // F6: staff add shops only when the owner gave them `canAddShops`; the sales rep flag is not enough.
+  const canAdd = isManagement || membership.permissions.canAddShops;
 
   return (
     <div className="flex flex-col gap-8">
       <PageHeader
-        title="Shops and dues"
+        title="Shops & dues"
         description="Money that shops still have to pay. Orders can be delivered and still unpaid."
       />
-      <ShopsSummary shops={demoShops} />
-      <ShopsSection
-        initialShops={demoShops}
-        companySlug={companySlug}
-        canAdd={canAdd}
-        canEdit={isManagement}
-      />
+      <ShopsSection companySlug={companySlug} canAdd={canAdd} canEdit={isManagement} />
     </div>
   );
 }

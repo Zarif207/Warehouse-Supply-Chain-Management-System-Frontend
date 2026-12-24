@@ -39,7 +39,7 @@ scripts/ai-check.mjs               dependency-free AI setup check
 src/
   app/                             route files, layouts and global CSS
   components/                      current starter components
-  lib/api.ts                       current starter fetch helper
+  lib/apiClient.ts                 shared ofetch client for /api/v1
   modules/                         domain feature directories
 package.json                       scripts and declared dependencies
 next.config.ts                     Next.js configuration
@@ -61,7 +61,7 @@ src/app/
     sales-orders, picking, packing, dispatch, transfers, stock-adjustments,
     my-tasks, alerts, reports, ai-assistant, settings
 src/components/                     Hero.tsx, Logo.tsx, Navbar.tsx, RackView.tsx
-src/lib/                            api.ts
+src/lib/                            apiClient.ts, apiClient.server.ts, apiError.ts, mockAdapter.ts, money.ts
 src/modules/
   public/auth/login/                the only module with example source files
   public/landing, public/pricing, public/auth/register-company/
@@ -139,7 +139,7 @@ route page
   → section renders loading, result or error UI
 ```
 
-`src/lib/api.ts` is the current starter helper: it uses `fetch`, reads `NEXT_PUBLIC_API_URL`, and throws a generic error for a non-success response. The Login demo does not call it. The architecture rules describe a future `src/lib/apiClient.ts` using ofetch and module-level services/hooks; that client is not present yet. Do not describe that future path as an implemented Login request.
+`src/lib/apiClient.ts` is the shared ofetch client. The browser calls the relative `/api/v1` and `next.config.ts` rewrites `/api/v1/*` and `/api/auth/*` to `API_PROXY_TARGET`, so the session cookie is first-party. `NEXT_PUBLIC_API_MOCKS=on` lets module services read `mock-data/api` in development only. No module service uses the client yet; pages still read their `*.demo.ts` files. The Login demo does not call it.
 
 ## 6. Starting a feature
 
@@ -155,12 +155,12 @@ route page
 
 | Topic | Documented convention | What exists now |
 |---|---|---|
-| API | Thin per-module services; central client/config; preserve backend response/error shape | Only `src/lib/api.ts` starter helper; no `apiClient`, `src/configs/` or feature services |
-| Validation | Zod schema outside the form component | No schemas, forms or Zod dependency |
+| API | Thin per-module services; central client/config; preserve backend response/error shape | `apiClient`, `apiError`, mock adapter and `src/configs/` exist; no feature services yet |
+| Validation | Zod schema outside the form component | Zod is a dependency (client and env); no form schemas yet |
 | Authentication | Transport is undecided; isolate it in the future API client. Backend permissions are authoritative | Login is text only; no auth flow or route guards |
-| Multi-tenancy | Company slug selects a route, never authorizes. Tenant cache keys include authenticated company ID and role; clear cache on logout/company switch | Dynamic slug routes exist; no session resolver, query client or tenant cache code |
-| Caching | TanStack Query for browser data; do not share tenant data across keys or full route prefetches | TanStack Query is not in `package.json`; no query hooks exist |
-| Errors | Keep failures local to their section, preserve backend messages, separate empty from error UI | No route/section error-boundary files yet; starter `api.ts` currently creates a generic `Error` |
+| Multi-tenancy | Company slug selects a route, never authorizes. Tenant cache keys include authenticated company ID and role; clear cache on logout/company switch | Dynamic slug routes exist; `QueryProvider` and `createApiKeys` exist, and `WorkspaceSessionProvider` resolves the session from `/me` |
+| Caching | TanStack Query for browser data; do not share tenant data across keys or full route prefetches | TanStack Query is in `package.json` with `QueryProvider` in the three layouts; no query hooks exist yet |
+| Errors | Keep failures local to their section, preserve backend messages, separate empty from error UI | No route/section error-boundary files yet; `apiClient` throws a typed `ApiError` (status, code, issues, details, requestId) |
 | Loading | Use route `loading.tsx` and data-area loading UI when feature behavior needs them | No `loading.tsx` files yet |
 | Design system | Team choice: Airbnb, brand `#ff385c`; map tokens once into Tailwind and avoid arbitrary colors/sizes | Theme tokens are built in `src/app/globals.css`; the font is Figtree |
 

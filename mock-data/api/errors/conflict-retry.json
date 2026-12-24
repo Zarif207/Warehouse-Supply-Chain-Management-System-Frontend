@@ -1,0 +1,8 @@
+{
+  "success": false,
+  "statusCode": 409,
+  "code": "CONFLICT_RETRY",
+  "message": "Someone else changed this at the same time. Please try again.",
+  "requestId": "00000000-0000-4000-8000-000000000106",
+  "data": null
+}

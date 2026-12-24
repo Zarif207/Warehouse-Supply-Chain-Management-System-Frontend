@@ -1,0 +1,688 @@
+{
+  "endpoint": "POST /api/v1/sales-orders/{id}/reduce",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/sales-orders/f23b2f07-2b44-4d3a-9e98-10ba508336fc/reduce",
+    "body": {
+      "lines": [
+        {
+          "salesOrderItemId": "c7169927-992a-4b7d-8a33-4de489e676c8",
+          "quantityOrdered": 756
+        },
+        {
+          "salesOrderItemId": "80c150d4-d57a-4b23-8d96-2900d2b3ba40",
+          "quantityOrdered": 12
+        },
+        {
+          "salesOrderItemId": "0f9873ab-2681-4e89-bc73-aeed9f127337",
+          "quantityOrdered": 12
+        },
+        {
+          "salesOrderItemId": "c10acad4-68ae-46c5-aace-a8a371ef20e0",
+          "quantityOrdered": 6
+        },
+        {
+          "salesOrderItemId": "c5d49792-852d-4e8e-a9b8-df1c1c569255",
+          "quantityOrdered": 12
+        },
+        {
+          "salesOrderItemId": "954bdace-df98-4c02-b2c9-dee8b348d8f7",
+          "quantityOrdered": 6
+        },
+        {
+          "salesOrderItemId": "8697eaa6-6c04-4a98-a100-ebf5bf650333",
+          "quantityOrdered": 3
+        },
+        {
+          "salesOrderItemId": "cca2b935-d379-4ef5-9ee6-8c6de1d0bfeb",
+          "quantityOrdered": 24
+        },
+        {
+          "salesOrderItemId": "39bc45ef-cd78-468b-8cd4-187f1a3a94af",
+          "quantityOrdered": 1
+        },
+        {
+          "salesOrderItemId": "49b7baf7-bcc3-48fb-a64b-d2158e840223",
+          "quantityOrdered": 6
+        },
+        {
+          "salesOrderItemId": "d5085997-208a-4d47-8e9d-801984f423af",
+          "quantityOrdered": 24
+        },
+        {
+          "salesOrderItemId": "9ad3b4e6-fd92-4c2f-886e-1e99a64de676",
+          "quantityOrdered": 24
+        },
+        {
+          "salesOrderItemId": "b1edd1d7-8dc7-46b1-8ed1-bc14efd045a9",
+          "quantityOrdered": 12
+        }
+      ]
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Order reduced to available stock",
+    "requestId": "00000000-0000-4000-8000-000000000180",
+    "data": {
+      "id": "f23b2f07-2b44-4d3a-9e98-10ba508336fc",
+      "soNumber": "SO-5475",
+      "shop": {
+        "id": "3aebb635-b88b-43ba-8277-86f18aa9388f",
+        "name": "Rupali Traders",
+        "contactPerson": "Shirin",
+        "phone": "01700002002",
+        "email": "rupali-traders@shops.example.com",
+        "area": "Mohammadpur",
+        "address": "Mohammadpur Bazar, Dhaka",
+        "homeWarehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "assignedSr": {
+          "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+          "name": "Lima"
+        },
+        "creditLimit": "15000.00",
+        "paymentTermsDays": 30,
+        "addedBy": {
+          "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+          "name": "Sadia"
+        },
+        "isActive": true,
+        "createdAt": "2026-10-20T09:00:00.000Z",
+        "updatedAt": "2026-12-02T04:27:00.000Z",
+        "due": "0.00",
+        "balance": "0.00",
+        "oldestUnpaidDays": null,
+        "isOverdue": false
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "DELIVERED",
+      "enteredBy": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "salesRep": {
+        "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+        "name": "Lima"
+      },
+      "confirmedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "confirmedAt": "2026-10-30T09:27:00.000Z",
+      "creditOverrideReason": "Regular shop, pays every month",
+      "subtotalAmount": "80419.00",
+      "discountType": null,
+      "discountValue": null,
+      "discountAmount": "0.00",
+      "discountGivenBy": null,
+      "totalAmount": "80419.00",
+      "amountPaid": "80419.00",
+      "paymentStatus": "PAID",
+      "dueDate": "2026-11-30",
+      "requestedDeliveryDate": "2026-10-31",
+      "deliveredAt": "2026-10-31T07:19:00.000Z",
+      "createdAt": "2026-10-30T08:46:00.000Z",
+      "updatedAt": "2026-12-02T04:27:00.000Z",
+      "isOverdue": false,
+      "lineCount": 13,
+      "pieces": 898,
+      "area": "Mohammadpur",
+      "deliveryAddress": "Mohammadpur Bazar, Dhaka",
+      "notes": null,
+      "items": [
+        {
+          "id": "c7169927-992a-4b7d-8a33-4de489e676c8",
+          "product": {
+            "id": "29e3dfb8-d9cb-4713-ae3e-9ed2bc0c4986",
+            "name": "Cumin Powder 100 g",
+            "sku": "CU-100"
+          },
+          "quantityOrdered": 756,
+          "unitSellingPrice": "95.00",
+          "unitBuyingCost": "74.00",
+          "quantityAccepted": 756,
+          "lineTotal": "71820.00",
+          "available": 433,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "308a1b93-5c8e-40ca-b0f8-f0a3773548c5",
+              "shelf": {
+                "id": "5e59f85e-c907-4828-af04-5c1f2524f3e3",
+                "code": "B-01-04",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "d2b1d964-c79f-4042-a949-14f5103840f3",
+                "batchNumber": "CU100-OP1",
+                "expiryDate": "2026-12-31"
+              },
+              "quantity": 300,
+              "pickedQuantity": 300,
+              "status": "FULFILLED"
+            },
+            {
+              "id": "dcda3bbc-ea99-4cc5-a436-0c2959f49cf2",
+              "shelf": {
+                "id": "5e59f85e-c907-4828-af04-5c1f2524f3e3",
+                "code": "B-01-04",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "8f5dad28-c378-4ea1-a1df-9cf90afba7b2",
+                "batchNumber": "CU100-OP2",
+                "expiryDate": "2027-09-17"
+              },
+              "quantity": 456,
+              "pickedQuantity": 456,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "80c150d4-d57a-4b23-8d96-2900d2b3ba40",
+          "product": {
+            "id": "2867180a-da0a-4d17-bc87-11e08673ff59",
+            "name": "Beauty Soap 100 g",
+            "sku": "BS-100"
+          },
+          "quantityOrdered": 12,
+          "unitSellingPrice": "55.00",
+          "unitBuyingCost": "42.00",
+          "quantityAccepted": 12,
+          "lineTotal": "660.00",
+          "available": 1474,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "b574ed0c-fa85-4e5f-8b39-a34029ba8c3f",
+              "shelf": {
+                "id": "4a61f2df-ef64-4b08-8d0e-7c11f575d4bc",
+                "code": "B-01-01",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "99892e50-45d6-42ae-a7f3-6e72dd046d47",
+                "batchNumber": "BS100-OP1",
+                "expiryDate": "2027-01-14"
+              },
+              "quantity": 12,
+              "pickedQuantity": 12,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "0f9873ab-2681-4e89-bc73-aeed9f127337",
+          "product": {
+            "id": "07b1d20c-cc8c-45f1-8e32-6930cacc82c2",
+            "name": "Lychee Drink 200 ml",
+            "sku": "LD-200"
+          },
+          "quantityOrdered": 12,
+          "unitSellingPrice": "30.00",
+          "unitBuyingCost": "22.00",
+          "quantityAccepted": 12,
+          "lineTotal": "360.00",
+          "available": 175,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "76ebffc3-2683-42a0-9158-a33d389c27b5",
+              "shelf": {
+                "id": "9dad33d4-0524-4246-84ab-694b72d74ea8",
+                "code": "A-04-04",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "49064f9a-5d10-4e3f-9d5a-65f468a57b66",
+                "batchNumber": "LD200-OP1",
+                "expiryDate": "2027-04-20"
+              },
+              "quantity": 12,
+              "pickedQuantity": 12,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "c10acad4-68ae-46c5-aace-a8a371ef20e0",
+          "product": {
+            "id": "af7eb6e6-0816-4429-9e5a-96df3522366a",
+            "name": "Peanut Pack 35 g",
+            "sku": "PN-35"
+          },
+          "quantityOrdered": 6,
+          "unitSellingPrice": "12.00",
+          "unitBuyingCost": "8.00",
+          "quantityAccepted": 6,
+          "lineTotal": "72.00",
+          "available": 316,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "ced07c19-086d-4119-a1df-31f6e46414d0",
+              "shelf": {
+                "id": "c99e7cd3-464d-4be6-8960-6356affb89ae",
+                "code": "A-01-04",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "f37ac0cc-9c73-4d87-a784-72b3f12c688a",
+                "batchNumber": "PN35-OP1",
+                "expiryDate": "2027-08-09"
+              },
+              "quantity": 6,
+              "pickedQuantity": 6,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "c5d49792-852d-4e8e-a9b8-df1c1c569255",
+          "product": {
+            "id": "7765a45d-5c7a-4527-999e-b93d2a758fbc",
+            "name": "Ball Pen Blue, box of 12",
+            "sku": "BP-12"
+          },
+          "quantityOrdered": 12,
+          "unitSellingPrice": "72.00",
+          "unitBuyingCost": "54.00",
+          "quantityAccepted": 12,
+          "lineTotal": "864.00",
+          "available": 196,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "0790023f-7f9d-4541-9cbb-95792d50a6d7",
+              "shelf": {
+                "id": "73536600-ff2d-4b84-9d90-f41f63e0e3cc",
+                "code": "C-02-01",
+                "type": "SHELF"
+              },
+              "batch": null,
+              "quantity": 12,
+              "pickedQuantity": 12,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "954bdace-df98-4c02-b2c9-dee8b348d8f7",
+          "product": {
+            "id": "2cc53ea0-5de3-4116-945c-7c1a892cd4d7",
+            "name": "Miniket Rice 5 kg",
+            "sku": "MR-5K"
+          },
+          "quantityOrdered": 6,
+          "unitSellingPrice": "385.00",
+          "unitBuyingCost": "335.00",
+          "quantityAccepted": 6,
+          "lineTotal": "2310.00",
+          "available": 782,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "fa3144e6-e844-4233-a94e-05a96f1c6bbd",
+              "shelf": {
+                "id": "3bca1119-90b9-43f9-9d9f-033a10331826",
+                "code": "C-01-04",
+                "type": "SHELF"
+              },
+              "batch": null,
+              "quantity": 6,
+              "pickedQuantity": 6,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "8697eaa6-6c04-4a98-a100-ebf5bf650333",
+          "product": {
+            "id": "f15d08df-e752-408b-a45d-cf95f907200a",
+            "name": "Toilet Cleaner 750 ml",
+            "sku": "TC-750"
+          },
+          "quantityOrdered": 3,
+          "unitSellingPrice": "125.00",
+          "unitBuyingCost": "98.00",
+          "quantityAccepted": 3,
+          "lineTotal": "375.00",
+          "available": 679,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "c0f5b05b-9070-4a63-8a4f-64f7fd9387e4",
+              "shelf": {
+                "id": "ecdf8e52-6b78-4a8d-9671-b68fbb478a86",
+                "code": "C-02-03",
+                "type": "SHELF"
+              },
+              "batch": null,
+              "quantity": 3,
+              "pickedQuantity": 3,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "cca2b935-d379-4ef5-9ee6-8c6de1d0bfeb",
+          "product": {
+            "id": "c5844a21-05ba-4af4-af08-3094aac11822",
+            "name": "Potato Chips 25 g",
+            "sku": "PC-25"
+          },
+          "quantityOrdered": 24,
+          "unitSellingPrice": "15.00",
+          "unitBuyingCost": "11.00",
+          "quantityAccepted": 24,
+          "lineTotal": "360.00",
+          "available": 300,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "c45299c3-c49f-4a3b-95a0-d162d1fe9d2c",
+              "shelf": {
+                "id": "771c2c0a-34da-4e0a-b062-33edd5e3305a",
+                "code": "A-02-01",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "0c231395-2677-417f-8b78-c9a8b42ce883",
+                "batchNumber": "PC25-OP1",
+                "expiryDate": "2027-12-22"
+              },
+              "quantity": 24,
+              "pickedQuantity": 24,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "39bc45ef-cd78-468b-8cd4-187f1a3a94af",
+          "product": {
+            "id": "e741cf73-d86c-440a-bde9-80b444208d4c",
+            "name": "Dishwash Liquid 500 ml",
+            "sku": "DL-500"
+          },
+          "quantityOrdered": 1,
+          "unitSellingPrice": "118.00",
+          "unitBuyingCost": "92.00",
+          "quantityAccepted": 1,
+          "lineTotal": "118.00",
+          "available": 705,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "de29427e-7c0f-4dec-9bc4-594845047b01",
+              "shelf": {
+                "id": "54216033-ad23-4d0e-b51a-97c37a148502",
+                "code": "B-03-01",
+                "type": "SHELF"
+              },
+              "batch": null,
+              "quantity": 1,
+              "pickedQuantity": 1,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "49b7baf7-bcc3-48fb-a64b-d2158e840223",
+          "product": {
+            "id": "c2bf7e59-d2d0-4fc7-99bf-75bb43384a16",
+            "name": "Chilli Powder 200 g",
+            "sku": "CP-200"
+          },
+          "quantityOrdered": 6,
+          "unitSellingPrice": "110.00",
+          "unitBuyingCost": "88.00",
+          "quantityAccepted": 6,
+          "lineTotal": "660.00",
+          "available": 810,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "df462763-1edd-4848-9303-94ca51370261",
+              "shelf": {
+                "id": "608924c3-ac5d-43a3-a0d8-78658a5dd726",
+                "code": "A-04-01",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "9610fd05-e76e-4627-aeaa-ba76b309c283",
+                "batchNumber": "CP200-OP1",
+                "expiryDate": "2028-01-22"
+              },
+              "quantity": 6,
+              "pickedQuantity": 6,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "d5085997-208a-4d47-8e9d-801984f423af",
+          "product": {
+            "id": "205c7195-9935-4bf6-b9da-34fdb06d65f3",
+            "name": "Instant Noodles 62 g",
+            "sku": "IN-62"
+          },
+          "quantityOrdered": 24,
+          "unitSellingPrice": "20.00",
+          "unitBuyingCost": "15.00",
+          "quantityAccepted": 24,
+          "lineTotal": "480.00",
+          "available": 440,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "aacb0de3-2122-4886-ad3a-9cb9c687ce70",
+              "shelf": {
+                "id": "3a7f3286-d4df-4c4b-9961-b38d2c81e3be",
+                "code": "B-01-03",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "9472241b-3f7d-494f-a541-fb1e071d7039",
+                "batchNumber": "IN62-OP1",
+                "expiryDate": "2026-12-29"
+              },
+              "quantity": 24,
+              "pickedQuantity": 24,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "9ad3b4e6-fd92-4c2f-886e-1e99a64de676",
+          "product": {
+            "id": "ac350d62-3538-4612-a106-b6172dc1ab32",
+            "name": "Flattened Rice 1 kg",
+            "sku": "FR-1K"
+          },
+          "quantityOrdered": 24,
+          "unitSellingPrice": "75.00",
+          "unitBuyingCost": "58.00",
+          "quantityAccepted": 24,
+          "lineTotal": "1800.00",
+          "available": 510,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "3c3a862e-48a7-4467-ac2d-d625e8cb2f1b",
+              "shelf": {
+                "id": "de3b44a5-30c9-4250-9756-e81ac5e2a797",
+                "code": "B-03-04",
+                "type": "SHELF"
+              },
+              "batch": null,
+              "quantity": 24,
+              "pickedQuantity": 24,
+              "status": "FULFILLED"
+            }
+          ]
+        },
+        {
+          "id": "b1edd1d7-8dc7-46b1-8ed1-bc14efd045a9",
+          "product": {
+            "id": "5ce5c0ba-ae08-4286-802b-f5c53b4b8234",
+            "name": "Chocolate Milk 200 ml",
+            "sku": "CH-200"
+          },
+          "quantityOrdered": 12,
+          "unitSellingPrice": "45.00",
+          "unitBuyingCost": "33.00",
+          "quantityAccepted": 12,
+          "lineTotal": "540.00",
+          "available": 329,
+          "quantityShort": 0,
+          "reservations": [
+            {
+              "id": "0140957b-e8ee-48e5-a405-5d4db8c112d5",
+              "shelf": {
+                "id": "ac4a9bf6-5397-43df-8368-3bc04e4ab5c3",
+                "code": "B-04-01",
+                "type": "SHELF"
+              },
+              "batch": {
+                "id": "8cb758b3-086b-49ee-8480-3001ab66f7f6",
+                "batchNumber": "CH200-OP1",
+                "expiryDate": "2027-12-31"
+              },
+              "quantity": 12,
+              "pickedQuantity": 12,
+              "status": "FULFILLED"
+            }
+          ]
+        }
+      ],
+      "delivery": {
+        "id": "5c963ebc-9e9b-43ae-b46f-a2dfbe12b964",
+        "salesOrder": {
+          "id": "f23b2f07-2b44-4d3a-9e98-10ba508336fc",
+          "soNumber": "SO-5475"
+        },
+        "attemptNo": 1,
+        "assignedTo": {
+          "id": "453863a5-b175-43bb-878c-69168069cc62",
+          "name": "Nasima"
+        },
+        "status": "DELIVERED",
+        "trackingToken": "GbzntQ9rzG0YjzyjQYofMbCvHFcEjAVFC0Db_f7am70",
+        "codeSentAt": "2026-10-31T05:00:00.000Z",
+        "wrongCodeCount": 0,
+        "dispatchedAt": "2026-10-31T05:00:00.000Z",
+        "completedAt": "2026-10-31T07:19:00.000Z",
+        "failureReason": null,
+        "failureOutcome": null,
+        "overrideBy": null,
+        "note": null,
+        "createdAt": "2026-10-30T09:27:00.000Z",
+        "updatedAt": "2026-10-31T07:19:00.000Z",
+        "shop": {
+          "id": "3aebb635-b88b-43ba-8277-86f18aa9388f",
+          "name": "Rupali Traders",
+          "phone": "01700002002",
+          "email": "rupali-traders@shops.example.com",
+          "address": "Mohammadpur Bazar, Dhaka",
+          "area": "Mohammadpur"
+        },
+        "warehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "orderStatus": "DELIVERED",
+        "pieces": 898,
+        "totalAmount": "80419.00",
+        "codeTriesLeft": 5
+      },
+      "invoices": [
+        {
+          "id": "30fbd5df-9257-4fa9-902a-c31c44cc9bff",
+          "invoiceNumber": "INV-5475",
+          "revisionNo": 1,
+          "isCurrent": true
+        }
+      ],
+      "statusHistory": [
+        {
+          "id": "133ec81c-5266-4a98-9ae0-536bc0bcc9e4",
+          "fromStatus": null,
+          "toStatus": "PENDING",
+          "reason": null,
+          "changedBy": {
+            "id": "4c6fd12a-4aad-49da-a563-aba1af291c31",
+            "name": "Lima"
+          },
+          "createdAt": "2026-10-30T08:46:00.000Z"
+        },
+        {
+          "id": "266031bf-0a87-4b25-a2b1-61b2e4b35baa",
+          "fromStatus": "PENDING",
+          "toStatus": "CONFIRMED",
+          "reason": null,
+          "changedBy": {
+            "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+            "name": "Sadia"
+          },
+          "createdAt": "2026-10-30T09:27:00.000Z"
+        },
+        {
+          "id": "ec63e9fd-7591-42f5-8d7b-35d9de26dea9",
+          "fromStatus": "CONFIRMED",
+          "toStatus": "PICKING",
+          "reason": null,
+          "changedBy": {
+            "id": "453863a5-b175-43bb-878c-69168069cc62",
+            "name": "Nasima"
+          },
+          "createdAt": "2026-10-31T03:40:00.000Z"
+        },
+        {
+          "id": "30251d36-35ab-4e8f-8e4d-9496c7fcb58a",
+          "fromStatus": "PICKING",
+          "toStatus": "PACKED",
+          "reason": null,
+          "changedBy": {
+            "id": "453863a5-b175-43bb-878c-69168069cc62",
+            "name": "Nasima"
+          },
+          "createdAt": "2026-10-31T04:30:00.000Z"
+        },
+        {
+          "id": "9d3da489-8108-47b9-85fa-bcf526e2e33d",
+          "fromStatus": "PACKED",
+          "toStatus": "OUT_FOR_DELIVERY",
+          "reason": null,
+          "changedBy": {
+            "id": "453863a5-b175-43bb-878c-69168069cc62",
+            "name": "Nasima"
+          },
+          "createdAt": "2026-10-31T05:00:00.000Z"
+        },
+        {
+          "id": "46148262-7767-41fb-9088-cd1f3ded91fb",
+          "fromStatus": "OUT_FOR_DELIVERY",
+          "toStatus": "DELIVERED",
+          "reason": null,
+          "changedBy": {
+            "id": "453863a5-b175-43bb-878c-69168069cc62",
+            "name": "Nasima"
+          },
+          "createdAt": "2026-10-31T07:19:00.000Z"
+        }
+      ]
+    }
+  }
+}

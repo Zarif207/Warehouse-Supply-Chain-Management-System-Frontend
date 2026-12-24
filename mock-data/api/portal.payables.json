@@ -1,0 +1,53 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Payables loaded",
+  "requestId": "00000000-0000-4000-8000-000000000081",
+  "data": {
+    "supplier": {
+      "id": "f3c75fbe-0960-4123-bd02-ac6cc0eb8a77",
+      "name": "Fresh Foods"
+    },
+    "due": "4000.00",
+    "openingDue": "0.00",
+    "receipts": [
+      {
+        "id": "f79bd661-41c5-4ffd-8cc8-fdc93b10d002",
+        "grnNumber": "GRN-220",
+        "purchaseOrder": {
+          "id": "5ed1cc4c-b7bd-45a7-96b7-82a59953c155",
+          "poNumber": "PO-1046"
+        },
+        "receivedAt": "2026-11-21T05:00:00.000Z",
+        "goodValue": "4500.00"
+      }
+    ],
+    "payments": [],
+    "debitNotes": [
+      {
+        "id": "7709f24e-ff00-4653-b590-a0a5637307bb",
+        "dnNumber": "DN-14",
+        "goodsReceipt": {
+          "id": "f79bd661-41c5-4ffd-8cc8-fdc93b10d002",
+          "grnNumber": "GRN-220"
+        },
+        "product": {
+          "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+          "name": "Mango Juice 250 ml",
+          "sku": "MJ-250"
+        },
+        "quantity": 10,
+        "amount": "500.00",
+        "reason": "crushed cartons",
+        "createdBy": {
+          "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+          "name": "Sadia"
+        },
+        "seenBySupplierAt": "2026-11-22T09:00:00.000Z",
+        "createdAt": "2026-11-22T05:00:00.000Z",
+        "updatedAt": "2026-11-22T05:00:00.000Z"
+      }
+    ]
+  }
+}

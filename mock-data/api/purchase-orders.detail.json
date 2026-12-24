@@ -1,0 +1,347 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Purchase order loaded",
+  "requestId": "00000000-0000-4000-8000-000000000034",
+  "data": {
+    "id": "2b73c733-13f4-4e7f-9a61-b6bc09ecd934",
+    "poNumber": "PO-1063",
+    "supplier": {
+      "id": "49973bbf-3a1b-4125-8412-4d45e2d809e7",
+      "name": "Golden Grain Mills",
+      "email": "orders@golden-grain-mills.example.com",
+      "phone": "01800001003",
+      "usesPortal": true
+    },
+    "warehouse": {
+      "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+      "name": "Dhaka",
+      "code": "DHK"
+    },
+    "status": "PARTLY_RECEIVED",
+    "source": "MANUAL",
+    "totalAmount": "126408.00",
+    "requestedDeliveryDate": "2026-12-18",
+    "promisedDeliveryDate": "2026-12-17",
+    "acceptedVia": "PORTAL",
+    "responseRecordedBy": null,
+    "declineReason": null,
+    "createdBy": {
+      "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+      "name": "Sadia"
+    },
+    "approvedBy": {
+      "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+      "name": "Shakil"
+    },
+    "approvedAt": "2026-12-12T07:41:00.000Z",
+    "sentAt": "2026-12-12T07:41:00.000Z",
+    "respondedAt": "2026-12-12T10:11:00.000Z",
+    "closedAt": null,
+    "createdAt": "2026-12-12T06:11:00.000Z",
+    "updatedAt": "2026-12-17T04:01:00.000Z",
+    "lineCount": 6,
+    "piecesOrdered": 1208,
+    "paidAmount": "0.00",
+    "lateDays": 2,
+    "notes": null,
+    "supplierNote": null,
+    "items": [
+      {
+        "id": "ac933d0d-34a9-4054-8ab8-5195b9016022",
+        "product": {
+          "id": "a77484c4-f539-414f-b8df-4d67d0ce16df",
+          "name": "Atta Flour 2 kg",
+          "sku": "AF-2K"
+        },
+        "quantityOrdered": 144,
+        "unitBuyingPrice": "92.00",
+        "quantityGood": 87,
+        "quantityDamaged": 0,
+        "quantityOutstanding": 57,
+        "lineTotal": "13248.00"
+      },
+      {
+        "id": "5012740e-a805-4fe5-8301-f61ed2ecd77b",
+        "product": {
+          "id": "ac350d62-3538-4612-a106-b6172dc1ab32",
+          "name": "Flattened Rice 1 kg",
+          "sku": "FR-1K"
+        },
+        "quantityOrdered": 260,
+        "unitBuyingPrice": "58.00",
+        "quantityGood": 156,
+        "quantityDamaged": 0,
+        "quantityOutstanding": 104,
+        "lineTotal": "15080.00"
+      },
+      {
+        "id": "419beb32-28ff-4cbc-bd44-b14ea817bab7",
+        "product": {
+          "id": "ba5754b8-d782-4af9-90ef-d6b8322e836f",
+          "name": "Maida Flour 1 kg",
+          "sku": "MF-1K"
+        },
+        "quantityOrdered": 240,
+        "unitBuyingPrice": "56.00",
+        "quantityGood": 144,
+        "quantityDamaged": 0,
+        "quantityOutstanding": 96,
+        "lineTotal": "13440.00"
+      },
+      {
+        "id": "7ae3343b-521e-482a-8052-430375a8c0b1",
+        "product": {
+          "id": "2cc53ea0-5de3-4116-945c-7c1a892cd4d7",
+          "name": "Miniket Rice 5 kg",
+          "sku": "MR-5K"
+        },
+        "quantityOrdered": 184,
+        "unitBuyingPrice": "335.00",
+        "quantityGood": 111,
+        "quantityDamaged": 0,
+        "quantityOutstanding": 73,
+        "lineTotal": "61640.00"
+      },
+      {
+        "id": "3c21da5f-f4f8-40e4-ac72-73278a0e4ada",
+        "product": {
+          "id": "22cc2913-9dcb-4952-b02e-c18068432722",
+          "name": "Chinigura Rice 1 kg",
+          "sku": "CR-1K"
+        },
+        "quantityOrdered": 120,
+        "unitBuyingPrice": "118.00",
+        "quantityGood": 72,
+        "quantityDamaged": 0,
+        "quantityOutstanding": 48,
+        "lineTotal": "14160.00"
+      },
+      {
+        "id": "0b32dddf-3b2d-4fa2-8ecf-9c9be9ecd1df",
+        "product": {
+          "id": "e53db332-6754-4bc6-a798-3e3784c2b28b",
+          "name": "Semolina 500 g",
+          "sku": "SM-500"
+        },
+        "quantityOrdered": 260,
+        "unitBuyingPrice": "34.00",
+        "quantityGood": 156,
+        "quantityDamaged": 0,
+        "quantityOutstanding": 104,
+        "lineTotal": "8840.00"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "4d402701-5a01-4a0a-b0d7-7885cde74df2",
+        "grnNumber": "GRN-235",
+        "purchaseOrder": {
+          "id": "2b73c733-13f4-4e7f-9a61-b6bc09ecd934",
+          "poNumber": "PO-1063"
+        },
+        "warehouse": {
+          "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+          "name": "Dhaka",
+          "code": "DHK"
+        },
+        "receivedBy": {
+          "id": "453863a5-b175-43bb-878c-69168069cc62",
+          "name": "Nasima"
+        },
+        "receivedAt": "2026-12-17T04:01:00.000Z",
+        "damageNote": null,
+        "checklist": {
+          "packagingIntact": true,
+          "labelsMatch": true,
+          "expiryOk": true,
+          "sealOk": true
+        },
+        "createdAt": "2026-12-17T04:01:00.000Z",
+        "updatedAt": "2026-12-17T04:01:00.000Z",
+        "items": [
+          {
+            "id": "0d258aee-d4e2-438f-81ec-5fcae04d7f43",
+            "purchaseOrderItemId": "ac933d0d-34a9-4054-8ab8-5195b9016022",
+            "product": {
+              "id": "a77484c4-f539-414f-b8df-4d67d0ce16df",
+              "name": "Atta Flour 2 kg",
+              "sku": "AF-2K"
+            },
+            "batch": {
+              "id": "4af0b84c-b3ae-4660-99e3-018d2c3de291",
+              "batchNumber": "AF-2710G",
+              "expiryDate": "2027-10-28"
+            },
+            "quantityArrived": 87,
+            "quantityGood": 87,
+            "quantityDamaged": 0,
+            "putawayShelf": {
+              "id": "02ab6a4f-8d49-4cee-97a6-ca585feb8d6f",
+              "code": "A-02-03",
+              "type": "SHELF"
+            }
+          },
+          {
+            "id": "b524c5fd-de44-4283-8a1e-e1ecf2717342",
+            "purchaseOrderItemId": "5012740e-a805-4fe5-8301-f61ed2ecd77b",
+            "product": {
+              "id": "ac350d62-3538-4612-a106-b6172dc1ab32",
+              "name": "Flattened Rice 1 kg",
+              "sku": "FR-1K"
+            },
+            "batch": null,
+            "quantityArrived": 156,
+            "quantityGood": 156,
+            "quantityDamaged": 0,
+            "putawayShelf": {
+              "id": "de3b44a5-30c9-4250-9756-e81ac5e2a797",
+              "code": "B-03-04",
+              "type": "SHELF"
+            }
+          },
+          {
+            "id": "7191f681-f5e5-4a69-9110-7f5183f98d8d",
+            "purchaseOrderItemId": "419beb32-28ff-4cbc-bd44-b14ea817bab7",
+            "product": {
+              "id": "ba5754b8-d782-4af9-90ef-d6b8322e836f",
+              "name": "Maida Flour 1 kg",
+              "sku": "MF-1K"
+            },
+            "batch": {
+              "id": "2b694125-3d2f-4789-8052-ea58a8a8e38f",
+              "batchNumber": "MF-2802A",
+              "expiryDate": "2028-02-19"
+            },
+            "quantityArrived": 144,
+            "quantityGood": 144,
+            "quantityDamaged": 0,
+            "putawayShelf": {
+              "id": "af8df805-b397-42b8-ad62-f20ec1c5b8d2",
+              "code": "A-04-02",
+              "type": "SHELF"
+            }
+          },
+          {
+            "id": "50a14600-0b5c-4ffe-a33c-98810b4b7a7f",
+            "purchaseOrderItemId": "7ae3343b-521e-482a-8052-430375a8c0b1",
+            "product": {
+              "id": "2cc53ea0-5de3-4116-945c-7c1a892cd4d7",
+              "name": "Miniket Rice 5 kg",
+              "sku": "MR-5K"
+            },
+            "batch": null,
+            "quantityArrived": 111,
+            "quantityGood": 111,
+            "quantityDamaged": 0,
+            "putawayShelf": {
+              "id": "3bca1119-90b9-43f9-9d9f-033a10331826",
+              "code": "C-01-04",
+              "type": "SHELF"
+            }
+          },
+          {
+            "id": "5e80bc97-8c62-4d12-ac28-061b59213229",
+            "purchaseOrderItemId": "3c21da5f-f4f8-40e4-ac72-73278a0e4ada",
+            "product": {
+              "id": "22cc2913-9dcb-4952-b02e-c18068432722",
+              "name": "Chinigura Rice 1 kg",
+              "sku": "CR-1K"
+            },
+            "batch": null,
+            "quantityArrived": 72,
+            "quantityGood": 72,
+            "quantityDamaged": 0,
+            "putawayShelf": {
+              "id": "2ef074bd-1d1b-4d1f-a426-978df2ca4d0b",
+              "code": "C-03-03",
+              "type": "SHELF"
+            }
+          },
+          {
+            "id": "fd0f417d-e275-4c16-aedb-f4296fc81678",
+            "purchaseOrderItemId": "0b32dddf-3b2d-4fa2-8ecf-9c9be9ecd1df",
+            "product": {
+              "id": "e53db332-6754-4bc6-a798-3e3784c2b28b",
+              "name": "Semolina 500 g",
+              "sku": "SM-500"
+            },
+            "batch": {
+              "id": "2ae628e5-c016-4ff2-8e9d-764492c59c8b",
+              "batchNumber": "SM-2709H",
+              "expiryDate": "2027-09-29"
+            },
+            "quantityArrived": 156,
+            "quantityGood": 156,
+            "quantityDamaged": 0,
+            "putawayShelf": {
+              "id": "8f793dc7-5879-4c16-84ad-3f889fa942e4",
+              "code": "B-02-01",
+              "type": "SHELF"
+            }
+          }
+        ]
+      }
+    ],
+    "statusHistory": [
+      {
+        "id": "7c1cea10-66f0-49ef-b995-34cf1b3ac9de",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "reason": null,
+        "changedBy": {
+          "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+          "name": "Sadia"
+        },
+        "changedBySupplierAccountId": null,
+        "createdAt": "2026-12-12T06:11:00.000Z"
+      },
+      {
+        "id": "09f96154-092c-4b4f-8824-971ca86124cb",
+        "fromStatus": "DRAFT",
+        "toStatus": "WAITING_FOR_APPROVAL",
+        "reason": null,
+        "changedBy": {
+          "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+          "name": "Sadia"
+        },
+        "changedBySupplierAccountId": null,
+        "createdAt": "2026-12-12T06:31:00.000Z"
+      },
+      {
+        "id": "1c40ec26-b69b-4499-9737-fe178e84afda",
+        "fromStatus": "WAITING_FOR_APPROVAL",
+        "toStatus": "APPROVED",
+        "reason": null,
+        "changedBy": {
+          "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+          "name": "Shakil"
+        },
+        "changedBySupplierAccountId": null,
+        "createdAt": "2026-12-12T07:41:00.000Z"
+      },
+      {
+        "id": "ceb52261-b721-457e-b1cf-20b7b5635c3d",
+        "fromStatus": "APPROVED",
+        "toStatus": "ACCEPTED",
+        "reason": null,
+        "changedBy": null,
+        "changedBySupplierAccountId": "ecdb2d0b-8b97-4fdb-a60e-ca42f04ee251",
+        "createdAt": "2026-12-12T10:11:00.000Z"
+      },
+      {
+        "id": "179653ae-976b-4945-a9c0-f7bb99790925",
+        "fromStatus": "ACCEPTED",
+        "toStatus": "PARTLY_RECEIVED",
+        "reason": null,
+        "changedBy": {
+          "id": "453863a5-b175-43bb-878c-69168069cc62",
+          "name": "Nasima"
+        },
+        "changedBySupplierAccountId": null,
+        "createdAt": "2026-12-17T04:01:00.000Z"
+      }
+    ]
+  }
+}

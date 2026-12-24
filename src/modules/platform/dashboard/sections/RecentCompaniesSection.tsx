@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/table";
 import { formatDate } from "@/lib/formatDate";
 import { CompanyStatusBadge } from "../../companies/CompanyStatusBadge";
-import { planLabels } from "../../companies/company-labels";
+import { getPlanName } from "../../companies/company-labels";
 import type { TCompany } from "../../companies/companies.types";
 
 type TRecentCompaniesSectionProps = {
@@ -45,12 +45,12 @@ export function RecentCompaniesSection(props: TRecentCompaniesSectionProps) {
             {companies.map((company) => (
               <TableRow key={company.id}>
                 <TableCell className="text-title-sm">{company.name}</TableCell>
-                <TableCell>{planLabels[company.plan]}</TableCell>
+                <TableCell>{getPlanName(company)}</TableCell>
                 <TableCell>
                   <CompanyStatusBadge status={company.status} />
                 </TableCell>
                 <TableCell className="whitespace-nowrap text-muted">
-                  {formatDate(company.joinedOn)}
+                  {formatDate(company.createdAt.slice(0, 10))}
                 </TableCell>
               </TableRow>
             ))}

@@ -1,7 +1,8 @@
+"use client";
+
 import { Suspense } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
-import { demoArrivals } from "./receiving.demo";
 import { ReceivingSection } from "./sections/ReceivingSection";
 
 export function ReceivingHomeLayout() {
@@ -9,7 +10,7 @@ export function ReceivingHomeLayout() {
   return (
     <div className="flex flex-col gap-8">
       <Suspense fallback={<ReceivingSkeleton />}>
-        <ReceivingSection initialArrivals={demoArrivals} />
+        <ReceivingSection />
       </Suspense>
     </div>
   );

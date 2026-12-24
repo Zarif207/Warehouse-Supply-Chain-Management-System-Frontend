@@ -1,5 +1,4 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { cn } from "@/lib/cn";
 import type { TSpaceRow } from "../dashboard.types";
 
 type TSpaceUsedSectionProps = {
@@ -29,13 +28,7 @@ export function SpaceUsedSection(props: TSpaceUsedSectionProps) {
               aria-valuemax={100}
               className="h-2 rounded-full bg-surface-strong"
             >
-              <div
-                className={cn(
-                  "h-full rounded-full",
-                  row.tone === "attention" ? "bg-primary" : "bg-ink",
-                )}
-                style={{ width: `${row.share}%` }}
-              />
+              <div className="h-full rounded-full bg-ink" style={{ width: `${row.share}%` }} />
             </div>
             <p className="text-caption-sm text-muted">{row.detail}</p>
           </div>

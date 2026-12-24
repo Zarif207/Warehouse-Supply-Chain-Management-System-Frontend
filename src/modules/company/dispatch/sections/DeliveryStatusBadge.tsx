@@ -1,19 +1,21 @@
 import { Badge } from "@/components/ui/badge";
 import { deliveryStatusLabels } from "../dispatch-status";
-import type { TDeliveryStatus } from "../dispatch.types";
+import type { TDelivery } from "../dispatch.types";
 
 type TDeliveryStatusBadgeProps = {
-  status: TDeliveryStatus;
+  delivery: TDelivery;
 };
 
 export function DeliveryStatusBadge(props: TDeliveryStatusBadgeProps) {
-  const { status } = props;
+  const { delivery } = props;
+  const isQuarantine =
+    delivery.status === "FAILED" && delivery.failureOutcome === "RETURNED_TO_QUARANTINE";
   const variant =
-    status === "failed" || status === "quarantine"
-      ? "error"
-      : status === "out"
-        ? "primary"
-        : "neutral";
+    delivery.status === "FAILED" ? "error" : delivery.status === "OUT" ? "primary" : "neutral";
 
-  return <Badge variant={variant}>{deliveryStatusLabels[status]}</Badge>;
+  return (
+    <Badge variant={variant}>
+      {isQuarantine ? "Back in quarantine" : deliveryStatusLabels[delivery.status]}
+    </Badge>
+  );
 }

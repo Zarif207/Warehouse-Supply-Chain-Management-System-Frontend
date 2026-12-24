@@ -3,35 +3,13 @@
 import Link from "next/link";
 import { useState } from "react";
 import { AUTH_MESSAGES } from "@/modules/public/auth/constants/auth-messages";
-import {
-  SetupSteps,
-  type TSetupStep,
-} from "@/modules/public/auth/register-company/components/SetupSteps";
+import { SetupSteps } from "@/modules/public/auth/register-company/components/SetupSteps";
 import type { TSetupFeedback } from "@/modules/public/auth/register-company/components/SetupFeedback";
 import styles from "@/modules/public/auth/register-company/register-company.module.css";
 import { CompanyAccountStep } from "@/modules/public/auth/register-company/sections/CompanyAccountStep";
-import { WarehouseSetupStep } from "@/modules/public/auth/register-company/sections/WarehouseSetupStep";
 
-/*
- * Create-organization page. The supplied reference design is step 2 of the
- * setup flow ("First warehouse", with "Your company" already complete), so
- * the page lands on that exact screen; Back opens the preserved
- * company-account step in the same shell. No backend is connected yet, so
- * submissions show honest feedback and grant no access (see
- * services/register-company.service.ts).
- */
 export function RegisterCompanySection() {
-  const [currentStep, setCurrentStep] = useState<TSetupStep>(2);
-  const [companyName, setCompanyName] = useState("Rahman Distribution");
-  const [importDemoData, setImportDemoData] = useState(false);
   const [feedback, setFeedback] = useState<TSetupFeedback | null>(null);
-
-  function handleCompanyValidated(name: string, demoData: boolean) {
-    setCompanyName(name);
-    setImportDemoData(demoData);
-    setCurrentStep(2);
-    setFeedback({ variant: "info", message: AUTH_MESSAGES.registrationUnavailable(demoData) });
-  }
 
   function handleHelp() {
     setFeedback({ variant: "info", message: AUTH_MESSAGES.onboardingHelpUnavailable });
@@ -85,27 +63,8 @@ export function RegisterCompanySection() {
       </header>
 
       <div className={styles.content}>
-        <SetupSteps
-          currentStep={currentStep}
-          companyName={companyName}
-          importDemoData={importDemoData}
-        />
-        {currentStep === 2 ? (
-          <WarehouseSetupStep
-            feedback={feedback}
-            onFeedback={setFeedback}
-            onBack={() => {
-              setFeedback(null);
-              setCurrentStep(1);
-            }}
-          />
-        ) : (
-          <CompanyAccountStep
-            feedback={feedback}
-            onFeedback={setFeedback}
-            onValidated={handleCompanyValidated}
-          />
-        )}
+        <SetupSteps currentStep={1} companyName="" importDemoData={false} />
+        <CompanyAccountStep feedback={feedback} onFeedback={setFeedback} />
       </div>
     </main>
   );

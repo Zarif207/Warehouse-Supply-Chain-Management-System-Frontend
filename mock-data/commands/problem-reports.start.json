@@ -1,0 +1,40 @@
+{
+  "endpoint": "POST /api/v1/problem-reports/{id}/start",
+  "note": "The status names wait for Q21.",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/problem-reports/ac9f1e34-6919-435c-a652-193298f13e84/start",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Report in progress",
+    "requestId": "00000000-0000-4000-8000-000000000219",
+    "data": {
+      "id": "ac9f1e34-6919-435c-a652-193298f13e84",
+      "reportedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "subject": "Invoice does not print",
+      "pagePath": "/invoices",
+      "status": "IN_PROGRESS",
+      "closedAt": null,
+      "createdAt": "2026-12-15T05:00:00.000Z",
+      "updatedAt": "2026-12-15T05:00:00.000Z",
+      "replies": [
+        {
+          "id": "168b82fd-ab6b-4947-8068-b8b18ba852f5",
+          "author": {
+            "id": "cc7eaf75-03aa-4e8f-a95a-fab99d09d20f",
+            "name": "Sadia"
+          },
+          "body": "It started this morning.",
+          "createdAt": "2026-12-15T05:00:00.000Z"
+        }
+      ]
+    }
+  }
+}

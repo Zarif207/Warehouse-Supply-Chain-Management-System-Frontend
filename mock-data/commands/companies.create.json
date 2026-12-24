@@ -1,0 +1,36 @@
+{
+  "endpoint": "POST /api/v1/companies",
+  "note": "The order of sign-up and company creation waits for Q7.",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/companies",
+    "body": {
+      "name": "Rupsha Wholesale",
+      "address": null,
+      "city": "Dhaka",
+      "phone": null
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Company created",
+    "requestId": "00000000-0000-4000-8000-000000000111",
+    "data": {
+      "company": {
+        "id": "98acfbf7-d07b-4fa7-add3-b3df2cf3c291",
+        "name": "Rupsha Wholesale",
+        "slug": "rupsha-wholesale"
+      },
+      "subscription": {
+        "id": "577f67a4-b6c0-4f5d-ace7-b3159648998e",
+        "status": "TRIAL",
+        "trialEndsAt": "2027-01-09T05:00:00.000Z",
+        "currentPeriodEnd": null,
+        "provider": null,
+        "plan": null
+      }
+    }
+  }
+}

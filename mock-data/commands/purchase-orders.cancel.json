@@ -1,0 +1,170 @@
+{
+  "endpoint": "POST /api/v1/purchase-orders/{id}/cancel",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/purchase-orders/c09375d4-06b8-471a-9a98-c9646722c827/cancel",
+    "body": {
+      "reason": "Ordered by mistake"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Purchase order cancelled",
+    "requestId": "00000000-0000-4000-8000-000000000165",
+    "data": {
+      "id": "c09375d4-06b8-471a-9a98-c9646722c827",
+      "poNumber": "PO-1062",
+      "supplier": {
+        "id": "b11cb1a3-c9a0-40cf-81ed-638e3410d2b5",
+        "name": "Sunrise Snacks",
+        "email": "orders@sunrise-snacks.example.com",
+        "phone": "01800001005",
+        "usesPortal": true
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "CANCELLED",
+      "source": "MANUAL",
+      "totalAmount": "21224.00",
+      "requestedDeliveryDate": "2026-12-14",
+      "promisedDeliveryDate": null,
+      "acceptedVia": null,
+      "responseRecordedBy": null,
+      "declineReason": null,
+      "createdBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "approvedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "approvedAt": "2026-12-09T08:21:00.000Z",
+      "sentAt": "2026-12-09T08:21:00.000Z",
+      "respondedAt": null,
+      "closedAt": null,
+      "createdAt": "2026-12-09T06:51:00.000Z",
+      "updatedAt": "2026-12-09T11:51:00.000Z",
+      "lineCount": 4,
+      "piecesOrdered": 740,
+      "paidAmount": "0.00",
+      "lateDays": 0,
+      "notes": "Please deliver before noon.",
+      "supplierNote": null,
+      "items": [
+        {
+          "id": "64f90db5-a7f3-48a8-b76e-687b53a874ae",
+          "product": {
+            "id": "47bb8c65-9adc-4d9b-9d2f-810011ee5e1f",
+            "name": "Toast Biscuit 300 g",
+            "sku": "TB-300"
+          },
+          "quantityOrdered": 260,
+          "unitBuyingPrice": "58.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 260,
+          "lineTotal": "15080.00"
+        },
+        {
+          "id": "da845c0f-accd-4406-8600-5284147112c5",
+          "product": {
+            "id": "205c7195-9935-4bf6-b9da-34fdb06d65f3",
+            "name": "Instant Noodles 62 g",
+            "sku": "IN-62"
+          },
+          "quantityOrdered": 144,
+          "unitBuyingPrice": "15.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 144,
+          "lineTotal": "2160.00"
+        },
+        {
+          "id": "d1f236ef-b9a2-45cf-bb70-425c1708c4e8",
+          "product": {
+            "id": "eafa4658-92ac-49d6-8361-d8c2c1aa8263",
+            "name": "Butter Biscuit 80 g",
+            "sku": "BB-80"
+          },
+          "quantityOrdered": 96,
+          "unitBuyingPrice": "14.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 96,
+          "lineTotal": "1344.00"
+        },
+        {
+          "id": "fa4f6be2-fb4d-4d16-861f-3a76b6224cc1",
+          "product": {
+            "id": "c5844a21-05ba-4af4-af08-3094aac11822",
+            "name": "Potato Chips 25 g",
+            "sku": "PC-25"
+          },
+          "quantityOrdered": 240,
+          "unitBuyingPrice": "11.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 240,
+          "lineTotal": "2640.00"
+        }
+      ],
+      "receipts": [],
+      "statusHistory": [
+        {
+          "id": "e700630d-67ed-4978-b5c5-b0f6b7d4b8ca",
+          "fromStatus": null,
+          "toStatus": "DRAFT",
+          "reason": null,
+          "changedBy": {
+            "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+            "name": "Sadia"
+          },
+          "changedBySupplierAccountId": null,
+          "createdAt": "2026-12-09T06:51:00.000Z"
+        },
+        {
+          "id": "e29bf587-57bc-4f3f-9e4f-bc4802834441",
+          "fromStatus": "DRAFT",
+          "toStatus": "WAITING_FOR_APPROVAL",
+          "reason": null,
+          "changedBy": {
+            "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+            "name": "Sadia"
+          },
+          "changedBySupplierAccountId": null,
+          "createdAt": "2026-12-09T07:11:00.000Z"
+        },
+        {
+          "id": "87e23fbc-1a90-4027-a46e-ba0cb2c292c1",
+          "fromStatus": "WAITING_FOR_APPROVAL",
+          "toStatus": "APPROVED",
+          "reason": null,
+          "changedBy": {
+            "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+            "name": "Sadia"
+          },
+          "changedBySupplierAccountId": null,
+          "createdAt": "2026-12-09T08:21:00.000Z"
+        },
+        {
+          "id": "1f799ef7-44bc-499a-a811-f66f1dcc6d5d",
+          "fromStatus": "APPROVED",
+          "toStatus": "CANCELLED",
+          "reason": "Ordered by mistake",
+          "changedBy": {
+            "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+            "name": "Sadia"
+          },
+          "changedBySupplierAccountId": null,
+          "createdAt": "2026-12-09T11:51:00.000Z"
+        }
+      ]
+    }
+  }
+}

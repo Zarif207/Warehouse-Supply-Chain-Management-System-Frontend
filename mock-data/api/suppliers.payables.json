@@ -1,0 +1,166 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Supplier payables loaded",
+  "requestId": "00000000-0000-4000-8000-000000000032",
+  "data": {
+    "supplier": {
+      "id": "80359e05-f2fb-4ff6-b7ce-16e827455bf6",
+      "name": "Padma Dairy Supply"
+    },
+    "due": "231523.00",
+    "openingDue": "18000.00",
+    "receipts": [
+      {
+        "id": "e8689e9a-1000-4003-ace3-19d9d680292a",
+        "grnNumber": "GRN-218",
+        "purchaseOrder": {
+          "id": "63b89fb6-4aea-47ad-a7f3-db83428b98b7",
+          "poNumber": "PO-1047"
+        },
+        "receivedAt": "2026-11-19T05:01:00.000Z",
+        "goodValue": "160696.00"
+      },
+      {
+        "id": "485ce2ef-76ca-4fe6-bf2d-31172849d90d",
+        "grnNumber": "GRN-221",
+        "purchaseOrder": {
+          "id": "03625d50-ac0d-4263-bb3a-1aa342122233",
+          "poNumber": "PO-1049"
+        },
+        "receivedAt": "2026-11-23T04:01:00.000Z",
+        "goodValue": "97924.00"
+      },
+      {
+        "id": "95f8c810-e026-4b28-9f0f-ecb581ad07ec",
+        "grnNumber": "GRN-224",
+        "purchaseOrder": {
+          "id": "03625d50-ac0d-4263-bb3a-1aa342122233",
+          "poNumber": "PO-1049"
+        },
+        "receivedAt": "2026-11-26T04:01:00.000Z",
+        "goodValue": "65067.00"
+      },
+      {
+        "id": "78d5814f-c2a5-4766-8258-d4a245b1ae61",
+        "grnNumber": "GRN-225",
+        "purchaseOrder": {
+          "id": "1248f034-65a1-4813-970e-cecdf731f790",
+          "poNumber": "PO-1052"
+        },
+        "receivedAt": "2026-11-27T05:41:00.000Z",
+        "goodValue": "107081.00"
+      },
+      {
+        "id": "7941e39b-3329-4049-ace2-6ed07f2ccd1e",
+        "grnNumber": "GRN-234",
+        "purchaseOrder": {
+          "id": "c13c7aa4-7967-480c-b936-1a4920df0f23",
+          "poNumber": "PO-1060"
+        },
+        "receivedAt": "2026-12-08T05:09:00.000Z",
+        "goodValue": "100560.00"
+      }
+    ],
+    "payments": [
+      {
+        "id": "9d6e3e53-7797-4822-9ffc-7a44dd908710",
+        "purchaseOrder": {
+          "id": "63b89fb6-4aea-47ad-a7f3-db83428b98b7",
+          "poNumber": "PO-1047"
+        },
+        "amount": "80300.00",
+        "method": "CASH",
+        "paidOn": "2026-12-04",
+        "reference": null,
+        "reversesPaymentId": null,
+        "recordedBy": {
+          "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+          "name": "Shakil"
+        },
+        "createdAt": "2026-12-04T06:01:00.000Z"
+      },
+      {
+        "id": "94df64b6-1bfa-40d6-bb84-b0ea5e5b168e",
+        "purchaseOrder": {
+          "id": "03625d50-ac0d-4263-bb3a-1aa342122233",
+          "poNumber": "PO-1049"
+        },
+        "amount": "97924.00",
+        "method": "BANK_TRANSFER",
+        "paidOn": "2026-12-08",
+        "reference": "TRX761100",
+        "reversesPaymentId": null,
+        "recordedBy": {
+          "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+          "name": "Shakil"
+        },
+        "createdAt": "2026-12-08T05:01:00.000Z"
+      },
+      {
+        "id": "dbcb33f0-d8ec-40ae-b663-536a91a1035e",
+        "purchaseOrder": null,
+        "amount": "9000.00",
+        "method": "BKASH",
+        "paidOn": "2026-12-10",
+        "reference": "TRX550031",
+        "reversesPaymentId": null,
+        "recordedBy": {
+          "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+          "name": "Shakil"
+        },
+        "createdAt": "2026-12-10T10:00:00.000Z"
+      },
+      {
+        "id": "83774bbf-41b1-4e21-9fa2-9c579932cd4d",
+        "purchaseOrder": null,
+        "amount": "-9000.00",
+        "method": "BKASH",
+        "paidOn": "2026-12-10",
+        "reference": "TRX733890",
+        "reversesPaymentId": "dbcb33f0-d8ec-40ae-b663-536a91a1035e",
+        "recordedBy": {
+          "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+          "name": "Shakil"
+        },
+        "createdAt": "2026-12-10T11:00:00.000Z"
+      },
+      {
+        "id": "8b2d402d-2dfd-4dc2-8073-da1a12644d20",
+        "purchaseOrder": {
+          "id": "03625d50-ac0d-4263-bb3a-1aa342122233",
+          "poNumber": "PO-1049"
+        },
+        "amount": "32500.00",
+        "method": "BANK_TRANSFER",
+        "paidOn": "2026-12-11",
+        "reference": "TRX184765",
+        "reversesPaymentId": null,
+        "recordedBy": {
+          "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+          "name": "Shakil"
+        },
+        "createdAt": "2026-12-11T05:01:00.000Z"
+      },
+      {
+        "id": "0af9f410-23c3-433e-b758-3bb4aa3034ce",
+        "purchaseOrder": {
+          "id": "1248f034-65a1-4813-970e-cecdf731f790",
+          "poNumber": "PO-1052"
+        },
+        "amount": "107081.00",
+        "method": "BANK_TRANSFER",
+        "paidOn": "2026-12-12",
+        "reference": "TRX415565",
+        "reversesPaymentId": null,
+        "recordedBy": {
+          "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+          "name": "Shakil"
+        },
+        "createdAt": "2026-12-12T06:41:00.000Z"
+      }
+    ],
+    "debitNotes": []
+  }
+}

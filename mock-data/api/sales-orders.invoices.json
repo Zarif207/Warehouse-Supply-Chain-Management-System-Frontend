@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Invoice versions loaded",
+  "requestId": "00000000-0000-4000-8000-000000000053",
+  "data": [
+    {
+      "id": "70827177-4c45-406b-832e-3afcafb6334a",
+      "invoiceNumber": "INV-5531",
+      "revisionNo": 1,
+      "isCurrent": false,
+      "revisionReason": null,
+      "totalAmount": "1400.00",
+      "createdAt": "2026-11-24T04:00:00.000Z"
+    },
+    {
+      "id": "ee06ad91-29ec-4e4d-b1c6-fe75887b155f",
+      "invoiceNumber": "INV-5531",
+      "revisionNo": 2,
+      "isCurrent": true,
+      "revisionReason": "Revised at delivery",
+      "totalAmount": "1260.00",
+      "createdAt": "2026-11-24T07:00:00.000Z"
+    }
+  ]
+}

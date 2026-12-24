@@ -1,11 +1,14 @@
-import { Search } from "lucide-react";
+import { LogOut, Search } from "lucide-react";
 import { Suspense } from "react";
 import { MobileNavSheet } from "@/components/navigation/MobileNavSheet";
 import { SidebarNavSkeleton } from "@/components/navigation/SidebarNavSkeleton";
 import { CompanySwitcher, CompanySwitcherSkeleton } from "./CompanySwitcher";
 import { WorkspaceNav } from "./WorkspaceNav";
 import type { TStaffPermission, TWorkspaceRole } from "./workspace-nav";
-import { getInitials, roleLabels, type TWorkspaceCompany } from "./workspace-session";
+import { Button } from "@/components/ui/button";
+import { useSignOut } from "@/modules/shared/session/services/session.service.hooks";
+import type { TWorkspaceCompany } from "./session-mapper";
+import { getInitials, roleLabels } from "./workspace-labels";
 import { WorkspaceTopbarLinks } from "./WorkspaceTopbarLinks";
 
 type TWorkspaceTopbarProps = {
@@ -15,9 +18,10 @@ type TWorkspaceTopbarProps = {
   companies: TWorkspaceCompany[];
 };
 
-// Layout follows docs/design Topbar. The Help button joins when the help center is built.
+// Layout follows docs/design Topbar.
 export function WorkspaceTopbar(props: TWorkspaceTopbarProps) {
   const { userName, role, permissions, companies } = props;
+  const signOut = useSignOut();
 
   return (
     <header className="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-3 border-b border-hairline bg-canvas px-4 sm:px-6 lg:px-8">
@@ -56,6 +60,15 @@ export function WorkspaceTopbar(props: TWorkspaceTopbarProps) {
             <span className="text-caption-sm text-muted">{roleLabels[role]}</span>
           </span>
         </div>
+        <Button
+          variant="icon"
+          size="icon"
+          aria-label="Sign out"
+          disabled={signOut.isPending}
+          onClick={() => signOut.mutate()}
+        >
+          <LogOut aria-hidden="true" />
+        </Button>
       </div>
     </header>
   );

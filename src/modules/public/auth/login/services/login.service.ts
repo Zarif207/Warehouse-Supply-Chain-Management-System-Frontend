@@ -1,32 +1,10 @@
-import { AUTH_MESSAGES } from "@/modules/public/auth/constants/auth-messages";
+import { env } from "@/configs/env_config";
+import { authRequest } from "@/lib/authClient";
 
-/*
- * Sign-in service boundary.
- *
- * The backend authentication contract is not defined yet (the Express
- * backend is a separate repo and no login endpoint, session shape or
- * Google provider has been confirmed), so this intentionally does NOT
- * call any endpoint, invent a response, or create a session. When the
- * contract lands, implement signInWithPassword here against
- * NEXT_PUBLIC_API_URL (see src/lib/api.ts) and return the session /
- * workspace redirect target; the form already handles loading, error
- * feedback and the remember-me flag.
- */
-
-export type TLoginCredentials = {
-  email: string;
-  password: string;
-  rememberMe: boolean;
-};
-
-export class LoginUnavailableError extends Error {
-  constructor() {
-    super(AUTH_MESSAGES.loginUnavailable);
-    this.name = "LoginUnavailableError";
-  }
-}
-
-export async function signInWithPassword(credentials: TLoginCredentials): Promise<never> {
-  void credentials;
-  throw new LoginUnavailableError();
+// Signs in with email and password through Better Auth. The cookie is set by the response; nothing
+// is stored by hand. With mocks on there is no auth server, so any credentials succeed.
+// Path assumption: Better Auth `sign-in/email` (backend DM-33 is still pending).
+export async function signIn(input: { email: string; password: string }): Promise<void> {
+  if (env.apiMocks) return;
+  await authRequest("/sign-in/email", input);
 }

@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Plans loaded",
+  "requestId": "00000000-0000-4000-8000-000000000010",
+  "data": [
+    {
+      "id": "b26df938-86a2-41da-b39b-1445ece6988e",
+      "code": "STARTER",
+      "name": "Starter",
+      "monthlyPrice": "500.00",
+      "maxWarehouses": 1,
+      "maxUsers": 5,
+      "isActive": true
+    },
+    {
+      "id": "f06c05c5-faae-4492-9a51-c50b2bd5e841",
+      "code": "BUSINESS",
+      "name": "Business",
+      "monthlyPrice": "1500.00",
+      "maxWarehouses": 5,
+      "maxUsers": 30,
+      "isActive": true
+    }
+  ]
+}

@@ -1,18 +1,31 @@
 import { Check, TriangleAlert } from "lucide-react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { formatCount } from "@/lib/formatNumber";
 import { getDoneCount } from "../picking-scan";
 import type { TPickItem } from "../picking.types";
+import { useResolveMissing } from "../services/picking.service.hooks";
 
 type TPickListProps = {
   items: TPickItem[];
-  currentId: string | undefined;
+  currentKey: string | undefined;
+  // Only the owner and a manager decide what happens to missing pieces.
+  canResolve: boolean;
 };
 
 export function PickList(props: TPickListProps) {
-  const { items, currentId } = props;
+  const { items, currentKey, canResolve } = props;
+  const resolve = useResolveMissing();
   const done = getDoneCount(items);
-  const percent = Math.round((done / items.length) * 100);
+  const percent = items.length === 0 ? 0 : Math.round((done / items.length) * 100);
+
+  const handleResolve = (item: TPickItem, action: "REDUCE_ORDER" | "REALLOCATE") => {
+    const missingLines = item.lines.filter((line) => (line.quantityMissing ?? 0) > 0);
+    Promise.all(missingLines.map((line) => resolve.mutateAsync({ lineId: line.id, action })))
+      .then(() => toast.success("Missing pieces resolved"))
+      .catch((error: Error) => toast.error(error.message));
+  };
 
   return (
     <section className="flex flex-col gap-4 rounded-md border border-hairline bg-canvas p-6">
@@ -35,22 +48,37 @@ export function PickList(props: TPickListProps) {
       <ol className="flex flex-col gap-2">
         {items.map((item, index) => (
           <li
-            key={item.id}
-            aria-current={item.id === currentId ? "step" : undefined}
+            key={item.key}
+            aria-current={item.key === currentKey ? "step" : undefined}
             className={cn(
               "flex items-center gap-3 rounded-md border px-3 py-2 text-body-sm",
-              item.id === currentId ? "border-ink bg-surface-soft" : "border-hairline",
+              item.key === currentKey ? "border-ink bg-surface-soft" : "border-hairline",
               item.status !== "todo" && "text-muted",
             )}
           >
             <StatusMark status={item.status} position={index + 1} />
-            <span className="w-16 shrink-0 text-title-sm tabular-nums">{item.shelf}</span>
+            <span className="w-16 shrink-0 text-title-sm tabular-nums">{item.shelfCode}</span>
             <span className="min-w-0 flex-1 truncate">
-              {item.productName} × {formatCount(item.quantity)}
+              {item.product.name} × {formatCount(item.quantity)}
             </span>
             <span className="hidden shrink-0 sm:inline">
-              {item.orders.map((order) => order.orderNumber).join(", ")}
+              {item.lines.map((line) => line.salesOrder.soNumber).join(", ")}
             </span>
+            {item.status === "missing" && canResolve && (
+              <span className="flex shrink-0 gap-2">
+                {resolveActions.map((action) => (
+                  <Button
+                    key={action.value}
+                    variant="secondary"
+                    size="sm"
+                    disabled={resolve.isPending}
+                    onClick={() => handleResolve(item, action.value)}
+                  >
+                    {action.label}
+                  </Button>
+                ))}
+              </span>
+            )}
           </li>
         ))}
       </ol>
@@ -85,3 +113,8 @@ function StatusMark(props: TStatusMarkProps) {
     </span>
   );
 }
+
+const resolveActions = [
+  { value: "REDUCE_ORDER", label: "Reduce order" },
+  { value: "REALLOCATE", label: "Another shelf" },
+] as const;

@@ -1,43 +1,24 @@
+import { env } from "@/configs/env_config";
+import { authRequest } from "@/lib/authClient";
 import { AUTH_MESSAGES } from "@/modules/public/auth/constants/auth-messages";
 
-/*
- * Create-organization service boundary.
- *
- * The backend contract is not defined yet (the Express backend is a separate
- * repo and no registration, warehouse-setup, session or Google provider
- * contract has been confirmed), so these functions intentionally do NOT call
- * any endpoint, invent a response, create an account/workspace, or grant
- * access. When the contract lands, implement them here against
- * NEXT_PUBLIC_API_URL (see src/lib/api.ts): registerCompany should create the
- * owner account + company and start the 30-day trial, and
- * saveWarehouseSetup should create the first warehouse with its shelf layout
- * (zones × racks × shelves, quarantine area always included) inside that
- * company workspace. The forms already handle validation, loading and error
- * feedback for this.
- */
+export type TSignUpInput = { name: string; email: string; password: string };
 
-export type TRegisterCompanyInput = {
-  companyName: string;
-  email: string;
-  password: string;
-  importDemoData: boolean;
-};
+// Creates the user account. The backend emails a confirmation link, and gives the same answer when
+// the email already has an account. The company itself is created later, by a signed-in user.
+export async function signUp(input: TSignUpInput): Promise<void> {
+  if (env.apiMocks) return;
+  await authRequest("/sign-up/email", input);
+}
 
-export type TWarehouseSetupInput = {
-  warehouseName: string;
-  shortCode: string;
+export type TWarehouseSetupPayload = {
+  name: string;
+  code: string;
   address: string;
   zones: number;
   racksPerZone: number;
   shelvesPerRack: number;
 };
-
-export class RegisterCompanyUnavailableError extends Error {
-  constructor(importDemoData: boolean) {
-    super(AUTH_MESSAGES.registrationUnavailable(importDemoData));
-    this.name = "RegisterCompanyUnavailableError";
-  }
-}
 
 export class WarehouseSetupUnavailableError extends Error {
   constructor() {
@@ -46,11 +27,7 @@ export class WarehouseSetupUnavailableError extends Error {
   }
 }
 
-export async function registerCompany(input: TRegisterCompanyInput): Promise<never> {
-  throw new RegisterCompanyUnavailableError(input.importDemoData);
-}
-
-export async function saveWarehouseSetup(input: TWarehouseSetupInput): Promise<never> {
-  void input;
+export async function saveWarehouseSetup(payload: TWarehouseSetupPayload): Promise<never> {
+  void payload;
   throw new WarehouseSetupUnavailableError();
 }

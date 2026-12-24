@@ -1,4 +1,5 @@
 import { MoreHorizontal } from "lucide-react";
+import { Link } from "@/components/navigation/Link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,17 +16,18 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { formatBdt } from "@/lib/formatNumber";
+import { addMoney, compareMoney, formatMoney } from "@/lib/money";
 import type { TSupplier } from "../suppliers.types";
 
 type TSuppliersTableProps = {
   suppliers: TSupplier[];
+  companySlug: string;
   canEdit: boolean;
   onEdit: (supplier: TSupplier) => void;
 };
 
 export function SuppliersTable(props: TSuppliersTableProps) {
-  const { suppliers, canEdit, onEdit } = props;
+  const { suppliers, companySlug, canEdit, onEdit } = props;
 
   return (
     <Table>
@@ -45,25 +47,33 @@ export function SuppliersTable(props: TSuppliersTableProps) {
           <TableRow key={supplier.id}>
             <TableCell>
               <div className="flex flex-col">
-                <span className="text-title-sm">{supplier.name}</span>
+                <Link
+                  href={`/workspace/${companySlug}/suppliers/${supplier.id}`}
+                  className="text-title-sm hover:underline"
+                >
+                  {supplier.name}
+                </Link>
                 <span className="text-body-sm text-muted">
-                  {supplier.supplies || "No products listed"}
-                  {supplier.usesPortal ? " · portal access on" : ""}
+                  {supplier.productCount === 0
+                    ? "No products listed"
+                    : `${supplier.productCount} products`}
+                  {supplier.portalStatus === "ACTIVE" ? " · portal access on" : ""}
+                  {supplier.portalStatus === "INVITED" ? " · invited to the portal" : ""}
                 </span>
               </div>
             </TableCell>
             <TableCell className="text-right tabular-nums whitespace-nowrap">
-              {formatBdt(supplier.owed)}
+              {formatMoney(addMoney(supplier.due, supplier.totalPaid))}
             </TableCell>
             <TableCell className="text-right tabular-nums whitespace-nowrap">
-              {formatBdt(supplier.paid)}
+              {formatMoney(supplier.totalPaid)}
             </TableCell>
             <TableCell className="text-right">
-              {supplier.payable === 0 ? (
+              {compareMoney(supplier.due, "0") <= 0 ? (
                 <Badge variant="neutral">Paid</Badge>
               ) : (
                 <span className="tabular-nums whitespace-nowrap text-error-strong">
-                  {formatBdt(supplier.payable)}
+                  {formatMoney(supplier.due)}
                 </span>
               )}
             </TableCell>

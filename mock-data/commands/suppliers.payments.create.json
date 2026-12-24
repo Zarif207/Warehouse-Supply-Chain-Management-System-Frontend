@@ -1,0 +1,46 @@
+{
+  "endpoint": "POST /api/v1/suppliers/{id}/payments",
+  "note": "The Idempotency-Key header waits for Q15.",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/suppliers/a0e7b815-a60d-436f-b3db-0ba1259d4243/payments",
+    "headers": {
+      "Idempotency-Key": "one-uuid-per-form-kept-when-retrying"
+    },
+    "body": {
+      "amount": "43976.00",
+      "method": "BANK_TRANSFER",
+      "paidOn": "2026-12-15",
+      "reference": "TRX162639",
+      "purchaseOrderId": "05d04791-6248-4c7f-9586-2cca943a3864"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Payment recorded",
+    "requestId": "00000000-0000-4000-8000-000000000155",
+    "data": {
+      "id": "458c5f23-f02b-4b24-9c47-42be8905b34c",
+      "supplier": {
+        "id": "a0e7b815-a60d-436f-b3db-0ba1259d4243",
+        "name": "Meghna Home Care"
+      },
+      "purchaseOrder": {
+        "id": "05d04791-6248-4c7f-9586-2cca943a3864",
+        "poNumber": "PO-1051"
+      },
+      "amount": "43976.00",
+      "method": "BANK_TRANSFER",
+      "paidOn": "2026-12-15",
+      "reference": "TRX162639",
+      "reversesPaymentId": null,
+      "recordedBy": {
+        "id": "1d6d0e13-1b85-4b06-b4c4-069b6e64cc36",
+        "name": "Shakil"
+      },
+      "createdAt": "2026-12-15T05:36:00.000Z"
+    }
+  }
+}

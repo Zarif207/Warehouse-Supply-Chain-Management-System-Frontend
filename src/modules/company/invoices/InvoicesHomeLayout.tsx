@@ -1,9 +1,10 @@
-import { Suspense } from "react";
+"use client";
+
+import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
-import { placeholderSession } from "@/modules/company/workspace-shell/workspace-session";
-import { demoInvoices } from "./invoices.demo";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { InvoicesSection } from "./sections/InvoicesSection";
 
 type TInvoicesHomeLayoutProps = {
@@ -20,11 +21,11 @@ export function InvoicesHomeLayout(props: TInvoicesHomeLayoutProps) {
   );
 }
 
-async function InvoicesContent(props: TInvoicesHomeLayoutProps) {
+function InvoicesContent(props: TInvoicesHomeLayoutProps) {
   const { params } = props;
-  const { companySlug } = await params;
+  const { companySlug } = use(params);
   const base = `/workspace/${companySlug}`;
-  const { role, permissions } = placeholderSession;
+  const { role, permissions } = useWorkspaceSession();
 
   const canView = role !== "staff" || permissions.includes("take-sales-orders");
   if (!canView) {
@@ -37,7 +38,7 @@ async function InvoicesContent(props: TInvoicesHomeLayoutProps) {
         title="Invoices"
         description="An invoice is made when an order is packed. A return at delivery makes a revised version with the same number."
       />
-      <InvoicesSection invoices={demoInvoices} companySlug={companySlug} />
+      <InvoicesSection companySlug={companySlug} />
     </div>
   );
 }

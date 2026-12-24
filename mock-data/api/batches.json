@@ -1,0 +1,601 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Batches loaded",
+  "requestId": "00000000-0000-4000-8000-000000000025",
+  "data": [
+    {
+      "id": "d46228a1-5d01-4fbe-abfa-7372159674c4",
+      "product": {
+        "id": "396b0a7a-2f8c-4ff2-afd8-376acf7aa3f6",
+        "name": "Coconut Water 330 ml",
+        "sku": "CW-330"
+      },
+      "batchNumber": "CW330-OP1",
+      "expiryDate": "2026-12-15",
+      "supplier": {
+        "id": "f3c75fbe-0960-4123-bd02-ac6cc0eb8a77",
+        "name": "Fresh Foods"
+      },
+      "firstGoodsReceiptId": null,
+      "status": "ACTIVE",
+      "blockedAt": null,
+      "blockedBy": null,
+      "blockReason": null,
+      "createdAt": "2026-10-20T04:00:00.000Z",
+      "updatedAt": "2026-10-20T04:00:00.000Z",
+      "isExpired": true,
+      "isExpiringSoon": false,
+      "stock": {
+        "onHand": 192,
+        "reserved": 0,
+        "available": 0,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "53d7a795-ab15-431f-864f-521e291b74c5",
+      "product": {
+        "id": "1a2c8fea-a0d7-4ba2-8f46-a8e86f29f17a",
+        "name": "Garam Masala 50 g",
+        "sku": "GM-50"
+      },
+      "batchNumber": "GM50-OP1",
+      "expiryDate": "2026-12-15",
+      "supplier": {
+        "id": "abf12dcd-5fdf-4a9a-8cd5-9a4c587fdeb4",
+        "name": "Delta Oil and Spice"
+      },
+      "firstGoodsReceiptId": null,
+      "status": "ACTIVE",
+      "blockedAt": null,
+      "blockedBy": null,
+      "blockReason": null,
+      "createdAt": "2026-10-20T04:00:00.000Z",
+      "updatedAt": "2026-10-20T04:00:00.000Z",
+      "isExpired": true,
+      "isExpiringSoon": false,
+      "stock": {
+        "onHand": 288,
+        "reserved": 0,
+        "available": 0,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "1e21b710-535d-4c02-8b07-02638d68d82f",
+      "product": {
+        "id": "d93070e0-046c-44d3-aaad-eddf85bc3cf4",
+        "name": "Talcum Powder 100 g",
+        "sku": "TC-100"
+      },
+      "batchNumber": "TC100-OP1",
+      "expiryDate": "2026-12-15",
+      "supplier": {
+        "id": "85771224-6c09-4abf-806a-c48e719c0fa4",
+        "name": "Lotus Personal Care"
+      },
+      "firstGoodsReceiptId": null,
+      "status": "ACTIVE",
+      "blockedAt": null,
+      "blockedBy": null,
+      "blockReason": null,
+      "createdAt": "2026-10-20T04:00:00.000Z",
+      "updatedAt": "2026-10-20T04:00:00.000Z",
+      "isExpired": true,
+      "isExpiringSoon": false,
+      "stock": {
+        "onHand": 288,
+        "reserved": 0,
+        "available": 0,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "cc001c72-6ade-484f-93da-84fb065c171a",
+      "product": {
+        "id": "fe515301-e67f-4776-84b5-4aa5ce901c3f",
+        "name": "Turmeric Powder 200 g",
+        "sku": "TP-200"
+      },
+      "batchNumber": "TP-2612B",
+      "expiryDate": "2026-12-27",
+      "supplier": {
+        "id": "abf12dcd-5fdf-4a9a-8cd5-9a4c587fdeb4",
+        "name": "Delta Oil and Spice"
+      },
+      "firstGoodsReceipt": {
+        "id": "b8c34e97-5bfa-49a0-9e8c-a595a8a3ed63",
+        "grnNumber": "GRN-208"
+      },
+      "status": "ACTIVE",
+      "blockedAt": null,
+      "blockedBy": null,
+      "blockReason": null,
+      "createdAt": "2026-11-06T05:28:00.000Z",
+      "updatedAt": "2026-11-06T05:28:00.000Z",
+      "isExpired": false,
+      "isExpiringSoon": true,
+      "stock": {
+        "onHand": 13,
+        "reserved": 0,
+        "available": 13,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "e1f8b89a-7501-4990-889e-1072a073905a",
+      "product": {
+        "id": "97abb8f0-1b06-48eb-8c4f-ce355d9df2c2",
+        "name": "Mustard Oil 500 ml",
+        "sku": "MO-500"
+      },
+      "batchNumber": "MO500-OP1",
+      "expiryDate": "2026-12-28",
+      "supplier": {
+        "id": "abf12dcd-5fdf-4a9a-8cd5-9a4c587fdeb4",
+        "name": "Delta Oil and Spice"
+      },
+      "firstGoodsReceiptId": null,
+      "status": "ACTIVE",
+      "blockedAt": null,
+      "blockedBy": null,
+      "blockReason": null,
+      "createdAt": "2026-10-20T04:00:00.000Z",
+      "updatedAt": "2026-10-20T04:00:00.000Z",
+      "isExpired": false,
+      "isExpiringSoon": true,
+      "stock": {
+        "onHand": 456,
+        "reserved": 16,
+        "available": 440,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "bacb3e5b-6f5e-4802-8b59-ba8b85666d2d",
+      "product": {
+        "id": "e02573a2-d59e-4c89-9cbf-31ca763fb478",
+        "name": "Coconut Hair Oil 200 ml",
+        "sku": "HO-200"
+      },
+      "batchNumber": "HO200-OP1",
+      "expiryDate": "2026-12-28",
+      "supplier": {
+        "id": "85771224-6c09-4abf-806a-c48e719c0fa4",
+        "name": "Lotus Personal Care"
+      },
+      "firstGoodsReceiptId": null,
+      "status": "ACTIVE",
+      "blockedAt": null,
+      "blockedBy": null,
+      "blockReason": null,
+      "createdAt": "2026-10-20T04:00:00.000Z",
+      "updatedAt": "2026-10-20T04:00:00.000Z",
+      "isExpired": false,
+      "isExpiringSoon": true,
+      "stock": {
+        "onHand": 442,
+        "reserved": 4,
+        "available": 438,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "9472241b-3f7d-494f-a541-fb1e071d7039",
+      "product": {
+        "id": "205c7195-9935-4bf6-b9da-34fdb06d65f3",
+        "name": "Instant Noodles 62 g",
+        "sku": "IN-62"
+      },
+      "batchNumber": "IN62-OP1",
+      "expiryDate": "2026-12-29",
+      "supplier": {
+        "id": "b11cb1a3-c9a0-40cf-81ed-638e3410d2b5",
+        "name": "Sunrise Snacks"
+      },
+      "firstGoodsReceiptId": null,
+      "status": "ACTIVE",
+      "blockedAt": null,
+      "blockedBy": null,
+      "blockReason": null,
+      "createdAt": "2026-10-20T04:00:00.000Z",
+      "updatedAt": "2026-10-20T04:00:00.000Z",
+      "isExpired": false,
+      "isExpiringSoon": true,
+      "stock": {
+        "onHand": 72,
+        "reserved": 12,
+        "available": 60,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "d2b1d964-c79f-4042-a949-14f5103840f3",
+      "product": {
+        "id": "29e3dfb8-d9cb-4713-ae3e-9ed2bc0c4986",
+        "name": "Cumin Powder 100 g",
+        "sku": "CU-100"
+      },
+      "batchNumber": "CU100-OP1",
+      "expiryDate": "2026-12-31",
+      "supplier": {
+        "id": "abf12dcd-5fdf-4a9a-8cd5-9a4c587fdeb4",
+        "name": "Delta Oil and Spice"
+      },
+      "firstGoodsReceiptId": null,
+      "status": "ACTIVE",
+      "blockedAt": null,
+      "blockedBy": null,
+      "blockReason": null,
+      "createdAt": "2026-10-20T04:00:00.000Z",
+      "updatedAt": "2026-10-20T04:00:00.000Z",
+      "isExpired": false,
+      "isExpiringSoon": true,
+      "stock": {
+        "onHand": 78,
+        "reserved": 0,
+        "available": 78,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "5aaf7996-792c-4cd3-b1c2-05d0e7f6e985",
+      "product": {
+        "id": "2867180a-da0a-4d17-bc87-11e08673ff59",
+        "name": "Beauty Soap 100 g",
+        "sku": "BS-100"
+      },
+      "batchNumber": "BS-2612E",
+      "expiryDate": "2026-12-31",
+      "supplier": {
+        "id": "85771224-6c09-4abf-806a-c48e719c0fa4",
+        "name": "Lotus Personal Care"
+      },
+      "firstGoodsReceipt": {
+        "id": "ef97b5d2-6958-4d39-94d1-a7cd3a52e84a",
+        "grnNumber": "GRN-204"
+      },
+      "status": "ACTIVE",
+      "blockedAt": null,
+      "blockedBy": null,
+      "blockReason": null,
+      "createdAt": "2026-10-31T05:58:00.000Z",
+      "updatedAt": "2026-10-31T05:58:00.000Z",
+      "isExpired": false,
+      "isExpiringSoon": true,
+      "stock": {
+        "onHand": 0,
+        "reserved": 0,
+        "available": 0,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "fd680552-8c7d-4613-8d59-b4a714628ad2",
+      "product": {
+        "id": "7e4823f3-e880-4055-b5ef-b8ef730a99d4",
+        "name": "Black Tea 400 g",
+        "sku": "BT-400"
+      },
+      "batchNumber": "BT400-OP1",
+      "expiryDate": "2027-01-01",
+      "supplier": {
+        "id": "3e8732a2-1fe8-464f-bae3-fcef09dfadf6",
+        "name": "Bengal Tea and Stationery"
+      },
+      "firstGoodsReceiptId": null,
+      "status": "ACTIVE",
+      "blockedAt": null,
+      "blockedBy": null,
+      "blockReason": null,
+      "createdAt": "2026-10-20T04:00:00.000Z",
+      "updatedAt": "2026-10-20T04:00:00.000Z",
+      "isExpired": false,
+      "isExpiringSoon": true,
+      "stock": {
+        "onHand": 432,
+        "reserved": 10,
+        "available": 422,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "4f30f56d-8878-4700-a4a3-d006b114acbc",
+      "product": {
+        "id": "67cb1ac6-4ed0-425a-93ac-f6efbe67a626",
+        "name": "Condensed Milk 390 g",
+        "sku": "CM-390"
+      },
+      "batchNumber": "CM390-OP1",
+      "expiryDate": "2027-01-02",
+      "supplier": {
+        "id": "80359e05-f2fb-4ff6-b7ce-16e827455bf6",
+        "name": "Padma Dairy Supply"
+      },
+      "firstGoodsReceiptId": null,
+      "status": "ACTIVE",
+      "blockedAt": null,
+      "blockedBy": null,
+      "blockReason": null,
+      "createdAt": "2026-10-20T04:00:00.000Z",
+      "updatedAt": "2026-10-20T04:00:00.000Z",
+      "isExpired": false,
+      "isExpiringSoon": true,
+      "stock": {
+        "onHand": 24,
+        "reserved": 0,
+        "available": 24,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "f7931ef1-05a7-4e6b-85f9-7e70b28ac5cc",
+      "product": {
+        "id": "e53db332-6754-4bc6-a798-3e3784c2b28b",
+        "name": "Semolina 500 g",
+        "sku": "SM-500"
+      },
+      "batchNumber": "SM500-OP1",
+      "expiryDate": "2027-01-05",
+      "supplier": {
+        "id": "49973bbf-3a1b-4125-8412-4d45e2d809e7",
+        "name": "Golden Grain Mills"
+      },
+      "firstGoodsReceiptId": null,
+      "status": "ACTIVE",
+      "blockedAt": null,
+      "blockedBy": null,
+      "blockReason": null,
+      "createdAt": "2026-10-20T04:00:00.000Z",
+      "updatedAt": "2026-10-20T04:00:00.000Z",
+      "isExpired": false,
+      "isExpiringSoon": true,
+      "stock": {
+        "onHand": 146,
+        "reserved": 0,
+        "available": 146,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "45533c5b-684e-4b1c-879d-2a476e2589ce",
+      "product": {
+        "id": "431689f0-b949-49a3-98ab-d43647871220",
+        "name": "Drinking Water 500 ml",
+        "sku": "DW-500"
+      },
+      "batchNumber": "DW500-OP1",
+      "expiryDate": "2027-01-07",
+      "supplier": {
+        "id": "f3c75fbe-0960-4123-bd02-ac6cc0eb8a77",
+        "name": "Fresh Foods"
+      },
+      "firstGoodsReceiptId": null,
+      "status": "ACTIVE",
+      "blockedAt": null,
+      "blockedBy": null,
+      "blockReason": null,
+      "createdAt": "2026-10-20T04:00:00.000Z",
+      "updatedAt": "2026-10-20T04:00:00.000Z",
+      "isExpired": false,
+      "isExpiringSoon": true,
+      "stock": {
+        "onHand": 60,
+        "reserved": 0,
+        "available": 60,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "f6220a93-77da-4b87-8df8-b2cc5685bdc4",
+      "product": {
+        "id": "47bb8c65-9adc-4d9b-9d2f-810011ee5e1f",
+        "name": "Toast Biscuit 300 g",
+        "sku": "TB-300"
+      },
+      "batchNumber": "TB300-OP1",
+      "expiryDate": "2027-01-10",
+      "supplier": {
+        "id": "b11cb1a3-c9a0-40cf-81ed-638e3410d2b5",
+        "name": "Sunrise Snacks"
+      },
+      "firstGoodsReceiptId": null,
+      "status": "ACTIVE",
+      "blockedAt": null,
+      "blockedBy": null,
+      "blockReason": null,
+      "createdAt": "2026-10-20T04:00:00.000Z",
+      "updatedAt": "2026-10-20T04:00:00.000Z",
+      "isExpired": false,
+      "isExpiringSoon": true,
+      "stock": {
+        "onHand": 111,
+        "reserved": 0,
+        "available": 111,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "8706fdb6-c516-4db5-b9e4-20a03d0a3143",
+      "product": {
+        "id": "396b0a7a-2f8c-4ff2-afd8-376acf7aa3f6",
+        "name": "Coconut Water 330 ml",
+        "sku": "CW-330"
+      },
+      "batchNumber": "CW330-OP2",
+      "expiryDate": "2027-01-12",
+      "supplier": {
+        "id": "f3c75fbe-0960-4123-bd02-ac6cc0eb8a77",
+        "name": "Fresh Foods"
+      },
+      "firstGoodsReceiptId": null,
+      "status": "ACTIVE",
+      "blockedAt": null,
+      "blockedBy": null,
+      "blockReason": null,
+      "createdAt": "2026-10-20T04:00:00.000Z",
+      "updatedAt": "2026-12-12T05:00:00.000Z",
+      "isExpired": false,
+      "isExpiringSoon": true,
+      "stock": {
+        "onHand": 192,
+        "reserved": 0,
+        "available": 192,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "3f822934-8d66-46a0-b083-9d3516d64f47",
+      "product": {
+        "id": "1a2c8fea-a0d7-4ba2-8f46-a8e86f29f17a",
+        "name": "Garam Masala 50 g",
+        "sku": "GM-50"
+      },
+      "batchNumber": "GM50-OP2",
+      "expiryDate": "2027-01-12",
+      "supplier": {
+        "id": "abf12dcd-5fdf-4a9a-8cd5-9a4c587fdeb4",
+        "name": "Delta Oil and Spice"
+      },
+      "firstGoodsReceiptId": null,
+      "status": "ACTIVE",
+      "blockedAt": null,
+      "blockedBy": null,
+      "blockReason": null,
+      "createdAt": "2026-10-20T04:00:00.000Z",
+      "updatedAt": "2026-10-20T04:00:00.000Z",
+      "isExpired": false,
+      "isExpiringSoon": true,
+      "stock": {
+        "onHand": 288,
+        "reserved": 0,
+        "available": 288,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "0698a6e8-3bd4-4573-a1e2-bd2f1109e727",
+      "product": {
+        "id": "d93070e0-046c-44d3-aaad-eddf85bc3cf4",
+        "name": "Talcum Powder 100 g",
+        "sku": "TC-100"
+      },
+      "batchNumber": "TC100-OP2",
+      "expiryDate": "2027-01-12",
+      "supplier": {
+        "id": "85771224-6c09-4abf-806a-c48e719c0fa4",
+        "name": "Lotus Personal Care"
+      },
+      "firstGoodsReceiptId": null,
+      "status": "ACTIVE",
+      "blockedAt": null,
+      "blockedBy": null,
+      "blockReason": null,
+      "createdAt": "2026-10-20T04:00:00.000Z",
+      "updatedAt": "2026-10-20T04:00:00.000Z",
+      "isExpired": false,
+      "isExpiringSoon": true,
+      "stock": {
+        "onHand": 288,
+        "reserved": 0,
+        "available": 288,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "2eb6338e-c4ab-4e8f-84de-b97fc272d522",
+      "product": {
+        "id": "eafa4658-92ac-49d6-8361-d8c2c1aa8263",
+        "name": "Butter Biscuit 80 g",
+        "sku": "BB-80"
+      },
+      "batchNumber": "BB80-OP1",
+      "expiryDate": "2027-01-13",
+      "supplier": {
+        "id": "b11cb1a3-c9a0-40cf-81ed-638e3410d2b5",
+        "name": "Sunrise Snacks"
+      },
+      "firstGoodsReceiptId": null,
+      "status": "ACTIVE",
+      "blockedAt": null,
+      "blockedBy": null,
+      "blockReason": null,
+      "createdAt": "2026-10-20T04:00:00.000Z",
+      "updatedAt": "2026-10-20T04:00:00.000Z",
+      "isExpired": false,
+      "isExpiringSoon": true,
+      "stock": {
+        "onHand": 0,
+        "reserved": 0,
+        "available": 0,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "8fdb3fa0-b1df-42ab-b98e-508fb48c09bf",
+      "product": {
+        "id": "07724f19-76eb-47ba-9685-bdaa280b2fbb",
+        "name": "Milk Powder 500 g",
+        "sku": "MP-500"
+      },
+      "batchNumber": "MP500-OP1",
+      "expiryDate": "2027-01-14",
+      "supplier": {
+        "id": "80359e05-f2fb-4ff6-b7ce-16e827455bf6",
+        "name": "Padma Dairy Supply"
+      },
+      "firstGoodsReceiptId": null,
+      "status": "ACTIVE",
+      "blockedAt": null,
+      "blockedBy": null,
+      "blockReason": null,
+      "createdAt": "2026-10-20T04:00:00.000Z",
+      "updatedAt": "2026-10-20T04:00:00.000Z",
+      "isExpired": false,
+      "isExpiringSoon": true,
+      "stock": {
+        "onHand": 461,
+        "reserved": 24,
+        "available": 437,
+        "quarantined": 0
+      }
+    },
+    {
+      "id": "99892e50-45d6-42ae-a7f3-6e72dd046d47",
+      "product": {
+        "id": "2867180a-da0a-4d17-bc87-11e08673ff59",
+        "name": "Beauty Soap 100 g",
+        "sku": "BS-100"
+      },
+      "batchNumber": "BS100-OP1",
+      "expiryDate": "2027-01-14",
+      "supplier": {
+        "id": "85771224-6c09-4abf-806a-c48e719c0fa4",
+        "name": "Lotus Personal Care"
+      },
+      "firstGoodsReceiptId": null,
+      "status": "ACTIVE",
+      "blockedAt": null,
+      "blockedBy": null,
+      "blockReason": null,
+      "createdAt": "2026-10-20T04:00:00.000Z",
+      "updatedAt": "2026-10-20T04:00:00.000Z",
+      "isExpired": false,
+      "isExpiringSoon": true,
+      "stock": {
+        "onHand": 74,
+        "reserved": 62,
+        "available": 12,
+        "quarantined": 0
+      }
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 20,
+    "total": 112,
+    "totalPages": 6
+  }
+}

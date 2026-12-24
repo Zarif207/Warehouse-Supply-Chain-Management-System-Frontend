@@ -1,0 +1,21 @@
+{
+  "endpoint": "POST /api/v1/invitations/lookup",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/invitations/lookup",
+    "body": {
+      "token": "token-from-the-email-link"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Invitation found",
+    "requestId": "00000000-0000-4000-8000-000000000120",
+    "data": {
+      "kind": "EMPLOYEE",
+      "expiresAt": "2026-12-24T04:00:00.000Z"
+    }
+  }
+}

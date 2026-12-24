@@ -1,0 +1,155 @@
+{
+  "endpoint": "POST /api/v1/purchase-orders/{id}/submit",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/purchase-orders/3327c1e1-4973-4639-9a1f-7221f9863109/submit",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Sent for approval",
+    "requestId": "00000000-0000-4000-8000-000000000160",
+    "data": {
+      "id": "3327c1e1-4973-4639-9a1f-7221f9863109",
+      "poNumber": "PO-1069",
+      "supplier": {
+        "id": "abf12dcd-5fdf-4a9a-8cd5-9a4c587fdeb4",
+        "name": "Delta Oil and Spice",
+        "email": "orders@delta-oil-and-spice.example.com",
+        "phone": "01800001004",
+        "usesPortal": false
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "WAITING_FOR_APPROVAL",
+      "source": "MANUAL",
+      "totalAmount": "38644.00",
+      "requestedDeliveryDate": "2026-12-25",
+      "promisedDeliveryDate": null,
+      "acceptedVia": null,
+      "responseRecordedBy": null,
+      "declineReason": null,
+      "createdBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "approvedBy": null,
+      "approvedAt": null,
+      "sentAt": null,
+      "respondedAt": null,
+      "closedAt": null,
+      "createdAt": "2026-12-18T06:04:00.000Z",
+      "updatedAt": "2026-12-18T06:24:00.000Z",
+      "lineCount": 5,
+      "piecesOrdered": 424,
+      "paidAmount": "0.00",
+      "lateDays": 0,
+      "notes": null,
+      "supplierNote": null,
+      "items": [
+        {
+          "id": "9422d60d-2a85-4116-afbd-015feab56cd5",
+          "product": {
+            "id": "fe515301-e67f-4776-84b5-4aa5ce901c3f",
+            "name": "Turmeric Powder 200 g",
+            "sku": "TP-200"
+          },
+          "quantityOrdered": 72,
+          "unitBuyingPrice": "62.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 72,
+          "lineTotal": "4464.00"
+        },
+        {
+          "id": "6c8b2f71-2309-4e57-9c39-b374a502ae18",
+          "product": {
+            "id": "08e0406c-62b6-41c8-8f4b-2d6dc0429a5c",
+            "name": "Iodised Salt 1 kg",
+            "sku": "IS-1K"
+          },
+          "quantityOrdered": 100,
+          "unitBuyingPrice": "31.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 100,
+          "lineTotal": "3100.00"
+        },
+        {
+          "id": "8a2b4971-a139-453c-a26a-e500745403c3",
+          "product": {
+            "id": "c2bf7e59-d2d0-4fc7-99bf-75bb43384a16",
+            "name": "Chilli Powder 200 g",
+            "sku": "CP-200"
+          },
+          "quantityOrdered": 96,
+          "unitBuyingPrice": "88.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 96,
+          "lineTotal": "8448.00"
+        },
+        {
+          "id": "c3796ed2-7d28-418b-8ef0-bcd3d6bcb051",
+          "product": {
+            "id": "6d424ecb-3f0b-44e5-b403-3d8fb9be59df",
+            "name": "Soybean Oil 1 L",
+            "sku": "SO-1L"
+          },
+          "quantityOrdered": 96,
+          "unitBuyingPrice": "162.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 96,
+          "lineTotal": "15552.00"
+        },
+        {
+          "id": "b3f8e99f-384b-4eea-ac61-8addfee1aaa2",
+          "product": {
+            "id": "97abb8f0-1b06-48eb-8c4f-ce355d9df2c2",
+            "name": "Mustard Oil 500 ml",
+            "sku": "MO-500"
+          },
+          "quantityOrdered": 60,
+          "unitBuyingPrice": "118.00",
+          "quantityGood": 0,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 60,
+          "lineTotal": "7080.00"
+        }
+      ],
+      "receipts": [],
+      "statusHistory": [
+        {
+          "id": "e5780d2a-9284-4f50-8b88-a5e7091ad8e0",
+          "fromStatus": null,
+          "toStatus": "DRAFT",
+          "reason": null,
+          "changedBy": {
+            "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+            "name": "Sadia"
+          },
+          "changedBySupplierAccountId": null,
+          "createdAt": "2026-12-18T06:04:00.000Z"
+        },
+        {
+          "id": "7ee103da-b55d-4ab8-8c50-1c34bc180eeb",
+          "fromStatus": "DRAFT",
+          "toStatus": "WAITING_FOR_APPROVAL",
+          "reason": null,
+          "changedBy": {
+            "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+            "name": "Sadia"
+          },
+          "changedBySupplierAccountId": null,
+          "createdAt": "2026-12-18T06:24:00.000Z"
+        }
+      ]
+    }
+  }
+}

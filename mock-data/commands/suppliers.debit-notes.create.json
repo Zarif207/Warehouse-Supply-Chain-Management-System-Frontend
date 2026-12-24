@@ -1,0 +1,44 @@
+{
+  "endpoint": "POST /api/v1/suppliers/{id}/debit-notes",
+  "note": "Which goods may get a debit note waits for Q19.",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/suppliers/abf12dcd-5fdf-4a9a-8cd5-9a4c587fdeb4/debit-notes",
+    "body": {
+      "productId": "29e3dfb8-d9cb-4713-ae3e-9ed2bc0c4986",
+      "quantity": 2,
+      "reason": "Damage found inside sealed cartons"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Debit note created",
+    "requestId": "00000000-0000-4000-8000-000000000157",
+    "data": {
+      "id": "a2d03e3e-7d1c-4cf6-9172-1236935233a8",
+      "dnNumber": "DN-16",
+      "supplier": {
+        "id": "abf12dcd-5fdf-4a9a-8cd5-9a4c587fdeb4",
+        "name": "Delta Oil and Spice"
+      },
+      "goodsReceiptId": null,
+      "product": {
+        "id": "29e3dfb8-d9cb-4713-ae3e-9ed2bc0c4986",
+        "name": "Cumin Powder 100 g",
+        "sku": "CU-100"
+      },
+      "quantity": 2,
+      "amount": "148.00",
+      "reason": "Damage found inside sealed cartons",
+      "createdBy": {
+        "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+        "name": "Imran"
+      },
+      "seenBySupplierAt": null,
+      "createdAt": "2026-12-06T00:45:00.000Z",
+      "updatedAt": "2026-12-06T00:45:00.000Z"
+    }
+  }
+}

@@ -1,8 +1,8 @@
 "use client";
 
 import { Check, ChevronsUpDown } from "lucide-react";
-import { useParams } from "next/navigation";
-import { Link } from "@/components/navigation/Link";
+import { useParams, useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -12,7 +12,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Skeleton } from "@/components/ui/skeleton";
-import { getInitials, type TWorkspaceCompany } from "./workspace-session";
+import { useSwitchCompany } from "@/modules/shared/session/services/session.service.hooks";
+import type { TWorkspaceCompany } from "./session-mapper";
+import { getInitials } from "./workspace-labels";
 
 type TCompanySwitcherProps = {
   companies: TWorkspaceCompany[];
@@ -21,12 +23,14 @@ type TCompanySwitcherProps = {
 export function CompanySwitcher(props: TCompanySwitcherProps) {
   const { companies } = props;
   const { companySlug } = useParams<{ companySlug: string }>();
+  const router = useRouter();
+  const { mutate, isPending } = useSwitchCompany();
   const active = companies.find((company) => company.slug === companySlug);
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="secondary" size="sm" className="max-w-56 justify-between">
+        <Button variant="secondary" size="sm" className="max-w-56 min-w-0 shrink justify-between">
           {active && (
             <span
               className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-micro text-on-primary"
@@ -42,11 +46,20 @@ export function CompanySwitcher(props: TCompanySwitcherProps) {
       <DropdownMenuContent align="start">
         <DropdownMenuLabel>Your companies</DropdownMenuLabel>
         {companies.map((company) => (
-          <DropdownMenuItem key={company.slug} asChild>
-            <Link href={`/workspace/${company.slug}/dashboard`} prefetch={false}>
-              <span className="flex-1 truncate">{company.name}</span>
-              {company.slug === companySlug && <Check className="size-4" aria-hidden="true" />}
-            </Link>
+          <DropdownMenuItem
+            key={company.slug}
+            disabled={isPending}
+            onSelect={() => {
+              if (company.slug === companySlug) return;
+              // The backend changes the active company; the URL follows only after it agrees.
+              mutate(company.id, {
+                onSuccess: () => router.push(`/workspace/${company.slug}/dashboard`),
+                onError: (error) => toast.error(error.message),
+              });
+            }}
+          >
+            <span className="flex-1 truncate">{company.name}</span>
+            {company.slug === companySlug && <Check className="size-4" aria-hidden="true" />}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Supplier home loaded",
+  "requestId": "00000000-0000-4000-8000-000000000082",
+  "data": {
+    "newOrders": 1,
+    "acceptedOrders": 1,
+    "due": "4000.00"
+  }
+}

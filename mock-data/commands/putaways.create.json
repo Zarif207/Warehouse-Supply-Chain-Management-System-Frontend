@@ -1,0 +1,50 @@
+{
+  "endpoint": "POST /api/v1/putaways",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/putaways",
+    "body": {
+      "lines": [
+        {
+          "stockBalanceId": "55affd40-9e51-46ec-bf92-eccf58647a0c",
+          "shelfId": "d424d33c-9935-41c9-9fed-fea4951c7a3d",
+          "quantity": 240
+        }
+      ]
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Goods moved to the shelf",
+    "requestId": "00000000-0000-4000-8000-000000000168",
+    "data": [
+      {
+        "product": {
+          "id": "0493228d-1dc1-4be6-90a8-a2b15c8bdde5",
+          "name": "Hand Wash 200 ml",
+          "sku": "HW-200"
+        },
+        "batch": {
+          "id": "14bd72bc-545d-4c4c-adca-dc14af961adf",
+          "batchNumber": "HW-2712A",
+          "expiryDate": "2027-12-20",
+          "status": "ACTIVE"
+        },
+        "fromShelf": {
+          "id": "8020fc04-4811-4917-9e58-b24d1c11ed28",
+          "code": "RCV",
+          "type": "RECEIVING"
+        },
+        "toShelf": {
+          "id": "d424d33c-9935-41c9-9fed-fea4951c7a3d",
+          "code": "A-01-01",
+          "type": "SHELF"
+        },
+        "quantity": 240,
+        "stillWaiting": 0
+      }
+    ]
+  }
+}

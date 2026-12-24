@@ -15,7 +15,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { formatBdt } from "@/lib/formatNumber";
+import { formatMoney } from "@/lib/money";
+import { getBalanceDue, hasDue } from "../shop-credit";
 import type { TShop } from "../shops.types";
 import { ShopStatusBadge } from "./ShopStatusBadge";
 
@@ -23,11 +24,11 @@ type TShopsTableProps = {
   shops: TShop[];
   companySlug: string;
   canEdit: boolean;
-  onEdit: (shop: TShop) => void;
+  onChangeCredit: (shop: TShop) => void;
 };
 
 export function ShopsTable(props: TShopsTableProps) {
-  const { shops, companySlug, canEdit, onEdit } = props;
+  const { shops, companySlug, canEdit, onChangeCredit } = props;
 
   return (
     <Table>
@@ -56,16 +57,16 @@ export function ShopsTable(props: TShopsTableProps) {
                   {shop.name}
                 </Link>
                 <span className="text-body-sm text-muted">
-                  {shop.area} · {shop.phone}
+                  {[shop.area, shop.phone].filter(Boolean).join(" · ")}
                 </span>
               </div>
             </TableCell>
-            <TableCell>{shop.salesRep}</TableCell>
+            <TableCell>{shop.assignedSr?.name ?? "Not assigned"}</TableCell>
             <TableCell className="text-right tabular-nums whitespace-nowrap">
-              {formatBdt(shop.due)}
+              {hasDue(shop) ? formatMoney(getBalanceDue(shop)) : formatMoney("0")}
             </TableCell>
             <TableCell className="text-right tabular-nums whitespace-nowrap">
-              {formatBdt(shop.creditLimit)}
+              {formatMoney(shop.creditLimit)}
             </TableCell>
             <TableCell className="text-right tabular-nums">
               {shop.oldestUnpaidDays === null ? "—" : `${shop.oldestUnpaidDays} days ago`}
@@ -82,7 +83,9 @@ export function ShopsTable(props: TShopsTableProps) {
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
-                    <DropdownMenuItem onSelect={() => onEdit(shop)}>Edit shop</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => onChangeCredit(shop)}>
+                      Change credit limit
+                    </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               )}

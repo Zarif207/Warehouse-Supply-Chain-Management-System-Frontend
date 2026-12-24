@@ -1,0 +1,189 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Products loaded",
+  "requestId": "00000000-0000-4000-8000-000000000020",
+  "data": [
+    {
+      "id": "d46247bf-f732-4ae1-9169-6cc81897764e",
+      "name": "Mango Juice 250 ml",
+      "sku": "MJ-250",
+      "barcode": "2000000010007",
+      "cartonSize": 24,
+      "sellingPrice": "70.00",
+      "available": 0
+    },
+    {
+      "id": "51da472d-de79-4f41-8beb-6517f64258ff",
+      "name": "Orange Juice 250 ml",
+      "sku": "OJ-250",
+      "barcode": "2000000010014",
+      "cartonSize": 24,
+      "sellingPrice": "68.00",
+      "available": 188
+    },
+    {
+      "id": "07b1d20c-cc8c-45f1-8e32-6930cacc82c2",
+      "name": "Lychee Drink 200 ml",
+      "sku": "LD-200",
+      "barcode": "2000000010021",
+      "cartonSize": 30,
+      "sellingPrice": "30.00",
+      "available": 175
+    },
+    {
+      "id": "431689f0-b949-49a3-98ab-d43647871220",
+      "name": "Drinking Water 500 ml",
+      "sku": "DW-500",
+      "barcode": "2000000010038",
+      "cartonSize": 24,
+      "sellingPrice": "18.00",
+      "available": 193
+    },
+    {
+      "id": "396b0a7a-2f8c-4ff2-afd8-376acf7aa3f6",
+      "name": "Coconut Water 330 ml",
+      "sku": "CW-330",
+      "barcode": "2000000010045",
+      "cartonSize": 24,
+      "sellingPrice": "85.00",
+      "available": 96
+    },
+    {
+      "id": "40e06ec5-569d-457f-8c93-a5a54da26b39",
+      "name": "UHT Milk 500 ml",
+      "sku": "UM-500",
+      "barcode": "2000000010052",
+      "cartonSize": 12,
+      "sellingPrice": "62.00",
+      "available": 531
+    },
+    {
+      "id": "07724f19-76eb-47ba-9685-bdaa280b2fbb",
+      "name": "Milk Powder 500 g",
+      "sku": "MP-500",
+      "barcode": "2000000010069",
+      "cartonSize": 12,
+      "sellingPrice": "415.00",
+      "available": 732
+    },
+    {
+      "id": "df46d3fb-cbd3-4edf-8376-13bc723e5288",
+      "name": "Sweet Yogurt Cup 100 g",
+      "sku": "SY-100",
+      "barcode": "2000000010076",
+      "cartonSize": 24,
+      "sellingPrice": "38.00",
+      "available": 378
+    },
+    {
+      "id": "7a4a7073-b408-44eb-9892-9a14bb602450",
+      "name": "Butter 200 g",
+      "sku": "BT-200",
+      "barcode": "2000000010083",
+      "cartonSize": 20,
+      "sellingPrice": "255.00",
+      "available": 703
+    },
+    {
+      "id": "67cb1ac6-4ed0-425a-93ac-f6efbe67a626",
+      "name": "Condensed Milk 390 g",
+      "sku": "CM-390",
+      "barcode": "2000000010090",
+      "cartonSize": 24,
+      "sellingPrice": "95.00",
+      "available": 436
+    },
+    {
+      "id": "5ce5c0ba-ae08-4286-802b-f5c53b4b8234",
+      "name": "Chocolate Milk 200 ml",
+      "sku": "CH-200",
+      "barcode": "2000000010106",
+      "cartonSize": 24,
+      "sellingPrice": "45.00",
+      "available": 329
+    },
+    {
+      "id": "2cc53ea0-5de3-4116-945c-7c1a892cd4d7",
+      "name": "Miniket Rice 5 kg",
+      "sku": "MR-5K",
+      "barcode": "2000000010113",
+      "cartonSize": 4,
+      "sellingPrice": "385.00",
+      "available": 782
+    },
+    {
+      "id": "22cc2913-9dcb-4952-b02e-c18068432722",
+      "name": "Chinigura Rice 1 kg",
+      "sku": "CR-1K",
+      "barcode": "2000000010120",
+      "cartonSize": 10,
+      "sellingPrice": "145.00",
+      "available": 749
+    },
+    {
+      "id": "a77484c4-f539-414f-b8df-4d67d0ce16df",
+      "name": "Atta Flour 2 kg",
+      "sku": "AF-2K",
+      "barcode": "2000000010137",
+      "cartonSize": 6,
+      "sellingPrice": "112.00",
+      "available": 792
+    },
+    {
+      "id": "ba5754b8-d782-4af9-90ef-d6b8322e836f",
+      "name": "Maida Flour 1 kg",
+      "sku": "MF-1K",
+      "barcode": "2000000010144",
+      "cartonSize": 12,
+      "sellingPrice": "70.00",
+      "available": 546
+    },
+    {
+      "id": "e53db332-6754-4bc6-a798-3e3784c2b28b",
+      "name": "Semolina 500 g",
+      "sku": "SM-500",
+      "barcode": "2000000010151",
+      "cartonSize": 20,
+      "sellingPrice": "44.00",
+      "available": 400
+    },
+    {
+      "id": "ac350d62-3538-4612-a106-b6172dc1ab32",
+      "name": "Flattened Rice 1 kg",
+      "sku": "FR-1K",
+      "barcode": "2000000010168",
+      "cartonSize": 10,
+      "sellingPrice": "75.00",
+      "available": 510
+    },
+    {
+      "id": "6d424ecb-3f0b-44e5-b403-3d8fb9be59df",
+      "name": "Soybean Oil 1 L",
+      "sku": "SO-1L",
+      "barcode": "2000000010175",
+      "cartonSize": 12,
+      "sellingPrice": "180.00",
+      "available": 887
+    },
+    {
+      "id": "97abb8f0-1b06-48eb-8c4f-ce355d9df2c2",
+      "name": "Mustard Oil 500 ml",
+      "sku": "MO-500",
+      "barcode": "2000000010182",
+      "cartonSize": 12,
+      "sellingPrice": "140.00",
+      "available": 1381
+    },
+    {
+      "id": "fe515301-e67f-4776-84b5-4aa5ce901c3f",
+      "name": "Turmeric Powder 200 g",
+      "sku": "TP-200",
+      "barcode": "2000000010199",
+      "cartonSize": 24,
+      "sellingPrice": "80.00",
+      "available": 990
+    }
+  ]
+}

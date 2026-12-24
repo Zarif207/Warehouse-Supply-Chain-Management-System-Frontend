@@ -1,12 +1,17 @@
 import {
   ArrowLeftRight,
   BarChart3,
+  BookOpenCheck,
   Boxes,
   ClipboardCheck,
+  CalendarClock,
   ClipboardList,
   FileText,
+  History,
   LayoutDashboard,
   ListChecks,
+  ScanLine,
+  Layers,
   type LucideIcon,
   Package,
   PackageCheck,
@@ -43,9 +48,8 @@ const ALL: TWorkspaceRole[] = ["owner", "manager", "staff"];
 const MANAGEMENT: TWorkspaceRole[] = ["owner", "manager"];
 
 // Groups and labels follow docs/design Sidebar. Visibility follows the PRD "Roles and permissions"
-// table. This only shapes the menu; the backend authorizes every request. Design items whose page
-// does not exist yet (Reorder planner, Returns, Warehouse map, Batches, Stock movements, Activity)
-// join when their feature is built.
+// table. This only shapes the menu; the backend authorizes every request. The warehouse map
+// is reached from a warehouse, not from the sidebar.
 export const workspaceNav: TWorkspaceNavGroup[] = [
   {
     label: "Overview",
@@ -62,6 +66,12 @@ export const workspaceNav: TWorkspaceNavGroup[] = [
         label: "Purchase orders",
         segment: "purchase-orders",
         icon: ClipboardList,
+        roles: MANAGEMENT,
+      },
+      {
+        label: "Reorder planner",
+        segment: "reorder-planner",
+        icon: CalendarClock,
         roles: MANAGEMENT,
       },
       { label: "Receiving", segment: "receiving", icon: PackageCheck, roles: ALL },
@@ -101,14 +111,23 @@ export const workspaceNav: TWorkspaceNavGroup[] = [
     items: [
       { label: "Products", segment: "products", icon: Package, roles: MANAGEMENT },
       { label: "Inventory", segment: "inventory", icon: Boxes, roles: ALL },
+      { label: "Batches", segment: "batches", icon: Layers, roles: MANAGEMENT },
+      { label: "Scan", segment: "scan", icon: ScanLine, roles: ALL },
       { label: "Transfers", segment: "transfers", icon: ArrowLeftRight, roles: ALL },
       { label: "Stock counts", segment: "stock-adjustments", icon: ClipboardCheck, roles: ALL },
+      {
+        label: "Opening stock",
+        segment: "opening-balances",
+        icon: BookOpenCheck,
+        roles: MANAGEMENT,
+      },
     ],
   },
   {
     label: "Company",
     items: [
       { label: "Reports", segment: "reports", icon: BarChart3, roles: MANAGEMENT },
+      { label: "Activity", segment: "activity", icon: History, roles: MANAGEMENT },
       { label: "Warehouses", segment: "warehouses", icon: Warehouse, roles: ["owner"] },
       { label: "Employees", segment: "employees", icon: Users, roles: ["owner"] },
       { label: "Settings", segment: "settings", icon: Settings, roles: ["owner"] },

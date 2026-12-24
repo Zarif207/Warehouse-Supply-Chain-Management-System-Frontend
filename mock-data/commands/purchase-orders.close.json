@@ -1,0 +1,345 @@
+{
+  "endpoint": "POST /api/v1/purchase-orders/{id}/close",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/purchase-orders/78017bdc-4f19-49d5-8389-060b77b7376d/close",
+    "body": {
+      "reason": "Supplier cannot send the rest"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Purchase order closed",
+    "requestId": "00000000-0000-4000-8000-000000000166",
+    "data": {
+      "id": "78017bdc-4f19-49d5-8389-060b77b7376d",
+      "poNumber": "PO-1036",
+      "supplier": {
+        "id": "b11cb1a3-c9a0-40cf-81ed-638e3410d2b5",
+        "name": "Sunrise Snacks",
+        "email": "orders@sunrise-snacks.example.com",
+        "phone": "01800001005",
+        "usesPortal": true
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "status": "CLOSED",
+      "source": "MANUAL",
+      "totalAmount": "19566.00",
+      "requestedDeliveryDate": "2026-11-05",
+      "promisedDeliveryDate": "2026-11-04",
+      "acceptedVia": "PORTAL",
+      "responseRecordedBy": null,
+      "declineReason": null,
+      "createdBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "approvedBy": {
+        "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+        "name": "Sadia"
+      },
+      "approvedAt": "2026-10-31T07:24:00.000Z",
+      "sentAt": "2026-10-31T07:24:00.000Z",
+      "respondedAt": "2026-10-31T09:54:00.000Z",
+      "closedAt": "2026-11-07T04:08:00.000Z",
+      "createdAt": "2026-10-31T05:54:00.000Z",
+      "updatedAt": "2026-11-07T04:08:00.000Z",
+      "lineCount": 5,
+      "piecesOrdered": 1086,
+      "paidAmount": "0.00",
+      "lateDays": 0,
+      "notes": null,
+      "supplierNote": null,
+      "items": [
+        {
+          "id": "d7adb23d-6dbd-4623-aa7a-35f476c8b7ef",
+          "product": {
+            "id": "205c7195-9935-4bf6-b9da-34fdb06d65f3",
+            "name": "Instant Noodles 62 g",
+            "sku": "IN-62"
+          },
+          "quantityOrdered": 192,
+          "unitBuyingPrice": "15.00",
+          "quantityGood": 116,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 76,
+          "lineTotal": "2880.00"
+        },
+        {
+          "id": "886f06f7-26a7-41ad-a930-419ae316e4f6",
+          "product": {
+            "id": "f92b5789-e0f9-4a2f-b187-8bb9c40ef26a",
+            "name": "Plain Cake 60 g",
+            "sku": "CK-60"
+          },
+          "quantityOrdered": 144,
+          "unitBuyingPrice": "14.00",
+          "quantityGood": 87,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 57,
+          "lineTotal": "2016.00"
+        },
+        {
+          "id": "40bf7bee-e948-4293-b4c7-a9317a784f35",
+          "product": {
+            "id": "af7eb6e6-0816-4429-9e5a-96df3522366a",
+            "name": "Peanut Pack 35 g",
+            "sku": "PN-35"
+          },
+          "quantityOrdered": 240,
+          "unitBuyingPrice": "8.00",
+          "quantityGood": 144,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 96,
+          "lineTotal": "1920.00"
+        },
+        {
+          "id": "b7cd10b2-d9e9-4843-81d2-ee5d44089f3b",
+          "product": {
+            "id": "ba551014-7255-4d19-968a-e0d3d5d15601",
+            "name": "Chanachur 150 g",
+            "sku": "CN-150"
+          },
+          "quantityOrdered": 270,
+          "unitBuyingPrice": "33.00",
+          "quantityGood": 162,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 108,
+          "lineTotal": "8910.00"
+        },
+        {
+          "id": "1d9d2007-315d-46af-b9b5-47d23494910a",
+          "product": {
+            "id": "55f9b964-908a-4a95-b5b0-b3a12fff97f1",
+            "name": "Cream Wafer 45 g",
+            "sku": "WF-45"
+          },
+          "quantityOrdered": 240,
+          "unitBuyingPrice": "16.00",
+          "quantityGood": 144,
+          "quantityDamaged": 0,
+          "quantityOutstanding": 96,
+          "lineTotal": "3840.00"
+        }
+      ],
+      "receipts": [
+        {
+          "id": "b5e574ce-715c-4e75-a62b-e261c7ababf9",
+          "grnNumber": "GRN-206",
+          "purchaseOrder": {
+            "id": "78017bdc-4f19-49d5-8389-060b77b7376d",
+            "poNumber": "PO-1036"
+          },
+          "warehouse": {
+            "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+            "name": "Dhaka",
+            "code": "DHK"
+          },
+          "receivedBy": {
+            "id": "453863a5-b175-43bb-878c-69168069cc62",
+            "name": "Nasima"
+          },
+          "receivedAt": "2026-11-04T04:08:00.000Z",
+          "damageNote": null,
+          "checklist": {
+            "packagingIntact": true,
+            "labelsMatch": true,
+            "expiryOk": true,
+            "sealOk": true
+          },
+          "createdAt": "2026-11-04T04:08:00.000Z",
+          "updatedAt": "2026-11-04T04:08:00.000Z",
+          "items": [
+            {
+              "id": "6c587b0f-9e79-4798-9f7c-04968d1789d8",
+              "purchaseOrderItemId": "d7adb23d-6dbd-4623-aa7a-35f476c8b7ef",
+              "product": {
+                "id": "205c7195-9935-4bf6-b9da-34fdb06d65f3",
+                "name": "Instant Noodles 62 g",
+                "sku": "IN-62"
+              },
+              "batch": {
+                "id": "3d52e709-cc0c-4820-b0ee-e7bece88546b",
+                "batchNumber": "IN-2711D",
+                "expiryDate": "2027-11-17"
+              },
+              "quantityArrived": 116,
+              "quantityGood": 116,
+              "quantityDamaged": 0,
+              "putawayShelf": {
+                "id": "3a7f3286-d4df-4c4b-9961-b38d2c81e3be",
+                "code": "B-01-03",
+                "type": "SHELF"
+              }
+            },
+            {
+              "id": "22b35b03-fcd7-4da7-a9d1-af069f0eb7c5",
+              "purchaseOrderItemId": "886f06f7-26a7-41ad-a930-419ae316e4f6",
+              "product": {
+                "id": "f92b5789-e0f9-4a2f-b187-8bb9c40ef26a",
+                "name": "Plain Cake 60 g",
+                "sku": "CK-60"
+              },
+              "batch": {
+                "id": "31b52db6-f3ec-439e-a80e-f7655dbdba51",
+                "batchNumber": "CK-2802D",
+                "expiryDate": "2028-02-25"
+              },
+              "quantityArrived": 87,
+              "quantityGood": 87,
+              "quantityDamaged": 0,
+              "putawayShelf": {
+                "id": "2d4e081a-e631-4c94-bc08-68c4d9655abe",
+                "code": "C-01-01",
+                "type": "SHELF"
+              }
+            },
+            {
+              "id": "96b9f329-6581-470a-a0d5-07c55cd0cfa0",
+              "purchaseOrderItemId": "40bf7bee-e948-4293-b4c7-a9317a784f35",
+              "product": {
+                "id": "af7eb6e6-0816-4429-9e5a-96df3522366a",
+                "name": "Peanut Pack 35 g",
+                "sku": "PN-35"
+              },
+              "batch": {
+                "id": "329a9ce3-19bb-440e-85be-9b210208126e",
+                "batchNumber": "PN-2705B",
+                "expiryDate": "2027-05-01"
+              },
+              "quantityArrived": 144,
+              "quantityGood": 144,
+              "quantityDamaged": 0,
+              "putawayShelf": {
+                "id": "c99e7cd3-464d-4be6-8960-6356affb89ae",
+                "code": "A-01-04",
+                "type": "SHELF"
+              }
+            },
+            {
+              "id": "b7398003-5e47-4445-9e4c-188fb7e4e2ba",
+              "purchaseOrderItemId": "b7cd10b2-d9e9-4843-81d2-ee5d44089f3b",
+              "product": {
+                "id": "ba551014-7255-4d19-968a-e0d3d5d15601",
+                "name": "Chanachur 150 g",
+                "sku": "CN-150"
+              },
+              "batch": {
+                "id": "b04d1297-6ab3-43c0-886b-318fea0b91f3",
+                "batchNumber": "CN150-OP1",
+                "expiryDate": "2027-07-15"
+              },
+              "quantityArrived": 162,
+              "quantityGood": 162,
+              "quantityDamaged": 0,
+              "putawayShelf": {
+                "id": "b2b2d4ef-9640-4311-8077-95c0feca4119",
+                "code": "A-03-04",
+                "type": "SHELF"
+              }
+            },
+            {
+              "id": "5144052f-82a2-4771-b4c6-c5d838730e22",
+              "purchaseOrderItemId": "1d9d2007-315d-46af-b9b5-47d23494910a",
+              "product": {
+                "id": "55f9b964-908a-4a95-b5b0-b3a12fff97f1",
+                "name": "Cream Wafer 45 g",
+                "sku": "WF-45"
+              },
+              "batch": {
+                "id": "faf5878f-70ac-4ad8-80a1-ca19defb87d1",
+                "batchNumber": "WF45-OP1",
+                "expiryDate": "2028-01-23"
+              },
+              "quantityArrived": 144,
+              "quantityGood": 144,
+              "quantityDamaged": 0,
+              "putawayShelf": {
+                "id": "a09c47f1-bb75-4423-be02-7089b326adda",
+                "code": "B-03-02",
+                "type": "SHELF"
+              }
+            }
+          ]
+        }
+      ],
+      "statusHistory": [
+        {
+          "id": "2d5c8d4b-49d6-4460-99c0-f2790984a306",
+          "fromStatus": null,
+          "toStatus": "DRAFT",
+          "reason": null,
+          "changedBy": {
+            "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+            "name": "Sadia"
+          },
+          "changedBySupplierAccountId": null,
+          "createdAt": "2026-10-31T05:54:00.000Z"
+        },
+        {
+          "id": "1908ce64-c473-4c23-b620-b23d9a21f442",
+          "fromStatus": "DRAFT",
+          "toStatus": "WAITING_FOR_APPROVAL",
+          "reason": null,
+          "changedBy": {
+            "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+            "name": "Sadia"
+          },
+          "changedBySupplierAccountId": null,
+          "createdAt": "2026-10-31T06:14:00.000Z"
+        },
+        {
+          "id": "aad7da1a-58c9-46b8-974b-47f99edec95b",
+          "fromStatus": "WAITING_FOR_APPROVAL",
+          "toStatus": "APPROVED",
+          "reason": null,
+          "changedBy": {
+            "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+            "name": "Sadia"
+          },
+          "changedBySupplierAccountId": null,
+          "createdAt": "2026-10-31T07:24:00.000Z"
+        },
+        {
+          "id": "fab3761d-77e6-4574-9f0a-0999fae0744c",
+          "fromStatus": "APPROVED",
+          "toStatus": "ACCEPTED",
+          "reason": null,
+          "changedBy": null,
+          "changedBySupplierAccountId": "7d9ce526-0efd-4b6c-a41b-14beaffe1ae3",
+          "createdAt": "2026-10-31T09:54:00.000Z"
+        },
+        {
+          "id": "13b43ec0-99d3-450f-8a3e-b285d01f4805",
+          "fromStatus": "ACCEPTED",
+          "toStatus": "PARTLY_RECEIVED",
+          "reason": null,
+          "changedBy": {
+            "id": "453863a5-b175-43bb-878c-69168069cc62",
+            "name": "Nasima"
+          },
+          "changedBySupplierAccountId": null,
+          "createdAt": "2026-11-04T04:08:00.000Z"
+        },
+        {
+          "id": "e039c11d-f3c0-4241-8e16-a2c4418b2dda",
+          "fromStatus": "PARTLY_RECEIVED",
+          "toStatus": "CLOSED",
+          "reason": "Supplier cannot send the rest",
+          "changedBy": {
+            "id": "c83b128e-2a7a-4e96-9ad0-5e8d8e24a9c7",
+            "name": "Sadia"
+          },
+          "changedBySupplierAccountId": null,
+          "createdAt": "2026-11-07T04:08:00.000Z"
+        }
+      ]
+    }
+  }
+}

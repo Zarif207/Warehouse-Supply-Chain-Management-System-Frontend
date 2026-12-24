@@ -1,0 +1,139 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Goods waiting for a shelf loaded",
+  "requestId": "00000000-0000-4000-8000-000000000038",
+  "data": [
+    {
+      "stockBalanceId": "55affd40-9e51-46ec-bf92-eccf58647a0c",
+      "product": {
+        "id": "0493228d-1dc1-4be6-90a8-a2b15c8bdde5",
+        "name": "Hand Wash 200 ml",
+        "sku": "HW-200"
+      },
+      "batch": {
+        "id": "14bd72bc-545d-4c4c-adca-dc14af961adf",
+        "batchNumber": "HW-2712A",
+        "expiryDate": "2027-12-20",
+        "status": "ACTIVE"
+      },
+      "shelf": {
+        "id": "8020fc04-4811-4917-9e58-b24d1c11ed28",
+        "code": "RCV",
+        "type": "RECEIVING"
+      },
+      "onHand": 240,
+      "reserved": 0,
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "suggestedShelf": {
+        "id": "d424d33c-9935-41c9-9fed-fea4951c7a3d",
+        "code": "A-01-01",
+        "type": "SHELF"
+      }
+    },
+    {
+      "stockBalanceId": "ac7c28bc-273b-4e99-810c-4930cf76b7dc",
+      "product": {
+        "id": "2867180a-da0a-4d17-bc87-11e08673ff59",
+        "name": "Beauty Soap 100 g",
+        "sku": "BS-100"
+      },
+      "batch": {
+        "id": "c9d0193d-118d-4aeb-98b1-a6fcbea30dfc",
+        "batchNumber": "BS-2801H",
+        "expiryDate": "2028-01-21",
+        "status": "ACTIVE"
+      },
+      "shelf": {
+        "id": "8020fc04-4811-4917-9e58-b24d1c11ed28",
+        "code": "RCV",
+        "type": "RECEIVING"
+      },
+      "onHand": 288,
+      "reserved": 0,
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "suggestedShelf": {
+        "id": "63dacb60-dbb9-4d66-b534-a0f087fcc3e9",
+        "code": "C-04-03",
+        "type": "SHELF"
+      }
+    },
+    {
+      "stockBalanceId": "6a35daf9-f6b9-4e79-b95a-22ef94c5ef73",
+      "product": {
+        "id": "6d7facf7-44b3-4c64-b5d4-d328eab29ec2",
+        "name": "Shampoo 180 ml",
+        "sku": "SH-180"
+      },
+      "batch": {
+        "id": "0a45e316-3623-4f77-a4c5-85faf034d0da",
+        "batchNumber": "SH-2707H",
+        "expiryDate": "2027-07-12",
+        "status": "ACTIVE"
+      },
+      "shelf": {
+        "id": "8020fc04-4811-4917-9e58-b24d1c11ed28",
+        "code": "RCV",
+        "type": "RECEIVING"
+      },
+      "onHand": 192,
+      "reserved": 0,
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "suggestedShelf": {
+        "id": "d8a52209-6cb4-4047-906b-72fe82e84aea",
+        "code": "B-02-04",
+        "type": "SHELF"
+      }
+    },
+    {
+      "stockBalanceId": "e01585a0-2aa2-443c-b822-99c242456010",
+      "product": {
+        "id": "e02573a2-d59e-4c89-9cbf-31ca763fb478",
+        "name": "Coconut Hair Oil 200 ml",
+        "sku": "HO-200"
+      },
+      "batch": {
+        "id": "5379c3b2-c8de-4e42-8d0d-baa6b631de6f",
+        "batchNumber": "HO-2712E",
+        "expiryDate": "2027-12-30",
+        "status": "ACTIVE"
+      },
+      "shelf": {
+        "id": "8020fc04-4811-4917-9e58-b24d1c11ed28",
+        "code": "RCV",
+        "type": "RECEIVING"
+      },
+      "onHand": 203,
+      "reserved": 0,
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "suggestedShelf": {
+        "id": "022a29fa-defe-43ea-a8de-4bbbbf266bc2",
+        "code": "C-02-02",
+        "type": "SHELF"
+      }
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 20,
+    "total": 4,
+    "totalPages": 1
+  }
+}

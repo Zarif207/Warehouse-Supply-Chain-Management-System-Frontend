@@ -6,10 +6,10 @@ import { isEmail } from "@/lib/validation";
 import { WelcomeMascot } from "@/modules/public/auth/components/WelcomeMascot";
 import styles from "@/modules/public/auth/components/auth-split.module.css";
 import { AUTH_MESSAGES } from "@/modules/public/auth/constants/auth-messages";
-import { requestPasswordRecovery } from "@/modules/public/auth/forgot-password/services/forgot-password.service";
+import { useRequestPasswordReset } from "@/modules/public/auth/forgot-password/services/forgot-password.service.hooks";
 
 type TFeedback = {
-  variant: "info" | "error";
+  variant: "info" | "success" | "error";
   message: string;
 };
 
@@ -21,7 +21,7 @@ export function ForgotPasswordSection() {
   const [email, setEmail] = useState("");
   const [fieldErrors, setFieldErrors] = useState<TFieldErrors>({});
   const [feedback, setFeedback] = useState<TFeedback | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const reset = useRequestPasswordReset();
 
   function validate(): TFieldErrors {
     const errors: TFieldErrors = {};
@@ -33,9 +33,9 @@ export function ForgotPasswordSection() {
     return errors;
   }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (isSubmitting) {
+    if (reset.isPending) {
       return;
     }
 
@@ -47,20 +47,14 @@ export function ForgotPasswordSection() {
     }
 
     setFeedback(null);
-    setIsSubmitting(true);
-    try {
-      // Throws PasswordRecoveryUnavailableError until the backend contract is defined;
-      // no email is sent and no reset token is issued.
-      await requestPasswordRecovery({ email: email.trim() });
-    } catch (error) {
-      setFeedback({
-        variant: "info",
-        message:
-          error instanceof Error ? error.message : AUTH_MESSAGES.passwordRecoveryUnavailable,
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
+    reset.mutate(email.trim(), {
+      onSuccess: () =>
+        setFeedback({
+          variant: "success",
+          message: "If that email has an account, a reset link is on its way.",
+        }),
+      onError: (error) => setFeedback({ variant: "error", message: error.message }),
+    });
   }
 
   function handleHelp() {
@@ -105,6 +99,9 @@ export function ForgotPasswordSection() {
                     if (fieldErrors.email) {
                       setFieldErrors({});
                     }
+                    if (feedback) {
+                      setFeedback(null);
+                    }
                   }}
                   placeholder="you@company.com"
                   autoComplete="email"
@@ -126,13 +123,13 @@ export function ForgotPasswordSection() {
 
           <button
             type="submit"
-            disabled={isSubmitting}
-            aria-busy={isSubmitting || undefined}
+            disabled={reset.isPending}
+            aria-busy={reset.isPending || undefined}
             className={styles.submitButton}
           >
-            {isSubmitting ? "Sending…" : "Send reset instructions"}
+            {reset.isPending ? "Sending…" : "Send reset instructions"}
             <span className={styles.submitArrow} aria-hidden="true">
-              {isSubmitting ? (
+              {reset.isPending ? (
                 <svg
                   className={styles.spinner}
                   width="17"
@@ -186,7 +183,9 @@ export function ForgotPasswordSection() {
               className={
                 feedback.variant === "error"
                   ? `${styles.feedback} ${styles.feedbackError}`
-                  : styles.feedback
+                  : feedback.variant === "success"
+                    ? `${styles.feedback} ${styles.feedbackSuccess}`
+                    : styles.feedback
               }
             >
               {feedback.message}

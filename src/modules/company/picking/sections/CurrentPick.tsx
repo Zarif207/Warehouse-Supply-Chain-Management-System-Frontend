@@ -12,16 +12,19 @@ type TCurrentPickProps = {
   item: TPickItem;
   position: number;
   total: number;
-  onPicked: () => void;
+  saving: boolean;
+  // Gets the code the worker scanned for the product; the server checks it.
+  onPicked: (code: string) => void;
   onMissing: () => void;
 };
 
 // The scan state lives here; the parent remounts this component for every new shelf.
 export function CurrentPick(props: TCurrentPickProps) {
-  const { item, position, total, onPicked, onMissing } = props;
+  const { item, position, total, saving, onPicked, onMissing } = props;
   const [shelfOk, setShelfOk] = useState(false);
   const [productOk, setProductOk] = useState(false);
   const [scan, setScan] = useState("");
+  const [productCode, setProductCode] = useState("");
   const [error, setError] = useState("");
 
   const handleScan = (event: FormEvent<HTMLFormElement>) => {
@@ -29,18 +32,19 @@ export function CurrentPick(props: TCurrentPickProps) {
     if (!shelfOk) {
       // The bin label comes first, so a worker cannot pick from the wrong shelf.
       if (!matchesShelf(item, scan)) {
-        setError(`That is not shelf ${item.shelf}. Scan the label on the bin.`);
+        setError(`That is not shelf ${item.shelfCode}. Scan the label on the bin.`);
         return;
       }
       setShelfOk(true);
     } else {
       if (!matchesProduct(item, scan)) {
         setError(
-          `That product or batch is not accepted. Scan ${item.productName}, batch ${item.batch}.`,
+          `That product or batch is not accepted. Scan ${item.product.name}, batch ${item.batchNumber}.`,
         );
         return;
       }
       setProductOk(true);
+      setProductCode(scan.trim());
     }
     setError("");
     setScan("");
@@ -54,25 +58,22 @@ export function CurrentPick(props: TCurrentPickProps) {
         <span>
           Shelf {position} of {total}
         </span>
-        <span>{item.orders.map((order) => order.orderNumber).join(" and ")}</span>
+        <span>{item.lines.map((line) => line.salesOrder.soNumber).join(" and ")}</span>
       </div>
       <div className="flex flex-wrap items-center gap-4">
-        <span className="rounded-md bg-ink px-4 py-2 text-title-md text-canvas">{item.shelf}</span>
+        <span className="rounded-md bg-ink px-4 py-2 text-title-md text-canvas">
+          {item.shelfCode}
+        </span>
         <div className="flex flex-col">
-          <span className="text-title-md">{item.productName}</span>
+          <span className="text-title-md">{item.product.name}</span>
           <span className="text-body-md">
-            Take <strong>{formatCount(item.quantity)}</strong> · batch {item.batch}
+            Take <strong>{formatCount(item.remaining)}</strong> · batch {item.batchNumber}
           </span>
           <span className="text-body-sm text-muted">
-            {item.orders.map((order) => `${order.quantity} for ${order.shopName}`).join(" · ")}
+            {item.lines.map((line) => `${line.quantity} for ${line.shop.name}`).join(" · ")}
           </span>
         </div>
       </div>
-      {item.notice && (
-        <p className="rounded-md border border-hairline bg-surface-soft p-3 text-body-sm">
-          {item.notice}
-        </p>
-      )}
       <form onSubmit={handleScan} noValidate className="flex flex-col gap-2">
         <Label htmlFor="pick-scan">{step}</Label>
         <div className="relative">
@@ -92,14 +93,15 @@ export function CurrentPick(props: TCurrentPickProps) {
         </div>
         <FieldError>{error}</FieldError>
         <p className="text-body-sm text-muted">
-          Demo codes: shelf {item.shelf}, product {item.sku} or batch {item.batch}.
+          The label shows the shelf {item.shelfCode}, the product code {item.product.sku} and batch{" "}
+          {item.batchNumber}.
         </p>
       </form>
       <div className="flex flex-wrap gap-3">
-        <Button disabled={!productOk} onClick={onPicked}>
-          Confirm {formatCount(item.quantity)} picked
+        <Button disabled={!productOk || saving} onClick={() => onPicked(productCode)}>
+          Confirm {formatCount(item.remaining)} picked
         </Button>
-        <Button variant="secondary" onClick={onMissing}>
+        <Button variant="secondary" disabled={saving} onClick={onMissing}>
           Item missing
         </Button>
       </div>

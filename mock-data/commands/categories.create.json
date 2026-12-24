@@ -1,0 +1,22 @@
+{
+  "endpoint": "POST /api/v1/categories",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/categories",
+    "body": {
+      "name": "Frozen food"
+    }
+  },
+  "response": {
+    "success": true,
+    "statusCode": 201,
+    "code": "CREATED",
+    "message": "Category created",
+    "requestId": "00000000-0000-4000-8000-000000000139",
+    "data": {
+      "id": "00000000-0000-4000-9000-000000000007",
+      "name": "Frozen food",
+      "productCount": 0
+    }
+  }
+}

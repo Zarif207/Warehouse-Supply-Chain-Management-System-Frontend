@@ -1,0 +1,35 @@
+{
+  "endpoint": "POST /api/v1/warehouses/{id}/deactivate",
+  "note": "Closing a site that still has stock or tasks is not decided yet.",
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/warehouses/0ce06a32-51e2-4f81-83e3-892756ebba87/deactivate",
+    "body": null
+  },
+  "response": {
+    "success": true,
+    "statusCode": 200,
+    "code": "OK",
+    "message": "Warehouse deactivated",
+    "requestId": "00000000-0000-4000-8000-000000000124",
+    "data": {
+      "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+      "name": "Chattogram",
+      "code": "CTG",
+      "city": "Chattogram",
+      "address": "Block B, Sagorika Road, Chattogram",
+      "isActive": false,
+      "createdAt": "2026-10-18T03:00:00.000Z",
+      "updatedAt": "2026-10-18T03:00:00.000Z",
+      "managers": [
+        {
+          "id": "614f992e-26dc-42b1-a88b-3745c20e560b",
+          "name": "Imran"
+        }
+      ],
+      "shelvesTotal": 32,
+      "shelvesUsed": 27,
+      "stockValue": "2868404.00"
+    }
+  }
+}

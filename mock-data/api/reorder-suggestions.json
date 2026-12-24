@@ -1,0 +1,515 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Reorder suggestions loaded",
+  "requestId": "00000000-0000-4000-8000-000000000069",
+  "data": [
+    {
+      "product": {
+        "id": "47bb8c65-9adc-4d9b-9d2f-810011ee5e1f",
+        "name": "Toast Biscuit 300 g",
+        "sku": "TB-300"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "supplier": {
+        "id": "b11cb1a3-c9a0-40cf-81ed-638e3410d2b5",
+        "name": "Sunrise Snacks"
+      },
+      "leadTimeDays": 4,
+      "averageDailySales": 8.8,
+      "available": 52,
+      "onOrder": 0,
+      "daysLeft": 5,
+      "hasEnoughData": true,
+      "orderNow": true,
+      "cartonSize": 20,
+      "suggestedQuantity": 260
+    },
+    {
+      "product": {
+        "id": "c416b1e6-923b-4b83-80fe-30f9abd2b3a6",
+        "name": "Exercise Book 120 pages",
+        "sku": "EB-120"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "supplier": {
+        "id": "3e8732a2-1fe8-464f-bae3-fcef09dfadf6",
+        "name": "Bengal Tea and Stationery"
+      },
+      "leadTimeDays": 10,
+      "averageDailySales": 8.8,
+      "available": 72,
+      "onOrder": 180,
+      "daysLeft": 8,
+      "hasEnoughData": true,
+      "orderNow": true,
+      "cartonSize": 60,
+      "suggestedQuantity": 120
+    },
+    {
+      "product": {
+        "id": "f92b5789-e0f9-4a2f-b187-8bb9c40ef26a",
+        "name": "Plain Cake 60 g",
+        "sku": "CK-60"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "supplier": {
+        "id": "b11cb1a3-c9a0-40cf-81ed-638e3410d2b5",
+        "name": "Sunrise Snacks"
+      },
+      "leadTimeDays": 4,
+      "averageDailySales": 8.6,
+      "available": 105,
+      "onOrder": 0,
+      "daysLeft": 12,
+      "hasEnoughData": true,
+      "orderNow": false,
+      "cartonSize": 36,
+      "suggestedQuantity": 0
+    },
+    {
+      "product": {
+        "id": "51da472d-de79-4f41-8beb-6517f64258ff",
+        "name": "Orange Juice 250 ml",
+        "sku": "OJ-250"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "supplier": {
+        "id": "f3c75fbe-0960-4123-bd02-ac6cc0eb8a77",
+        "name": "Fresh Foods"
+      },
+      "leadTimeDays": 7,
+      "averageDailySales": 7.2,
+      "available": 188,
+      "onOrder": 360,
+      "daysLeft": 26,
+      "hasEnoughData": true,
+      "orderNow": false,
+      "cartonSize": 24,
+      "suggestedQuantity": 0
+    },
+    {
+      "product": {
+        "id": "431689f0-b949-49a3-98ab-d43647871220",
+        "name": "Drinking Water 500 ml",
+        "sku": "DW-500"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "supplier": {
+        "id": "f3c75fbe-0960-4123-bd02-ac6cc0eb8a77",
+        "name": "Fresh Foods"
+      },
+      "leadTimeDays": 7,
+      "averageDailySales": 6.8,
+      "available": 193,
+      "onOrder": 456,
+      "daysLeft": 28,
+      "hasEnoughData": true,
+      "orderNow": false,
+      "cartonSize": 24,
+      "suggestedQuantity": 0
+    },
+    {
+      "product": {
+        "id": "07b1d20c-cc8c-45f1-8e32-6930cacc82c2",
+        "name": "Lychee Drink 200 ml",
+        "sku": "LD-200"
+      },
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "supplier": {
+        "id": "f3c75fbe-0960-4123-bd02-ac6cc0eb8a77",
+        "name": "Fresh Foods"
+      },
+      "leadTimeDays": 7,
+      "averageDailySales": 7.8,
+      "available": 234,
+      "onOrder": 0,
+      "daysLeft": 30,
+      "hasEnoughData": true,
+      "orderNow": false,
+      "cartonSize": 30,
+      "suggestedQuantity": 0
+    },
+    {
+      "product": {
+        "id": "7765a45d-5c7a-4527-999e-b93d2a758fbc",
+        "name": "Ball Pen Blue, box of 12",
+        "sku": "BP-12"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "supplier": {
+        "id": "3e8732a2-1fe8-464f-bae3-fcef09dfadf6",
+        "name": "Bengal Tea and Stationery"
+      },
+      "leadTimeDays": 10,
+      "averageDailySales": 6.2,
+      "available": 196,
+      "onOrder": 200,
+      "daysLeft": 31,
+      "hasEnoughData": true,
+      "orderNow": false,
+      "cartonSize": 40,
+      "suggestedQuantity": 0
+    },
+    {
+      "product": {
+        "id": "c5844a21-05ba-4af4-af08-3094aac11822",
+        "name": "Potato Chips 25 g",
+        "sku": "PC-25"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "supplier": {
+        "id": "b11cb1a3-c9a0-40cf-81ed-638e3410d2b5",
+        "name": "Sunrise Snacks"
+      },
+      "leadTimeDays": 4,
+      "averageDailySales": 9.2,
+      "available": 300,
+      "onOrder": 0,
+      "daysLeft": 32,
+      "hasEnoughData": true,
+      "orderNow": false,
+      "cartonSize": 60,
+      "suggestedQuantity": 0
+    },
+    {
+      "product": {
+        "id": "07b1d20c-cc8c-45f1-8e32-6930cacc82c2",
+        "name": "Lychee Drink 200 ml",
+        "sku": "LD-200"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "supplier": {
+        "id": "f3c75fbe-0960-4123-bd02-ac6cc0eb8a77",
+        "name": "Fresh Foods"
+      },
+      "leadTimeDays": 7,
+      "averageDailySales": 5,
+      "available": 175,
+      "onOrder": 330,
+      "daysLeft": 35,
+      "hasEnoughData": true,
+      "orderNow": false,
+      "cartonSize": 30,
+      "suggestedQuantity": 0
+    },
+    {
+      "product": {
+        "id": "ac350d62-3538-4612-a106-b6172dc1ab32",
+        "name": "Flattened Rice 1 kg",
+        "sku": "FR-1K"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "supplier": {
+        "id": "49973bbf-3a1b-4125-8412-4d45e2d809e7",
+        "name": "Golden Grain Mills"
+      },
+      "leadTimeDays": 5,
+      "averageDailySales": 12,
+      "available": 510,
+      "onOrder": 104,
+      "daysLeft": 42,
+      "hasEnoughData": true,
+      "orderNow": false,
+      "cartonSize": 10,
+      "suggestedQuantity": 0
+    },
+    {
+      "product": {
+        "id": "eafa4658-92ac-49d6-8361-d8c2c1aa8263",
+        "name": "Butter Biscuit 80 g",
+        "sku": "BB-80"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "supplier": {
+        "id": "b11cb1a3-c9a0-40cf-81ed-638e3410d2b5",
+        "name": "Sunrise Snacks"
+      },
+      "leadTimeDays": 4,
+      "averageDailySales": 4.8,
+      "available": 210,
+      "onOrder": 0,
+      "daysLeft": 43,
+      "hasEnoughData": true,
+      "orderNow": false,
+      "cartonSize": 48,
+      "suggestedQuantity": 0
+    },
+    {
+      "product": {
+        "id": "ba551014-7255-4d19-968a-e0d3d5d15601",
+        "name": "Chanachur 150 g",
+        "sku": "CN-150"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "supplier": {
+        "id": "b11cb1a3-c9a0-40cf-81ed-638e3410d2b5",
+        "name": "Sunrise Snacks"
+      },
+      "leadTimeDays": 4,
+      "averageDailySales": 7.8,
+      "available": 396,
+      "onOrder": 0,
+      "daysLeft": 50,
+      "hasEnoughData": true,
+      "orderNow": false,
+      "cartonSize": 30,
+      "suggestedQuantity": 0
+    },
+    {
+      "product": {
+        "id": "67cb1ac6-4ed0-425a-93ac-f6efbe67a626",
+        "name": "Condensed Milk 390 g",
+        "sku": "CM-390"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "supplier": {
+        "id": "80359e05-f2fb-4ff6-b7ce-16e827455bf6",
+        "name": "Padma Dairy Supply"
+      },
+      "leadTimeDays": 3,
+      "averageDailySales": 8.4,
+      "available": 436,
+      "onOrder": 0,
+      "daysLeft": 51,
+      "hasEnoughData": true,
+      "orderNow": false,
+      "cartonSize": 24,
+      "suggestedQuantity": 0
+    },
+    {
+      "product": {
+        "id": "b0165384-b51c-462f-b506-146f1f7a7869",
+        "name": "Mosquito Coil 10 pc",
+        "sku": "MC-10"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "supplier": {
+        "id": "a0e7b815-a60d-436f-b3db-0ba1259d4243",
+        "name": "Meghna Home Care"
+      },
+      "leadTimeDays": 8,
+      "averageDailySales": 7.8,
+      "available": 402,
+      "onOrder": 0,
+      "daysLeft": 51,
+      "hasEnoughData": true,
+      "orderNow": false,
+      "cartonSize": 60,
+      "suggestedQuantity": 0
+    },
+    {
+      "product": {
+        "id": "af7eb6e6-0816-4429-9e5a-96df3522366a",
+        "name": "Peanut Pack 35 g",
+        "sku": "PN-35"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "supplier": {
+        "id": "b11cb1a3-c9a0-40cf-81ed-638e3410d2b5",
+        "name": "Sunrise Snacks"
+      },
+      "leadTimeDays": 4,
+      "averageDailySales": 6,
+      "available": 316,
+      "onOrder": 0,
+      "daysLeft": 52,
+      "hasEnoughData": true,
+      "orderNow": false,
+      "cartonSize": 60,
+      "suggestedQuantity": 0
+    },
+    {
+      "product": {
+        "id": "792b5821-3829-4807-aa6f-63a6ad95f691",
+        "name": "Laundry Powder 500 g",
+        "sku": "LP-500"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "supplier": {
+        "id": "a0e7b815-a60d-436f-b3db-0ba1259d4243",
+        "name": "Meghna Home Care"
+      },
+      "leadTimeDays": 8,
+      "averageDailySales": 8,
+      "available": 437,
+      "onOrder": 0,
+      "daysLeft": 54,
+      "hasEnoughData": true,
+      "orderNow": false,
+      "cartonSize": 24,
+      "suggestedQuantity": 0
+    },
+    {
+      "product": {
+        "id": "df46d3fb-cbd3-4edf-8376-13bc723e5288",
+        "name": "Sweet Yogurt Cup 100 g",
+        "sku": "SY-100"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "supplier": {
+        "id": "80359e05-f2fb-4ff6-b7ce-16e827455bf6",
+        "name": "Padma Dairy Supply"
+      },
+      "leadTimeDays": 3,
+      "averageDailySales": 6.6,
+      "available": 378,
+      "onOrder": 0,
+      "daysLeft": 57,
+      "hasEnoughData": true,
+      "orderNow": false,
+      "cartonSize": 24,
+      "suggestedQuantity": 0
+    },
+    {
+      "product": {
+        "id": "dd7b4bad-66b4-4912-b2ff-701a4650f771",
+        "name": "Dishwash Bar 300 g",
+        "sku": "DB-300"
+      },
+      "warehouse": {
+        "id": "3b064f7c-3020-4c30-8302-ee41a527235d",
+        "name": "Dhaka",
+        "code": "DHK"
+      },
+      "supplier": {
+        "id": "a0e7b815-a60d-436f-b3db-0ba1259d4243",
+        "name": "Meghna Home Care"
+      },
+      "leadTimeDays": 8,
+      "averageDailySales": 6,
+      "available": 363,
+      "onOrder": 0,
+      "daysLeft": 60,
+      "hasEnoughData": true,
+      "orderNow": false,
+      "cartonSize": 36,
+      "suggestedQuantity": 0
+    },
+    {
+      "product": {
+        "id": "431689f0-b949-49a3-98ab-d43647871220",
+        "name": "Drinking Water 500 ml",
+        "sku": "DW-500"
+      },
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "supplier": {
+        "id": "f3c75fbe-0960-4123-bd02-ac6cc0eb8a77",
+        "name": "Fresh Foods"
+      },
+      "leadTimeDays": 7,
+      "averageDailySales": 6,
+      "available": 372,
+      "onOrder": 0,
+      "daysLeft": 62,
+      "hasEnoughData": true,
+      "orderNow": false,
+      "cartonSize": 24,
+      "suggestedQuantity": 0
+    },
+    {
+      "product": {
+        "id": "ba5754b8-d782-4af9-90ef-d6b8322e836f",
+        "name": "Maida Flour 1 kg",
+        "sku": "MF-1K"
+      },
+      "warehouse": {
+        "id": "0ce06a32-51e2-4f81-83e3-892756ebba87",
+        "name": "Chattogram",
+        "code": "CTG"
+      },
+      "supplier": {
+        "id": "49973bbf-3a1b-4125-8412-4d45e2d809e7",
+        "name": "Golden Grain Mills"
+      },
+      "leadTimeDays": 5,
+      "averageDailySales": 6.6,
+      "available": 414,
+      "onOrder": 0,
+      "daysLeft": 62,
+      "hasEnoughData": true,
+      "orderNow": false,
+      "cartonSize": 12,
+      "suggestedQuantity": 0
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 20,
+    "total": 98,
+    "totalPages": 5
+  }
+}

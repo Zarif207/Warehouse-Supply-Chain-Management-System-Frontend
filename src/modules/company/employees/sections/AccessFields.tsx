@@ -4,21 +4,22 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { TextField } from "@/components/TextField";
 import { roleLabels, type TAccessDraft, type TAccessErrors } from "../employee-access";
-import type { TEmployeeRole, TWarehouseOption } from "../employees.types";
+import type { TGrantableRole } from "../employees.types";
+import type { TWarehouse } from "@/modules/company/warehouses/warehouses.types";
 
 type TAccessFieldsProps = {
   // Prefix keeps ids unique between the invite form and the access form.
   idPrefix: string;
   draft: TAccessDraft;
   errors: TAccessErrors;
-  warehouses: TWarehouseOption[];
+  warehouses: Pick<TWarehouse, "id" | "name">[];
   onChange: (patch: Partial<TAccessDraft>) => void;
 };
 
 // The role, warehouse and permission fields. The invite and edit access dialogs share them.
 export function AccessFields(props: TAccessFieldsProps) {
   const { idPrefix, draft, errors, warehouses, onChange } = props;
-  const isManager = draft.role === "manager";
+  const isManager = draft.role === "MANAGER";
 
   const toggleWarehouse = (id: string, checked: boolean) =>
     onChange({
@@ -34,10 +35,10 @@ export function AccessFields(props: TAccessFieldsProps) {
         <Select
           id={`${idPrefix}-role`}
           value={draft.role}
-          onChange={(event) => onChange({ role: event.target.value as TEmployeeRole })}
+          onChange={(event) => onChange({ role: event.target.value as TGrantableRole })}
         >
-          <option value="manager">{roleLabels.manager}</option>
-          <option value="staff">{roleLabels.staff}</option>
+          <option value="MANAGER">{roleLabels.MANAGER}</option>
+          <option value="STAFF">{roleLabels.STAFF}</option>
         </Select>
       </div>
 
@@ -71,8 +72,8 @@ export function AccessFields(props: TAccessFieldsProps) {
           <div className="flex items-start gap-3">
             <Checkbox
               id={`${idPrefix}-approve`}
-              checked={draft.approvePurchaseOrders}
-              onChange={(event) => onChange({ approvePurchaseOrders: event.target.checked })}
+              checked={draft.canApprovePo}
+              onChange={(event) => onChange({ canApprovePo: event.target.checked })}
               className="mt-0.5"
             />
             <div className="flex flex-col">
@@ -84,33 +85,52 @@ export function AccessFields(props: TAccessFieldsProps) {
               </span>
             </div>
           </div>
-          {draft.approvePurchaseOrders && (
+          {draft.canApprovePo && (
             <TextField
               idPrefix={idPrefix}
-              name="approvalLimit"
+              name="approvalLimitAmount"
+              placeholder="50000"
               type="number"
               label="Approval limit (BDT)"
-              value={draft.approvalLimit}
-              error={errors.approvalLimit}
-              onChange={(_, value) => onChange({ approvalLimit: value })}
+              value={draft.approvalLimitAmount}
+              error={errors.approvalLimitAmount}
+              onChange={(_, value) => onChange({ approvalLimitAmount: value })}
             />
           )}
         </div>
       ) : (
-        <div className="flex items-start gap-3">
-          <Checkbox
-            id={`${idPrefix}-sales`}
-            checked={draft.takeSalesOrders}
-            onChange={(event) => onChange({ takeSalesOrders: event.target.checked })}
-            className="mt-0.5"
-          />
-          <div className="flex flex-col">
-            <Label htmlFor={`${idPrefix}-sales`} className="text-body-md text-ink">
-              Can take sales orders (SR)
-            </Label>
-            <span className="text-body-sm text-muted">
-              Lets this person visit shops, take orders and add new shops.
-            </span>
+        <div className="flex flex-col gap-3">
+          <div className="flex items-start gap-3">
+            <Checkbox
+              id={`${idPrefix}-sales`}
+              checked={draft.isSalesRep}
+              onChange={(event) => onChange({ isSalesRep: event.target.checked })}
+              className="mt-0.5"
+            />
+            <div className="flex flex-col">
+              <Label htmlFor={`${idPrefix}-sales`} className="text-body-md text-ink">
+                Can take sales orders (SR)
+              </Label>
+              <span className="text-body-sm text-muted">
+                Lets this person visit shops and take orders.
+              </span>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <Checkbox
+              id={`${idPrefix}-shops`}
+              checked={draft.canAddShops}
+              onChange={(event) => onChange({ canAddShops: event.target.checked })}
+              className="mt-0.5"
+            />
+            <div className="flex flex-col">
+              <Label htmlFor={`${idPrefix}-shops`} className="text-body-md text-ink">
+                Can add new shops
+              </Label>
+              <span className="text-body-sm text-muted">
+                A separate permission: it works with or without taking orders.
+              </span>
+            </div>
           </div>
         </div>
       )}
