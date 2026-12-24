@@ -1,10 +1,10 @@
-import { AuthLayout } from "@/modules/public/auth/components/AuthLayout";
+import { AuthSplitLayout } from "@/modules/public/auth/components/AuthSplitLayout";
 import { ForgotPasswordSection } from "@/modules/public/auth/forgot-password/sections/ForgotPasswordSection";
 
 export function ForgotPasswordHomeLayout() {
   return (
-    <AuthLayout>
+    <AuthSplitLayout>
       <ForgotPasswordSection />
-    </AuthLayout>
+    </AuthSplitLayout>
   );
 }

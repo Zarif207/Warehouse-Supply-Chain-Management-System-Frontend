@@ -12,18 +12,30 @@ const http = ofetch.create({
   retry: 0,
 });
 
+function toAuthApiError(error: unknown): ApiError {
+  const status = (error as { statusCode?: number }).statusCode ?? 0;
+  const data = (error as { data?: { message?: string; code?: string } }).data;
+  return new ApiError({
+    status,
+    code: data?.code ?? (status === 0 ? "NETWORK_ERROR" : "AUTH_ERROR"),
+    message:
+      data?.message ??
+      (status === 0 ? "Could not reach the server. Check your connection." : "Sign-in failed."),
+  });
+}
+
 export async function authRequest(path: string, body?: Record<string, unknown>) {
   try {
     return await http<unknown>(path, { method: "POST", body });
   } catch (error) {
-    const status = (error as { statusCode?: number }).statusCode ?? 0;
-    const data = (error as { data?: { message?: string; code?: string } }).data;
-    throw new ApiError({
-      status,
-      code: data?.code ?? (status === 0 ? "NETWORK_ERROR" : "AUTH_ERROR"),
-      message:
-        data?.message ??
-        (status === 0 ? "Could not reach the server. Check your connection." : "Sign-in failed."),
-    });
+    throw toAuthApiError(error);
+  }
+}
+
+export async function authGet(path: string, query?: Record<string, string>) {
+  try {
+    return await http<unknown>(path, { method: "GET", query });
+  } catch (error) {
+    throw toAuthApiError(error);
   }
 }

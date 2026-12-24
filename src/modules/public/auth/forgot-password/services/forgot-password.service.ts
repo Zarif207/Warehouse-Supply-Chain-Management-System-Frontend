@@ -5,5 +5,5 @@ import { authRequest } from "@/lib/authClient";
 // Path assumption: Better Auth `request-password-reset` (backend DM-33 is still pending).
 export async function requestPasswordReset(email: string): Promise<void> {
   if (env.apiMocks) return;
-  await authRequest("/request-password-reset", { email, redirectTo: "/login" });
+  await authRequest("/request-password-reset", { email, redirectTo: "/reset-password" });
 }
