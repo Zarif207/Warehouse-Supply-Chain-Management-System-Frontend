@@ -1,7 +1,7 @@
 import styles from "@/modules/public/auth/register-company/register-company.module.css";
 
 export type TSetupFeedback = {
-  variant: "info" | "error";
+  variant: "info" | "success" | "error";
   message: string;
 };
 
@@ -12,10 +12,16 @@ type TSetupFeedbackProps = {
 export function SetupFeedback(props: TSetupFeedbackProps) {
   const { feedback } = props;
   const isError = feedback.variant === "error";
+  const isSuccess = feedback.variant === "success";
+  const className = isError
+    ? `${styles.feedback} ${styles.feedbackError}`
+    : isSuccess
+      ? `${styles.feedback} ${styles.feedbackSuccess}`
+      : styles.feedback;
 
   return (
     <div
-      className={isError ? `${styles.feedback} ${styles.feedbackError}` : styles.feedback}
+      className={className}
       role={isError ? "alert" : "status"}
       aria-live={isError ? "assertive" : "polite"}
       aria-atomic="true"

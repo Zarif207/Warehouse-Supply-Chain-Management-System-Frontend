@@ -12,8 +12,8 @@ export async function signUp(input: TSignUpInput): Promise<void> {
 }
 
 export type TWarehouseSetupPayload = {
-  name: string;
-  code: string;
+  warehouseName: string;
+  shortCode: string;
   address: string;
   zones: number;
   racksPerZone: number;

@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { isEmail } from "@/lib/validation";
+import { z } from "zod";
 import { AuthGoogleButton } from "@/modules/public/auth/components/AuthGoogleButton";
 import { AUTH_MESSAGES } from "@/modules/public/auth/constants/auth-messages";
 import {
@@ -10,92 +11,67 @@ import {
   type TSetupFeedback,
 } from "@/modules/public/auth/register-company/components/SetupFeedback";
 import styles from "@/modules/public/auth/register-company/register-company.module.css";
-import { registerCompany } from "@/modules/public/auth/register-company/services/register-company.service";
+import { useSignUp } from "@/modules/public/auth/register-company/services/register-company.service.hooks";
+import { passwordMinLength } from "@/schemas/auth/password.schema";
+import { signUpSchema } from "@/schemas/auth/sign-up.create.schema";
 
 type TCompanyAccountStepProps = {
   feedback: TSetupFeedback | null;
   onFeedback: (feedback: TSetupFeedback | null) => void;
-  onValidated: (companyName: string, importDemoData: boolean) => void;
 };
 
-type TFieldErrors = {
-  companyName?: string;
-  email?: string;
-  password?: string;
-  confirmPassword?: string;
-};
+type TFieldErrors = Partial<Record<"name" | "email" | "password" | "confirmPassword", string[]>>;
 
 export function CompanyAccountStep(props: TCompanyAccountStepProps) {
-  const { feedback, onFeedback, onValidated } = props;
+  const { feedback, onFeedback } = props;
+  const router = useRouter();
+  const signUp = useSignUp();
 
-  const [companyName, setCompanyName] = useState("");
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [importDemoData, setImportDemoData] = useState(false);
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [isConfirmVisible, setIsConfirmVisible] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<TFieldErrors>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
   function clearFieldError(field: keyof TFieldErrors) {
     setFieldErrors((current) => ({ ...current, [field]: undefined }));
     onFeedback(null);
   }
 
-  function validate(): TFieldErrors {
-    const errors: TFieldErrors = {};
-    if (!companyName.trim()) {
-      errors.companyName = AUTH_MESSAGES.companyNameRequired;
-    }
-    if (!email.trim()) {
-      errors.email = AUTH_MESSAGES.emailRequired;
-    } else if (!isEmail(email)) {
-      errors.email = AUTH_MESSAGES.emailInvalid;
-    }
-    if (!password) {
-      errors.password = AUTH_MESSAGES.passwordRequired;
-    } else if (password.length < 8) {
-      errors.password = AUTH_MESSAGES.passwordTooShort;
-    }
-    if (!confirmPassword) {
-      errors.confirmPassword = AUTH_MESSAGES.passwordRequired;
-    } else if (confirmPassword !== password) {
-      errors.confirmPassword = AUTH_MESSAGES.passwordMismatch;
-    }
-    return errors;
-  }
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (isSubmitting) {
+    if (signUp.isPending) {
       return;
     }
 
-    const errors = validate();
-    setFieldErrors(errors);
-    if (Object.values(errors).some(Boolean)) {
+    const result = signUpSchema.safeParse({ name, email, password, confirmPassword });
+    if (!result.success) {
+      setFieldErrors(z.flattenError(result.error).fieldErrors);
       onFeedback(null);
       return;
     }
 
-    setIsSubmitting(true);
+    setFieldErrors({});
     onFeedback(null);
-    try {
-      await registerCompany({
-        companyName: companyName.trim(),
-        email: email.trim(),
-        password,
-        importDemoData,
-      });
-    } catch {
-      // Registration is not connected yet: nothing was submitted and no
-      // account was created. Advance to the warehouse step so the setup
-      // flow can be reviewed, carrying the honest feedback with it.
-      onValidated(companyName.trim(), importDemoData);
-    } finally {
-      setIsSubmitting(false);
-    }
+
+    const trimmedEmail = result.data.email;
+    signUp.mutate(
+      {
+        name: result.data.name,
+        email: trimmedEmail,
+        password: result.data.password,
+      },
+      {
+        onSuccess: () => {
+          router.push(`/verify-email?email=${encodeURIComponent(trimmedEmail)}`);
+        },
+        onError: (error) => {
+          onFeedback({ variant: "error", message: error.message });
+        },
+      },
+    );
   }
 
   function handleGoogleRegistration() {
@@ -107,10 +83,10 @@ export function CompanyAccountStep(props: TCompanyAccountStepProps) {
       <div>
         <span className={styles.chip}>Step 1 of 4</span>
         <h1 id="company-heading" className={styles.title}>
-          Create your company account
+          Create your account
         </h1>
         <p className={styles.subtitle}>
-          Set up your company workspace and manage your warehouse operations from one place.
+          Confirm your email and sign in. Your company workspace is the next step.
         </p>
       </div>
 
@@ -125,27 +101,27 @@ export function CompanyAccountStep(props: TCompanyAccountStepProps) {
         </div>
 
         <div className={styles.grid2}>
-          <label className={`${styles.label} ${styles.spanFull}`} htmlFor="company-name">
-            Company name
+          <label className={`${styles.label} ${styles.spanFull}`} htmlFor="full-name">
+            Your name
             <input
-              id="company-name"
-              name="companyName"
-              className={
-                fieldErrors.companyName ? `${styles.input} ${styles.inputInvalid}` : styles.input
-              }
-              value={companyName}
-              placeholder="Enter your company name"
-              autoComplete="organization"
-              aria-invalid={fieldErrors.companyName ? true : undefined}
-              aria-describedby={fieldErrors.companyName ? "company-name-error" : undefined}
+              id="full-name"
+              name="name"
+              className={fieldErrors.name?.[0] ? `${styles.input} ${styles.inputInvalid}` : styles.input}
+              value={name}
+              placeholder="Enter your full name"
+              autoComplete="name"
+              maxLength={120}
+              aria-invalid={fieldErrors.name?.[0] ? true : undefined}
+              aria-describedby={fieldErrors.name?.[0] ? "full-name-error" : undefined}
               onChange={(event) => {
-                setCompanyName(event.target.value);
-                clearFieldError("companyName");
+                setName(event.target.value);
+                clearFieldError("name");
               }}
+              required
             />
-            {fieldErrors.companyName ? (
-              <span id="company-name-error" className={styles.fieldError} role="alert">
-                {fieldErrors.companyName}
+            {fieldErrors.name?.[0] ? (
+              <span id="full-name-error" className={styles.fieldError} role="alert">
+                {fieldErrors.name[0]}
               </span>
             ) : null}
           </label>
@@ -156,22 +132,23 @@ export function CompanyAccountStep(props: TCompanyAccountStepProps) {
               id="work-email"
               name="email"
               type="email"
-              className={fieldErrors.email ? `${styles.input} ${styles.inputInvalid}` : styles.input}
+              className={fieldErrors.email?.[0] ? `${styles.input} ${styles.inputInvalid}` : styles.input}
               value={email}
               placeholder="you@company.com"
               autoComplete="email"
               autoCapitalize="none"
               spellCheck={false}
-              aria-invalid={fieldErrors.email ? true : undefined}
-              aria-describedby={fieldErrors.email ? "work-email-error" : undefined}
+              aria-invalid={fieldErrors.email?.[0] ? true : undefined}
+              aria-describedby={fieldErrors.email?.[0] ? "work-email-error" : undefined}
               onChange={(event) => {
                 setEmail(event.target.value);
                 clearFieldError("email");
               }}
+              required
             />
-            {fieldErrors.email ? (
+            {fieldErrors.email?.[0] ? (
               <span id="work-email-error" className={styles.fieldError} role="alert">
-                {fieldErrors.email}
+                {fieldErrors.email[0]}
               </span>
             ) : null}
           </label>
@@ -184,18 +161,19 @@ export function CompanyAccountStep(props: TCompanyAccountStepProps) {
                 name="password"
                 type={isPasswordVisible ? "text" : "password"}
                 className={`${styles.input} ${styles.passwordInput} ${
-                  fieldErrors.password ? styles.inputInvalid : ""
+                  fieldErrors.password?.[0] ? styles.inputInvalid : ""
                 }`}
                 value={password}
-                placeholder="At least 8 characters"
+                placeholder={`At least ${passwordMinLength} characters`}
                 autoComplete="new-password"
-                aria-invalid={fieldErrors.password ? true : undefined}
-                aria-describedby={fieldErrors.password ? "create-password-error" : undefined}
+                aria-invalid={fieldErrors.password?.[0] ? true : undefined}
+                aria-describedby={fieldErrors.password?.[0] ? "create-password-error" : undefined}
                 onChange={(event) => {
                   setPassword(event.target.value);
                   clearFieldError("password");
                   clearFieldError("confirmPassword");
                 }}
+                required
               />
               <button
                 type="button"
@@ -206,12 +184,12 @@ export function CompanyAccountStep(props: TCompanyAccountStepProps) {
                 {isPasswordVisible ? "Hide" : "Show"}
               </button>
             </span>
-            {fieldErrors.password ? (
+            {fieldErrors.password?.[0] ? (
               <span id="create-password-error" className={styles.fieldError} role="alert">
-                {fieldErrors.password}
+                {fieldErrors.password[0]}
               </span>
             ) : (
-              <span className={styles.fieldHint}>Use at least 8 characters.</span>
+              <span className={styles.fieldHint}>Use at least {passwordMinLength} characters.</span>
             )}
           </label>
 
@@ -223,19 +201,20 @@ export function CompanyAccountStep(props: TCompanyAccountStepProps) {
                 name="confirmPassword"
                 type={isConfirmVisible ? "text" : "password"}
                 className={`${styles.input} ${styles.passwordInput} ${
-                  fieldErrors.confirmPassword ? styles.inputInvalid : ""
+                  fieldErrors.confirmPassword?.[0] ? styles.inputInvalid : ""
                 }`}
                 value={confirmPassword}
                 placeholder="Re-enter your password"
                 autoComplete="new-password"
-                aria-invalid={fieldErrors.confirmPassword ? true : undefined}
+                aria-invalid={fieldErrors.confirmPassword?.[0] ? true : undefined}
                 aria-describedby={
-                  fieldErrors.confirmPassword ? "confirm-password-error" : undefined
+                  fieldErrors.confirmPassword?.[0] ? "confirm-password-error" : undefined
                 }
                 onChange={(event) => {
                   setConfirmPassword(event.target.value);
                   clearFieldError("confirmPassword");
                 }}
+                required
               />
               <button
                 type="button"
@@ -246,36 +225,13 @@ export function CompanyAccountStep(props: TCompanyAccountStepProps) {
                 {isConfirmVisible ? "Hide" : "Show"}
               </button>
             </span>
-            {fieldErrors.confirmPassword ? (
+            {fieldErrors.confirmPassword?.[0] ? (
               <span id="confirm-password-error" className={styles.fieldError} role="alert">
-                {fieldErrors.confirmPassword}
+                {fieldErrors.confirmPassword[0]}
               </span>
             ) : null}
           </label>
         </div>
-
-        <label
-          className={`${styles.checkboxBox} ${styles.checkboxBoxInteractive}`}
-          htmlFor="import-demo-data"
-        >
-          <input
-            id="import-demo-data"
-            name="importDemoData"
-            type="checkbox"
-            checked={importDemoData}
-            className={styles.checkbox}
-            onChange={(event) => {
-              setImportDemoData(event.target.checked);
-              onFeedback(null);
-            }}
-          />
-          <span className={styles.checkboxText}>
-            <span className={styles.checkboxTitle}>Import demo data</span>
-            <span className={styles.checkboxDescription}>
-              Start with sample products and inventory data to explore the workspace.
-            </span>
-          </span>
-        </label>
 
         {feedback ? <SetupFeedback feedback={feedback} /> : null}
 
@@ -289,9 +245,9 @@ export function CompanyAccountStep(props: TCompanyAccountStepProps) {
           <button
             type="submit"
             className={`${styles.button} ${styles.buttonPrimary}`}
-            disabled={isSubmitting}
+            disabled={signUp.isPending}
           >
-            {isSubmitting ? "Creating…" : "Create company account"}
+            {signUp.isPending ? "Creating…" : "Create account"}
           </button>
         </div>
 
