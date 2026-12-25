@@ -2,7 +2,7 @@
 
 I did not stop to ask. Each line is a question I met while drawing, and the option I took. Change any of them later by naming the screen ID.
 
-**125 questions.** A ⚠ marks something the screen needs that no endpoint in `openapi/openapi.json` provides.
+**183 questions.** A ⚠ marks something the screen needs that no endpoint in `openapi/openapi.json` provides.
 
 ## Inputs and the whole run
 
@@ -148,3 +148,66 @@ I did not stop to ask. Each line is a question I met while drawing, and the opti
 | WM-27 | ⚠ no endpoint for the assistant (P2). | drawn from section 2.20 and the demo records. |
 | WM-27 | May the assistant write anything by itself? | no. It fills in drafts. |
 | WM-27 | Variation 3 is a panel, the others are a page. | both can exist together. If only one is built, choose here. |
+
+## 03-warehouse-staff
+
+| Screen | Question | What I drew |
+|---|---|---|
+| WS-01 | The contract has no order of importance for tasks. | late first, then deliveries expected today, then orders by wanted day. |
+| WS-01 | “Cash you carry” (variation 4) is P1, PAY-7. | ⚠ no endpoint for the total a staff member holds. It could be added up from payments. |
+| WS-02 | Putaway is not in the answer of `GET /tasks`. | it is reached from Home and the menu. It should be a task too. |
+| WS-02 | “Done today” in variation 3. | ⚠ no endpoint for finished tasks. |
+| WS-02 | Is picking assigned to one person? | the contract has `assignedTo` in the demo data only. Every staff member of the warehouse sees every order. |
+| WS-03 | Goods arrive without an order. | not possible in the contract. The page has no button for it. |
+| WS-03 | May staff see `unitBuyingPrice`? | the page leaves it out. |
+| WS-04 | Should the expected number be visible while counting? | yes in these drawings. Hiding it gives an honest count but slows the work. |
+| WS-04 | Save for later. | ⚠ no endpoint for a half-finished count. It can be kept on the phone. |
+| WS-04 | Same batch number with a different expiry date. | the backend refuses it. The message stands under the date. |
+| WS-05 | Photos of the damage. | ⚠ no endpoint. `damageNote` is text only. |
+| WS-05 | The four questions of variation 2. | the answer of a receipt has a `checklist`, but the request has no field for it. ⚠ cannot be saved today. |
+| WS-05 | Do damaged pieces count as received? (D2) | no. Fresh Foods still has to bring 10. |
+| WS-05 | Everything is damaged (D17). | allowed: 0 good and 100 damaged. All go to quarantine. |
+| WS-06 | The totals of the receiving area and of quarantine in variation 3. | they come from `GET /dashboard` or `GET /inventory`, not from the receipt. |
+| WS-06 | Signature of the driver. | ⚠ no field. It is only a line on the printed page. |
+| WS-06 | Can a wrong receipt be changed? | ⚠ no endpoint. A manager would correct it with an adjustment. |
+| WS-07 | Order of the walk. | ⚠ no endpoint. It is drawn by zone and rack, from A to C. |
+| WS-07 | What is the suggested shelf based on? | the shelf that already holds the product, else an empty one. |
+| WS-08 | How much room does a shelf have? | ⚠ no field in the contract. The page shows how many pieces lie there, not how many fit. |
+| WS-08 | Scanning a shelf code. | ⚠ no endpoint finds a shelf by code. The page can compare with the codes from the map. |
+| WS-08 | Can quarantine goods be put on a normal shelf? | no. Only a manager can release them (WS-19). |
+| WS-09 | Scanning a shelf code or a batch code. | ⚠ no endpoint. Only products can be looked up today. |
+| WS-09 | “On shelf” and “held” numbers. | the lookup has only `available`. The rest comes from `GET /inventory/products/{productId}`. |
+| WS-09 | Scan many (variation 4). | ⚠ no endpoint for a list of scans. It stays on the phone until a sales order is made. |
+| WS-09 | Report damage. | ⚠ no endpoint for staff. |
+| WS-10 | Can two people pick the same order? | the contract does not stop it. The page should show who started, but there is no field for that. |
+| WS-10 | Picking several orders in one walk (variation 4). | works with the endpoints, one call for each pick line. The app has to keep the pieces of each shop apart. |
+| WS-11 | A piece is missing on the shelf (D11). | “Less is there” saves a smaller number, but ⚠ no endpoint to tell the manager or to take another shelf. |
+| WS-11 | Taking back a pick. | ⚠ no endpoint to lower a picked number. |
+| WS-11 | Does the phone work without network? | `clientScanId` prevents double saving, so scans can wait on the phone. |
+| WS-12 | Number of boxes and labels (variation 4). | ⚠ no field in the contract. The label can be printed but the number is not saved. |
+| WS-12 | Is scanning every piece required? (D3) | no. `lines` is optional. |
+| WS-12 | The order is cancelled after packing (D9). | the invoice exists already. The page does not offer Cancel. |
+| WS-13 | May a manager deliver too? | the list shows staff only. |
+| WS-13 | Places on a map (variation 4). | ⚠ no coordinates in the contract. Areas are placed by name. |
+| WS-13 | Sending a whole plan (variation 3). | one call for each order. ⚠ no endpoint changes the person after assigning. |
+| WS-14 | Where is the driver now? | ⚠ no endpoint. The map shows shops, not people. |
+| WS-14 | Order of the stops. | ⚠ no field. They are in order of assigning. |
+| WS-14 | Coordinates of a shop. | ⚠ not in the contract, only area and address. |
+| WS-15 | Who may send goods out? (D6) | the assigned person only. |
+| WS-15 | The checklist of variation 1. | ⚠ no endpoint. It only helps and is not saved. |
+| WS-15 | Undo after leaving by mistake. | ⚠ no endpoint. That is why variation 4 uses a slider. |
+| WS-16 | The six-digit code (variation 3). | P1 in the flows, yet `code` is in the contract. It is drawn in one variation only. |
+| WS-16 | A shop takes only a part. | P1 (DEL-8). `lines[].quantityAccepted` exists, the demo accepts all or nothing. |
+| WS-16 | Signature (variation 4). | ⚠ no field in the contract. |
+| WS-16 | Cash hand-over to the company (D19). | the payment is stored as WITH_COLLECTOR. ⚠ no endpoint to confirm the hand-over. |
+| WS-16 | Copy by SMS. | ⚠ no endpoint. |
+| WS-17 | The shop never takes the goods (D1). | “Bring it back” is drawn in variations 2 and 3. The answer has `failureOutcome` RETURNED_TO_QUARANTINE, but ⚠ no endpoint sets it. |
+| WS-17 | Day of the second try. | ⚠ no field. “Tomorrow” is only a text. |
+| WS-17 | May staff start the second try, or only a manager? | both in these drawings. |
+| WS-18 | Saving a count, sending it and approving it (INV-8, P1). | ⚠ no endpoint at all. The four drawings show the screen as it should be when the endpoints exist. |
+| WS-18 | Should the expected number be hidden? | variation 4 hides it, the others show it. |
+| WS-18 | Goods move during a count. | the difference is measured against the number at the start. |
+| WS-19 | Deciding: put back, throw away, send back (INV-5, P1). | ⚠ no endpoint. |
+| WS-19 | Recording a return from a shop (DEL-7, P1). | ⚠ no endpoint. “Record a return” is drawn but leads nowhere today. |
+| WS-19 | Why a piece is in quarantine and from whom. | ⚠ not in the answer of `GET /inventory`. The drawings take it from the receipt and the return. |
+| WS-19 | Is the mango juice returned by Karim Store sold again (D12)? | no. It is damaged, so only send back or throw away make sense. |
