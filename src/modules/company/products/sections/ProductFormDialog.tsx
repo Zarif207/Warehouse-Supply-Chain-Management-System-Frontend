@@ -265,7 +265,7 @@ function toDraft(product: TProduct | null): TDraft {
     buyingPrice: product.buyingPrice ?? "",
     sellingPrice: product.sellingPrice,
     cartonSize: String(product.cartonSize),
-    reorderPoint: String(product.reorderPoint),
+    reorderPoint: String(product.reorderPoint ?? 0),
     tracksBatch: product.tracksBatch,
   };
 }

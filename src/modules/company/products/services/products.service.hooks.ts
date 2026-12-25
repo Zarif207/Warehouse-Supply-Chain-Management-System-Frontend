@@ -1,16 +1,21 @@
 "use client";
 
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { createApiKeys } from "@/configs/api_keys";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
-import type { TProductFilters, TProductFormValues } from "../products.types";
+import type { TNewProductValues, TProductFilters, TProductFormValues } from "../products.types";
 import {
+  createCategory,
   createProduct,
-  deactivateProduct,
   getCategories,
   getProduct,
   getProducts,
-  reactivateProduct,
   updateProduct,
 } from "./products.service";
 
@@ -19,7 +24,7 @@ function useProductKeys() {
   return createApiKeys({ companyId: activeCompany.id, role });
 }
 
-export function useProducts(filters: TProductFilters) {
+export function useProducts(filters: TProductFilters, enabled = true) {
   const keys = useProductKeys();
   return useInfiniteQuery({
     queryKey: keys.list("products", { ...filters }),
@@ -27,6 +32,8 @@ export function useProducts(filters: TProductFilters) {
     initialPageParam: 1,
     getNextPageParam: (last) =>
       last.meta && last.meta.page < last.meta.totalPages ? last.meta.page + 1 : undefined,
+    placeholderData: keepPreviousData,
+    enabled,
   });
 }
 
@@ -56,9 +63,25 @@ function useRefreshProducts() {
 
 export function useCreateProduct() {
   const refresh = useRefreshProducts();
+  const queryClient = useQueryClient();
+  const keys = useProductKeys();
   return useMutation({
-    mutationFn: (values: TProductFormValues) => createProduct(values),
-    onSuccess: refresh,
+    mutationFn: (values: TNewProductValues) => createProduct(values),
+    // A main supplier gains a product, and a category a count.
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [...keys.root, "suppliers"] });
+      queryClient.invalidateQueries({ queryKey: keys.list("categories") });
+      return refresh();
+    },
+  });
+}
+
+export function useCreateCategory() {
+  const queryClient = useQueryClient();
+  const keys = useProductKeys();
+  return useMutation({
+    mutationFn: createCategory,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: keys.list("categories") }),
   });
 }
 
@@ -66,22 +89,6 @@ export function useUpdateProduct(productId: string) {
   const refresh = useRefreshProducts();
   return useMutation({
     mutationFn: (values: TProductFormValues) => updateProduct(productId, values),
-    onSuccess: refresh,
-  });
-}
-
-export function useDeactivateProduct() {
-  const refresh = useRefreshProducts();
-  return useMutation({
-    mutationFn: (productId: string) => deactivateProduct(productId),
-    onSuccess: refresh,
-  });
-}
-
-export function useReactivateProduct() {
-  const refresh = useRefreshProducts();
-  return useMutation({
-    mutationFn: (productId: string) => reactivateProduct(productId),
     onSuccess: refresh,
   });
 }

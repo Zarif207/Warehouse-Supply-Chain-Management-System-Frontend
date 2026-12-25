@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { moneySchema, refSchema } from "@/types/api/common";
 
-// Shape of `GET /products` and `GET /products/{id}`, from `mock-data/api/products*.json`.
+// Shape of `GET /products` and `GET /products/{id}`.
 const stockSchema = z.object({
   // Good pieces across the warehouses the user can see.
   onHand: z.number(),
@@ -27,8 +27,8 @@ export const productSchema = z.object({
   // BDT per piece. The selling price already includes VAT.
   sellingPrice: moneySchema,
   tracksBatch: z.boolean(),
-  // Low stock starts below this many pieces.
-  reorderPoint: z.number(),
+  // Low stock starts at this many free pieces or fewer. Null: never warn.
+  reorderPoint: z.number().nullable(),
   imagePath: z.string().nullable(),
   isActive: z.boolean(),
   createdAt: z.string(),
@@ -76,4 +76,19 @@ export type TProductFormValues = {
   sellingPrice: string;
   tracksBatch: boolean;
   reorderPoint: number;
+};
+
+// The fields of "Add a product", as typed.
+export type TNewProductValues = {
+  name: string;
+  // Empty asks the server to make one.
+  sku: string;
+  cartonSize: string;
+  buyingPrice: string;
+  sellingPrice: string;
+  categoryId: string;
+  mainSupplierId: string;
+  barcode: string;
+  reorderPoint: string;
+  tracksBatch: boolean;
 };
