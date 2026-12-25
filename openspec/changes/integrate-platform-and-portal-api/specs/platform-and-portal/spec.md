@@ -1,11 +1,11 @@
 ## ADDED Requirements
 
 ### Requirement: Platform pages require a platform admin
-Platform pages SHALL load data from `/platform/*` endpoints and SHALL be shown only when `/me` returns `user.isPlatformAdmin: true`.
+Platform pages SHALL load data from `/platform/*` and the health endpoints and SHALL be shown only when `/me` returns `user.isPlatformAdmin: true`.
 
 #### Scenario: Suspend a company
 - **WHEN** a platform admin suspends a company
-- **THEN** the frontend calls `POST /platform/companies/{id}/suspend` and the row shows the new status
+- **THEN** the suspend call of API-19-1 is sent and the row shows the new status
 
 #### Scenario: Company whose trial ended
 - **WHEN** a company has `status: ACTIVE` and `subscriptionStatus: ENDED`
@@ -16,11 +16,11 @@ Platform pages SHALL load data from `/platform/*` endpoints and SHALL be shown o
 - **THEN** the page shows AccessDenied and makes no platform request
 
 ### Requirement: Supplier portal uses portal endpoints
-The supplier portal SHALL read purchase orders, payables and dashboard data from `/portal/*` endpoints for the company the supplier picked.
+The supplier portal SHALL read purchase orders and dashboard data, with the amount owed from `/portal/*` endpoints for the company the supplier picked.
 
 #### Scenario: Supplier linked to two companies
-- **WHEN** `GET /portal/companies` returns two companies
-- **THEN** the portal shows a company picker before loading purchase orders
+- **WHEN** `GET /me` returns two `supplierCompanies`
+- **THEN** the menu lists both, and choosing one calls `POST /me/switch-company` before purchase orders load
 
 #### Scenario: Purchase order of another supplier
 - **WHEN** the supplier opens a purchase order id that is not theirs

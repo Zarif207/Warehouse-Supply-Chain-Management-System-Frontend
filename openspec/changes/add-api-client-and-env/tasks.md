@@ -1,3 +1,5 @@
+> Groups 1 to 5 are history: they name endpoints of the draft contract and some do not exist in openapi.json. Group 6 corrects them.
+
 ## 1. Configuration
 
 - [x] 1.1 Add `zod`, `ofetch` and `@tanstack/react-query` with exact versions
@@ -28,3 +30,9 @@
 
 - [x] 5.1 Record the envelope and mock switch in `.ai/memory/backend-sync.md` and update `.ai/rules/api.md` if needed
 - [x] 5.2 Run `npm run lint`, `npm run build` and `npm run ai:check`
+
+## 6. Contract alignment (2026-12-25)
+
+- [x] 6.1 Remove the rewrite of `/api/auth/:path*` once every auth call uses `/api/v1/auth/*` (see `integrate-session-and-company`)
+- [x] 6.2 Compare the error codes and envelope types with openapi.json and correct what differs
+- [ ] 6.3 Run `npm run lint`, `npx tsc --noEmit` and `npm run build`

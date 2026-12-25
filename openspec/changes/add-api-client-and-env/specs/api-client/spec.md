@@ -8,7 +8,7 @@ The frontend SHALL send every backend request through `src/lib/apiClient.ts`. In
 - **THEN** the browser requests `/api/v1/products` on the frontend origin with the session cookie and no Authorization header, and Next.js forwards it to `API_PROXY_TARGET`
 
 #### Scenario: Login cookie stays first-party
-- **WHEN** the user signs in through `/api/auth/*`
+- **WHEN** the user signs in through `/api/v1/auth/*`
 - **THEN** the session cookie is set for the frontend origin and is sent on the next `/api/v1` request
 
 #### Scenario: Invalid proxy target
@@ -42,7 +42,7 @@ A module service SHALL return the matching `mock-data/api` file only when `NEXT_
 
 #### Scenario: Mocks on in development
 - **WHEN** mocks are on and the products page loads
-- **THEN** the service returns `mock-data/api/products.json` in the same shape as the real endpoint
+- **THEN** the service returns `mock-data/api/products.json` in the same shape as the endpoint in openapi.json
 
 #### Scenario: Production build
 - **WHEN** the app is built with `NODE_ENV=production`

@@ -26,27 +26,27 @@ The UI SHALL treat buying price, cost and margin as optional and SHALL hide thei
 - **THEN** the buying price column is not shown and no error occurs
 
 ### Requirement: Writes use contract bodies
-Create and update forms SHALL send the request bodies listed in the backend contract and show field errors from a 422 `issues` list.
+Create and change forms SHALL send the request bodies listed in the backend contract and show field errors from a 422 `issues` list.
 
 #### Scenario: Duplicate shop phone
-- **WHEN** creating a shop returns 409 `DUPLICATE_PHONE`
+- **WHEN** creating a shop returns 409 because the phone number is used already
 - **THEN** the phone field shows the backend message and the form stays open
 
 #### Scenario: Another company's record
 - **WHEN** the user opens a supplier id that belongs to another company
 - **THEN** the backend returns 404 and the page shows not-found
 
-### Requirement: Fixes from the backend data mapping
-Master data screens SHALL follow the PRD where `docs/database/08-frontend-data-mapping.md` lists a difference: separate `sku` and `barcode`, a unit cost on opening stock lines, one signed shop balance, and the add-shop action gated by `canAddShops`.
+### Requirement: Master data follows the PRD
+Master data screens SHALL follow the PRD: separate `sku` and `barcode`, a unit cost on opening stock lines, one signed shop balance, and the add-shop action gated by `canAddShops`.
 
-#### Scenario: Sales rep without add-shop permission
-- **WHEN** `/me` has `isSalesRep: true` and `canAddShops: false`
+#### Scenario: Person who may not add shops
+- **WHEN** `/me` has `canAddShops: false`
 - **THEN** the customers page hides the add-shop button
 
-#### Scenario: Supplier payment method
+#### Scenario: Supplier payment method (later, API-8-2)
 - **WHEN** the user records a supplier payment
 - **THEN** the method list offers only `CASH`, `BKASH`, `NAGAD` and `BANK_TRANSFER` with UI labels
 
-#### Scenario: Opening stock without cost
-- **WHEN** the user adds opening stock without a unit cost
+#### Scenario: Opening stock without cost (later, API-3-1)
+- **WHEN** the user adds opening stock without a unit cost on screen 3.4
 - **THEN** the form marks the cost field as required before sending

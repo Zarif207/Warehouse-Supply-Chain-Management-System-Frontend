@@ -23,7 +23,7 @@ Purchase order pages SHALL use the uppercase status values from the backend and 
 - **THEN** the detail page shows Approve and Send back
 
 #### Scenario: Over approval limit
-- **WHEN** approve returns 403 `APPROVAL_LIMIT_EXCEEDED`
+- **WHEN** approve returns 403 because the total is above the person's limit
 - **THEN** the page shows the backend message and the PO stays unchanged
 
 ### Requirement: Safe receipt submission
@@ -37,12 +37,12 @@ Receipt and putaway writes SHALL send the contract line shape, and a receipt SHA
 - **WHEN** the receipt returns 409 because the PO changed
 - **THEN** the message is shown and the PO is fetched again
 
-### Requirement: Fixes from the backend data mapping
-Purchasing and stock screens SHALL show every `po_status` value as a tab, label the manager's date as requested, offer the phone answer action, use the member's own approval limit and keep reservations out of the movement ledger.
+### Requirement: Purchasing follows the PRD
+Purchasing and stock screens SHALL make every order status reachable from the board or its list, label the manager's date as requested, offer the phone answer action, use the member's own approval limit and keep reservations out of the movement ledger.
 
 #### Scenario: Declined purchase order
 - **WHEN** a supplier declines a PO
-- **THEN** it appears under the Declined tab with the decline reason
+- **THEN** it can be found with the status Declined and shows the decline reason
 
 #### Scenario: Phone answer
 - **WHEN** a manager records that the supplier accepted by phone with a promised date

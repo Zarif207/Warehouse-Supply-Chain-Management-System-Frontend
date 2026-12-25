@@ -11,3 +11,5 @@
 ## 4. Finish
 - [x] 4.1 Move routes into the URL table in .ai/rules/routing.md
 - [x] 4.2 npm run lint, npm run build, browser check of every page at desktop and phone width
+## 5. Contract alignment (2026-12-25)
+- [ ] 5.1 Connect the pricing blocks to API-5-3. Check openapi.json first; if the endpoint is missing, build that entry in the backend repo, update openapi.json, then connect the UI. No fake data in production.

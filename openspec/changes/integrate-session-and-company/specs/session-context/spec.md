@@ -16,7 +16,7 @@ The frontend SHALL change the active company only through `POST /me/switch-compa
 
 #### Scenario: Switching company
 - **WHEN** the user picks another company in the switcher
-- **THEN** the frontend calls `POST /me/switch-company`, clears cached data, and opens `/workspace/<new slug>/dashboard`
+- **THEN** the frontend calls `POST /me/switch-company`, clears cached data, and opens the start page of the role in `/workspace/<new slug>`
 
 #### Scenario: URL slug for another company
 - **WHEN** the user opens a URL whose slug belongs to a company they are a member of but is not active
@@ -29,9 +29,9 @@ The frontend SHALL change the active company only through `POST /me/switch-compa
 ### Requirement: Role and permission mapping
 The frontend SHALL derive the UI role from the backend `role` (`OWNER`, `MANAGER`, `STAFF`) and `permissions` (`isSalesRep`, `canApprovePo`, `approvalLimitAmount`, `canAddShops`) in one mapper.
 
-#### Scenario: Staff with sales permission
-- **WHEN** `/me` returns role `STAFF` with `isSalesRep: true`
-- **THEN** the sidebar shows the sales rep items and hides management items
+#### Scenario: Staff menu
+- **WHEN** `/me` returns role `STAFF`
+- **THEN** the menu shows both warehouse work and selling, hides management items, and `isSalesRep` makes no separate role, because the API sets it for every staff member
 
 #### Scenario: Role without permission opens a page
 - **WHEN** a staff user opens the employees URL directly
@@ -45,7 +45,7 @@ The frontend SHALL accept employee and supplier invitations through `POST /api/v
 - **THEN** the frontend calls `accept`, removes the token from the URL, refetches `/me` and opens the new workspace
 
 #### Scenario: Expired invitation
-- **WHEN** `lookup` returns 409 `INVITATION_EXPIRED`
+- **WHEN** `lookup` returns 410
 - **THEN** the page says the invitation has expired and asks the user to request a new one
 
 #### Scenario: Signed in with another email

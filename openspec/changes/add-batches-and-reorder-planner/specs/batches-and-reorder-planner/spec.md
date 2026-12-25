@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Batch page shows the journey and the recall list
-The batch page SHALL show the supplier, receiving, every place where the batch is stored and every shop that received it, from the batch journey and recipients endpoints.
+The batch page SHALL show the supplier, receiving, every place where the batch is stored and every shop that received it, from the batch detail (API-12-3).
 
 #### Scenario: Recall list
 - **WHEN** a manager opens a blocked batch
@@ -15,7 +15,7 @@ The batch page SHALL show the supplier, receiving, every place where the batch i
 The reorder planner SHALL list the backend suggestions with days left and the suggested quantity, and SHALL create only a draft purchase order that still needs approval.
 
 #### Scenario: Not enough data
-- **WHEN** a product has `hasEnoughData` false
+- **WHEN** the backend says that a product has too few sales days (API-12-5)
 - **THEN** the row says there is not enough data and offers no draft
 
 #### Scenario: Draft from a suggestion

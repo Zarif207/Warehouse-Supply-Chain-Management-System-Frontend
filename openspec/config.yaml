@@ -8,17 +8,32 @@ context: |
   Backend facts (repo Warehouse-Supply-Chain-Management-System-Backend)
   - NestJS 12 on Express 5, port 5000, every business route under `/api/v1`.
     Login, registration and reset live under `/api/v1/auth` (Better Auth, HTTP-only
-    session cookie, no JWT). As of 2026-12-20 no business endpoint is built yet.
-  - Until an endpoint exists, the contract is the draft in backend
-    `docs/api/README.md` (branch chore/openspec-setup) and the response files in
-    this repo's `mock-data/api/` and `mock-data/commands/`. Once built, the
-    generated `openapi/openapi.json` is the only contract.
+    session cookie, no JWT). The backend offers 85 endpoints (checked 2026-12-25).
+  - The generated `openapi/openapi.json` of the backend is the only contract. That repo is private and this
+    one is public: a local copy may sit in `design-reference/_backend/` (git ignores it). Never commit it.
+  - What the screens need and the backend does not offer is in `docs/planning/missing-apis.md`. Check
+    openapi.json first; if the endpoint is missing, build that entry in the backend repo, update
+    openapi.json, then connect the UI. Never invent an endpoint or a field in a plan.
   - Envelope: { success, statusCode, code, message, requestId, data, meta? }.
     Offset lists: ?page&limit -> meta { page, limit, total, totalPages }.
     Ledgers: ?cursor&limit -> meta { limit, nextCursor, hasMore }.
     Money is a decimal string ("1260.00"), quantities are whole pieces, statuses
     are UPPERCASE, linked records are { id, name }, the company comes from the
     session (never send a company id or slug).
+
+  Order of work (owner, 2026-12-25)
+  - `docs/planning/priority-plan.md`: 65 screens in ten steps, from sign-up to the shop's payment. Only these
+    are built now, on endpoints that exist. Later screens and every gap of missing-apis.md wait, even when a
+    task says to build the entry.
+
+  Chosen designs (2026-12-25)
+  - `docs/planning/spec-planning/index.md`: 99 screens in 19 modules, the chosen drawing, the owner's
+    instruction (it beats the drawing) and the OpenSpec change of each module. Update that change; do
+    not start a second one. The full plan of a screen is in `openspec/changes/<change>/screens/`.
+  - `docs/design/ui-corrections.md`: R1 to R13, for every screen. `docs/planning/ui-references.md`: how
+    each part is built (UI-01 to UI-30) and which icons it uses.
+  - Page content is at most 1400px wide, nothing sits directly on the grey page, buttons are pills, main
+    actions use the primary token, black is for selected items, theme tokens only.
 
   Frontend rules that win over generic advice
   - Data flow: apiClient -> module.service.ts -> module.service.hooks.ts ->
@@ -28,27 +43,31 @@ context: |
     a production fallback.
   - The UI owns labels and timezone (Asia/Dhaka); it never does float math on money.
   - Every screen uses the components in the AGENTS.md table "Reusable components: mandatory"
-    (MultipageModal, ShowIf, BaseButton, BaseImage, CustomSuspense, NoResultFoundWrapper), even
+    (MultipageModal, SmoothResizeWrapper, Drawer, ShowIf, BaseButton, BaseImage, CustomSuspense,
+    NoResultFoundWrapper), even
     when the chosen design image shows something else. Name the ones a page needs in its tasks.
   - Before planning any screen, read `docs/design/ui-references.md` (what to copy and what to avoid
     for loading, modals and motion). It applies to every proposal, design and task list.
 
 rules:
   proposal:
-    - Name the backend plan IDs (B01-B32) the change depends on and whether their endpoints exist yet.
-    - List each field or status mismatch between the current *.demo.ts types and the contract.
-    - State what stays on mock data until the backend ships.
+    - Name the endpoints of openapi.json the change uses and the gap IDs of docs/planning/missing-apis.md it waits for.
+    - List each field or status mismatch between the current types and openapi.json.
+    - State what the UI shows until a missing endpoint exists. No fake data in production.
+    - Name the screens (module.screen) of docs/planning/spec-planning/index.md that the change builds.
   specs:
     - Cover loading, empty, error (401, 403, 404, 409, 422) and no-permission states for every page touched.
     - For tenant data, include a scenario for switching company.
     - State which parts of a page stay visible while loading and which areas show a skeleton.
   tasks:
-    - Group tasks per page; each page ends with removing its *.demo.ts import.
-    - End with npm run lint, npm run build and a manual check against mock-data.
+    - One task per screen. It names the drawing, gap IDs, pattern IDs, icons and shared components.
+    - Every UI task uses the better-ui, impeccable and frontend-design skills to polish; they never change the chosen layout.
+    - Each page ends with a check beside its sheet.png at 390, 768 and 1440px, then npm run lint, npx tsc --noEmit and npm run build, and with removing its *.demo.ts import.
 operations:
   apply:
     guidance:
       - Start only after a reviewer approves the proposal.
+      - 'Take the next open screen of docs/planning/priority-plan.md; skip tasks marked "Order: later".'
       - Record each connected contract in .ai/memory/backend-sync.md.
   archive:
     guidance:

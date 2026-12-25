@@ -4,21 +4,29 @@ The dashboard, my tasks, alerts, reports, employees, settings, subscription and 
 
 ## What Changes
 
-- **Dashboard** (`GET /dashboard`, `GET /dashboard/sales` for a sales rep): role-specific payloads (`dashboard.owner.json`, `dashboard.manager.json`, `dashboard.sales.json`) replace `dashboard.demo.ts`.
-- **My tasks** (`GET /tasks`), **alerts** (`GET /alerts`), **reports** (`GET /reports`, CSV downloads keep their own content type).
-- **Employees** (`GET /members`, `GET /members/{id}`, `POST /members/invitations`, resend, cancel, `PATCH /members/{id}`, deactivate, reactivate): `warehouseIds` -> `warehouses` refs; `takeSalesOrders` -> `isSalesRep`; `approvePurchaseOrders`/`approvalLimit` -> `canApprovePo`/`approvalLimitAmount`; `lastActive` -> `lastActiveAt`; statuses uppercase (`ACTIVE`, `INVITED`, ...). `PLAN_LIMIT_REACHED` blocks invites past the seat limit.
-- **Settings and subscription** (`GET/PATCH /company/settings`, `GET /subscription`, `POST /subscription/change-plan`).
-- **AI assistant** (`GET /assistant`, `GET /assistant/history`, `POST /assistant/presets`, `POST /assistant/questions`).
-- Frontend fixes listed by the backend in `docs/database/08-frontend-data-mapping.md` (the PRD wins in each):
+- **Dashboard** (`GET /dashboard`): one endpoint that answers by role replaces `dashboard.demo.ts`.
+- **My tasks** (`GET /tasks`). Missing: **alerts** (API-17-2), **reports** (API-17-3), **activity** (API-17-4).
+- **Employees** (`GET /members`, `POST /members/invitations`, resend; change, stop and start access is API-4-1): `warehouseIds` -> `warehouses` refs; `takeSalesOrders` -> `isSalesRep`; `approvePurchaseOrders`/`approvalLimit` -> `canApprovePo`/`approvalLimitAmount`; `lastActive` -> `lastActiveAt`; statuses uppercase (`ACTIVE`, `INVITED`, ...). An invitation past the plan limit answers 409.
+- **Settings and subscription**: missing, API-5-1 to API-5-3. **Help**: missing, API-5-4.
+- **AI assistant**: missing, API-17-5.
+- Fixes where the older screens differ from the PRD (the PRD wins):
   - F6: employee access splits "Sales rep" and "Can add shops" into two toggles.
   - F20: suppliers are not listed in the employees table; they belong on the Suppliers page.
 - Frontend values with no backend value (see `backend-mapping.md`):
   - `GET /members` returns the owner with `role: OWNER`; `TEmployeeRole` gains `OWNER`, and the owner row shows no edit or deactivate action.
   - Subscription status `trial/active/ended` becomes `TRIAL`, `ACTIVE`, `PAST_DUE`, `ENDED`, `CANCELLED`; the plan comes as a `plan` object and usage from `usage`.
 
+## Chosen screens (2026-12-25)
+
+The owner chose one drawing for every screen. This change plans 15 of the 99:
+
+- **Module 4, Team and access:** 4.1 Team members; 4.2 Invite a team member; 4.3 Invitation link and resend; 4.4 Member access and roles
+- **Module 5, Settings, plan and help:** 5.1 Company settings; 5.2 Plan and trial; 5.3 Help and report a problem
+- **Module 17, Dashboards, tasks and reports:** 17.1 Owner dashboard; 17.2 Manager dashboard; 17.3 Staff home; 17.4 My tasks; 17.5 Alerts; 17.6 Reports; 17.7 Activity history; 17.8 AI assistant
+
+Older text in this change that describes a layout differently is replaced by `screens/`.
+
 ## Impact
 
-- Timing: as of 2026-12-20 every backend foundation plan (F01-F16, apart from project setup) and every business plan (B01-B32) is still Pending with no owner. Expect this change to run on `mock-data/` for a long time; the real API is switched on one module at a time when its B plan ships.
-- Backend plans: B06, B04, B12, B13, B28, B29, B30. Not built yet.
-- Open questions: Q4 (cancelled invitation), Q25 (test payment for plan change).
+- Backend state on 2026-12-25: the backend publishes `openapi.json` with 85 endpoints. The table "Corrections to the older plan text" in design.md lists where this change differed; missing endpoints are in `docs/planning/missing-apis.md`. Mock data is a switch for development only.
 - Removed after this change: `dashboard.demo.ts`, `employees.demo.ts`, `reports.demo.ts`, `settings.demo.ts`.

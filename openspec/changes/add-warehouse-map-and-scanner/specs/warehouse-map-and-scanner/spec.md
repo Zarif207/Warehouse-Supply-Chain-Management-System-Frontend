@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Warehouse map shows shelf states without relying on colour
-The warehouse map SHALL show every shelf with one of four states (empty, in use, expiring soon, blocked or expired) and SHALL print the state as text next to the colour.
+The warehouse map SHALL show every shelf with the number of pieces in it, and in the view "State" with one of four states (empty, in use, expiring soon, blocked or expired) printed as text next to the colour.
 
 #### Scenario: Product search
 - **WHEN** a user picks a product in the map search
@@ -12,7 +12,7 @@ The warehouse map SHALL show every shelf with one of four states (empty, in use,
 - **THEN** the panel shows its products, batches and quantities
 
 ### Requirement: Scans are never counted twice
-The scanner SHALL give every scan its own `clientScanId` and SHALL keep scans for receiving and counting on the phone until the server confirms them.
+A scan while picking SHALL carry its own `clientScanId`, and the app SHALL keep counted lines for receiving and counting on the phone until the server confirms them.
 
 #### Scenario: Offline scans
 - **WHEN** ten scans are made with no internet

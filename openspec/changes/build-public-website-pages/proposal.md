@@ -16,7 +16,7 @@ Design canvas version 1797680317-90bb (read 2026-12-21). It wins for layout, ord
 
 ## Backend
 
-Checked against the backend repo (`origin/stage`, 2026-12-21). Its plan has one public read for these pages, `GET /plans` (B04, `docs/database/10-api-contract-inputs.md`), with the same shape as the frontend mock; `/pricing` and the Home pricing block use it. There is no demo-request or contact endpoint, so nothing is sent from `/contact`. Screen notes followed: F15 (transfers are on every plan, the AI limit is set by the platform) and F17 (PRD status names instead of "Reserved" and "Shipped" badges).
+Checked against the backend repo (`origin/stage`, 2026-12-21). One public read is needed for these pages, `GET /plans`. It is not in openapi.json (checked 2026-12-25): it is API-5-3 in `docs/planning/missing-apis.md`. Until it exists, `/pricing` and the Home pricing block show their error state in production, never made-up prices. There is no demo-request or contact endpoint, so nothing is sent from `/contact`. Screen notes followed: F15 (transfers are on every plan, the AI limit is set by the platform) and F17 (PRD status names instead of "Reserved" and "Shipped" badges).
 
 ## Where the design cannot be copied as is
 
