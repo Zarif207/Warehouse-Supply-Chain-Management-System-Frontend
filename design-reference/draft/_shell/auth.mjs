@@ -1,0 +1,24 @@
+// Signed-out pages have no app shell. These four frames keep them one family with the home page hero.
+// Frame n is always variation n, so one choice can hold for every signed-out page.
+import { art, i, logo, btn, fld, av, steps } from './kit.mjs';
+const DOT = 'background:#222 radial-gradient(#3a3a3a 1px,transparent 1.3px) 0 0/18px 18px;color:#fff';
+export const chipW = (ic, a, b, st = '') => `<span class="r g10 float" style="background:#fff;color:#222;border-radius:14px;padding:10px 16px 10px 10px;${st}"><span class="ico" style="width:36px;height:36px;background:#FF385C;color:#fff">${i(ic, 18)}</span><span class="c"><b class="b6 f14 nw">${a}</b><span class="f12 mut nw">${b}</span></span></span>`;
+const foot = '<span class="f13 mut">© 2026 StockFlow</span>';
+const link = (q, a) => (q ? `<span class="f14 mut nw">${q} <b class="b6 ink" style="text-decoration:underline;text-underline-offset:3px">${a}</b></span>` : '');
+// 1. Form on white, isometric yard on ink.
+export const f1 = (form, o) => `<div class="r as" style="width:1440px;height:900px"><section class="c jb no" style="width:640px;padding:36px 48px">${`<div class="r jb">${logo(34)}${link(o.q, o.a)}</div>`}<div class="c g24" style="width:${o.w || 408}px;margin:0 auto">${form}</div>${foot}</section><section class="c jb grow" style="${DOT};padding:64px 56px 40px"><div class="c g12"><b class="f44 b7" style="max-width:600px">${o.h}</b><span class="f17" style="color:#c9c9c9;max-width:500px">${o.s}</span></div>${art('overview', 'width:680px')}</section></div>`;
+// 2. One card in the middle of the dotted ink surface, with the hero's floating chips.
+export const f2 = (form, o) => `<div class="c ac jc rel" style="width:1440px;height:900px;${DOT};gap:26px">${logo(36, '#fff')}<div class="c g20" style="width:${o.w || 472}px;background:#fff;color:#222;border-radius:22px;padding:34px 36px">${form}</div>${o.q ? `<span class="f14" style="color:#c9c9c9">${o.q} <b class="b6 wht" style="text-decoration:underline;text-underline-offset:3px">${o.a}</b></span>` : ''}${(o.chips || []).map(([ic, a, b, pos]) => `<span class="abs" style="${pos}">${chipW(ic, a, b)}</span>`).join('')}</div>`;
+// 3. The warehouse picture, inset, with real records floating on it.
+export const f3 = (form, o) => `<div class="r as" style="width:1440px;height:900px;padding:20px"><section class="rel no hid" style="width:760px;border-radius:24px;background:#ffe3e9">${art('warehouse', 'width:100%;height:100%;object-fit:cover;object-position:58% 50%;mix-blend-mode:multiply')}<div class="abs" style="left:28px;top:28px"><span class="r g10" style="background:#fff;border-radius:12px;padding:8px 14px 8px 8px">${logo(30)}</span></div>${o.over || ''}</section><section class="c jb grow" style="padding:18px 60px 18px 80px"><div class="r je">${link(o.q, o.a) || '&nbsp;'}</div><div class="c g24" style="width:${o.w || 416}px;margin:0 auto">${form}</div>${foot}</section></div>`;
+// 4. Light page: the story on the left, the form in a card on the right.
+export const f4 = (form, o) => `<div class="c" style="width:1440px;height:900px;background:#f7f7f7"><header class="r jb no bgw bb" style="height:72px;padding:0 56px">${logo(32)}${link(o.q, o.a) || ''}</header><div class="r grow" style="padding:0 0 24px;width:1120px;margin:0 auto;gap:88px"><div class="c g28 grow">${o.left}</div><div class="card c g20 no" style="width:${o.w || 500}px;padding:34px 36px;border-radius:20px">${form}</div></div></div>`;
+export const ttl = (t, s = '', c = '') => `<div class="c g6 ${c}"><h1 class="f30 b7">${t}</h1>${s ? `<p class="f15 mut">${s}</p>` : ''}</div>`;
+export const strength = (ok = 4) => `<div class="r g6">${[0, 1, 2, 3].map((k) => `<span class="grow" style="height:4px;border-radius:9px;background:${k < ok ? '#067647' : '#ebebeb'}"></span>`).join('')}</div>`;
+export const pass = (label = 'Password', v = '••••••••••••••', o = {}) => fld(label, v, { cls: 'lg', icon: 'lock', end: `<span class="mut">${i('eye', 18)}</span>`, ...o });
+export const mailF = (v, o = {}) => fld('Email', v, { cls: 'lg', icon: 'mail', ...o });
+export const big = (l, ic = '') => btn(l, 'p lg full', ic);
+// Setup pages: logged in, but no company menu yet. One slim header with the five steps.
+
+export const setupHead = (at) => `<header class="r jb no bgw bb" style="height:76px;padding:0 40px;gap:48px">${logo(32)}<div style="width:760px">${steps(['Company', 'Warehouse', 'Team', 'Opening stock'], at)}</div><span class="r g10">${av('Shakil', 34)}<span class="mut b5">Log out</span></span></header>`;
+export const setup = (at, body, foot = '') => `<div class="c" style="width:1440px;height:900px;background:#f7f7f7">${setupHead(at)}<div class="c grow" style="min-height:0">${body}</div>${foot ? `<div class="r jb no bgw bt" style="height:80px;padding:0 40px">${foot}</div>` : ''}</div>`;
