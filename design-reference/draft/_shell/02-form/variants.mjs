@@ -31,7 +31,7 @@ export default spec('02-form', 'Form · Sadia adds Mango juice', 'Same nine fiel
   ['Form with a live preview', 'Fields on the left; on the right the product exactly as the team will see it, with its barcode label.', v6],
 ]);
 export const doc = {
-  id: 'SH-2', name: 'Form', route: 'every create and edit page',
+  id: 'SHELL-2', name: 'Form', route: 'every create and edit page',
   purpose: 'Choose how forms are laid out: field size, grouping, where Save sits and whether the form is a page, a dialog or a panel.',
   on: ['Label above, 44 px field, hint or error below', 'Units inside the field: BDT, pieces, Scan', 'A switch with its own explanation', 'Focused field in ink, not in pink'],
   uses: 'Field, label and button sizes are the same in all six and are fixed from here on. The container is chosen per screen: long forms use a page, quick actions use a dialog or a panel.',

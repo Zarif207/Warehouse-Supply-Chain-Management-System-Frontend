@@ -38,7 +38,7 @@ export default spec('00-app-shell', 'App shell · Shakil, Owner of City Traders'
   ['Floating dock', 'The page is empty of chrome. A dark dock floats at the bottom with the five areas and search, the same pattern as a phone.', v8],
 ]);
 export const doc = {
-  id: 'SH-0', name: 'App shell', route: '/[companySlug]/** layout, /supplier/** layout, /platform/** layout',
+  id: 'SHELL-0', name: 'App shell', route: '/[companySlug]/** layout, /supplier/** layout, /platform/** layout',
   purpose: 'Choose the one frame that every signed-in page lives in: menu, workspace switcher, search, warehouse filter, notifications and profile.',
   on: ['The menu for an owner: Dashboard, My tasks, Buying, Selling, Stock, Company', 'The workspace switcher, because one account can belong to more than one company', 'The warehouse filter, search, notifications and help', 'The owner dashboard as neutral page content, equal in all eight'],
   uses: 'Every Phase 2 screen is drawn inside **variation 1**. That is a working assumption made in the brief, not a choice. When another shell is chosen, only `app()` in `_shell/kit.mjs` changes and the sheets can be rendered again. The menu contents change by role: staff, supplier and platform each get their own short list.',

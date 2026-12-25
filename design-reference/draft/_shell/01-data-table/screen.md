@@ -1,4 +1,4 @@
-# SH-1 — Data table
+# SHELL-1 — Data table
 **Group:** _shell · **Role:** every role · **Flow:** none, this is the frame every flow is drawn in
 **Existing route:** every list page
 

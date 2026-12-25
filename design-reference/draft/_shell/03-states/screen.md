@@ -1,4 +1,4 @@
-# SH-3 — Empty, loading, error and not allowed
+# SHELL-3 — Empty, loading, error and not allowed
 **Group:** _shell · **Role:** every role · **Flow:** none, this is the frame every flow is drawn in
 **Existing route:** every page (`loading.tsx`, `error.tsx`, empty lists)
 

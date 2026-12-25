@@ -1,4 +1,4 @@
-# SH-0 — App shell
+# SHELL-0 — App shell
 **Group:** _shell · **Role:** every role · **Flow:** none, this is the frame every flow is drawn in
 **Existing route:** /[companySlug]/** layout, /supplier/** layout, /platform/** layout
 

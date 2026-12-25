@@ -4,7 +4,9 @@ import fs from 'node:fs';
 
 const asset = (f) => fs.readFileSync(new URL(`./assets/${f}`, import.meta.url));
 const font = `data:font/woff2;base64,${asset('figtree-latin.woff2').toString('base64')}`;
-const svgArt = (f) => `data:image/svg+xml;base64,${asset(f).toString('base64')}`;
+// The drawings of the app move. A sheet is one moment, so they stand still here, with the truck, the van and every box in view.
+const still = (s) => s.replace(/animation-delay: (-?[\d.]+)s/g, (_, t) => `animation-delay: ${Number(t) - 0.75}s`).replace('</style>', '.truck,.van{animation-delay:-3s}.smoke{animation-delay:-.8s}*{animation-play-state:paused!important}</style>');
+const svgArt = (f) => `data:image/svg+xml;base64,${Buffer.from(f === 'overview.svg' ? still(asset(f).toString('utf8')) : asset(f)).toString('base64')}`;
 const cache = {};
 export const art = (name, style = '') => `<img alt="" src="${(cache[name] ||= name === 'warehouse' ? `data:image/jpeg;base64,${asset('warehouse.jpg').toString('base64')}` : svgArt(`${name}.svg`))}" style="display:block;${style}">`;
 

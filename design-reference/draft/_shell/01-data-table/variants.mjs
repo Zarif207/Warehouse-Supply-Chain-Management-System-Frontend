@@ -37,7 +37,7 @@ export default spec('01-data-table', 'Data table · Purchase orders at City Trad
   ['Order cards', 'Each order is a card with supplier, progress and date. Fewer on screen, easier to read from a distance or on a tablet.', v6],
 ]);
 export const doc = {
-  id: 'SH-1', name: 'Data table', route: 'every list page',
+  id: 'SHELL-1', name: 'Data table', route: 'every list page',
   purpose: 'Choose how lists look across the product. Orders, invoices, stock, shops and people all use the same pattern.',
   on: ['Search, status filter, sort and page controls', 'A status pill, a two-line date with a late warning, a progress bar and a right-aligned amount', 'Row actions, open on click, and selection'],
   uses: 'Phase 2 mixes these on purpose, because different lists have different jobs. The table styles come from variation 1; the grouped, preview and card patterns appear where they fit the task.',

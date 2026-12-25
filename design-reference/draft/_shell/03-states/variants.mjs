@@ -46,7 +46,7 @@ export default spec('03-states', 'Empty, loading, error, not allowed', 'The same
   ['One quiet row', 'Search, filters and column names stay in place, and the state is a single row inside the table. Nothing jumps when data arrives.', v6],
 ]);
 export const doc = {
-  id: 'SH-3', name: 'Empty, loading, error and not allowed', route: 'every page (`loading.tsx`, `error.tsx`, empty lists)',
+  id: 'SHELL-3', name: 'Empty, loading, error and not allowed', route: 'every page (`loading.tsx`, `error.tsx`, empty lists)',
   purpose: 'Choose one voice for the four moments when a page has nothing to show.',
   on: ['Empty: what the page is for and the first action', 'Loading: the shape of the page, or progress', 'Error: that data is safe, one retry, and the error code from the API when there is one', 'Not allowed: who can help and where to go instead'],
   uses: 'Phase 2 sheets show the filled state. Each screen.md describes its own four states in words, to be drawn in the voice chosen here.',
