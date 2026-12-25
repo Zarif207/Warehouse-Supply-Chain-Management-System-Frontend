@@ -15,3 +15,18 @@ export const shelfStateStyles: Record<TShelfState, string> = {
   EXPIRING: "border-transparent bg-primary text-on-primary",
   BLOCKED: "border-transparent bg-error-soft text-error-strong",
 };
+
+// The short words and the solid cells of the warehouse page (drawing 6.3).
+export const shelfStateShortLabels: Record<TShelfState, string> = {
+  EMPTY: "Empty",
+  IN_USE: "In use",
+  EXPIRING: "Expires soon",
+  BLOCKED: "Blocked",
+};
+
+export const shelfCellStyles: Record<TShelfState, string> = {
+  EMPTY: "border-hairline bg-canvas text-muted",
+  IN_USE: "border-ink bg-ink text-on-primary",
+  EXPIRING: "border-amber bg-amber text-ink",
+  BLOCKED: "border-error-strong bg-error-strong text-on-primary",
+};

@@ -1,15 +1,17 @@
 "use client";
 
-import { Suspense, use } from "react";
+import { Plus } from "lucide-react";
+import { Suspense, use, useState } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
-import { ErrorState } from "@/components/ErrorState";
-import { Skeleton } from "@/components/ui/skeleton";
-import { isApiError } from "@/lib/apiError";
-import { formatCount } from "@/lib/formatNumber";
-import { useSubscription } from "@/modules/company/settings/subscription/services/subscription.service.hooks";
-import { toPlanUsage } from "@/modules/company/workspace-shell/plan-usage";
+import { ListState } from "@/components/data-table/ListState";
+import { EmptyState } from "@/components/EmptyState";
+import { PageHeader } from "@/components/PageHeader";
+import { PageBody, Panel } from "@/components/Panel";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
+import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
-import { WarehousesSection } from "./sections/WarehousesSection";
+import { NewWarehouseDrawer } from "./sections/NewWarehouseDrawer";
+import { WarehouseCards, WarehouseCardsSkeleton } from "./sections/WarehouseCards";
 import { useWarehouses } from "./services/warehouses.service.hooks";
 
 type TWarehousesHomeLayoutProps = {
@@ -20,9 +22,11 @@ export function WarehousesHomeLayout(props: TWarehousesHomeLayoutProps) {
   const { params } = props;
 
   return (
-    <Suspense fallback={<WarehousesSkeleton />}>
-      <WarehousesContent params={params} />
-    </Suspense>
+    <PageBody>
+      <Suspense fallback={<WarehouseCardsSkeleton />}>
+        <WarehousesContent params={params} />
+      </Suspense>
+    </PageBody>
   );
 }
 
@@ -30,49 +34,66 @@ function WarehousesContent(props: TWarehousesHomeLayoutProps) {
   const { params } = props;
   const { companySlug } = use(params);
   const { role } = useWorkspaceSession();
-  const warehousesQuery = useWarehouses();
-  const subscriptionQuery = useSubscription(role === "owner");
-  const planUsage = subscriptionQuery.data ? toPlanUsage(subscriptionQuery.data) : null;
+  const query = useWarehouses(role !== "staff");
+  const [isAdding, setAdding] = useState(false);
   const base = `/workspace/${companySlug}`;
+  const isOwner = role === "owner";
 
-  // Only the owner creates and manages warehouses (PRD roles table). The backend enforces this too.
-  if (role !== "owner") {
-    return <AccessDenied backHref={`${base}/dashboard`} />;
-  }
-  if (warehousesQuery.isPending) return <WarehousesSkeleton />;
-  if (warehousesQuery.isError) {
-    const error = warehousesQuery.error;
-    if (isApiError(error) && error.kind === "forbidden") {
-      return <AccessDenied backHref={`${base}/dashboard`} />;
-    }
-    return <ErrorState message={error.message} onRetry={() => warehousesQuery.refetch()} />;
+  // The list is for the owner and, with their own warehouses, for a manager.
+  if (role === "staff") {
+    return (
+      <Panel>
+        <AccessDenied backHref={`${base}/receiving`} />
+      </Panel>
+    );
   }
 
-  const warehouses = warehousesQuery.data;
-  const total = warehouses.reduce((sum, warehouse) => sum + warehouse.shelvesTotal, 0);
-  const used = warehouses.reduce((sum, warehouse) => sum + warehouse.shelvesUsed, 0);
-  const share = total === 0 ? 0 : Math.round((used / total) * 100);
+  const warehouses = query.data ?? [];
+  const startAdding = () => setAdding(true);
 
   return (
-    <WarehousesSection
-      description={`${warehouses.length} warehouses · ${formatCount(total)} shelves · ${share}% of shelves in use`}
-      warehouses={warehouses}
-      base={base}
-      planName={planUsage?.planName}
-      warehousesLimit={planUsage?.warehousesLimit}
-    />
-  );
-}
-
-function WarehousesSkeleton() {
-  return (
-    <div className="flex flex-col gap-8" aria-hidden="true">
-      <Skeleton className="h-16 w-full" />
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        <Skeleton className="h-56 w-full" />
-        <Skeleton className="h-56 w-full" />
-        <Skeleton className="h-56 w-full" />
-      </div>
-    </div>
+    <>
+      <PageHeader
+        title="Warehouses"
+        actions={
+          isOwner ? (
+            <BaseButton onClick={startAdding}>
+              <Plus aria-hidden="true" />
+              New warehouse
+            </BaseButton>
+          ) : undefined
+        }
+      />
+      <ListState
+        query={query}
+        rows={warehouses}
+        isFramed
+        deniedHref={`${base}/dashboard`}
+        skeleton={<WarehouseCardsSkeleton />}
+        empty={
+          <EmptyState
+            art="/website/warehouses.svg"
+            title={isOwner ? "Add your first warehouse" : "No warehouse yet"}
+            description={
+              isOwner
+                ? "Stock, orders and people all belong to a warehouse."
+                : "The owner has not given you a warehouse yet."
+            }
+            action={
+              isOwner ? <BaseButton onClick={startAdding}>New warehouse</BaseButton> : undefined
+            }
+          />
+        }
+      >
+        <WarehouseCards
+          warehouses={warehouses}
+          base={base}
+          onAdd={isOwner ? startAdding : undefined}
+        />
+      </ListState>
+      <ShowIf condition={isOwner}>
+        <NewWarehouseDrawer isOpen={isAdding} onClose={() => setAdding(false)} base={base} />
+      </ShowIf>
+    </>
   );
 }

@@ -1,14 +1,14 @@
 import { z } from "zod";
 import { moneySchema, refSchema } from "@/types/api/common";
 
-// Shape of `GET /warehouses` and `GET /warehouses/{id}`, from `mock-data/api/warehouses*.json`.
+// Shape of `GET /warehouses` and `GET /warehouses/{id}`.
 export const warehouseSchema = z.object({
   id: z.string(),
   name: z.string(),
   // Short unique code, for example "DHK".
   code: z.string(),
-  city: z.string(),
-  address: z.string(),
+  city: z.string().nullable(),
+  address: z.string().nullable(),
   isActive: z.boolean(),
   createdAt: z.string(),
   updatedAt: z.string(),

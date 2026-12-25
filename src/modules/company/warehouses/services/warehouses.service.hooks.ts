@@ -5,16 +5,14 @@ import { createApiKeys } from "@/configs/api_keys";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import type { TWarehouseFormValues } from "../warehouses.types";
 import {
-  createRack,
-  createShelves,
   createWarehouse,
-  createZone,
-  deleteRack,
-  deleteShelf,
   getShelf,
   getWarehouse,
   getWarehouseMap,
   getWarehouses,
+  saveFloor,
+  type TFloorDone,
+  type TFloorWork,
 } from "./warehouses.service";
 
 function useWarehouseKeys() {
@@ -22,27 +20,30 @@ function useWarehouseKeys() {
   return createApiKeys({ companyId: activeCompany.id, role });
 }
 
-export function useWarehouses() {
+export function useWarehouses(enabled = true) {
   const keys = useWarehouseKeys();
   return useQuery({
     queryKey: keys.list("warehouses"),
     queryFn: ({ signal }) => getWarehouses(signal),
+    enabled,
   });
 }
 
-export function useWarehouse(warehouseId: string) {
+export function useWarehouse(warehouseId: string, enabled = true) {
   const keys = useWarehouseKeys();
   return useQuery({
     queryKey: keys.detail("warehouses", warehouseId),
     queryFn: ({ signal }) => getWarehouse(warehouseId, signal),
+    enabled,
   });
 }
 
-export function useWarehouseMap(warehouseId: string) {
+export function useWarehouseMap(warehouseId: string, enabled = true) {
   const keys = useWarehouseKeys();
   return useQuery({
     queryKey: keys.custom("warehouses", warehouseId, "map"),
     queryFn: ({ signal }) => getWarehouseMap(warehouseId, signal),
+    enabled,
   });
 }
 
@@ -65,43 +66,19 @@ function useRefreshWarehouses() {
 export function useCreateWarehouse() {
   const refresh = useRefreshWarehouses();
   return useMutation({
+    meta: { showsErrorInPlace: true },
     mutationFn: (values: TWarehouseFormValues) => createWarehouse(values),
     onSuccess: refresh,
   });
 }
 
-export function useCreateZone(warehouseId: string) {
+// The map and the counts are read once, after the whole floor is sent.
+export function useSaveFloor(warehouseId: string) {
   const refresh = useRefreshWarehouses();
   return useMutation({
-    mutationFn: (name: string) => createZone(warehouseId, name),
-    onSuccess: refresh,
+    meta: { showsErrorInPlace: true },
+    mutationFn: (input: { work: TFloorWork; done: TFloorDone }) =>
+      saveFloor(warehouseId, input.work, input.done),
+    onSettled: refresh,
   });
-}
-
-export function useCreateRack() {
-  const refresh = useRefreshWarehouses();
-  return useMutation({
-    mutationFn: (input: { zoneId: string; code: string; gridX: number; gridY: number }) =>
-      createRack(input.zoneId, { code: input.code, gridX: input.gridX, gridY: input.gridY }),
-    onSuccess: refresh,
-  });
-}
-
-export function useCreateShelves() {
-  const refresh = useRefreshWarehouses();
-  return useMutation({
-    mutationFn: (input: { rackId: string; count: number }) =>
-      createShelves(input.rackId, input.count),
-    onSuccess: refresh,
-  });
-}
-
-export function useDeleteRack() {
-  const refresh = useRefreshWarehouses();
-  return useMutation({ mutationFn: (rackId: string) => deleteRack(rackId), onSuccess: refresh });
-}
-
-export function useDeleteShelf() {
-  const refresh = useRefreshWarehouses();
-  return useMutation({ mutationFn: (shelfId: string) => deleteShelf(shelfId), onSuccess: refresh });
 }

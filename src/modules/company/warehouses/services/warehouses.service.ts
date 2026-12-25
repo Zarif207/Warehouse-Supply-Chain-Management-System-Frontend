@@ -2,7 +2,7 @@ import { z } from "zod";
 import { env } from "@/configs/env_config";
 import { apiClient } from "@/lib/apiClient";
 import { ApiError } from "@/lib/apiError";
-import { loadMock, loadMockCommand, loadMockRecords } from "@/lib/mockAdapter";
+import { loadMock } from "@/lib/mockAdapter";
 import {
   warehouseMapSchema,
   shelfDetailSchema,
@@ -16,10 +16,10 @@ import {
 // A company has at most a handful of warehouses (plan limit), so the list is one page.
 const WAREHOUSES_LIMIT = 100;
 
+const createdSchema = z.object({ id: z.string() });
+type TCreated = z.infer<typeof createdSchema>;
+
 export async function getWarehouses(signal?: AbortSignal): Promise<TWarehouse[]> {
-  if (env.apiMocks) {
-    return (await loadMockRecords<TWarehouse>("warehouses", { limit: WAREHOUSES_LIMIT })).data;
-  }
   return (
     await apiClient<TWarehouse[]>("/warehouses", {
       query: { limit: WAREHOUSES_LIMIT },
@@ -30,13 +30,6 @@ export async function getWarehouses(signal?: AbortSignal): Promise<TWarehouse[]>
 }
 
 export async function getWarehouse(warehouseId: string, signal?: AbortSignal) {
-  if (env.apiMocks) {
-    const all = await getWarehouses();
-    const found = all.find((warehouse) => warehouse.id === warehouseId);
-    if (!found)
-      throw new ApiError({ status: 404, code: "NOT_FOUND", message: "Warehouse not found." });
-    return found;
-  }
   return (
     await apiClient<TWarehouse>(`/warehouses/${warehouseId}`, { signal, schema: warehouseSchema })
   ).data;
@@ -46,19 +39,6 @@ export async function getWarehouseMap(
   warehouseId: string,
   signal?: AbortSignal,
 ): Promise<TWarehouseMap> {
-  if (env.apiMocks) {
-    // The mock has maps for two warehouses; any other warehouse starts with no zones.
-    for (const name of ["warehouses.map", "warehouses.map-chattogram"]) {
-      const map = (await loadMock<TWarehouseMap>(name)).data;
-      if (map.warehouse.id === warehouseId) return map;
-    }
-    const warehouse = await getWarehouse(warehouseId);
-    return {
-      warehouse: { id: warehouse.id, name: warehouse.name, code: warehouse.code },
-      zones: [],
-      specialLocations: [],
-    };
-  }
   return (
     await apiClient<TWarehouseMap>(`/warehouses/${warehouseId}/map`, {
       signal,
@@ -67,44 +47,33 @@ export async function getWarehouseMap(
   ).data;
 }
 
-// Mock only: a command without an example file just succeeds. Nothing is stored.
-async function mockDone(name?: string) {
-  if (name) await loadMockCommand(name);
+export async function createWarehouse(values: TWarehouseFormValues): Promise<TWarehouse> {
+  return (await apiClient("/warehouses", { method: "POST", body: values, schema: warehouseSchema }))
+    .data;
 }
 
-export async function createWarehouse(values: TWarehouseFormValues): Promise<void> {
-  if (env.apiMocks) return mockDone("warehouses.create");
-  await apiClient("/warehouses", { method: "POST", body: values });
-}
-
-export async function createZone(warehouseId: string, name: string): Promise<void> {
-  if (env.apiMocks) return mockDone("zones.create");
-  await apiClient(`/warehouses/${warehouseId}/zones`, { method: "POST", body: { name } });
+export async function createZone(warehouseId: string, name: string): Promise<TCreated> {
+  return (
+    await apiClient(`/warehouses/${warehouseId}/zones`, {
+      method: "POST",
+      body: { name },
+      schema: createdSchema,
+    })
+  ).data;
 }
 
 export async function createRack(
   zoneId: string,
   rack: { code: string; gridX: number; gridY: number },
-): Promise<void> {
-  if (env.apiMocks) return mockDone("racks.create");
-  await apiClient(`/zones/${zoneId}/racks`, { method: "POST", body: rack });
+): Promise<TCreated> {
+  return (
+    await apiClient(`/zones/${zoneId}/racks`, { method: "POST", body: rack, schema: createdSchema })
+  ).data;
 }
 
-// ASSUMED body `{ count }`: the contract plan names `POST /racks/{id}/shelves` but has no example.
+// The server makes the shelf codes.
 export async function createShelves(rackId: string, count: number): Promise<void> {
-  if (env.apiMocks) return mockDone();
   await apiClient(`/racks/${rackId}/shelves`, { method: "POST", body: { count } });
-}
-
-export async function deleteRack(rackId: string): Promise<void> {
-  if (env.apiMocks) return mockDone("racks.delete");
-  await apiClient(`/racks/${rackId}`, { method: "DELETE" });
-}
-
-// ASSUMED path `DELETE /shelves/{id}`: only `GET /shelves/{id}` is in the contract plan.
-export async function deleteShelf(shelfId: string): Promise<void> {
-  if (env.apiMocks) return mockDone();
-  await apiClient(`/shelves/${shelfId}`, { method: "DELETE" });
 }
 
 export async function getShelf(shelfId: string, signal?: AbortSignal): Promise<TShelfDetail> {
@@ -125,4 +94,49 @@ export async function getShelf(shelfId: string, signal?: AbortSignal): Promise<T
   return (
     await apiClient<TShelfDetail>(`/shelves/${shelfId}`, { signal, schema: shelfDetailSchema })
   ).data;
+}
+
+// What the floor editor has to send, and what of it has reached the server.
+export type TFloorWork = {
+  zones: { ref: string; name: string }[];
+  racks: {
+    ref: string;
+    zoneRef: string;
+    id?: string;
+    code: string;
+    gridX: number;
+    gridY: number;
+    shelves: number;
+  }[];
+  extra: [rackId: string, count: number][];
+};
+
+export type TFloorDone = {
+  zoneIds: Record<string, string>;
+  rackIds: Record<string, string>;
+  // Racks and extra shelves that are completely saved.
+  racks: string[];
+  extra: string[];
+  failedRack?: string;
+};
+
+// One call after another, parent first. `done` fills as it goes, so a second try sends the rest.
+export async function saveFloor(warehouseId: string, work: TFloorWork, done: TFloorDone) {
+  for (const zone of work.zones) {
+    done.zoneIds[zone.ref] = (await createZone(warehouseId, zone.name)).id;
+  }
+  for (const rack of work.racks) {
+    done.failedRack = rack.ref;
+    const { code, gridX, gridY } = rack;
+    const zoneId = done.zoneIds[rack.zoneRef] ?? rack.zoneRef;
+    const rackId = rack.id ?? (await createRack(zoneId, { code, gridX, gridY })).id;
+    done.rackIds[rack.ref] = rackId;
+    await createShelves(rackId, rack.shelves);
+    done.racks.push(rack.ref);
+  }
+  done.failedRack = undefined;
+  for (const [rackId, count] of work.extra) {
+    await createShelves(rackId, count);
+    done.extra.push(rackId);
+  }
 }
