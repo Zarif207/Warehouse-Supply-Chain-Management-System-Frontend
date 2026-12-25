@@ -28,7 +28,7 @@ export const logo = (s = 32, color = '#222') => `<span class="r g10" style="colo
 
 // ---------- css ----------
 const util = [];
-for (const n of [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 28, 32, 40, 48, 56, 64]) util.push(`.g${n}{gap:${n}px}.p${n}{padding:${n}px}.px${n}{padding-left:${n}px;padding-right:${n}px}.py${n}{padding-top:${n}px;padding-bottom:${n}px}.pt${n}{padding-top:${n}px}.pb${n}{padding-bottom:${n}px}.mt${n}{margin-top:${n}px}.mb${n}{margin-bottom:${n}px}.ml${n}{margin-left:${n}px}`);
+for (const n of [0, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 36, 40, 48, 56, 64]) util.push(`.g${n}{gap:${n}px}.p${n}{padding:${n}px}.px${n}{padding-left:${n}px;padding-right:${n}px}.py${n}{padding-top:${n}px;padding-bottom:${n}px}.pt${n}{padding-top:${n}px}.pb${n}{padding-bottom:${n}px}.mt${n}{margin-top:${n}px}.mb${n}{margin-bottom:${n}px}.ml${n}{margin-left:${n}px}`);
 for (const n of [11, 12, 13, 14, 15, 16, 17, 18, 20, 22, 24, 26, 28, 30, 32, 36, 40, 44, 48, 56, 64, 72]) util.push(`.f${n}{font-size:${n}px;line-height:${n <= 16 ? 1.45 : n <= 24 ? 1.3 : 1.15}${n >= 22 ? ';letter-spacing:-.015em' : ''}}`);
 for (const n of [2, 3, 4, 5, 6]) util.push(`.c${n}{display:grid;grid-template-columns:repeat(${n},minmax(0,1fr))}`);
 export const css = `

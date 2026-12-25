@@ -50,3 +50,13 @@ export const team = [
   ['Rafi', 'Staff', 'Dhaka', 'ACTIVE', null, '20 min ago', 2, 0], ['Nasima', 'Staff', 'Dhaka', 'ACTIVE', null, '35 min ago', 5, 0], ['Lima', 'Staff', 'Dhaka', 'ACTIVE', null, 'Yesterday', 1, 0], ['Babul', 'Staff', 'Chattogram', 'ACTIVE', null, '2 hours ago', 1, 0],
   ['Mitu', 'Staff', 'Dhaka', 'INVITED', null, '', 0, 0, 'Link works until 24 Dec'], ['Kajol', 'Staff', 'Chattogram', 'EXPIRED', null, '', 0, 0, 'Link expired 14 Dec'], ['Habib', 'Staff', 'Chattogram', 'INACTIVE', null, '3 Nov', 0, 0],
 ].map(([name, role, wh, status, limit, seen, tasks, cash, inv]) => ({ name, role, wh, status, limit, seen, tasks, cash, inv, email: `${name.toLowerCase()}@example.com`, st: st(status), cell: who(name, `${name.toLowerCase()}@example.com`, 36) }));
+// The Dhaka floor: zone, rack, grid place, then [pieces, state] for each shelf from the floor up.
+const m = (s) => s.split(' ').map((x) => { const [p, k] = x.split(':'); return [Number(p), { e: 'EXPIRING', b: 'BLOCKED', z: 'EMPTY' }[k] || 'IN_USE']; });
+export const floor = [
+  ['Zone A', [['A-01', 0, 0, m('1394 402 90 0:z')], ['A-02', 1, 0, m('324 990 581 450')], ['A-03', 0, 1, m('584:e 705 0:z 414')], ['A-04', 1, 1, m('823 594 713 808:e')]]],
+  ['Zone B', [['B-01', 0, 0, m('926:e 417 512:e 451')], ['B-02', 1, 0, m('436 472 673 1749')], ['B-03', 0, 1, m('711 496 926 582')], ['B-04', 1, 1, m('437 408:e 1320:e 688')]]],
+  ['Zone C', [['C-01', 0, 0, m('183 288:e 897 787')], ['C-02', 1, 0, m('853 1622:e 689 88')], ['C-03', 0, 1, m('312 1397:e 764 756:e')], ['C-04', 1, 1, m('677 0:z 930 0:z')]]],
+];
+export const shade = { IN_USE: ['#222', '#fff', 'In use'], EXPIRING: ['#F59E0B', '#3a2400', 'Expires soon'], BLOCKED: ['#c50000', '#fff', 'Blocked'], EMPTY: ['#fff', '#6a6a6a', 'Empty'] };
+export const cellOf = ([p, k], code, o = {}) => { const [bg, col] = shade[k]; return `<span class="c jc rel" style="height:${o.h || 46}px;border-radius:${o.r ?? 8}px;padding:0 9px;background:${bg};color:${col};${k === 'EMPTY' ? 'box-shadow:inset 0 0 0 1px #ddd;' : ''}${o.on ? 'outline:3px solid #FF385C;outline-offset:2px;' : ''}${o.st || ''}">${code ? `<span style="font-size:11.5px;opacity:.75">${code}</span>` : ''}<b class="b6" style="font-size:13px">${p ? num(p) : 'Empty'}</b></span>`; };
+export const legend = (ks = ['IN_USE', 'EXPIRING', 'BLOCKED', 'EMPTY']) => `<div class="r g18 f13 mut">${ks.map((k) => `<span class="r g6"><span style="width:12px;height:12px;border-radius:4px;background:${shade[k][0]};${k === 'EMPTY' ? 'box-shadow:inset 0 0 0 1px #bbb' : ''}"></span>${shade[k][2]}</span>`).join('')}</div>`;
