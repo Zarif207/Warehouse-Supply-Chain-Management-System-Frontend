@@ -66,3 +66,32 @@ export const queue = [
   { no: 'SO-5593', shop: 'Ma Babar Doa Store', area: 'Shyamoli', pcs: 97, n: 8, done: 0, day: 'Today', st: 'new', sku: ['EB-120', 'BP-12', 'FC-1L', 'TC-750', 'DB-300'], z: 'B, C' },
   { no: 'SO-5590', shop: 'Friends Grocery', area: 'Malibagh', pcs: 130, n: 8, done: 0, day: 'Today', st: 'new', sku: ['BT-200', 'GT-40', 'SY-100', 'CR-1K', 'AF-2K'], z: 'A, B, C' },
 ];
+// A simple map of Dhaka. pins = [{at, n, c, big, l}], route = [area, area…]; the warehouse stands in Tejgaon.
+export const places = { Savar: [70, 120], Uttara: [430, 60], Mirpur: [235, 195], Bashundhara: [610, 190], Shyamoli: [205, 300], Mohammadpur: [175, 365], Farmgate: [345, 340], Tejgaon: [425, 335], Badda: [560, 300], Rampura: [555, 375], Malibagh: [500, 430], Azimpur: [290, 470], Motijheel: [455, 500], Jatrabari: [570, 560] };
+export const dhaka = (pins, o = {}) => {
+  const vb = o.vb || [0, 0, 760, 620]; const f = o.f || 1;
+  const p = (a) => (typeof a === 'string' ? places[a] : a);
+  const line = o.route ? `<path d="${o.route.map((a, k) => { const [x, y] = p(a); if (!k) return `M${x} ${y}`; const [u, v] = p(o.route[k - 1]); return `Q${(x + u) / 2 + (y - v) * 0.12} ${(y + v) / 2 - (x - u) * 0.12} ${x} ${y}`; }).join('')}" fill="none" stroke="#222" stroke-width="${5 * f}" stroke-linecap="round" stroke-dasharray="${1 * f} ${10 * f}"/>` : '';
+  const used = new Set([...pins.map((q) => q.at), ...(o.route || [])]);
+  const names = Object.entries(places).filter(([n]) => !used.has(n) && n !== 'Tejgaon').map(([n, [x, y]]) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${15 * f}" font-weight="500" fill="#8d8a80">${n}</text>`).join('');
+  const [wx, wy] = places.Tejgaon;
+  return `<svg viewBox="${vb.join(' ')}" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;background:#efece3">
+<path d="M-60 260C60 300 120 420 170 520S330 640 470 640S620 820 640 1400H-60z" fill="#cfe3ee"/><path d="M690-40C660 120 730 240 700 380S640 560 700 720H860V-40z" fill="#cfe3ee"/><path d="M300 90c40-20 90 0 95 40s-30 70-70 60-60-80-25-100zM470 400c22-10 40 6 36 26s-34 26-46 10 0-30 10-36z" fill="#d6e6cc"/><path d="M505 235c20 40-10 70 10 110s50 40 45 90" fill="none" stroke="#cfe3ee" stroke-width="16" stroke-linecap="round"/>
+<g fill="none" stroke="#fff" stroke-linecap="round"><path d="M430-20C420 90 400 180 390 270s20 160 50 240 90 120 160 160" stroke-width="13"/><path d="M-20 60C90 120 180 170 260 250s80 100 170 95 160-40 260-30" stroke-width="11"/><path d="M160 430C260 400 330 420 420 430s180 0 270 20" stroke-width="9"/><path d="M620-20C590 120 580 260 560 380s-60 120-110 240" stroke-width="10"/><path d="M235 195c80-20 180-20 370-10M205 300c60 10 100 30 140 40M290 470c60 10 110 30 165 30s90 20 115 60" stroke-width="7"/></g>
+${names}${line}<g transform="translate(${wx} ${wy})"><rect x="${-19 * f}" y="${-19 * f}" width="${38 * f}" height="${38 * f}" rx="${10 * f}" fill="#222" stroke="#fff" stroke-width="${3 * f}"/><path transform="scale(${f})" d="M-9 8V-3L0-9l9 6V8M-4 8V1h8v7" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></g>
+${pins.map((q) => { const [x, y] = p(q.at); const r = (q.big ? 25 : 18) * f; return `<g transform="translate(${x + (q.dx || 0)} ${y + (q.dy || 0)})"><path d="M0 ${r * 1.42}L${-r * 0.55} ${r * 0.72}H${r * 0.55}z" fill="${q.c || '#FF385C'}"/><circle r="${r}" fill="${q.c || '#FF385C'}" stroke="#fff" stroke-width="${3 * f}"/><text y="${r * 0.36}" text-anchor="middle" font-size="${r * 1.02}" font-weight="700" fill="#fff">${q.n ?? ''}</text></g>${q.l ? `<g transform="translate(${x + (q.dx || 0)} ${y + (q.dy || 0) + r * 1.42 + 18 * f})"><rect x="${-(q.l.length * 4.4 + 10) * f}" y="${-14 * f}" width="${(q.l.length * 8.8 + 20) * f}" height="${25 * f}" rx="${8 * f}" fill="#fff"/><text y="${4 * f}" text-anchor="middle" font-size="${14.5 * f}" font-weight="600" fill="#222">${q.l}</text></g>` : ''}`; }).join('')}</svg>`;
+};
+// Deliveries of the day. st: OUT on the road, READY packed, WAIT not packed yet
+export const runs = [
+  { no: 'SO-5601', shop: 'Friends Grocery', area: 'Malibagh', pcs: 178, amt: 10984, by: 'Jamal', st: 'OUT', t: 'Left 4:20 PM', phone: '01700002014' },
+  { no: 'SO-5599', shop: 'Asha Super Shop', area: 'Bashundhara', pcs: 152, amt: 10261, by: 'Jamal', st: 'OUT', t: 'Left 3:44 PM', phone: '01700002020' },
+  { no: 'SO-5594', shop: 'Janata Grocery', area: 'Badda', pcs: 72, amt: 7803, by: 'Jamal', st: 'OUT', t: 'Left 2:03 PM', phone: '01700002005' },
+  { no: 'SO-5531', shop: 'Karim Store', area: 'Mirpur', pcs: 20, amt: 1400, by: 'Jamal', st: 'READY', t: 'Packed 4:15 PM', phone: '01711000000' },
+  { no: 'SO-5600', shop: 'Asha Super Shop', area: 'Bashundhara', pcs: 160, amt: 14187, by: 'Jamal', st: 'READY', t: 'Packed 1:30 PM', phone: '01700002020' },
+  { no: 'SO-5597', shop: 'Bhai Bhai Store', area: 'Mirpur', pcs: 173, amt: 13156, by: 'Nasima', st: 'READY', t: 'Packed 8:50 AM', phone: '01700002001' },
+  { no: 'SO-5598', shop: 'Al-Amin Store', area: 'Rampura', pcs: 339, amt: 18390, by: 'Nasima', st: 'READY', t: 'Packed 11:05 AM', phone: '01700002006' },
+  { no: 'SO-5589', shop: 'Tista Store', area: 'Motijheel', pcs: 136, amt: 8715, by: 'Nasima', st: 'READY', t: 'Shop was closed', phone: '01700002017', again: 1 },
+  { no: 'SO-5602', shop: 'Shuvo Departmental', area: 'Farmgate', pcs: 303, amt: 16318, by: 'Nasima', st: 'WAIT', t: '9 of 17 picked', phone: '01700002016' },
+  { no: 'SO-5591', shop: 'Bismillah Enterprise', area: 'Jatrabari', pcs: 119, amt: 7727, by: 'Jamal', st: 'WAIT', t: '4 of 8 picked', phone: '01700002008' },
+];
+export const runSt = (d) => (d.st === 'OUT' ? pill('On the road', 'blu') : d.st === 'READY' ? pill(d.again ? 'Second try' : 'Ready to go', d.again ? 'amb' : 'ok') : pill('Being picked', 'grey'));
