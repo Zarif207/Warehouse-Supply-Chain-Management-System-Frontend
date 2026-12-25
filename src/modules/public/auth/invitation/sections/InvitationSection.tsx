@@ -1,161 +1,132 @@
 "use client";
 
-import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, type ReactNode } from "react";
 import { ErrorState } from "@/components/ErrorState";
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { FormError } from "@/components/form/FormField";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
+import { SmoothResizeWrapper } from "@/components/reusable-components/layouts/wrapper/smooth-resize/SmoothResizeWrapper";
 import { isApiError } from "@/lib/apiError";
-import {
-  useAcceptInvitation,
-  useInvitationLookup,
-} from "@/modules/public/auth/invitation/services/invitation.service.hooks";
+import { formatDate } from "@/lib/formatDate";
 import { getHomeRoute } from "@/modules/shared/session/home-route";
-import { useMe, useSignOut } from "@/modules/shared/session/services/session.service.hooks";
+import { useMe } from "@/modules/shared/session/services/session.service.hooks";
+import type { TInvitationLookup } from "@/types/session/invitation.types";
+import { clearPendingInvitation } from "../pending-invitation";
+import { useAcceptInvitation, useInvitationLookup } from "../services/invitation.service.hooks";
+import { useInvitationToken } from "../useInvitationToken";
+import { InvitationNote } from "./InvitationNote";
+import { InvitationSkeleton, Notice, OtherAccount } from "./InvitationParts";
+import { SignInChoices } from "./SignInChoices";
 
-const TOKEN_STORAGE_KEY = "stockflow.invitation-token";
-
-// The invite link carries the token in the URL fragment, which browsers never send to a server. The
-// page moves it into sessionStorage (so it survives sign-in) and removes it from the address bar and
-// history straight away.
-type TTokenState = { token: string | null; ready: boolean };
-const SERVER_STATE: TTokenState = { token: null, ready: false };
-let tokenState: TTokenState = SERVER_STATE;
-const listeners = new Set<() => void>();
-
-function readTokenFromLink() {
-  const fromLink = new URLSearchParams(window.location.hash.slice(1)).get("token");
-  if (fromLink) {
-    sessionStorage.setItem(TOKEN_STORAGE_KEY, fromLink);
-    window.history.replaceState(null, "", window.location.pathname + window.location.search);
-  }
-  tokenState = { token: sessionStorage.getItem(TOKEN_STORAGE_KEY), ready: true };
-  listeners.forEach((listener) => listener());
-}
-
-function subscribeToken(listener: () => void) {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
-}
-
-function useInvitationToken() {
-  useEffect(() => {
-    readTokenFromLink();
-    // A link pasted into an open tab only changes the hash, without a page load.
-    window.addEventListener("hashchange", readTokenFromLink);
-    return () => window.removeEventListener("hashchange", readTokenFromLink);
-  }, []);
-  return useSyncExternalStore(
-    subscribeToken,
-    () => tokenState,
-    () => SERVER_STATE,
-  );
-}
-
-function Notice(props: { title: string; message: string }) {
-  return (
-    <div className="flex flex-col gap-2 text-center">
-      <h1 className="text-title-md">{props.title}</h1>
-      <p className="text-body-sm text-muted">{props.message}</p>
-    </div>
-  );
-}
-
+// Screen 2.7.
 export function InvitationSection() {
-  const router = useRouter();
   const { token, ready } = useInvitationToken();
   const lookup = useInvitationLookup(token);
   const me = useMe({ skipAuthRedirect: true });
-  const accept = useAcceptInvitation();
-  const signOut = useSignOut();
+  const isGone = isApiError(lookup.error) && lookup.error.kind === "not-found";
 
-  if (!ready || (token !== null && lookup.isPending) || me.isPending) {
-    return <Skeleton className="h-48 w-full" aria-busy="true" />;
-  }
+  useEffect(() => {
+    if (isGone) clearPendingInvitation();
+  }, [isGone]);
+
+  if (!ready) return <InvitationSkeleton />;
   if (token === null) {
     return (
-      <Notice title="Invitation not found" message="Open the link from your invitation email." />
+      <Notice
+        title="Open the link from your email again"
+        message="This page works only from the link in the invitation."
+      />
     );
   }
-
   if (lookup.isError) {
-    const error = lookup.error;
-    if (isApiError(error) && error.code === "INVITATION_EXPIRED") {
+    if (isApiError(lookup.error) && lookup.error.status === 410) {
+      return <Notice title="This invitation has ended" message="Ask the company for a new one." />;
+    }
+    if (isGone) {
       return (
         <Notice
-          title="This invitation has expired"
-          message="Ask the person who invited you to send a new one."
+          title="This link is not valid"
+          message="It was used already or replaced. Ask the company for a new one."
         />
       );
     }
-    if (isApiError(error) && error.kind === "not-found") {
-      return (
-        <Notice
-          title="Invitation not found"
-          message="The link is not valid. Ask for a new invitation."
-        />
-      );
-    }
-    return <ErrorState message={error.message} onRetry={() => lookup.refetch()} />;
+    return <ErrorState message={lookup.error.message} onRetry={() => lookup.refetch()} />;
   }
+  if (lookup.isPending || me.isPending) return <InvitationSkeleton />;
 
   const invitation = lookup.data;
-  if (!invitation) return <Skeleton className="h-48 w-full" aria-busy="true" />;
   const signedInEmail = me.data?.user.email;
+  const isInvitee = signedInEmail?.toLowerCase() === invitation.invitedEmail.toLowerCase();
 
   return (
-    <div className="flex flex-col gap-4 text-center">
-      <h1 className="text-title-md">Join {invitation.companyName}</h1>
-      <p className="text-body-sm text-muted">
-        {invitation.kind === "SUPPLIER"
-          ? "You are invited as a supplier."
-          : "You are invited as an employee."}{" "}
-        This invitation is for {invitation.invitedEmail}.
-      </p>
-
-      {!signedInEmail && (
-        <Button asChild>
-          <Link href="/login?next=/invitation">Sign in to accept</Link>
-        </Button>
-      )}
-
-      {signedInEmail && signedInEmail.toLowerCase() !== invitation.invitedEmail.toLowerCase() && (
-        <>
-          <p role="alert" className="text-body-sm text-error-strong">
-            You are signed in as {signedInEmail}. Sign out and sign in with{" "}
-            {invitation.invitedEmail} to accept.
-          </p>
-          <Button variant="secondary" disabled={signOut.isPending} onClick={() => signOut.mutate()}>
-            Sign out
-          </Button>
-        </>
-      )}
-
-      {signedInEmail && signedInEmail.toLowerCase() === invitation.invitedEmail.toLowerCase() && (
-        <>
-          {accept.isError && (
-            <p role="alert" className="text-body-sm text-error-strong">
-              {accept.error.message}
-            </p>
+    <>
+      <InvitationNote className="rounded-lg border border-hairline p-4 lg:hidden" />
+      <div className="flex flex-col gap-2">
+        <p className="text-title-sm text-primary">Invitation</p>
+        <h1 className="text-3xl font-bold text-balance break-words sm:text-4xl">
+          Welcome to {invitation.companyName}
+        </h1>
+      </div>
+      <dl className="divide-y divide-hairline-soft rounded-md border border-hairline px-5">
+        <Fact label="Invited address">{invitation.invitedEmail}</Fact>
+        <Fact label="Works until">{formatDate(invitation.expiresAt)}</Fact>
+        <Fact label="You will need">{isInvitee ? "One click" : "A password"}</Fact>
+      </dl>
+      <SmoothResizeWrapper>
+        <div className="-m-1 flex flex-col gap-3 p-1">
+          {!signedInEmail ? (
+            <SignInChoices email={invitation.invitedEmail} />
+          ) : isInvitee ? (
+            <JoinButton token={token} invitation={invitation} />
+          ) : (
+            <OtherAccount signedInEmail={signedInEmail} invitedEmail={invitation.invitedEmail} />
           )}
-          <Button
-            disabled={accept.isPending}
-            onClick={() =>
-              accept.mutate(token, {
-                onSuccess: ({ accepted, me: fresh }) => {
-                  sessionStorage.removeItem(TOKEN_STORAGE_KEY);
-                  router.replace(
-                    accepted.kind === "SUPPLIER" ? "/portal/dashboard" : getHomeRoute(fresh),
-                  );
-                },
-              })
-            }
-          >
-            Accept invitation
-          </Button>
-        </>
-      )}
+        </div>
+      </SmoothResizeWrapper>
+      <p className="text-body-sm text-muted">
+        Not for you? Close this page. Nothing happens until you accept.
+      </p>
+    </>
+  );
+}
+
+function JoinButton(props: { token: string; invitation: TInvitationLookup }) {
+  const { token, invitation } = props;
+  const router = useRouter();
+  const accept = useAcceptInvitation();
+
+  const join = () => {
+    accept.mutate(token, {
+      onSuccess: ({ accepted, me }) => {
+        clearPendingInvitation();
+        router.replace(accepted.kind === "SUPPLIER" ? "/portal/dashboard" : getHomeRoute(me));
+      },
+    });
+  };
+
+  return (
+    <>
+      <FormError message={accept.isError ? accept.error.message : ""} />
+      <BaseButton
+        size="lg"
+        className="w-full"
+        isLoading={accept.isPending || accept.isSuccess}
+        onClick={join}
+      >
+        Join {invitation.companyName}
+        <ArrowRight aria-hidden="true" />
+      </BaseButton>
+    </>
+  );
+}
+
+function Fact(props: { label: string; children: ReactNode }) {
+  const { label, children } = props;
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-4">
+      <dt className="text-body-sm text-muted">{label}</dt>
+      <dd className="min-w-0 text-body-sm font-semibold break-all">{children}</dd>
     </div>
   );
 }

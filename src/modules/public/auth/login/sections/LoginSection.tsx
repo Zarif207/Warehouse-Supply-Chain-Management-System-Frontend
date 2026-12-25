@@ -1,149 +1,132 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useState, type FormEvent } from "react";
-import { AuthArrowIcon } from "@/modules/public/auth/components/AuthArrowIcon";
-import { AuthDivider } from "@/modules/public/auth/components/AuthDivider";
-import {
-  AuthFeedback,
-  type AuthFeedbackProps,
-} from "@/modules/public/auth/components/AuthFeedback";
-import { AuthField } from "@/modules/public/auth/components/AuthField";
-import { AuthGoogleButton } from "@/modules/public/auth/components/AuthGoogleButton";
-import { AuthPasswordField } from "@/modules/public/auth/components/AuthPasswordField";
-import { AuthSubmitButton } from "@/modules/public/auth/components/AuthSubmitButton";
-import { AUTH_MESSAGES } from "@/modules/public/auth/constants/auth-messages";
-import { useSignIn } from "@/modules/public/auth/login/services/login.service.hooks";
+import { Mail } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState, type FormEvent } from "react";
+import { FormError, TextField } from "@/components/form/FormField";
+import { PasswordField } from "@/components/form/PasswordField";
+import { useDraft } from "@/components/form/useDraft";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
+import { Checkbox } from "@/components/ui/checkbox";
+import { isApiError } from "@/lib/apiError";
 import { getHomeRoute, safeNextPath } from "@/modules/shared/session/home-route";
+import { authErrorMessage } from "../../auth-errors";
+import { AuthHeading } from "../../components/AuthHeading";
+import { TextLink } from "../../components/TextLink";
+import { pendingInvitationPath } from "../../invitation/pending-invitation";
+import { readEmail, rememberEmail } from "../../pending-email";
+import { useSignIn } from "../../services/auth.service.hooks";
 
-export function LoginSection() {
-  const [feedback, setFeedback] = useState<AuthFeedbackProps | null>(null);
+type TLoginSectionProps = {
+  // Shown above the form, for example after the password was changed.
+  notice: string | null;
+};
+
+// Screen 2.3.
+export function LoginSection(props: TLoginSectionProps) {
+  const { notice } = props;
   const router = useRouter();
   const signIn = useSignIn();
+  const draft = useDraft({ email: readEmail(), password: "" });
+  const { email, password } = draft.values;
+  const [rememberMe, setRememberMe] = useState(true);
+  const [isUnconfirmed, setUnconfirmed] = useState(false);
+  // Stays locked while the workspace opens.
+  const isLeaving = signIn.isSuccess;
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-
-    const form = new FormData(event.currentTarget);
+    if (signIn.isPending || isLeaving) return;
+    setUnconfirmed(false);
+    const address = email.trim();
+    if (!address || !password) {
+      draft.setErrors({
+        ...(address ? {} : { email: "Enter your email." }),
+        ...(password ? {} : { password: "Enter your password." }),
+      });
+      return;
+    }
     signIn.mutate(
-      { email: String(form.get("email") ?? ""), password: String(form.get("password") ?? "") },
+      { email: address, password, rememberMe },
       {
         onSuccess: (me) => {
           const next = safeNextPath(new URLSearchParams(window.location.search).get("next"));
-          const home = getHomeRoute(me);
-          if (home === "/login") setFeedback({ variant: "info", message: AUTH_MESSAGES.noCompany });
-          else router.replace(next ?? home);
+          router.replace(next ?? pendingInvitationPath(me.user.email) ?? getHomeRoute(me));
         },
-        onError: (error) => setFeedback({ variant: "error", message: error.message }),
+        onError: (error) => {
+          if (isApiError(error) && error.code === "EMAIL_NOT_VERIFIED") {
+            rememberEmail(address);
+            setUnconfirmed(true);
+            return;
+          }
+          draft.setFormError(authErrorMessage(error));
+        },
       },
     );
-  }
-
-  function clearFeedback() {
-    if (feedback) {
-      setFeedback(null);
-    }
-  }
-
-  function handleGoogleSignIn() {
-    setFeedback({
-      variant: "info",
-      message: AUTH_MESSAGES.googleUnavailable,
-    });
-  }
+  };
 
   return (
-    <section aria-labelledby="login-heading" className="w-full">
-      <div className="mb-8">
-        <p className="text-caption-sm font-semibold uppercase tracking-wider text-primary">
-          Welcome back
+    <>
+      <AuthHeading title="Welcome back" line="Log in to your warehouse." />
+      {notice ? (
+        <p role="status" className="rounded-md bg-success-soft px-4 py-3 text-body-sm text-success">
+          {notice}
         </p>
-
-        <h1
-          id="login-heading"
-          className="mt-3 text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-3xl"
-        >
-          Sign in to your workspace
-        </h1>
-
-        <p className="mt-4 text-sm leading-relaxed text-muted">
-          Enter your account details to access your inventory, purchasing and warehouse operations.
-        </p>
-      </div>
-
-      <Suspense fallback={null}>
-        <EmailLinkNotice />
-      </Suspense>
-
-      <form onSubmit={handleSubmit} className="space-y-5">
-        <AuthField
-          id="email"
-          name="email"
-          label="Work email"
+      ) : null}
+      <form onSubmit={submit} noValidate className="flex flex-col gap-4">
+        <TextField
+          label="Email"
           type="email"
-          placeholder="you@company.com"
+          icon={Mail}
           autoComplete="email"
           autoCapitalize="none"
           spellCheck={false}
-          onChange={clearFeedback}
-          required
+          autoFocus
+          value={email}
+          error={draft.errors.email}
+          onChange={(value) => draft.set("email", value)}
         />
-
-        <AuthPasswordField
-          id="password"
-          name="password"
+        <PasswordField
           label="Password"
-          placeholder="Enter your password"
           autoComplete="current-password"
-          onChange={clearFeedback}
-          required
+          value={password}
+          error={draft.errors.password}
+          onChange={(value) => draft.set("password", value)}
         />
-
-        <div className="-mt-1 flex justify-end">
-          <Link
-            href="/forgot-password"
-            className="rounded-sm text-sm font-semibold text-primary transition-colors hover:text-primary-active"
-          >
-            Forgot password?
-          </Link>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <label className="flex cursor-pointer items-center gap-2.5 text-body-sm">
+            <Checkbox
+              checked={rememberMe}
+              onChange={(event) => setRememberMe(event.target.checked)}
+              className="accent-ink"
+            />
+            Keep me logged in
+          </label>
+          <span className="text-body-sm" onClickCapture={() => rememberEmail(email.trim())}>
+            <TextLink href="/forgot-password">Forgot password?</TextLink>
+          </span>
         </div>
-
-        <AuthSubmitButton icon={<AuthArrowIcon />} loading={signIn.isPending}>
-          Sign in
-        </AuthSubmitButton>
-      </form>
-
-      <AuthDivider />
-
-      <AuthGoogleButton onClick={handleGoogleSignIn} />
-
-      <p className="mt-8 text-center text-sm text-muted">
-        New to StockFlow?
-        <Link
-          href="/register-company"
-          className="ml-1 rounded-sm font-semibold text-primary transition-colors hover:text-primary-active"
+        <FormError message={draft.formError} />
+        {isUnconfirmed ? (
+          <p
+            role="alert"
+            className="rounded-md bg-warning-soft px-4 py-3 text-body-sm text-warning"
+          >
+            Confirm your email first. <TextLink href="/verify-email">Send the link again</TextLink>
+          </p>
+        ) : null}
+        <BaseButton
+          type="submit"
+          size="lg"
+          className="w-full"
+          isLoading={signIn.isPending || isLeaving}
         >
-          Create your company account
-        </Link>
+          Log in
+        </BaseButton>
+      </form>
+      <p className="text-center text-body-sm text-muted">
+        New to StockFlow? <TextLink href="/register-company">Start free trial</TextLink>
       </p>
-
-      {feedback ? <AuthFeedback {...feedback} /> : null}
-    </section>
-  );
-}
-
-// The confirmation email returns here with `?verified=1`, plus `&error=` when the link is too old.
-function EmailLinkNotice() {
-  const searchParams = useSearchParams();
-  if (!searchParams.has("verified")) return null;
-  const failed = searchParams.has("error");
-  return (
-    <div className="-mt-3 mb-6">
-      <AuthFeedback
-        variant={failed ? "error" : "success"}
-        message={failed ? AUTH_MESSAGES.emailLinkInvalid : AUTH_MESSAGES.emailConfirmed}
-      />
-    </div>
+    </>
   );
 }

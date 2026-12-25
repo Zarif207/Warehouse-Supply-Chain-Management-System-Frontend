@@ -1,102 +1,115 @@
 "use client";
 
-import Link from "next/link";
-import { useState, type FormEvent } from "react";
-import {
-  AuthFeedback,
-  type AuthFeedbackProps,
-} from "@/modules/public/auth/components/AuthFeedback";
-import { AuthField } from "@/modules/public/auth/components/AuthField";
-import { AuthSubmitButton } from "@/modules/public/auth/components/AuthSubmitButton";
-import { useRequestPasswordReset } from "@/modules/public/auth/forgot-password/services/forgot-password.service.hooks";
+import { ArrowLeft, Mail, MailCheck } from "lucide-react";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
+import { FormError, TextField } from "@/components/form/FormField";
+import { useDraft } from "@/components/form/useDraft";
+import { Link } from "@/components/navigation/Link";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
+import { SmoothResizeWrapper } from "@/components/reusable-components/layouts/wrapper/smooth-resize/SmoothResizeWrapper";
+import { authErrorMessage } from "../../auth-errors";
+import { AuthHeading } from "../../components/AuthHeading";
+import { readEmail, rememberEmail } from "../../pending-email";
+import { useRequestPasswordReset } from "../../services/auth.service.hooks";
+import { useCountdown } from "../../useCountdown";
 
+const WAIT_SECONDS = 30;
+const neverChanges = () => () => {};
+
+// Screen 2.4. The answer is the same for known and unknown addresses.
 export function ForgotPasswordSection() {
-  const [feedback, setFeedback] = useState<AuthFeedbackProps | null>(null);
-  const reset = useRequestPasswordReset();
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    const email = String(new FormData(event.currentTarget).get("email") ?? "");
-    reset.mutate(email, {
-      onSuccess: () =>
-        setFeedback({
-          variant: "success",
-          message: "If that email has an account, a reset link is on its way.",
-        }),
-      onError: (error) => setFeedback({ variant: "error", message: error.message }),
-    });
-  }
-
-  return (
-    <section aria-labelledby="forgot-password-heading" className="w-full">
-      <div className="mb-8">
-        <div className="mb-6 flex size-12 items-center justify-center rounded-full bg-surface-soft text-primary">
-          <MailIcon />
-        </div>
-
-        <p className="text-caption-sm font-semibold uppercase tracking-wider text-primary">
-          Account recovery
-        </p>
-
-        <h1
-          id="forgot-password-heading"
-          className="mt-3 text-2xl font-semibold leading-tight text-ink sm:text-3xl"
-        >
-          Forgot your password?
-        </h1>
-
-        <p className="mt-4 text-sm leading-relaxed text-muted">
-          No worries. Enter your registered work email address and we&apos;ll help you recover
-          access to your account.
-        </p>
-      </div>
-
-      <form onSubmit={handleSubmit} className="space-y-6">
-        <AuthField
-          id="email"
-          name="email"
-          label="Work email"
-          type="email"
-          placeholder="you@company.com"
-          autoComplete="email"
-          autoCapitalize="none"
-          spellCheck={false}
-          onChange={() => setFeedback(null)}
-          required
-        />
-
-        <AuthSubmitButton loading={reset.isPending}>Continue</AuthSubmitButton>
-      </form>
-
-      {feedback ? <AuthFeedback {...feedback} /> : null}
-
-      <Link
-        href="/login"
-        className="mt-8 flex items-center justify-center gap-2 rounded-sm text-sm font-semibold text-ink transition-colors hover:text-primary"
-      >
-        <span aria-hidden="true">&larr;</span>
-        Back to sign in
-      </Link>
-    </section>
-  );
+  // The email typed on the log in page is filled in.
+  const startEmail = useSyncExternalStore(neverChanges, readEmail, () => "");
+  return <ForgotPasswordForm key={startEmail} startEmail={startEmail} />;
 }
 
-function MailIcon() {
+function ForgotPasswordForm(props: { startEmail: string }) {
+  const request = useRequestPasswordReset();
+  const draft = useDraft({ email: props.startEmail });
+  const { email } = draft.values;
+  const [sentTo, setSentTo] = useState("");
+  const wait = useCountdown(WAIT_SECONDS, false);
+
+  const send = (address: string) => {
+    draft.setFormError("");
+    request.mutate(address, {
+      onSuccess: () => {
+        setSentTo(address);
+        wait.restart();
+      },
+      onError: (error) => draft.setFormError(authErrorMessage(error)),
+    });
+  };
+
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const address = email.trim();
+    if (!address) {
+      draft.setErrors({ email: "Enter your email." });
+      return;
+    }
+    rememberEmail(address);
+    send(address);
+  };
+
   return (
-    <svg
-      viewBox="0 0 24 24"
-      width="24"
-      height="24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <path d="m3 7 9 6 9-6" />
-    </svg>
+    <SmoothResizeWrapper>
+      <div className="flex flex-col gap-6">
+        {sentTo ? (
+          <>
+            <span className="flex size-14 items-center justify-center rounded-full bg-picture-pink text-primary">
+              <MailCheck className="size-6" aria-hidden="true" />
+            </span>
+            <AuthHeading
+              title="Check your email"
+              line={`If ${sentTo} has an account, the link is on its way. It works once, for one hour.`}
+            />
+            <FormError message={draft.formError} />
+            <BaseButton
+              variant="secondary"
+              size="lg"
+              className="w-full"
+              disabled={wait.left > 0}
+              isLoading={request.isPending}
+              onClick={() => send(sentTo)}
+            >
+              {wait.left > 0 ? `Send again in ${wait.left} s` : "Send again"}
+            </BaseButton>
+          </>
+        ) : (
+          <>
+            <AuthHeading
+              title="Forgot your password?"
+              line="Type your email. We send a link to choose a new one."
+            />
+            <form onSubmit={submit} noValidate className="flex flex-col gap-4">
+              <TextField
+                label="Email"
+                type="email"
+                icon={Mail}
+                autoComplete="email"
+                autoCapitalize="none"
+                spellCheck={false}
+                autoFocus
+                value={email}
+                error={draft.errors.email}
+                onChange={(value) => draft.set("email", value)}
+              />
+              <FormError message={draft.formError} />
+              <BaseButton type="submit" size="lg" className="w-full" isLoading={request.isPending}>
+                Send the link
+              </BaseButton>
+            </form>
+          </>
+        )}
+        <Link
+          href="/login"
+          className="mx-auto flex items-center gap-2 rounded-full px-3 py-1 text-title-sm hover:underline"
+        >
+          <ArrowLeft className="size-5" aria-hidden="true" />
+          Back to log in
+        </Link>
+      </div>
+    </SmoothResizeWrapper>
   );
 }

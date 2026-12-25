@@ -1,10 +1,12 @@
-import { AuthLayout } from "@/modules/public/auth/components/AuthLayout";
-import { RegisterCompanySection } from "@/modules/public/auth/register-company/sections/RegisterCompanySection";
+import { Suspense } from "react";
+import { RegisterFlow } from "./sections/RegisterFlow";
+import { SignUpFrame } from "./sections/SignUpFrame";
 
+// Screens 2.1 and 3.1 share the address: a visitor signs up, a signed-in person names a company.
 export function RegisterCompanyHomeLayout() {
   return (
-    <AuthLayout>
-      <RegisterCompanySection />
-    </AuthLayout>
+    <Suspense fallback={<SignUpFrame />}>
+      <RegisterFlow />
+    </Suspense>
   );
 }
