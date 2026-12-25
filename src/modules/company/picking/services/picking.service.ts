@@ -1,96 +1,79 @@
-import { z } from "zod";
-import { env } from "@/configs/env_config";
 import { apiClient } from "@/lib/apiClient";
-import { ApiError } from "@/lib/apiError";
-import { loadMockCommand, loadMockRecords } from "@/lib/mockAdapter";
 import {
   packingSchema,
   pickLineSchema,
-  type TMissingInput,
-  type TPackInput,
+  pickOrderSchema,
+  pickTasksSchema,
   type TPacking,
   type TPickInput,
   type TPickLine,
-  type TResolveInput,
+  type TPickOrder,
+  type TPickTask,
 } from "../picking.types";
 
-// Open and picked lines of one warehouse. A pick list is short, so one page of 200 is enough.
+// The largest page the backend gives.
+const PAGE_SIZE = 100;
+
 export async function getPickLines(
-  warehouseId: string,
+  salesOrderId: string | null,
   signal?: AbortSignal,
 ): Promise<TPickLine[]> {
-  if (env.apiMocks) {
-    const { data } = await loadMockRecords<TPickLine>("pick-lists", {
-      limit: 200,
-      filter: (row) => !warehouseId || row.warehouse.id === warehouseId,
+  const lines: TPickLine[] = [];
+  for (let page = 1; ; page += 1) {
+    const { data } = await apiClient<TPickLine[]>("/pick-lists", {
+      query: { salesOrderId: salesOrderId ?? undefined, page, limit: PAGE_SIZE },
+      signal,
+      schema: pickLineSchema.array(),
     });
-    return data;
+    lines.push(...data);
+    if (data.length < PAGE_SIZE) return lines;
   }
-  return (
-    await apiClient<TPickLine[]>("/pick-lists", {
-      query: { warehouseId: warehouseId || undefined, limit: 200 },
-      signal,
-      schema: z.array(pickLineSchema),
-    })
-  ).data;
 }
 
-export async function getPacking(orderId: string, signal?: AbortSignal): Promise<TPacking> {
-  if (env.apiMocks) {
-    const { data } = await loadMockRecords<TPacking>("sales-orders.packing", { limit: 100 });
-    const packing = data.find((item) => item.salesOrder.id === orderId);
-    if (!packing) {
-      throw new ApiError({ status: 404, code: "NOT_FOUND", message: "Packing view not found." });
-    }
-    return packing;
-  }
-  return (
-    await apiClient<TPacking>(`/sales-orders/${orderId}/packing`, {
-      signal,
-      schema: packingSchema,
-    })
-  ).data;
+export async function getPickTasks(signal?: AbortSignal): Promise<TPickTask[]> {
+  const { data } = await apiClient("/tasks", { signal, schema: pickTasksSchema });
+  return data.picking;
 }
 
-export async function pickLine(input: TPickInput): Promise<void> {
-  if (env.apiMocks) {
-    await loadMockCommand("pick-lines.pick");
-    return;
-  }
+export async function getPickOrder(
+  salesOrderId: string,
+  signal?: AbortSignal,
+): Promise<TPickOrder> {
+  const { data } = await apiClient(`/sales-orders/${salesOrderId}`, {
+    signal,
+    schema: pickOrderSchema,
+  });
+  return data;
+}
+
+export async function getPacking(salesOrderId: string, signal?: AbortSignal): Promise<TPacking> {
+  const { data } = await apiClient(`/sales-orders/${salesOrderId}/packing`, {
+    signal,
+    schema: packingSchema,
+  });
+  return data;
+}
+
+export async function startPicking(salesOrderId: string): Promise<void> {
+  await apiClient(`/sales-orders/${salesOrderId}/start-picking`, { method: "POST" });
+}
+
+export async function pickPieces(input: TPickInput): Promise<void> {
   const { lineId, ...body } = input;
   await apiClient(`/pick-lines/${lineId}/pick`, { method: "POST", body });
 }
 
-export async function reportMissing(input: TMissingInput): Promise<void> {
-  if (env.apiMocks) {
-    await loadMockCommand("pick-lines.missing");
-    return;
-  }
-  await apiClient(`/pick-lines/${input.lineId}/missing`, {
-    method: "POST",
-    body: { quantityMissing: input.quantityMissing },
-  });
-}
+export type TPackInput = {
+  salesOrderId: string;
+  lines: { salesOrderItemId: string; scanned: number }[];
+};
 
-export async function resolveMissing(input: TResolveInput): Promise<void> {
-  if (env.apiMocks) {
-    await loadMockCommand("pick-lines.resolve");
-    return;
-  }
-  await apiClient(`/pick-lines/${input.lineId}/resolve`, {
-    method: "POST",
-    body: { action: input.action },
-  });
-}
-
-// Packing turns the order Packed and creates its invoice on the server.
-export async function packOrder(input: TPackInput): Promise<void> {
-  if (env.apiMocks) {
-    await loadMockCommand("sales-orders.pack");
-    return;
-  }
-  await apiClient(`/sales-orders/${input.orderId}/pack`, {
+// Packing makes the invoice; the order that comes back carries it.
+export async function packOrder(input: TPackInput): Promise<TPickOrder> {
+  const { data } = await apiClient(`/sales-orders/${input.salesOrderId}/pack`, {
     method: "POST",
     body: { lines: input.lines },
+    schema: pickOrderSchema,
   });
+  return data;
 }

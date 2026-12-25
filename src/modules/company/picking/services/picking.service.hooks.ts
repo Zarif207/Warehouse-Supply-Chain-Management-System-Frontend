@@ -6,10 +6,11 @@ import { useWorkspaceSession } from "@/modules/company/workspace-shell/Workspace
 import {
   getPacking,
   getPickLines,
+  getPickOrder,
+  getPickTasks,
   packOrder,
-  pickLine,
-  reportMissing,
-  resolveMissing,
+  pickPieces,
+  startPicking,
 } from "./picking.service";
 
 function usePickingKeys() {
@@ -17,46 +18,65 @@ function usePickingKeys() {
   return createApiKeys({ companyId: activeCompany.id, role });
 }
 
-export function usePickLines(warehouseId: string) {
+export function usePickTasks() {
   const keys = usePickingKeys();
   return useQuery({
-    queryKey: keys.list("pick-lists", { warehouseId }),
-    queryFn: ({ signal }) => getPickLines(warehouseId, signal),
+    queryKey: keys.list("pick-tasks"),
+    queryFn: ({ signal }) => getPickTasks(signal),
   });
 }
 
-export function usePacking(orderId: string) {
+// `null` reads the lines of every order, for the list of orders to pick.
+export function usePickLines(salesOrderId: string | null) {
   const keys = usePickingKeys();
   return useQuery({
-    queryKey: keys.detail("packing", orderId),
-    queryFn: ({ signal }) => getPacking(orderId, signal),
-    enabled: !!orderId,
+    queryKey: keys.list("pick-lists", { salesOrderId: salesOrderId ?? undefined }),
+    queryFn: ({ signal }) => getPickLines(salesOrderId, signal),
   });
 }
 
-// Picking and packing change reservations, stock and order status, so the whole company reloads.
-function useRefresh() {
-  const queryClient = useQueryClient();
+export function usePickOrder(salesOrderId: string) {
   const keys = usePickingKeys();
-  return () => queryClient.invalidateQueries({ queryKey: keys.root });
+  return useQuery({
+    queryKey: keys.custom("sales-orders", salesOrderId, "picking"),
+    queryFn: ({ signal }) => getPickOrder(salesOrderId, signal),
+  });
 }
 
-export function usePickLine() {
-  const refresh = useRefresh();
-  return useMutation({ mutationFn: pickLine, onSettled: refresh });
+export function usePacking(salesOrderId: string) {
+  const keys = usePickingKeys();
+  return useQuery({
+    queryKey: keys.custom("sales-orders", salesOrderId, "packing"),
+    queryFn: ({ signal }) => getPacking(salesOrderId, signal),
+  });
 }
 
-export function useReportMissing() {
-  const refresh = useRefresh();
-  return useMutation({ mutationFn: reportMissing, onSettled: refresh });
+export function useStartPicking() {
+  const client = useQueryClient();
+  const keys = usePickingKeys();
+  return useMutation({
+    mutationFn: startPicking,
+    onSuccess: () => client.invalidateQueries({ queryKey: keys.root }),
+  });
 }
 
-export function useResolveMissing() {
-  const refresh = useRefresh();
-  return useMutation({ mutationFn: resolveMissing, onSettled: refresh });
+export function usePick() {
+  const client = useQueryClient();
+  const keys = usePickingKeys();
+  return useMutation({
+    mutationFn: pickPieces,
+    // A wrong product is said on the screen itself, beside the scan.
+    meta: { showsErrorInPlace: true },
+    onSuccess: () => client.invalidateQueries({ queryKey: keys.root }),
+  });
 }
 
 export function usePackOrder() {
-  const refresh = useRefresh();
-  return useMutation({ mutationFn: packOrder, onSettled: refresh });
+  const client = useQueryClient();
+  const keys = usePickingKeys();
+  return useMutation({
+    mutationFn: packOrder,
+    meta: { showsErrorInPlace: true },
+    onSuccess: () => client.invalidateQueries({ queryKey: keys.root }),
+  });
 }

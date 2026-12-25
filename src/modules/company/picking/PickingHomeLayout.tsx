@@ -1,11 +1,22 @@
 "use client";
 
+import { PackageCheck } from "lucide-react";
 import { Suspense, use } from "react";
+import { EmptyState } from "@/components/EmptyState";
 import { PageHeader } from "@/components/PageHeader";
-import { Link } from "@/components/navigation/Link";
-import { Button } from "@/components/ui/button";
+import { PageBody, Panel } from "@/components/Panel";
+import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
+import { CustomSuspense } from "@/components/reusable-components/layouts/wrapper/CustomSuspense";
+import { NoResultFoundWrapper } from "@/components/reusable-components/placeholder/NoResultFoundWrapper";
 import { Skeleton } from "@/components/ui/skeleton";
-import { PickAndPackSection } from "./sections/PickAndPackSection";
+import { countOf, orderChoices, type TPickChoice } from "./picking-progress";
+import type { TPickLine } from "./picking.types";
+import { LoadFailed } from "./sections/LoadFailed";
+import { NextPickCard } from "./sections/NextPickCard";
+import { OtherPicks } from "./sections/OtherPicks";
+import { PickListPrint } from "./sections/PickListPrint";
+import { useOpenPick } from "./sections/useOpenPick";
+import { usePickLines, usePickTasks } from "./services/picking.service.hooks";
 
 type TPickingHomeLayoutProps = {
   params: Promise<{ companySlug: string }>;
@@ -15,38 +26,104 @@ export function PickingHomeLayout(props: TPickingHomeLayoutProps) {
   const { params } = props;
 
   return (
-    <Suspense fallback={<PickingSkeleton />}>
-      <PickingContent params={params} />
-    </Suspense>
+    <PageBody>
+      <Suspense fallback={<PickingSkeleton />}>
+        <PickingContent params={params} />
+      </Suspense>
+    </PageBody>
   );
 }
 
+// Owner, manager and staff all pick, so there is no role check here.
 function PickingContent(props: TPickingHomeLayoutProps) {
   const { params } = props;
   const { companySlug } = use(params);
+  const tasks = usePickTasks();
+  const lines = usePickLines(null);
+  const waiting = (tasks.data ?? []).filter(
+    (task) => task.status === "CONFIRMED" || task.status === "PICKING",
+  );
+  const choices = orderChoices(waiting, lines.data ?? []);
+  const error = tasks.error ?? lines.error;
+  const isLoading = tasks.isPending || lines.isPending;
+  const pieces = waiting.reduce((sum, task) => sum + task.pieces, 0);
 
-  // Staff, manager and owner all pick and pack, so there is no access check here.
   return (
-    <div className="flex flex-col gap-8">
+    <>
       <PageHeader
-        title="Pick and pack"
-        description="Shelves are listed in shelf order. Scan the bin, then the product."
-        actions={
-          <Button variant="secondary" asChild>
-            <Link href={`/workspace/${companySlug}/dispatch`}>Go to deliveries</Link>
-          </Button>
+        title="What do you pick next?"
+        description={
+          isLoading ? (
+            <Skeleton className="h-5 w-40" />
+          ) : error ? (
+            "Orders to pick"
+          ) : (
+            `${countOf(waiting.length, "order")}, ${countOf(pieces, "piece")}`
+          )
         }
       />
-      <PickAndPackSection companySlug={companySlug} />
-    </div>
+      {error ? (
+        <LoadFailed
+          error={error}
+          companySlug={companySlug}
+          onRetry={() => {
+            void tasks.refetch();
+            void lines.refetch();
+          }}
+        />
+      ) : (
+        <CustomSuspense isLoading={isLoading} fallback={<PickingSkeleton />}>
+          <NoResultFoundWrapper
+            data={choices}
+            fallback={
+              <Panel>
+                <EmptyState
+                  icon={PackageCheck}
+                  title="Nothing to pick."
+                  description="New orders appear when a manager confirms them."
+                />
+              </Panel>
+            }
+          >
+            <Choices choices={choices} lines={lines.data ?? []} companySlug={companySlug} />
+          </NoResultFoundWrapper>
+        </CustomSuspense>
+      )}
+    </>
+  );
+}
+
+function Choices(props: { choices: TPickChoice[]; lines: TPickLine[]; companySlug: string }) {
+  const { choices, lines, companySlug } = props;
+  const opener = useOpenPick(companySlug);
+  const [suggested, ...others] = choices;
+  if (!suggested) return null;
+
+  return (
+    <>
+      <NextPickCard
+        choice={suggested}
+        isStarting={opener.startingId === suggested.task.id}
+        intent={opener.intent(suggested.task)}
+        onOpen={() => opener.open(suggested.task)}
+      />
+      <ShowIf condition={others.length > 0}>
+        <OtherPicks choices={others} opener={opener} />
+      </ShowIf>
+      <PickListPrint choice={suggested} lines={lines} />
+    </>
   );
 }
 
 function PickingSkeleton() {
   return (
-    <div className="flex flex-col gap-6" aria-hidden="true">
-      <Skeleton className="h-16 w-1/2" />
-      <Skeleton className="h-96 w-full" />
+    <div className="flex flex-col gap-5" aria-hidden="true">
+      <Skeleton className="h-72 w-full rounded-md" />
+      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <Skeleton className="h-24 rounded-md" />
+        <Skeleton className="h-24 rounded-md" />
+        <Skeleton className="h-24 rounded-md" />
+      </div>
     </div>
   );
 }
