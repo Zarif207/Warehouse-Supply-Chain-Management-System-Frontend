@@ -1,0 +1,46 @@
+// The one worked example every sheet uses (business flow section 1.4), plus supporting rows from mock-data/records.
+// Fresh Foods sells Mango juice to City Traders, and Karim Store buys 20 pieces of it.
+import { st, bdt, num, who, prod, av } from './kit.mjs';
+
+export const hero = { po: 'PO-1071', so: 'SO-5531', inv: 'INV-5531', batch: 'MJ-2412', sku: 'MJ-250', exp: '30 Jun 2027' };
+// number, supplier, warehouse, status, amount, promised, late note, ordered pieces, received pieces, made by
+export const pos = [
+  ['PO-1071', 'Fresh Foods', 'DHK', 'WAITING_FOR_APPROVAL', 5000, '—', '', 100, 0, 'Sadia'],
+  ['PO-1070', 'Golden Grain Mills', 'CTG', 'DRAFT', 84792, '—', '', 612, 0, 'Imran'],
+  ['PO-1069', 'Delta Oil and Spice', 'DHK', 'WAITING_FOR_APPROVAL', 38644, '—', '', 268, 0, 'Sadia'],
+  ['PO-1067', 'Fresh Foods', 'DHK', 'APPROVED', 13248, '—', '', 288, 0, 'Sadia'],
+  ['PO-1066', 'Fresh Foods', 'DHK', 'ACCEPTED', 16308, '21 Dec', '', 606, 0, 'Sadia'],
+  ['PO-1064', 'Bengal Tea and Stationery', 'DHK', 'ACCEPTED', 67728, '17 Dec', '2 days late', 716, 0, 'Sadia'],
+  ['PO-1063', 'Golden Grain Mills', 'DHK', 'PARTLY_RECEIVED', 126408, '17 Dec', '2 days late', 1130, 648, 'Sadia'],
+  ['PO-1065', 'Lotus Personal Care', 'DHK', 'RECEIVED', 79200, '19 Dec', '', 936, 923, 'Sadia'],
+  ['PO-1062', 'Sunrise Snacks', 'CTG', 'CANCELLED', 21224, '—', '', 640, 0, 'Imran'],
+  ['PO-1061', 'Fresh Foods', 'DHK', 'DECLINED', 12588, '—', '', 414, 0, 'Sadia'],
+  ['PO-1055', 'Meghna Home Care', 'DHK', 'CLOSED', 98500, '2 Dec', '', 980, 980, 'Sadia'],
+].map(([no, sup, wh, status, amt, due, late, ord, rec, by]) => ({ no, sup, wh, status, amt, due, late, ord, rec, by, st: st(status), money: bdt(amt) }));
+// number, shop, area, status, amount, pieces, entered by, wanted
+export const sos = [
+  ['SO-5531', 'Karim Store', 'Mirpur', 'PENDING', 1400, 20, 'Jamal', '20 Dec', 1],
+  ['SO-5607', 'Al-Amin Store', 'Rampura', 'PENDING', 12209, 170, 'Lima', '20 Dec', 8],
+  ['SO-5605', 'Mayer Doa Store', 'Azimpur', 'PENDING', 6576, 103, 'Rafi', '20 Dec', 8],
+  ['SO-5604', 'Tista Store', 'Motijheel', 'PENDING', 8499, 140, 'Lima', '20 Dec', 16],
+  ['SO-5595', 'Al-Amin Store', 'Rampura', 'CONFIRMED', 12819, 209, 'Lima', '19 Dec', 13],
+  ['SO-5602', 'Shuvo Departmental', 'Farmgate', 'PICKING', 16318, 303, 'Rafi', '19 Dec', 17],
+  ['SO-5597', 'Bhai Bhai Store', 'Mirpur', 'PACKED', 13156, 173, 'Rafi', '19 Dec', 18],
+  ['SO-5601', 'Friends Grocery', 'Malibagh', 'OUT_FOR_DELIVERY', 10984, 178, 'Lima', '19 Dec', 8],
+  ['SO-5588', 'Janata Grocery', 'Badda', 'DELIVERED', 8449, 97, 'Sadia', '17 Dec', 8],
+  ['SO-5586', 'Shapla General Store', 'Dhanmondi', 'PARTLY_DELIVERED', 14959, 220, 'Rafi', '16 Dec', 17],
+  ['SO-5596', 'Haque Mart', 'Banani', 'CANCELLED', 16017, 214, 'Sadia', '19 Dec', 17],
+].map(([no, shop, area, status, amt, pcs, by, want, lines]) => ({ no, shop, area, status, amt, pcs, by, want, lines, st: st(status), money: bdt(amt) }));
+// name, sku, category, carton, buy, sell, reorder, on hand, reserved, quarantine
+export const products = [
+  ['Mango juice', 'MJ-250', 'Beverages', 24, 50, 70, 72, 90, 20, 0], ['Orange juice', 'OJ-250', 'Beverages', 24, 48, 68, 72, 584, 396, 1], ['Lychee drink', 'LD-200', 'Beverages', 30, 22, 32, 90, 808, 210, 0],
+  ['Drinking water 500 ml', 'DW-500', 'Beverages', 24, 11, 18, 96, 673, 480, 0], ['Toast biscuit 300 g', 'TB-300', 'Snacks', 20, 62, 82, 80, 76, 24, 0], ['Miniket rice 5 kg', 'MR-5K', 'Rice and flour', 4, 335, 395, 40, 787, 60, 0],
+  ['Atta flour 2 kg', 'AF-2K', 'Rice and flour', 10, 92, 112, 50, 581, 7, 0], ['Beauty soap 100 g', 'BS-100', 'Personal care', 72, 38, 52, 144, 930, 0, 0], ['Black tea 400 g', 'BT-400', 'Tea', 24, 178, 220, 48, 713, 0, 0],
+].map(([name, sku, cat, carton, buy, sell, reorder, on, res, qu], k) => ({ name, sku, cat, carton, buy, sell, reorder, on, res, qu, av: on - res, k, cell: prod(name, sku, k) }));
+// name, contact, area, limit, days, owes, state
+export const shops = [
+  ['Karim Store', 'Karim', 'Mirpur', 5000, 15, 0, ''], ['Al-Amin Store', 'Alamin', 'Rampura', 60000, 15, 18390, ''], ['Shapla General Store', 'Shapla', 'Dhanmondi', 60000, 7, 21408, 'Due 23 Dec'], ['Janata Grocery', 'Janata', 'Badda', 40000, 15, 28463, 'Overdue'],
+  ['Haque Mart', 'Haque', 'Banani', 50000, 7, 35841, 'Overdue'], ['Friends Grocery', 'Faruk', 'Malibagh', 30000, 15, 0, ''], ['Bismillah Enterprise', 'Bashir', 'Jatrabari', 40000, 15, 7727, ''],
+].map(([name, contact, area, limit, days, owes, note]) => ({ name, contact, area, limit, days, owes, note, cell: who(name, area), left: limit - owes }));
+export const shelves = { 'A-01': [1394, 402, 90, 0], 'A-02': [324, 990, 581, 450], 'A-03': [584, 705, 0, 414], 'A-04': [823, 594, 713, 808] };
+export { st, bdt, num, av };
