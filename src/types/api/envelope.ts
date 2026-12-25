@@ -35,9 +35,6 @@ export const issueSchema = z.object({
 });
 export type TApiIssue = z.infer<typeof issueSchema>;
 
-// Business-rule facts on a 409 or 403, for example `{ limit: 5, used: 5 }`.
-export const detailsSchema = z.record(z.string(), z.unknown());
-export type TApiDetails = z.infer<typeof detailsSchema>;
 
 export const successEnvelopeSchema = z.object({
   ...envelopeBase,
@@ -51,7 +48,6 @@ export const failureEnvelopeSchema = z.object({
   success: z.literal(false),
   data: z.null().optional(),
   issues: z.array(issueSchema).optional(),
-  details: detailsSchema.optional(),
 });
 
 export type TSuccessEnvelope<TData, TMetaShape = TMeta> = {

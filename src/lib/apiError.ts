@@ -1,4 +1,4 @@
-import { failureEnvelopeSchema, type TApiDetails, type TApiIssue } from "@/types/api/envelope";
+import { failureEnvelopeSchema, type TApiIssue } from "@/types/api/envelope";
 
 // What the UI should do with a failed request. 401 and 429 are handled globally by the query
 // provider; the others are handled by the screen that made the request.
@@ -18,7 +18,6 @@ export class ApiError extends Error {
   readonly kind: TApiErrorKind;
   readonly requestId: string | null;
   readonly issues: TApiIssue[];
-  readonly details: TApiDetails | null;
   readonly retryAfterMs: number | null;
 
   constructor(input: {
@@ -27,7 +26,6 @@ export class ApiError extends Error {
     message: string;
     requestId?: string | null;
     issues?: TApiIssue[];
-    details?: TApiDetails | null;
     retryAfterMs?: number | null;
   }) {
     super(input.message);
@@ -37,7 +35,6 @@ export class ApiError extends Error {
     this.kind = kindFromStatus(input.status);
     this.requestId = input.requestId ?? null;
     this.issues = input.issues ?? [];
-    this.details = input.details ?? null;
     this.retryAfterMs = input.retryAfterMs ?? null;
   }
 }
@@ -45,11 +42,10 @@ export class ApiError extends Error {
 function kindFromStatus(status: number): TApiErrorKind {
   if (status === 401) return "unauthenticated";
   if (status === 403) return "forbidden";
-  if (status === 404) return "not-found";
+  if (status === 404 || status === 410) return "not-found";
   if (status === 409) return "conflict";
-  if (status === 422) return "validation";
+  if (status === 400 || status === 422) return "validation";
   if (status === 429) return "rate-limited";
-  if (status >= 500) return "server";
   return "server";
 }
 
@@ -68,8 +64,8 @@ export function toApiError(status: number, body: unknown, retryAfterHeader?: str
   const parsed = failureEnvelopeSchema.safeParse(body);
   const retryAfterMs = parseRetryAfter(retryAfterHeader);
   if (parsed.success) {
-    const { code, message, requestId, issues, details } = parsed.data;
-    return new ApiError({ status, code, message, requestId, issues, details, retryAfterMs });
+    const { code, message, requestId, issues } = parsed.data;
+    return new ApiError({ status, code, message, requestId, issues, retryAfterMs });
   }
   return new ApiError({
     status,

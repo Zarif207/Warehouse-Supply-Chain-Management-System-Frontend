@@ -1,13 +1,8 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createApiKeys, sessionKey } from "@/configs/api_keys";
-import {
-  getMe,
-  getUnreadCount,
-  signOut,
-  switchCompany,
-} from "@/modules/shared/session/services/session.service";
+import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
+import { sessionKey } from "@/configs/api_keys";
+import { getMe, signOut, switchCompany } from "@/modules/shared/session/services/session.service";
 
 // `skipAuthRedirect`: pages that must work signed out (the invitation page) read the session
 // without the global 401 redirect to /login.
@@ -20,6 +15,17 @@ export function useMe(options?: { skipAuthRedirect?: boolean }) {
   });
 }
 
+// Reads `/me` again after signing in or joining, and tells everyone who is watching it. An answer
+// that is still on its way was asked before the change, so it is dropped first.
+export async function reloadMe(queryClient: QueryClient) {
+  await queryClient.cancelQueries({ queryKey: sessionKey });
+  return queryClient.fetchQuery({
+    queryKey: sessionKey,
+    queryFn: () => getMe(),
+    staleTime: 0,
+  });
+}
+
 export function useSwitchCompany() {
   const queryClient = useQueryClient();
   return useMutation({
@@ -29,13 +35,6 @@ export function useSwitchCompany() {
       queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== sessionKey[0] });
       await queryClient.invalidateQueries({ queryKey: sessionKey });
     },
-  });
-}
-
-export function useUnreadCount(scope: { companyId: string; role: string }) {
-  return useQuery({
-    queryKey: createApiKeys(scope).custom("notifications", "unread-count"),
-    queryFn: ({ signal }) => getUnreadCount(signal),
   });
 }
 

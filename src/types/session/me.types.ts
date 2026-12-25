@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { moneySchema } from "@/types/api/common";
 
-// Shape of `GET /api/v1/me`, from `mock-data/api/me.*.json`. Roles and permissions only shape the
-// menu; the backend authorizes every request.
+// Shape of `GET /api/v1/me`. Roles and permissions only shape the menu; the backend authorizes
+// every request.
 export const backendRoleSchema = z.enum(["OWNER", "MANAGER", "STAFF"]);
 export type TBackendRole = z.infer<typeof backendRoleSchema>;
 
@@ -10,8 +10,8 @@ const companyRefSchema = z.object({
   id: z.string(),
   name: z.string(),
   slug: z.string(),
-  // Not in the mock data yet (data-mapping G11). A suspended company shows a blocked workspace.
-  status: z.enum(["ACTIVE", "SUSPENDED"]).optional(),
+  // A suspended company shows a blocked workspace.
+  status: z.enum(["ACTIVE", "SUSPENDED"]),
 });
 
 export const membershipSchema = z.object({
@@ -41,5 +41,3 @@ export const meSchema = z.object({
   activeCompanyId: z.string().nullable(),
 });
 export type TMe = z.infer<typeof meSchema>;
-
-export type TUnreadCount = { unread: number };

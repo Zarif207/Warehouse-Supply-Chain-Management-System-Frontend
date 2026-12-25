@@ -7,6 +7,7 @@
 //   compareMoney("10.00", "9.99")    -> 1
 //   compareMoney("5", "5.00")        -> 0
 //   formatMoney("1234567.5")         -> "BDT 1,234,567.50"
+//   formatMoney("1400.00")           -> "BDT 1,400"
 //   multiplyMoney("50.00", 24)       -> "1200.00"
 
 const MONEY_PATTERN = /^(-?)(\d+)(?:\.(\d{1,2}))?$/;
@@ -49,10 +50,12 @@ export function compareMoney(a: string, b: string): -1 | 0 | 1 {
   return left > right ? 1 : -1;
 }
 
+// Whole amounts are shown without ".00", as in the drawings.
 export function formatMoney(value: string): string {
   const normalized = fromPaisa(toPaisa(value));
   const negative = normalized.startsWith("-");
   const [whole, fraction] = normalized.replace("-", "").split(".");
   const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-  return `${negative ? "-" : ""}BDT ${grouped}.${fraction}`;
+  const paisa = fraction === "00" ? "" : `.${fraction}`;
+  return `${negative ? "-" : ""}BDT ${grouped}${paisa}`;
 }

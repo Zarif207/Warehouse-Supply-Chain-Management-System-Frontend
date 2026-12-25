@@ -4,7 +4,19 @@ import { ApiError, toApiError } from "@/lib/apiError";
 import { successEnvelopeSchema, type TApiResult, type TMeta } from "@/types/api/envelope";
 
 export const API_BASE_PATH = "/api/v1";
-const REQUEST_TIMEOUT_MS = 15_000;
+const READ_TIMEOUT_MS = 15_000;
+// A write can take long, and giving up early would call a saved record a failure.
+const WRITE_TIMEOUT_MS = 45_000;
+
+// No answer does not mean nothing was saved. A caller that passes its own key sends it again, so a
+// second press books nothing twice.
+function noAnswerMessage(method: string, idempotencyKey: string | true | undefined) {
+  if (method === "GET") return "Could not reach the server. Check your connection.";
+  if (typeof idempotencyKey === "string") {
+    return "No answer from the server. Try again: it will not be saved twice.";
+  }
+  return "No answer from the server. Check whether it was saved before you try again.";
+}
 
 export type TApiRequestOptions<TData> = {
   method?: "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
@@ -31,7 +43,6 @@ export function createApiClient(config: TClientConfig) {
   const http = ofetch.create({
     baseURL: config.baseURL,
     credentials: "same-origin",
-    timeout: REQUEST_TIMEOUT_MS,
     retry: 0,
     headers: { Accept: "application/json", ...config.headers },
     onResponseError({ response }) {
@@ -57,6 +68,7 @@ export function createApiClient(config: TClientConfig) {
         body: body as FetchOptions["body"],
         signal,
         headers,
+        timeout: method === "GET" ? READ_TIMEOUT_MS : WRITE_TIMEOUT_MS,
       });
     } catch (error) {
       if (error instanceof ApiError) throw error;
@@ -65,9 +77,7 @@ export function createApiClient(config: TClientConfig) {
       throw new ApiError({
         status: 0,
         code: aborted ? "REQUEST_ABORTED" : "NETWORK_ERROR",
-        message: aborted
-          ? "The request was cancelled."
-          : "Could not reach the server. Check your connection.",
+        message: aborted ? "The request was cancelled." : noAnswerMessage(method, idempotencyKey),
       });
     }
 

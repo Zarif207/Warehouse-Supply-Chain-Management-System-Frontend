@@ -26,17 +26,19 @@ function goToLogin(client: TQueryClient) {
 function makeQueryClient() {
   // 401 (read or write) -> clear the cache and go to login, unless the query opted out.
   // 409 on a write -> show the backend message and refetch the record. A read never refetches on 409:
-  // the refetch would fail the same way and loop. 403, 404 and 422 are shown by the screen or form.
+  // the refetch would fail the same way and loop. A refused write (403) is toasted; 404 and 422 are
+  // shown by the screen or form.
   const handleError = (
     error: unknown,
     options: { isMutation: boolean; meta?: Record<string, unknown> },
   ) => {
     if (!isApiError(error)) return;
     if (error.kind === "unauthenticated" && !options.meta?.skipAuthRedirect) goToLogin(client);
-    if (error.kind === "conflict" && options.isMutation) {
-      toast.error(error.message);
-      void client.invalidateQueries();
-    }
+    if (!options.isMutation) return;
+    // A screen that shows the message beside its button sets `meta: { showsErrorInPlace: true }`.
+    const isToasted = error.kind === "conflict" || error.kind === "forbidden";
+    if (isToasted && !options.meta?.showsErrorInPlace) toast.error(error.message);
+    if (error.kind === "conflict") void client.invalidateQueries();
   };
 
   const client: TQueryClient = new QueryClient({
