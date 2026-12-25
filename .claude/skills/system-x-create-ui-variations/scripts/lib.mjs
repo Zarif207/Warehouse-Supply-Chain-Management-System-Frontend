@@ -23,6 +23,8 @@ export function chrome() {
 export function shoot(bin, htmlFile, png, w, h, wait = 6000) {
   const profile = `${process.env.TEMP || '/tmp'}/uivar-chrome`;
   execFileSync(bin, ['--headless=new', '--disable-gpu', '--hide-scrollbars', `--user-data-dir=${profile}`,
+    // Needed in Linux containers (cloud sessions); harmless on a desktop.
+    '--no-sandbox', '--disable-dev-shm-usage',
     '--allow-file-access-from-files', `--window-size=${w},${h}`, `--virtual-time-budget=${wait}`,
     `--screenshot=${png}`, pathToFileURL(htmlFile).href], { stdio: 'ignore', timeout: 120000 });
   if (!fs.existsSync(png)) throw new Error('screenshot failed: ' + png);
