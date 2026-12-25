@@ -48,11 +48,11 @@ export function DashboardHomeLayout(props: TDashboardHomeLayoutProps) {
 function DashboardContent(props: TDashboardHomeLayoutProps) {
   const { params } = props;
   const { companySlug } = use(params);
-  const { role, permissions } = useWorkspaceSession();
+  const { role, membership } = useWorkspaceSession();
   const base = `/workspace/${companySlug}`;
 
   if (role === "staff") {
-    return permissions.includes("take-sales-orders") ? (
+    return membership.permissions.isSalesRep ? (
       <SalesDashboard base={base} />
     ) : (
       <StaffDashboard base={base} />

@@ -1,6 +1,5 @@
-import { DashboardHomeLayout } from "@/modules/company/dashboard/DashboardHomeLayout";
+import { SetupChecklistHomeLayout } from "@/modules/company/onboarding/SetupChecklistHomeLayout";
 
-export default function DashboardPage(props: PageProps<"/workspace/[companySlug]/dashboard">) {
-  const { params } = props;
-  return <DashboardHomeLayout params={params} />;
+export default function DashboardPage() {
+  return <SetupChecklistHomeLayout />;
 }
