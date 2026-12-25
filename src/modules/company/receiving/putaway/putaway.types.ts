@@ -1,12 +1,13 @@
 import { z } from "zod";
 
 const shelfRefSchema = z.object({ id: z.string(), code: z.string(), type: z.string() });
+const productSchema = z.object({ id: z.string(), name: z.string(), sku: z.string() });
 
-// One row of `GET /putaways`: good pieces that wait on the receiving dock. They are not available
-// to sell until staff put them on a shelf (PRD "Receiving and quality check").
+// One row of `GET /putaways`: good pieces that wait in the receiving area. Shops cannot buy them
+// until staff put them on a shelf.
 export const putawayTaskSchema = z.object({
   stockBalanceId: z.string(),
-  product: z.object({ id: z.string(), name: z.string(), sku: z.string() }),
+  product: productSchema,
   batch: z
     .object({
       id: z.string(),
@@ -16,7 +17,7 @@ export const putawayTaskSchema = z.object({
     })
     .nullable(),
   shelf: shelfRefSchema,
-  // Pieces still waiting at the dock.
+  // Pieces still waiting.
   onHand: z.number(),
   reserved: z.number(),
   warehouse: z.object({ id: z.string(), name: z.string(), code: z.string() }),
@@ -24,28 +25,21 @@ export const putawayTaskSchema = z.object({
 });
 export type TPutawayTask = z.infer<typeof putawayTaskSchema>;
 
-export type TPutawayDraft = {
-  quantity: string;
-  shelfId: string;
-};
-
 // Body of `POST /putaways`: one line per move.
 export type TPutawayLine = { stockBalanceId: string; shelfId: string; quantity: number };
 
-// What the page shows after a move. Built from what staff submitted.
-export type TPutawayRecord = {
-  id: string;
-  productName: string;
-  quantity: number;
-  shelfCode: string;
-  isQuarantine: boolean;
-  by: string;
-};
+export const putawayResultSchema = z.object({
+  product: productSchema,
+  toShelf: shelfRefSchema,
+  quantity: z.number(),
+  stillWaiting: z.number(),
+});
+export type TPutawayResult = z.infer<typeof putawayResultSchema>;
 
-// What the task card hands to the page when staff confirm a move.
-export type TPutawayInput = {
-  quantity: number;
-  shelfId: string;
-  shelfCode: string;
-  isQuarantine: boolean;
-};
+// The part of `GET /products/lookup` needed to tell which product a scanned code belongs to.
+export const productCodeSchema = z.object({
+  id: z.string(),
+  sku: z.string(),
+  barcode: z.string().nullish(),
+});
+export type TProductCode = z.infer<typeof productCodeSchema>;

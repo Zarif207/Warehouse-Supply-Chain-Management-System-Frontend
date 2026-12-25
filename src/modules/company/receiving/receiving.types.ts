@@ -15,10 +15,11 @@ export const receivingLineSchema = z.object({
     tracksBatch: z.boolean(),
     cartonSize: z.number(),
   }),
-  // Pieces the order still expects. Good and damaged pieces both count against it.
+  // Good pieces the order still expects. Damaged pieces do not count against it.
   quantityOutstanding: z.number(),
-  unitBuyingPrice: moneySchema,
-  // Where the good pieces are put away next. Staff confirm it on the putaway page.
+  // Staff never see buying prices.
+  unitBuyingPrice: moneySchema.nullable(),
+  // Where this product is held now; null for a product that was never put on a shelf.
   suggestedShelf: shelfRefSchema.nullable(),
 });
 export type TReceivingLine = z.infer<typeof receivingLineSchema>;
@@ -35,28 +36,29 @@ export const arrivalSchema = z.object({
 });
 export type TArrival = z.infer<typeof arrivalSchema>;
 
-// One batch of one product that arrived. A line can arrive as several batches (F11), so a line has
-// one or more parts. Numbers stay strings until they are checked.
-export type TPartDraft = {
+// One product and batch being counted. A line can arrive as several batches, so a line has one or
+// more parts. Typed numbers stay strings until they are used.
+export type TCountPart = {
   key: string;
-  good: string;
-  damaged: string;
+  itemId: string;
+  cartons: string;
+  pieces: string;
+  // Which of the two numbers the pad types into.
+  unit: "cartons" | "pieces";
   batch: string;
   // ISO date (yyyy-mm-dd).
   expiry: string;
+  // Positions of the squares tapped as damaged.
+  marks: number[];
+  // Used instead of the squares when there are too many pieces to draw.
+  damagedTyped: string;
 };
 
-export type TPartField = "good" | "damaged" | "batch" | "expiry";
-
-export type TPartErrors = Partial<Record<TPartField, string>>;
-
-export type TReceiptSummary = {
-  good: number;
-  damaged: number;
-  // Pieces the order still expects after this receipt.
-  stillExpected: number;
-  // BDT owed to the supplier for the good pieces of this receipt.
-  owed: string;
+export type TCountDraft = {
+  parts: TCountPart[];
+  damageNote: string;
+  // The key of the last send and what it carried: the same body keeps the same key.
+  sent: { key: string; body: string } | null;
 };
 
 // Body of `POST /purchase-orders/{id}/receipts`.
