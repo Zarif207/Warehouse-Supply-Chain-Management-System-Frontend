@@ -1,5 +1,6 @@
 // The one worked example every sheet uses (business flow section 1.4), plus supporting rows from mock-data/records.
 // Fresh Foods sells Mango juice to City Traders, and Karim Store buys 20 pieces of it.
+import fs from 'node:fs';
 import { st, bdt, num, who, prod, av } from './kit.mjs';
 
 export const hero = { po: 'PO-1071', so: 'SO-5531', inv: 'INV-5531', batch: 'MJ-2412', sku: 'MJ-250', exp: '30 Jun 2027' };
@@ -31,12 +32,15 @@ export const sos = [
   ['SO-5586', 'Shapla General Store', 'Dhanmondi', 'PARTLY_DELIVERED', 14959, 220, 'Rafi', '16 Dec', 17],
   ['SO-5596', 'Haque Mart', 'Banani', 'CANCELLED', 16017, 214, 'Sadia', '19 Dec', 17],
 ].map(([no, shop, area, status, amt, pcs, by, want, lines]) => ({ no, shop, area, status, amt, pcs, by, want, lines, st: st(status), money: bdt(amt) }));
-// name, sku, category, carton, buy, sell, reorder, on hand, reserved, quarantine
-export const products = [
-  ['Mango juice', 'MJ-250', 'Beverages', 24, 50, 70, 72, 90, 20, 0], ['Orange juice', 'OJ-250', 'Beverages', 24, 48, 68, 72, 584, 396, 1], ['Lychee drink', 'LD-200', 'Beverages', 30, 22, 32, 90, 808, 210, 0],
-  ['Drinking water 500 ml', 'DW-500', 'Beverages', 24, 11, 18, 96, 673, 480, 0], ['Toast biscuit 300 g', 'TB-300', 'Snacks', 20, 62, 82, 80, 76, 24, 0], ['Miniket rice 5 kg', 'MR-5K', 'Rice and flour', 4, 335, 395, 40, 787, 60, 0],
-  ['Atta flour 2 kg', 'AF-2K', 'Rice and flour', 10, 92, 112, 50, 581, 7, 0], ['Beauty soap 100 g', 'BS-100', 'Personal care', 72, 38, 52, 144, 930, 0, 0], ['Black tea 400 g', 'BT-400', 'Tea', 24, 178, 220, 48, 713, 0, 0],
-].map(([name, sku, cat, carton, buy, sell, reorder, on, res, qu], k) => ({ name, sku, cat, carton, buy, sell, reorder, on, res, qu, av: on - res, k, cell: prod(name, sku, k) }));
+// The 50 products and their stock, from mock-data/records. Mango juice follows the worked example.
+const load = (f) => { const d = JSON.parse(fs.readFileSync(new URL(`../../../mock-data/records/${f}.json`, import.meta.url), 'utf8')); return Array.isArray(d) ? d : Object.values(d).find(Array.isArray); };
+const stockRows = load('inventory');
+const at = (sku, wh) => { const r = stockRows.find((x) => x.product.sku === sku && x.warehouse.code === wh); return { on: r.onHand, res: r.reserved, av: r.available, qu: r.quarantined, exp: r.nextExpiryDate, soon: r.isExpiringSoon, low: r.isLow }; };
+const first = ['MJ-250', 'OJ-250', 'LD-200', 'DW-500', 'TB-300', 'MR-5K', 'AF-2K', 'BS-100', 'BT-400'];
+const rank = (k) => (first.indexOf(k) + 1 || 99);
+const nice = (n) => n.replace(/ (\w)(?=[a-z])/g, (x) => x.toLowerCase());
+export const products = load('products').sort((a, b) => rank(a.sku) - rank(b.sku)).map((p, k) => { const mj = p.sku === 'MJ-250'; const d = mj ? { on: 90, res: 20, av: 70, qu: 0, exp: '2027-06-30', soon: false, low: true } : at(p.sku, 'DHK'); const c = mj ? { on: 0, res: 0, av: 0, qu: 0 } : at(p.sku, 'CTG'); const name = mj ? 'Mango juice' : nice(p.name); return { name, sku: p.sku, cat: p.category.name, sup: p.mainSupplier.name, carton: p.cartonSize, buy: Number(p.buyingPrice), sell: Number(p.sellingPrice), reorder: p.reorderPoint, batch: p.tracksBatch, active: p.isActive, barcode: p.barcode, ...d, ctg: c, k: p.sku, cell: prod(name, p.sku, p.sku) }; });
+export const cats = [...new Set(products.map((p) => p.cat))].map((c) => [c, products.filter((p) => p.cat === c).length]);
 // name, contact, area, limit, days, owes, state
 export const shops = [
   ['Karim Store', 'Karim', 'Mirpur', 5000, 15, 0, ''], ['Al-Amin Store', 'Alamin', 'Rampura', 60000, 15, 18390, ''], ['Shapla General Store', 'Shapla', 'Dhanmondi', 60000, 7, 21408, 'Due 23 Dec'], ['Janata Grocery', 'Janata', 'Badda', 40000, 15, 28463, 'Overdue'],

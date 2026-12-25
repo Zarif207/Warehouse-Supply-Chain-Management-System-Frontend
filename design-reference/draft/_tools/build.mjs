@@ -30,7 +30,7 @@ async function sheet(spec, exportName, out) {
   const big = path.join(tmp, 'big.png');
   execFileSync(chrome(), ['--headless=new', '--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=2', `--user-data-dir=${path.join(tmp, 'p')}`, '--allow-file-access-from-files', `--window-size=${w},${h}`, '--virtual-time-budget=4000', `--screenshot=${big}`, pathToFileURL(png.replace(/png$/, 'html')).href], { stdio: 'ignore', timeout: 120000 });
   // 256 colours keep flat UI crisp at a third of the size; without Pillow the full-colour PNG is kept
-  try { execFileSync('python3', ['-I', '-c', 'import sys;from PIL import Image;im=Image.open(sys.argv[1]).convert("RGB");im.quantize(256,method=Image.Quantize.MEDIANCUT,dither=Image.Dither.NONE).save(sys.argv[2],optimize=True)', big, out], { stdio: 'ignore' }); } catch { fs.copyFileSync(big, out); }
+  try { execFileSync('python3', ['-I', path.join(here, 'shrink.py'), big, out], { stdio: 'ignore' }); } catch { fs.copyFileSync(big, out); }
   fs.rmSync(tmp, { recursive: true, force: true });
   return `${path.basename(out)} ${w * 2}x${h * 2} ${Math.round(fs.statSync(out).size / 1024)}KB`;
 }

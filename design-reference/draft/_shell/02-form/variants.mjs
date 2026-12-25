@@ -7,7 +7,7 @@ const n = { name: (o) => fld('Product name', 'Mango juice', o), sku: (o) => fld(
 const track = `<div class="r g14 line" style="padding:14px 16px">${i('cal', 20)}<span class="c grow"><b class="b6">This product expires</b><span class="f13 mut">Staff write a batch number and date when it arrives</span></span>${sw(true)}</div>`;
 const crumbs = ['Products', 'New product'];
 const save = btn('Cancel') + btn('Save product', 'p');
-const list = (extra = '') => `<div class="card" style="overflow:hidden">${table(['Product', 'Category', ['Carton', 90, 'n'], ['Buy', 110, 'n'], ['Sell', 110, 'n']], products.slice(1).map((p) => [p.cell, p.cat, p.carton, `BDT ${p.buy}`, `BDT ${p.sell}`]))}</div>${extra}`;
+const list = (extra = '') => `<div class="card" style="overflow:hidden">${table(['Product', 'Category', ['Carton', 90, 'n'], ['Buy', 110, 'n'], ['Sell', 110, 'n']], products.slice(1, 13).map((p) => [p.cell, p.cat, p.carton, `BDT ${p.buy}`, `BDT ${p.sell}`]), 'pt')}</div>${extra}`;
 
 const v1 = base({ crumbs, title: 'New product', actions: save, body: `<div class="c g12" style="width:760px"><div class="card c g12" style="padding:18px 22px"><b class="f16 b6">What it is</b>${n.name()}<div class="c2 g16">${n.sku({ hint: '' })}${n.cat()}</div>${n.bar()}</div><div class="card c g12" style="padding:18px 22px"><b class="f16 b6">Price and packing</b><div class="c3 g16">${n.buy()}${n.sell({ hint: '' })}${n.pack()}</div></div><div class="card c g12" style="padding:18px 22px"><b class="f16 b6">Stock</b><div class="c2 g16">${n.low()}${n.sup()}</div>${track}</div></div>` });
 
