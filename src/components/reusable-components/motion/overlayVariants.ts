@@ -1,6 +1,6 @@
 import type { Variants } from "framer-motion";
 
-// The overlay animations of the housekeeping front.
+// The overlay animations of dialogs and drawers.
 export type TMotionDirection = "forward" | "backward" | "idle";
 
 const PAGE_EASE = [0.16, 1, 0.3, 1] as const;
@@ -48,4 +48,18 @@ export const drawerPageVariants: Variants = {
     x: towards(direction, -60),
     transition: { duration: 0.2, ease: PAGE_EASE },
   }),
+};
+
+// The section panel that opens from the rail on a tablet.
+export const sidePanelVariants: Variants = {
+  hidden: { x: -40, opacity: 0.001 },
+  visible: { x: 0, opacity: 1, transition: slideAndFade },
+  exit: { x: -40, opacity: 0.001, transition: slideAndFade },
+};
+
+// A full page over the app, such as "More" on a phone.
+export const fullPageVariants: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.25, ease: PAGE_EASE } },
+  exit: { opacity: 0, y: 24, transition: { duration: 0.2, ease: PAGE_EASE } },
 };

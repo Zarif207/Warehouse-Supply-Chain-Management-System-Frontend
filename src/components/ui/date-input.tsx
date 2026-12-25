@@ -4,7 +4,7 @@ import * as PopoverPrimitive from "@radix-ui/react-popover";
 import { CalendarDays, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
 import { useEffect, useRef, useState, type ComponentProps, type KeyboardEvent } from "react";
 import { cn } from "@/lib/cn";
-import { formatDate } from "@/lib/formatDate";
+import { addDays, formatDate, todayInDhaka } from "@/lib/formatDate";
 import { fieldStyles } from "@/components/ui/field-styles";
 
 const WEEK_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -109,13 +109,15 @@ type TCalendarProps = {
   selected: string;
   min?: string;
   max?: string;
+  // A day worth pointing at, such as the day that was asked for.
+  marked?: string;
   onPick: (date: string) => void;
 };
 
 // ISO dates compare correctly as plain text, so no time zone can shift a day.
-function Calendar(props: TCalendarProps) {
-  const { selected, min, max, onPick } = props;
-  const [today] = useState(getToday);
+export function Calendar(props: TCalendarProps) {
+  const { selected, min, max, marked, onPick } = props;
+  const [today] = useState(todayInDhaka);
   const [active, setActive] = useState(() => clamp(selected || today, min, max));
   const [moveFocus, setMoveFocus] = useState(false);
   const activeRef = useRef<HTMLButtonElement>(null);
@@ -192,6 +194,7 @@ function Calendar(props: TCalendarProps) {
               className={cn(
                 "size-10 rounded-full text-body-sm hover:bg-surface-strong disabled:cursor-not-allowed disabled:text-muted-soft disabled:hover:bg-transparent",
                 date === today && "border border-border-strong",
+                date === marked && "ring-2 ring-ink",
                 date === selected && "bg-ink text-canvas hover:bg-ink",
               )}
             >
@@ -222,17 +225,6 @@ function toDate(date: string) {
 
 function toIso(date: Date) {
   return date.toISOString().slice(0, 10);
-}
-
-// Warehouses are in Bangladesh, so "today" is the Dhaka date.
-function getToday() {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka" }).format(new Date());
-}
-
-function addDays(date: string, days: number) {
-  const next = toDate(date);
-  next.setUTCDate(next.getUTCDate() + days);
-  return toIso(next);
 }
 
 // 31 January plus one month is the last day of February, not a day in March.

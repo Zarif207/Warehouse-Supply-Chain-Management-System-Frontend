@@ -39,7 +39,8 @@ export function OverlayHeader(props: TOverlayHeaderProps) {
           Back
         </BaseButton>
       ) : null}
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+      {/* On a phone the title takes its own line under Back. */}
+      <div className={cn("flex min-w-0 flex-1 flex-col gap-0.5", onBack && "max-sm:basis-full")}>
         <DialogPrimitive.Title
           ref={titleRef}
           tabIndex={-1}

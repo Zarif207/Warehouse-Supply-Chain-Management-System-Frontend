@@ -12,7 +12,7 @@ export function DropdownMenuContent(props: ComponentProps<typeof DropdownPrimiti
       <DropdownPrimitive.Content
         sideOffset={sideOffset}
         className={cn(
-          "z-50 min-w-56 rounded-md border border-hairline bg-canvas p-2 text-ink shadow-float",
+          "menu-in z-50 min-w-56 rounded-md border border-hairline bg-canvas p-2 text-ink shadow-float",
           className,
         )}
         {...rest}

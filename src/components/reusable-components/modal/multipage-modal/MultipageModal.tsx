@@ -21,6 +21,7 @@ import {
 import { OverlayPresence } from "@/components/reusable-components/motion/OverlayPresence";
 import { useExitSnapshot } from "@/components/reusable-components/motion/useExitSnapshot";
 import { useReturnFocus } from "@/components/reusable-components/motion/useReturnFocus";
+import { DiscardQuestion } from "@/components/reusable-components/overlays/DiscardQuestion";
 import { cn } from "@/lib/cn";
 import { MultipageModalContext } from "./provider/MultipageModalContext";
 import { useMultipageModal, type TMultipageModalOptions } from "./provider/useMultipageModal";
@@ -47,15 +48,17 @@ type TMultipageModalProps = TMultipageModalOptions & {
   children: ReactNode;
   // A click outside: "at-root" closes only on the first page, so a stray click cannot lose steps.
   overlayDismiss?: "at-root" | "always" | "never";
+  // For work done on a phone in the warehouse or on the road.
+  fullScreenOnPhone?: boolean;
 };
 
 function Root(props: TMultipageModalProps) {
-  const { children, overlayDismiss = "at-root", ...options } = props;
+  const { children, overlayDismiss = "at-root", fullScreenOnPhone, ...options } = props;
   const controls = useMultipageModal(options);
   const shown = useExitSnapshot(controls);
   const returnFocus = useReturnFocus();
   const { currentPageId, canGoBack, direction, goBack } = shown;
-  const { close } = controls;
+  const { close, requestClose, keepEditing, isAskingToDiscard } = controls;
   const activePage = findPage(children, currentPageId);
   const isOpen = controls.isOpen && activePage !== undefined;
   const canStepBack = canGoBack && activePage?.props.isFinal !== true;
@@ -68,7 +71,7 @@ function Root(props: TMultipageModalProps) {
       <DialogPrimitive.Root
         open={isOpen}
         onOpenChange={(nextOpen) => {
-          if (!nextOpen) close();
+          if (!nextOpen) requestClose();
         }}
       >
         <OverlayPresence isOpen={isOpen}>
@@ -90,8 +93,9 @@ function Root(props: TMultipageModalProps) {
                 {...(activePage.props.description ? {} : { "aria-describedby": undefined })}
                 onEscapeKeyDown={(event) => {
                   event.preventDefault();
-                  if (canStepBack) goBack();
-                  else close();
+                  if (isAskingToDiscard) keepEditing();
+                  else if (canStepBack) goBack();
+                  else requestClose();
                 }}
                 onInteractOutside={(event) => {
                   if (!closesOnOverlay) event.preventDefault();
@@ -101,6 +105,7 @@ function Root(props: TMultipageModalProps) {
                   className={cn(
                     "fixed inset-x-4 inset-y-0 z-50 m-auto flex h-fit max-h-11/12 flex-col outline-none",
                     pageSizes[activePage.props.size ?? "md"],
+                    fullScreenOnPhone && "max-sm:inset-0 max-sm:h-dvh max-sm:max-h-none max-sm:max-w-none",
                   )}
                   variants={backdropVariants}
                   initial="hidden"
@@ -116,7 +121,10 @@ function Root(props: TMultipageModalProps) {
                         initial="enter"
                         animate="center"
                         exit="exit"
-                        className="relative flex min-h-0 flex-col overflow-hidden rounded-lg bg-canvas text-ink shadow-float"
+                        className={cn(
+                          "relative flex min-h-0 flex-col overflow-hidden rounded-lg bg-canvas text-ink shadow-float",
+                          fullScreenOnPhone && "max-sm:flex-1 max-sm:rounded-none",
+                        )}
                       >
                         <OverlayHeader
                           title={activePage.props.title}
@@ -129,6 +137,9 @@ function Root(props: TMultipageModalProps) {
                           <SmoothResizeWrapper>{activePage.props.children}</SmoothResizeWrapper>
                         </div>
                         {activePage.props.hideHeader ? null : <OverlayClose />}
+                        {isAskingToDiscard ? (
+                          <DiscardQuestion onKeep={keepEditing} onDiscard={close} />
+                        ) : null}
                       </m.div>
                     </AnimatePresence>
                   </MultipageModalContext>

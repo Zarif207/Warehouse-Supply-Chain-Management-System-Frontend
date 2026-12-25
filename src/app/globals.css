@@ -36,6 +36,28 @@
 
   /* AI assistant accent only */
   --color-luxe: #460479;
+  --color-luxe-soft: #f3ecf8;
+
+  /* A shelf whose goods expire soon (map and warehouse drawings) */
+  --color-amber: #f59e0b;
+
+  /* Drawn packs: they tell products and companies apart without photos */
+  --color-pack-amber: #f59e0b;
+  --color-pack-amber-soft: #fff3dc;
+  --color-pack-orange: #e8640c;
+  --color-pack-orange-soft: #ffecdd;
+  --color-pack-rose: #d6457a;
+  --color-pack-rose-soft: #fde9ef;
+  --color-pack-sky: #2b8fc0;
+  --color-pack-sky-soft: #e6f5fc;
+  --color-pack-green: #2f8a53;
+  --color-pack-green-soft: #e9f6ed;
+  --color-pack-brown: #a8672b;
+  --color-pack-brown-soft: #f7ede3;
+  --color-pack-red: #a32638;
+  --color-pack-red-soft: #f9e8ea;
+  --color-pack-blue: #2d5fa8;
+  --color-pack-blue-soft: #e8eff8;
 
   /* Error (fixed Vercel values, see .ai/rules/error-handling.md) */
   --color-error: #ee0000;
@@ -49,12 +71,13 @@
   /* Form fields. One place for every input, select, date and textarea. */
   --color-field-border: #dddddd;
   --color-field-label: #6a6a6a;
-  --radius-field: 8px;
-  --radius-textarea: 8px;
+  /* Inputs are pills like the buttons (spec-planning index); a textarea is only rounder */
+  --radius-field: 9999px;
+  --radius-textarea: 20px;
   --spacing-field: 56px;
-  --spacing-field-x: 12px;
+  --spacing-field-x: 20px;
 
-  /* Proposed in docs/ui-design-feedback.md and used only by /demo-ui until approved */
+  /* Soft accents, danger, warning and info: status pills and confirmations */
   --color-primary-soft: #fdecf0;
   --color-primary-text: #c01240;
   --color-danger: #b42318;
@@ -63,6 +86,15 @@
   --color-warning: #8a4b00;
   --color-warning-soft: #fff4e0;
   --color-info-soft: #eaf1fd;
+  --color-info: #2f5bb7;
+
+  /* Page content is never wider than this (ui-corrections R13) */
+  --container-page: 1400px;
+
+  /* Sign-in pages (UI-29): the dots on the dark half and the ground of the warehouse picture */
+  --color-ink-dot: #3a3a3a;
+  --color-picture: #ffe3e9;
+  --color-picture-pink: #fff0f3;
 
   /* Radius */
   --radius-xs: 4px;
@@ -149,122 +181,18 @@ body {
 }
 
 /* Stock bars fill once on load */
-@keyframes stock-fill {
-  from {
-    transform: scaleY(0);
-  }
+
+/* The dark ground with dots (UI-29) */
+.dot-ground {
+  background-color: var(--color-ink);
+  background-image: radial-gradient(var(--color-ink-dot) 1px, transparent 1.3px);
+  background-size: 18px 18px;
 }
 
-.stock-bar {
-  transform-origin: bottom;
-  animation: stock-fill 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: var(--delay, 0ms);
-}
-
-/* Authentication input design */
-.auth-field-control {
-  background-color: var(--color-canvas);
-}
-
-.auth-field-control:focus-within {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px var(--color-primary-ring);
-}
-
-.auth-field-control[data-invalid="true"] {
-  border-color: var(--color-error);
-}
-
-.auth-field-control[data-invalid="true"]:focus-within {
-  border-color: var(--color-error);
-  box-shadow: 0 0 0 3px var(--color-error-ring);
-}
-
-.auth-field-input:focus,
-.auth-field-input:focus-visible {
-  outline: none;
-  box-shadow: none;
-}
-
-.auth-field-input:-webkit-autofill,
-.auth-field-input:-webkit-autofill:hover,
-.auth-field-input:-webkit-autofill:focus,
-.auth-field-input:-webkit-autofill:active {
+/* The browser's autofill keeps the colours of the field */
+input:-webkit-autofill {
   -webkit-text-fill-color: var(--color-ink);
-  caret-color: var(--color-ink);
-  -webkit-box-shadow: 0 0 0 1000px var(--color-canvas) inset;
   box-shadow: 0 0 0 1000px var(--color-canvas) inset;
-  transition: background-color 99999s ease-out 0s;
-}
-
-.auth-field-input::placeholder {
-  color: var(--color-muted-soft);
-  opacity: 1;
-}
-
-.auth-field-input:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-
-/* Shared authentication feedback */
-.auth-feedback {
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-sm);
-  padding: 12px 16px;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.auth-feedback--info {
-  border-color: var(--color-hairline);
-  background: var(--color-surface-soft);
-  color: var(--color-muted);
-}
-
-.auth-feedback--error {
-  border-color: var(--color-error-soft);
-  background: var(--color-error-soft);
-  color: var(--color-error-strong);
-}
-
-.auth-feedback--success {
-  border-color: var(--color-success-border);
-  background: var(--color-success-soft);
-  color: var(--color-success);
-}
-
-/* Shared authentication actions */
-.auth-action {
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease,
-    transform 180ms ease,
-    box-shadow 180ms ease;
-}
-
-.auth-action:active:not(:disabled) {
-  transform: scale(0.99);
-}
-
-.auth-action:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .stock-bar {
-    animation: none;
-  }
-
-  .auth-action {
-    transition: none;
-  }
-
-  .auth-action:active:not(:disabled) {
-    transform: none;
-  }
 }
 
 /* Public website (design canvas "Website" pages). Its red is the canvas red, not the app primary. */
@@ -393,5 +321,28 @@ body {
   }
   .site .site-turn:first-child {
     opacity: 1;
+  }
+}
+
+/* Menus open with a short fade and a 4px move (UI-13) */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.menu-in {
+  animation: menu-in 150ms ease-out;
+}
+
+/* The phone bottom bar stays above the home indicator */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-in {
+    animation: none;
   }
 }

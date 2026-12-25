@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useReducer, useState } from "react";
+import { useCallback, useMemo, useReducer, useRef, useState } from "react";
 import type { TMultipageModalControls } from "../types";
 import { closedState, multipageModalReducer } from "./multipageModalReducer";
 
@@ -26,8 +26,16 @@ export function useMultipageModal(options: TMultipageModalOptions): TMultipageMo
   const currentPageId = history.at(-1) ?? rootPageId;
   const canGoBack = history.length > 1;
 
+  const dirtyRef = useRef(false);
+  const [isAskingToDiscard, setAskingToDiscard] = useState(false);
+  const setDirty = useCallback((isDirty: boolean) => {
+    dirtyRef.current = isDirty;
+  }, []);
+  const keepEditing = useCallback(() => setAskingToDiscard(false), []);
+
   const open = useCallback(
     (pageId: string, payload?: unknown) => {
+      setAskingToDiscard(false);
       dispatch({ type: "OPEN", pageId, payload });
       onOpenChange?.(true);
     },
@@ -40,9 +48,15 @@ export function useMultipageModal(options: TMultipageModalOptions): TMultipageMo
   );
 
   const close = useCallback(() => {
+    setAskingToDiscard(false);
     dispatch({ type: "CLOSE" });
     onOpenChange?.(false);
   }, [onOpenChange]);
+
+  const requestClose = useCallback(() => {
+    if (dirtyRef.current) setAskingToDiscard(true);
+    else close();
+  }, [close]);
 
   const goBack = useCallback(() => {
     if (canGoBack) {
@@ -60,12 +74,30 @@ export function useMultipageModal(options: TMultipageModalOptions): TMultipageMo
       goTo,
       goBack,
       close,
+      requestClose,
+      keepEditing,
+      isAskingToDiscard,
+      setDirty,
       isOpen,
       currentPageId,
       canGoBack,
       direction,
       getPayload,
     }),
-    [open, goTo, goBack, close, isOpen, currentPageId, canGoBack, direction, getPayload],
+    [
+      open,
+      goTo,
+      goBack,
+      close,
+      requestClose,
+      keepEditing,
+      isAskingToDiscard,
+      setDirty,
+      isOpen,
+      currentPageId,
+      canGoBack,
+      direction,
+      getPayload,
+    ],
   );
 }

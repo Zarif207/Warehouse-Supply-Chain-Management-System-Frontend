@@ -28,6 +28,7 @@ import {
 import { OverlayPresence } from "@/components/reusable-components/motion/OverlayPresence";
 import { useExitSnapshot } from "@/components/reusable-components/motion/useExitSnapshot";
 import { useReturnFocus } from "@/components/reusable-components/motion/useReturnFocus";
+import { DiscardQuestion } from "@/components/reusable-components/overlays/DiscardQuestion";
 import { cn } from "@/lib/cn";
 
 // The side panel twin of MultipageModal: the same `open`, `goTo`, `goBack`, `close` and payloads.
@@ -67,7 +68,7 @@ function Root(props: TDrawerProps) {
       <DialogPrimitive.Root
         open={isOpen}
         onOpenChange={(nextOpen) => {
-          if (!nextOpen) controls.close();
+          if (!nextOpen) controls.requestClose();
         }}
       >
         <OverlayPresence isOpen={isOpen}>
@@ -87,6 +88,11 @@ function Root(props: TDrawerProps) {
                 asChild
                 {...returnFocus}
                 aria-describedby={undefined}
+                onEscapeKeyDown={(event) => {
+                  if (!controls.isAskingToDiscard) return;
+                  event.preventDefault();
+                  controls.keepEditing();
+                }}
               >
                 <m.div
                   className="fixed inset-y-0 right-0 z-50 flex w-full max-w-xl flex-col bg-canvas text-ink shadow-float outline-none"
@@ -117,6 +123,9 @@ function Root(props: TDrawerProps) {
                       </m.div>
                     </AnimatePresence>
                     <OverlayClose />
+                    {controls.isAskingToDiscard ? (
+                      <DiscardQuestion onKeep={controls.keepEditing} onDiscard={controls.close} />
+                    ) : null}
                   </DrawerContext>
                 </m.div>
               </DialogPrimitive.Content>

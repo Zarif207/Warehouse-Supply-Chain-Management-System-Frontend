@@ -16,7 +16,14 @@ export type TMultipageModalControls = {
   goTo: (pageId: string, payload?: unknown) => void;
   // Returns to the previous page, or closes the modal on the first one.
   goBack: () => void;
+  // Closes at once. Use it after a save.
   close: () => void;
+  // The user wants to leave (X, Escape, outside click, Cancel): asks first when a form has typed
+  // values.
+  requestClose: () => void;
+  keepEditing: () => void;
+  isAskingToDiscard: boolean;
+  setDirty: (isDirty: boolean) => void;
   isOpen: boolean;
   currentPageId: string | null;
   canGoBack: boolean;
