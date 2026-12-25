@@ -11,7 +11,7 @@ export const lateTag = (a) => (a.late ? pill(`${a.late} days late`, 'err') : pil
 // number, shop, area, pieces, products, picked, amount
 export const picks = [
   { no: 'SO-5531', shop: 'Karim Store', area: 'Mirpur', pcs: 20, n: 1, done: 0, amt: 1400, wh: 'Zone A' },
-  { no: 'SO-5602', shop: 'Shuvo Departmental', area: 'Farmgate', pcs: 303, n: 17, done: 8, amt: 16318, wh: 'Zones A, B and C' },
+  { no: 'SO-5602', shop: 'Shuvo Departmental', area: 'Farmgate', pcs: 303, n: 17, done: 9, amt: 16318, wh: 'Zones A, B and C' },
   { no: 'SO-5592', shop: 'Bhorer Alo Store', area: 'Savar', pcs: 228, n: 13, done: 7, amt: 10962, wh: 'Zones A, B and C' },
   { no: 'SO-5591', shop: 'Bismillah Enterprise', area: 'Jatrabari', pcs: 119, n: 8, done: 4, amt: 7727, wh: 'Zones A, B and C' },
 ];
@@ -50,3 +50,19 @@ export const plan = (stops, o = {}) => {
 };
 // A rack seen from the front, floor level at the bottom. lv = [[code, pieces, state, sku]]
 export const rack = (lv, o = {}) => { const h = o.h || 104; return `<div class="c" style="border:${o.b || 10}px solid #3b4250;border-bottom:0;border-radius:8px 8px 0 0;background:#f3f4f6;${o.style || ''}">${lv.map(([code, p, stt, sku], k) => `<div class="r rel" style="height:${h}px;padding:0 16px;border-bottom:${o.b || 10}px solid ${stt === 'on' ? '#FF385C' : '#3b4250'};background:${stt === 'on' ? '#fff0f3' : 'transparent'}">${o.right ? '' : ''}<span class="r jc b7 no" style="background:${stt === 'on' ? '#FF385C' : '#fff'};color:${stt === 'on' ? '#fff' : '#222'};border-radius:8px;padding:6px 10px;border:1px solid ${stt === 'on' ? '#FF385C' : '#ccc'}">${code}</span><span class="r grow jc ae h100" style="gap:3px;padding-bottom:2px">${p ? Array.from({ length: Math.min(o.max || 5, Math.max(1, Math.round(p / 280) + 1)) }, () => cartonArt(o.box || 58)).join('') : stt === 'on' ? (o.drop || '') : ''}</span><span class="${stt === 'on' ? 'b7' : 'mut'} f13 nw no">${p ? num(p) : stt === 'on' ? (o.dropT || 'Empty') : 'Empty'}</span></div>`).join('')}</div>`; };
+// The 17 products of SO-5602 for Shuvo Departmental, in walking order: shelf, sku, name, pieces, picked
+export const shuvo = [
+  ['A-02-01', 'PC-25', 'Potato chips 25 g', 12, 1], ['A-02-03', 'AF-2K', 'Atta flour 2 kg', 5, 0], ['A-02-04', 'SY-100', 'Sweet yogurt cup 100 g', 12, 0], ['A-03-02', 'SS-01', 'Steel scrubber', 24, 1], ['A-04-03', 'BT-200', 'Butter 200 g', 7, 1],
+  ['B-01-02', 'DB-300', 'Dishwash bar 300 g', 6, 1], ['B-01-03', 'IN-62', 'Instant noodles 62 g', 24, 0], ['B-02-03', 'GT-40', 'Green tea 40 bags', 4, 1], ['B-02-04', 'SH-180', 'Shampoo 180 ml', 6, 0], ['B-03-03', 'IS-1K', 'Iodised salt 1 kg', 24, 1], ['B-04-02', 'EB-120', 'Exercise book 120 pages', 48, 0], ['B-04-03', 'TH-100', 'Toothpaste 100 g', 24, 1], ['B-04-04', 'FC-1L', 'Floor cleaner 1 L', 3, 1],
+  ['C-01-01', 'CK-60', 'Plain cake 60 g', 48, 0], ['C-02-01', 'BP-12', 'Ball pen blue, box of 12', 48, 0], ['C-02-03', 'TC-750', 'Toilet cleaner 750 ml', 3, 1], ['C-03-03', 'CR-1K', 'Chinigura rice 1 kg', 5, 0],
+];
+// Orders waiting for the picker on Saturday afternoon
+export const queue = [
+  { no: 'SO-5531', shop: 'Karim Store', area: 'Mirpur', pcs: 20, n: 1, done: 0, day: 'Tomorrow', st: 'new', sku: ['MJ-250'], z: 'A' },
+  { no: 'SO-5602', shop: 'Shuvo Departmental', area: 'Farmgate', pcs: 303, n: 17, done: 9, day: 'Today', st: 'pick', sku: ['PC-25', 'AF-2K', 'SY-100', 'SS-01', 'BT-200'], z: 'A, B, C' },
+  { no: 'SO-5592', shop: 'Bhorer Alo Store', area: 'Savar', pcs: 228, n: 13, done: 7, day: 'Today', st: 'pick', sku: ['OJ-250', 'SS-01', 'MF-1K', 'BT-200', 'LD-200'], z: 'A, B, C' },
+  { no: 'SO-5591', shop: 'Bismillah Enterprise', area: 'Jatrabari', pcs: 119, n: 8, done: 4, day: 'Today', st: 'pick', sku: ['OJ-250', 'SS-01', 'MF-1K', 'IS-1K', 'FR-1K'], z: 'A, B, C' },
+  { no: 'SO-5595', shop: 'Al-Amin Store', area: 'Rampura', pcs: 209, n: 13, done: 0, day: 'Today', st: 'new', sku: ['CK-60', 'IN-62', 'SH-180', 'TH-100', 'IS-1K'], z: 'A, B, C' },
+  { no: 'SO-5593', shop: 'Ma Babar Doa Store', area: 'Shyamoli', pcs: 97, n: 8, done: 0, day: 'Today', st: 'new', sku: ['EB-120', 'BP-12', 'FC-1L', 'TC-750', 'DB-300'], z: 'B, C' },
+  { no: 'SO-5590', shop: 'Friends Grocery', area: 'Malibagh', pcs: 130, n: 8, done: 0, day: 'Today', st: 'new', sku: ['BT-200', 'GT-40', 'SY-100', 'CR-1K', 'AF-2K'], z: 'A, B, C' },
+];
