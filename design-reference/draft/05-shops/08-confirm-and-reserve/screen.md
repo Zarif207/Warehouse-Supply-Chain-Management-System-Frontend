@@ -35,7 +35,7 @@ Say yes to an order, so that the goods are held for this shop.
 4. **All waiting orders** — Confirm one after the other. For a shop above its limit the reason opens in the row.
 
 ## Open questions
-- Shelf and batch before confirming (variations 1 and 2). **Taken:** ⚠ the contract gives `reservations` only after confirming. Before that the page can guess it from `GET /batches`, earliest expiry first.
+- Shelf and batch before confirming (variations 1 and 2). **Taken:** ⚠ the contract gives `reservations` only after confirming. Before that the page can guess it from `GET /inventory/products/{productId}`: `locations[]` has shelf, batch, `expiryDate`, `onHand` and `reserved`. Earliest expiry first.
 - The credit already in use. **Taken:** ⚠ `shop.due` holds only delivered orders. The sum of confirmed orders comes from `GET /sales-orders`, or from the refusal of the server.
 - “Reduce to available” (Open D4). **Taken:** ⚠ no endpoint changes a line. Not drawn; the order can only wait or be cancelled.
 - A held batch that expires before it leaves (Open D10). **Taken:** no answer in the flow. Not drawn.

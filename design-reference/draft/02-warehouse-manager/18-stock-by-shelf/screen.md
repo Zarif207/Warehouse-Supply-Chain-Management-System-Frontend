@@ -17,9 +17,9 @@ Explain one stock number: on which shelf, in which batch, held for whom, and how
 
 ## On this screen
 - Movements → WM-19 for this product
-- Move to another shelf → `POST /inventory/moves`, WS-08
+- Move to another shelf ⚠ no endpoint. `POST /putaways` is meant for goods that wait in the receiving area (WS-08)
 - Order more → WM-10
-- Shelf → CO-14
+- Shelf → WM-05
 
 ## States
 - **Empty:** “Nothing in Dhaka.” The movements stay visible.
@@ -35,6 +35,7 @@ Explain one stock number: on which shelf, in which batch, held for whom, and how
 4. **A bank statement** — In, out and what is left after every movement. The last line proves the number.
 
 ## Open questions
+- Moving goods from shelf to shelf. **Taken:** ⚠ no endpoint. The contract knows the movement type RELOCATE, but nothing creates it.
 - The answer does not say for which order pieces are held. **Taken:** the order is found through `GET /sales-orders`.
 - The movement list has no running total. **Taken:** the page adds it up from the first movement, so all pages must be loaded for the statement.
 - The Sankey picture works for one batch. **Taken:** with several batches the person picks one first.

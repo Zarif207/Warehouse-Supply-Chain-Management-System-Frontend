@@ -35,8 +35,8 @@ export const mobile = spec('ws-07-putaway-queue-mobile', 'WS-07 Goods waiting fo
 ], { mobile: true });
 export const doc = {
   purpose: 'See what still lies in the receiving area and where it should go.',
-  feeds: { 'GET /putaways': 'Waiting lines: product, batch, `quantity`, `receivedAt`, receipt and `suggestedShelf`.' },
+  feeds: { 'GET /putaways': 'Waiting lines: `product`, `batch`, `onHand` as the pieces, the `shelf` where they stand and `suggestedShelf`.' },
   on: ['Put away → WS-08', 'Start the walk opens WS-08 for the first stop', 'Scan → WS-09'],
   states: { empty: '“The receiving area is empty.”', loading: 'Grey rows.', error: 'Message and Try again.', denied: 'A supplier cannot open it.', roles: 'Same for staff and manager.' },
-  open: [['Order of the walk.', '⚠ no endpoint. It is drawn by zone and rack, from A to C.'], ['What is the suggested shelf based on?', 'the shelf that already holds the product, else an empty one.']],
+  open: [['“Waits since” and the receipt number (variation 1).', '⚠ not in the answer of `GET /putaways`. They can be found in `GET /stock-movements`: the RECEIVE line of the batch has `createdAt` and `referenceNumber`. Or leave them out.'], ['Order of the walk.', '⚠ no endpoint. It is drawn by zone and rack, from A to C.'], ['What is the suggested shelf based on?', 'the shelf that already holds the product, else an empty one.']],
 };

@@ -40,6 +40,6 @@ Know one shop: what it owes, what it bought, how to reach it.
 ## Open questions
 - Orders of one shop. **Taken:** ⚠ `GET /sales-orders` has no filter for a shop. The search by name can also find a second shop with a similar name.
 - No endpoint changes the name, phone or address of a shop. **Taken:** ⚠ no endpoint. No edit button is drawn.
-- Who set the credit limit, and when (variation 2). **Taken:** ⚠ not in the shop answer. It is in `GET /activities`, which only an owner or manager can read.
+- Who set the credit limit, and when (variation 2). **Taken:** ⚠ no endpoint. The shop answer has the limit but not who set it, and there is no activity history (see WM-26).
 - Position on the map (variation 4). **Taken:** ⚠ no endpoint. The pin stands in the middle of the area.
 - Order the same again (variation 3). **Taken:** opens SH-06 with the lines filled in. It needs no new endpoint.

@@ -32,7 +32,7 @@ export default spec('wm-18-stock-by-shelf', 'WM-18 Stock of one product · Mango
 export const doc = {
   purpose: 'Explain one stock number: on which shelf, in which batch, held for whom, and how it got there.',
   feeds: { 'GET /inventory/products/{productId}': '`warehouses[].locations[]` with shelf, batch, `onHand` and `reserved`.', 'GET /stock-movements': '`productId` and `warehouseId`. Every plus and minus with time, person, shelf and document.' },
-  on: ['Movements → WM-19 for this product', 'Move to another shelf → `POST /inventory/moves`, WS-08', 'Order more → WM-10', 'Shelf → CO-14'],
+  on: ['Movements → WM-19 for this product', 'Move to another shelf ⚠ no endpoint. `POST /putaways` is meant for goods that wait in the receiving area (WS-08)', 'Order more → WM-10', 'Shelf → WM-05'],
   states: { empty: '“Nothing in Dhaka.” The movements stay visible.', loading: 'Name and picture show, numbers are grey.', error: 'Shelves and movements fail separately.', denied: 'Another company’s product: not found.', roles: 'Staff see no buying price.' },
-  open: [['The answer does not say for which order pieces are held.', 'the order is found through `GET /sales-orders`.'], ['The movement list has no running total.', 'the page adds it up from the first movement, so all pages must be loaded for the statement.'], ['The Sankey picture works for one batch.', 'with several batches the person picks one first.']],
+  open: [['Moving goods from shelf to shelf.', '⚠ no endpoint. The contract knows the movement type RELOCATE, but nothing creates it.'], ['The answer does not say for which order pieces are held.', 'the order is found through `GET /sales-orders`.'], ['The movement list has no running total.', 'the page adds it up from the first movement, so all pages must be loaded for the statement.'], ['The Sankey picture works for one batch.', 'with several batches the person picks one first.']],
 };

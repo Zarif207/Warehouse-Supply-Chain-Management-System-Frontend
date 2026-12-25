@@ -14,7 +14,7 @@ See what still lies in the receiving area and where it should go.
 ## Endpoints
 | Method | Path | Feeds |
 |---|---|---|
-| GET | `/api/v1/putaways` | Waiting lines: product, batch, `quantity`, `receivedAt`, receipt and `suggestedShelf`. |
+| GET | `/api/v1/putaways` | Waiting lines: `product`, `batch`, `onHand` as the pieces, the `shelf` where they stand and `suggestedShelf`. |
 
 ## On this screen
 - Put away → WS-08
@@ -42,5 +42,6 @@ See what still lies in the receiving area and where it should go.
 4. **By zone** — Three zones below each other.
 
 ## Open questions
+- “Waits since” and the receipt number (variation 1). **Taken:** ⚠ not in the answer of `GET /putaways`. They can be found in `GET /stock-movements`: the RECEIVE line of the batch has `createdAt` and `referenceNumber`. Or leave them out.
 - Order of the walk. **Taken:** ⚠ no endpoint. It is drawn by zone and rack, from A to C.
 - What is the suggested shelf based on? **Taken:** the shelf that already holds the product, else an empty one.

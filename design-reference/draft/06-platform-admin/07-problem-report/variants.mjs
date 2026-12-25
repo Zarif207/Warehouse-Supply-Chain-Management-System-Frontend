@@ -29,7 +29,7 @@ export default spec('pa-07-problem-report', 'PA-07 Problem report · Invoice doe
 export const doc = {
   purpose: 'Understand one problem and answer the person who reported it.',
   feeds: {},
-  on: ['Everything here ⚠ no endpoint: message, page, person, time, state', 'Send answer and Close ⚠ no endpoint', 'See company → PA-03', 'The person reads the answer in CO-17'],
+  on: ['Everything here ⚠ no endpoint: message, page, person, time, state', 'Send answer and Close ⚠ no endpoint', 'See company → PA-03', 'The person reads the answer in CO-18'],
   states: { empty: 'Not used.', loading: 'Grey message and facts.', error: 'Message and Try again. The typed answer stays.', denied: 'Everybody else gets “This page is for the StockFlow team.”', roles: 'Platform Admin only. An answered report shows the answer and “Close”. A closed report has no answer field.' },
   open: [['The whole screen.', '⚠ no endpoint reads, answers or closes a problem report. P2 in the PRD.'], ['More than one answer for one report.', 'the test data has one answer. Variation 4 is a conversation and needs a list of messages.'], ['Ready answers (variation 3).', 'not in the PRD. They could be fixed texts in the frontend.'], ['The picture of the page.', 'a drawing made from the page name, not a real screenshot. The admin must never see data of a company.']],
 };

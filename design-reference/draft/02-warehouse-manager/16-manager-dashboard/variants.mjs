@@ -27,7 +27,7 @@ export default spec('wm-16-manager-dashboard', 'WM-16 Manager dashboard · Sadia
 ]);
 export const doc = {
   purpose: 'Start the day in one warehouse: what must be confirmed, what is late, what is running out.',
-  feeds: { 'GET /dashboard': 'The same answer as for the owner, limited to the manager’s warehouses. `supplierDue` is null.', 'GET /sales-orders': 'Orders to confirm, `status=PENDING`, with `isOverCreditLimit` and stock on the detail.', 'GET /inventory': 'Low stock, with `attention=true`.' },
+  feeds: { 'GET /dashboard': 'The same answer as for the owner, limited to the manager’s warehouses. `supplierDue` is null.', 'GET /sales-orders': 'Orders to confirm, `status=PENDING`, with shop, amount and pieces. Credit comes from `GET /shops/{id}`, stock from `GET /inventory`.', 'GET /inventory': 'Low stock, with `attention=true`.' },
   on: ['Confirm → SH-08, which checks stock and credit again', 'Being picked and packed: counted from `GET /sales-orders` by status', '923 at receiving: `GET /warehouses/{id}/map`, special location RCV', 'Counts and returns that wait: read with WS-18 and WS-19'],
   states: { empty: 'Nothing waits: “All done. 0 orders to confirm.”', loading: 'Labels show, numbers are grey.', error: 'Each card fails alone.', denied: 'Not possible. Everyone has a dashboard.', roles: 'With two warehouses, the choice at the top switches between them.' },
   open: [['The dashboard has no counts for picking, packed or receiving.', 'they are counted from the lists. One call for all of them would be better.'], ['Can an order be confirmed from the list without opening it?', 'yes, in variation 1, and it opens when stock or credit is a problem.']],

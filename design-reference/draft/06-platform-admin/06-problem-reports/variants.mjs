@@ -26,7 +26,7 @@ export default spec('pa-06-problem-reports', 'PA-06 Problem reports · StockFlow
 export const doc = {
   purpose: 'See what does not work for the companies, and answer.',
   feeds: {},
-  on: ['Everything here ⚠ no endpoint: subject, message, page, person, company, state and answers', 'Report → PA-07', 'The people who send reports do it in CO-17'],
+  on: ['Everything here ⚠ no endpoint: subject, message, page, person, company, state and answers', 'Report → PA-07', 'The people who send reports do it in CO-18'],
   states: { empty: '“No problems reported. Good.”', loading: 'Grey rows.', error: 'Message and Try again.', denied: 'Everybody else gets “This page is for the StockFlow team.”', roles: 'Platform Admin only.' },
-  open: [['The whole screen.', '⚠ no endpoint lists, reads or answers problem reports. P2 in the PRD. The records exist only in the test data of the frontend.'], ['The picture of the page.', 'drawn from the page name, it is not a real screenshot. The test data has only `pagePath`.'], ['Does the person get the answer by email?', 'the flow does not say. Drawn: by email and in StockFlow.'], ['Who may close a report.', 'the flow does not say. Drawn: the admin.']],
+  open: [['The whole screen.', '⚠ no endpoint lists, reads or answers problem reports. P2 in the PRD. The records exist only in the test data of the frontend.'], ['The picture of the page.', 'drawn from the page name, it is not a real screenshot. The test data has only `pagePath`.'], ['Does the person get the answer by email?', 'the flow does not say. Drawn: by email and in StockFlow.'], ['Who may close a report.', 'the flow does not say. Drawn: the admin here, and the person who sent it in CO-18.']],
 };

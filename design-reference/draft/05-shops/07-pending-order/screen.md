@@ -35,5 +35,5 @@ See that the order is saved, know that nothing is held yet, and cancel it if the
 
 ## Open questions
 - Changing a pending order. **Taken:** ⚠ no endpoint. To change the pieces, staff cancel and enter it again. No Edit button is drawn.
-- A message to staff after the answer (variation 4). **Taken:** `GET /notifications` exists; that this event writes one is not in the flow.
+- A message to staff after the answer (variation 4). **Taken:** ⚠ no endpoint for messages in the app. The page reads the order again when it is opened.
 - Phone number of Sadia. **Taken:** ⚠ not in the answer. Call Sadia needs `GET /members`, which staff cannot read.

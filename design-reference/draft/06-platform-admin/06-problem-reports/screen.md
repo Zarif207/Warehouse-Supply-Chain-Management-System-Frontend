@@ -15,7 +15,7 @@ none — gap. Everything on this screen is marked ⚠ below.
 ## On this screen
 - Everything here ⚠ no endpoint: subject, message, page, person, company, state and answers
 - Report → PA-07
-- The people who send reports do it in CO-17
+- The people who send reports do it in CO-18
 
 ## States
 - **Empty:** “No problems reported. Good.”
@@ -34,4 +34,4 @@ none — gap. Everything on this screen is marked ⚠ below.
 - The whole screen. **Taken:** ⚠ no endpoint lists, reads or answers problem reports. P2 in the PRD. The records exist only in the test data of the frontend.
 - The picture of the page. **Taken:** drawn from the page name, it is not a real screenshot. The test data has only `pagePath`.
 - Does the person get the answer by email? **Taken:** the flow does not say. Drawn: by email and in StockFlow.
-- Who may close a report. **Taken:** the flow does not say. Drawn: the admin.
+- Who may close a report. **Taken:** the flow does not say. Drawn: the admin here, and the person who sent it in CO-18.

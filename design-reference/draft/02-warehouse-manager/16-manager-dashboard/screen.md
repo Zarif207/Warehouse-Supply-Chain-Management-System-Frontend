@@ -13,7 +13,7 @@ Start the day in one warehouse: what must be confirmed, what is late, what is ru
 | Method | Path | Feeds |
 |---|---|---|
 | GET | `/api/v1/dashboard` | The same answer as for the owner, limited to the manager’s warehouses. `supplierDue` is null. |
-| GET | `/api/v1/sales-orders` | Orders to confirm, `status=PENDING`, with `isOverCreditLimit` and stock on the detail. |
+| GET | `/api/v1/sales-orders` | Orders to confirm, `status=PENDING`, with shop, amount and pieces. Credit comes from `GET /shops/{id}`, stock from `GET /inventory`. |
 | GET | `/api/v1/inventory` | Low stock, with `attention=true`. |
 
 ## On this screen

@@ -16,7 +16,7 @@ none — gap. Everything on this screen is marked ⚠ below.
 - Everything here ⚠ no endpoint: message, page, person, time, state
 - Send answer and Close ⚠ no endpoint
 - See company → PA-03
-- The person reads the answer in CO-17
+- The person reads the answer in CO-18
 
 ## States
 - **Empty:** Not used.

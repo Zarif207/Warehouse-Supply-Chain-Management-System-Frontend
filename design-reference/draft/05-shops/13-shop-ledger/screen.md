@@ -12,7 +12,7 @@ Answer the question of a shop: what did I buy, what did I pay, and why do I owe 
 ## Endpoints
 | Method | Path | Feeds |
 |---|---|---|
-| GET | `/api/v1/shops/{id}/payments` | `shop` with limit and days, `due`, `balance`, `openingDue`, `bills[]` (`soNumber`, `deliveredAt`, `dueDate`, `totalAmount`, `amountPaid`, `isOverdue`), `payments[]` (`amount`, `method`, `paidOn`, `reference`, `receivedBy`, `collectionStatus`, `allocations[]`) and `returns[]` (`returnNumber`, `creditAmount`). |
+| GET | `/api/v1/shops/{id}/payments` | `shop` with limit and days, `due`, `balance`, `openingDue`, `bills[]` (`soNumber`, `deliveredAt`, `dueDate`, `totalAmount`, `amountPaid`, `isOverdue`), `payments[]` (`amount`, `method`, `paidOn`, `reference`, `receivedBy`, `collectionStatus`, `allocations[]`) and `returns[]`, which the contract still leaves empty. |
 
 ## On this screen
 - Record payment → SH-12
@@ -34,6 +34,7 @@ Answer the question of a shop: what did I buy, what did I pay, and why do I owe 
 4. **Order by order** — Each order is one bar, filled by its payments. Open orders come first.
 
 ## Open questions
+- Credit for goods that came back. **Taken:** ⚠ the contract has `returns[]`, but says that it is always empty. The line RET-39 needs number, day and amount there.
 - Karim Store in this ledger. **Taken:** It has three lines only: bill 1,400, paid 1,000, paid 400, owes 0. So Janata Grocery continues here from SH-12.
 - The debt after each line (variations 1 and 3). **Taken:** ⚠ not in the answer. The page counts it from `openingDue`, the bills, the payments and the returns.
 - Pages and dates. **Taken:** ⚠ the endpoint has no paging and no date filter, it sends all lines at once. The page cuts them itself.
