@@ -179,3 +179,5 @@ export const phone = (o) => `<div class="ph">${o.head ?? phHead(o.title, o)}<div
 // ---------- spec ----------
 const MOBILE = { width: 390, height: 844 };
 export const spec = (section, title, note, variants, o = {}) => ({ section, title, note, accent: '#FF385C', base: css, wait: 3000, cols: o.mobile ? 4 : 2, ...(o.mobile ? { frame: MOBILE } : {}), ...o.extra, variants: variants.map(([name, about, html, more]) => ({ name, about, html, css: more || '' })) });
+// The bar that stays at the bottom of a page: pass it as foot2.
+export const footBar = (left, right) => `<div class="r jb no" style="background:#fff;border-top:1px solid #ddd;padding:14px 32px;gap:20px"><span class="r g20">${left}</span><span class="r g12">${right}</span></div>`;
