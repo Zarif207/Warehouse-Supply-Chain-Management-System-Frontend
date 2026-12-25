@@ -7,16 +7,16 @@ export const hero = { po: 'PO-1071', so: 'SO-5531', inv: 'INV-5531', batch: 'MJ-
 // number, supplier, warehouse, status, amount, promised, late note, ordered pieces, received pieces, made by
 export const pos = [
   ['PO-1071', 'Fresh Foods', 'DHK', 'WAITING_FOR_APPROVAL', 5000, '—', '', 100, 0, 'Sadia'],
-  ['PO-1070', 'Golden Grain Mills', 'CTG', 'DRAFT', 84792, '—', '', 612, 0, 'Imran'],
-  ['PO-1069', 'Delta Oil and Spice', 'DHK', 'WAITING_FOR_APPROVAL', 38644, '—', '', 268, 0, 'Sadia'],
-  ['PO-1067', 'Fresh Foods', 'DHK', 'APPROVED', 13248, '—', '', 288, 0, 'Sadia'],
-  ['PO-1066', 'Fresh Foods', 'DHK', 'ACCEPTED', 16308, '21 Dec', '', 606, 0, 'Sadia'],
+  ['PO-1070', 'Golden Grain Mills', 'CTG', 'DRAFT', 84792, '—', '', 688, 0, 'Imran'],
+  ['PO-1069', 'Delta Oil and Spice', 'DHK', 'WAITING_FOR_APPROVAL', 38644, '—', '', 424, 0, 'Sadia'],
+  ['PO-1067', 'Fresh Foods', 'DHK', 'APPROVED', 13248, '—', '', 540, 0, 'Sadia'],
+  ['PO-1066', 'Fresh Foods', 'DHK', 'ACCEPTED', 16308, '19 Dec', '', 606, 0, 'Sadia'],
   ['PO-1064', 'Bengal Tea and Stationery', 'DHK', 'ACCEPTED', 67728, '17 Dec', '2 days late', 716, 0, 'Sadia'],
-  ['PO-1063', 'Golden Grain Mills', 'DHK', 'PARTLY_RECEIVED', 126408, '17 Dec', '2 days late', 1130, 648, 'Sadia'],
+  ['PO-1063', 'Golden Grain Mills', 'DHK', 'PARTLY_RECEIVED', 126408, '17 Dec', '2 days late', 1208, 726, 'Sadia'],
   ['PO-1065', 'Lotus Personal Care', 'DHK', 'RECEIVED', 79200, '19 Dec', '', 936, 923, 'Sadia'],
-  ['PO-1062', 'Sunrise Snacks', 'CTG', 'CANCELLED', 21224, '—', '', 640, 0, 'Imran'],
-  ['PO-1061', 'Fresh Foods', 'DHK', 'DECLINED', 12588, '—', '', 414, 0, 'Sadia'],
-  ['PO-1055', 'Meghna Home Care', 'DHK', 'CLOSED', 98500, '2 Dec', '', 980, 980, 'Sadia'],
+  ['PO-1062', 'Sunrise Snacks', 'DHK', 'CANCELLED', 21224, '—', '', 740, 0, 'Sadia'],
+  ['PO-1061', 'Fresh Foods', 'DHK', 'DECLINED', 12588, '—', '', 510, 0, 'Sadia'],
+  ['PO-1045', 'Meghna Home Care', 'DHK', 'CLOSED', 67152, '19 Nov', '', 936, 930, 'Sadia'],
 ].map(([no, sup, wh, status, amt, due, late, ord, rec, by]) => ({ no, sup, wh, status, amt, due, late, ord, rec, by, st: st(status), money: bdt(amt) }));
 // number, shop, area, status, amount, pieces, entered by, wanted
 export const sos = [

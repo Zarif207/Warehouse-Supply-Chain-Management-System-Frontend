@@ -2,7 +2,7 @@ import { spec, app, topbar, head, stat, btn, i, av, logo, mark, pill, nav, table
 import { pos } from '../data.mjs';
 
 // The same quiet dashboard sits in every shell, so only the frame is being compared.
-const page = (cols = 4) => `<div class="gr g16" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${stat('Money waiting for you', 'BDT 43,644', '2 purchase orders to approve')}${stat('Shops owe you', 'BDT 259,714', 'BDT 64,304 is overdue')}${cols > 2 ? stat('You owe suppliers', 'BDT 1,314,152', '9 suppliers') : ''}${cols > 3 ? stat('Stock value', 'BDT 5,775,375', 'Dhaka and Chattogram') : ''}</div>
+const page = (cols = 4) => `<div class="gr g16" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${stat('Money waiting for you', 'BDT 43,644', '2 purchase orders to approve')}${stat('Shops owe you', 'BDT 259,714', 'BDT 64,304 is overdue')}${cols > 2 ? stat('You owe suppliers', 'BDT 1,314,652', '7 suppliers') : ''}${cols > 3 ? stat('Stock value', 'BDT 5,775,375', 'Dhaka and Chattogram') : ''}</div>
 <div class="card c" style="overflow:hidden"><div style="padding:16px 20px">${cardH('Purchase orders', btn('See all', 'xs'))}</div>${table(['Order', 'Supplier', 'Status', ['Amount', 130, 'n']], pos.slice(0, 8).map((p) => [`<b class="b6">${p.no}</b>`, p.sup, p.st, p.money]), 'd')}</div>`;
 const title = (a = btn('New purchase order', 'p', 'plus')) => head({ title: 'Good morning, Shakil', sub: 'Saturday, 19 December 2026. Three things need you today.', actions: a });
 const wrap = (inner, bg = '#f7f7f7') => `<div class="app" style="background:${bg}">${inner}</div>`;
