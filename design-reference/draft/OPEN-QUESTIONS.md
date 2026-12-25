@@ -2,7 +2,7 @@
 
 I did not stop to ask. Each line is a question I met while drawing, and the option I took. Change any of them later by naming the screen ID.
 
-**210 questions.** A ⚠ marks something the screen needs that no endpoint in `openapi/openapi.json` provides.
+**261 questions.** A ⚠ marks something the screen needs that no endpoint in `openapi/openapi.json` provides.
 
 ## Inputs and the whole run
 
@@ -243,3 +243,59 @@ I did not stop to ask. Each line is a question I met while drawing, and the opti
 | SU-10 | List of payments (RCV-11, P1). | ⚠ no endpoint. All four variations show the empty place where payments will stand, because no payment to a supplier exists in the worked example. |
 | SU-10 | Paid amount for each order. | ⚠ not in the portal answer. |
 | SU-10 | Phone number of City Traders (variation 4). | ⚠ not in the portal answer. |
+
+## 05-shops
+
+| Screen | Question | What I drew |
+|---|---|---|
+| SH-01 | Due dates for each shop (variation 2). | the list gives only `oldestUnpaidDays`. The dates come from `GET /sales-orders?due=…` or the ledger of each shop. ⚠ no endpoint gives them for all shops at once. |
+| SH-01 | Totals of all shops. | ⚠ not in the answer. Each total is the sum of all pages. |
+| SH-01 | Filter by salesperson (variation 4). | ⚠ the contract has no filter for it. The page groups `assignedSr` itself. |
+| SH-02 | Position on the map (variation 4). | ⚠ no endpoint stores a position. The pin stands in the middle of the area typed by the person. |
+| SH-02 | Phone check while typing (variation 3). | ⚠ no own endpoint. The page can search with `GET /shops?search=`, but staff see only shops of their warehouse. The 409 answer is the real check. |
+| SH-02 | The business flow says the current form has no address field. | drawn with the address, because the contract has it. |
+| SH-03 | Orders of one shop. | ⚠ `GET /sales-orders` has no filter for a shop. The search by name can also find a second shop with a similar name. |
+| SH-03 | No endpoint changes the name, phone or address of a shop. | ⚠ no endpoint. No edit button is drawn. |
+| SH-03 | Who set the credit limit, and when (variation 2). | ⚠ not in the shop answer. It is in `GET /activities`, which only an owner or manager can read. |
+| SH-03 | Position on the map (variation 4). | ⚠ no endpoint. The pin stands in the middle of the area. |
+| SH-03 | Order the same again (variation 3). | opens SH-06 with the lines filled in. It needs no new endpoint. |
+| SH-04 | A limit of 0. | means no credit, each unpaid order shows a warning (default Q6). The slider says “No credit”. |
+| SH-04 | Limits of the other shops (variation 2). | read from `GET /shops`, all pages. No own endpoint. |
+| SH-04 | Does a change count for old bills? | The flow does not say. Drawn: due dates already set do not move. |
+| SH-05 | Counts on tabs and columns. | ⚠ no endpoint gives them. The page asks for each state with `limit=1` and reads `meta.total`. |
+| SH-05 | Orders for one delivery day (variation 3). | ⚠ the contract has no filter for `requestedDeliveryDate`. The page can sort by it and cut the list itself. |
+| SH-05 | Moving a card with the mouse (variation 2). | not possible: each step has its own rules and its own button. |
+| SH-06 | Product pictures and categories (variation 2). | ⚠ `GET /products/lookup` gives neither a picture nor a category. The page reads them from `GET /products`. |
+| SH-06 | “Easy to add” (variation 3). | ⚠ no endpoint suggests products. It shows other goods of the same supplier from the product list. |
+| SH-06 | Discounts. | P1 in the flow (SO-10), although the contract has the fields. Not drawn. |
+| SH-06 | Cartons as unit (variation 4). | the contract knows only pieces. The page multiplies by `cartonSize`. |
+| SH-07 | Changing a pending order. | ⚠ no endpoint. To change the pieces, staff cancel and enter it again. No Edit button is drawn. |
+| SH-07 | A message to staff after the answer (variation 4). | `GET /notifications` exists; that this event writes one is not in the flow. |
+| SH-07 | Phone number of Sadia. | ⚠ not in the answer. Call Sadia needs `GET /members`, which staff cannot read. |
+| SH-08 | Shelf and batch before confirming (variations 1 and 2). | ⚠ the contract gives `reservations` only after confirming. Before that the page can guess it from `GET /batches`, earliest expiry first. |
+| SH-08 | The credit already in use. | ⚠ `shop.due` holds only delivered orders. The sum of confirmed orders comes from `GET /sales-orders`, or from the refusal of the server. |
+| SH-08 | “Reduce to available” (Open D4). | ⚠ no endpoint changes a line. Not drawn; the order can only wait or be cancelled. |
+| SH-08 | A held batch that expires before it leaves (Open D10). | no answer in the flow. Not drawn. |
+| SH-09 | Tabs for To pay, Late and Paid. | ⚠ the contract has no filter for them on invoices. `GET /sales-orders?due=overdue` knows it for orders. |
+| SH-09 | Pay by. | ⚠ the invoice has only `paymentTermsDays`. The day comes from `dueDate` of the order. |
+| SH-09 | `paidAmount` on the invoice. | it is the amount at the moment the invoice was made. What is still to pay today comes from the order. |
+| SH-09 | Totals by day (variation 4). | ⚠ no endpoint. The page adds up the invoices of 12 days itself. |
+| SH-10 | Pay by. | ⚠ not on the invoice, only `paymentTermsDays`. The day is counted from the delivery. |
+| SH-10 | Payments after the invoice (variation 4). | ⚠ `paidAmount` stays as it was when the invoice was made. The list of payments comes from `GET /shops/{id}/payments`. |
+| SH-10 | Download PDF (variation 2). | ⚠ no endpoint makes a PDF. The browser can save one from its print window. |
+| SH-10 | A changed bill gets a new version with a reason (P1). | no endpoint. The version is only shown. |
+| SH-10 | The debt before this invoice. | `previousDueAmount` is 0 for Karim Store, so no line is drawn. With a debt a line “Before this invoice” comes above Total. |
+| SH-11 | The shop takes only a part (PARTLY_DELIVERED). | P1 in the flow, but the contract has it. The table then shows 18 of 20 and the pieces that came back. |
+| SH-11 | Position on the map (variation 2). | ⚠ no endpoint. The pin stands in the middle of the area. |
+| SH-11 | Stock before and after (variation 4). | ⚠ not in these answers. It comes from `GET /stock-movements`. |
+| SH-11 | Handing over the cash (Open D19). | ⚠ no endpoint confirms it. Only the state “With Jamal” is shown. |
+| SH-11 | Hours between the steps (variation 3). | counted by the page from `statusHistory`. |
+| SH-12 | The example of the flow has only one open order. | Karim Store pays its last BDT 400 a week later. To show a split, this screen uses Janata Grocery from the test records, with three open orders. |
+| SH-12 | Splitting by hand over several orders. | ⚠ the contract takes one `salesOrderId`, not amounts for each order. So the choice is: oldest first, or start with one order. |
+| SH-12 | More money than the debt. | the contract has a `balance`; the flow does not say if it is allowed. Drawn as allowed with a hint. |
+| SH-12 | Correcting a wrong amount. | ⚠ no endpoint, P1 (PAY-6). The hint before saving says that it cannot be changed. |
+| SH-12 | A paper slip for the shop (variation 3). | ⚠ no endpoint. The browser prints it. |
+| SH-13 | Karim Store in this ledger. | It has three lines only: bill 1,400, paid 1,000, paid 400, owes 0. So Janata Grocery continues here from SH-12. |
+| SH-13 | The debt after each line (variations 1 and 3). | ⚠ not in the answer. The page counts it from `openingDue`, the bills, the payments and the returns. |
+| SH-13 | Pages and dates. | ⚠ the endpoint has no paging and no date filter, it sends all lines at once. The page cuts them itself. |
+| SH-13 | A payment that was wrong. | `reversesPaymentId` exists for the opposite entry, but ⚠ no endpoint creates one (PAY-6, P1). |
