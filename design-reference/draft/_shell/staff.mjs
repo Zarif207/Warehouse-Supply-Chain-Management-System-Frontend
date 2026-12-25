@@ -1,5 +1,5 @@
 // What Jamal has to do on Saturday 19 December, shared by the staff screens.
-import { app, i, thumb, phone, pill } from './kit.mjs';
+import { app, i, thumb, phone, pill, num } from './kit.mjs';
 export const staff = (o) => app({ role: 'staff', badges: { tasks: 10 }, ...o });
 export const arrivals = [
   { po: 'PO-1071', sup: 'Fresh Foods', due: 'Today', late: 0, st: 'Expected', pcs: 100, lines: [['Mango juice', 'MJ-250', 100, 'A-01-03']] },
@@ -30,3 +30,23 @@ export { phone };
 export const cartonArt = (s = 96, on = true) => `<svg width="${s}" height="${s}" viewBox="0 0 96 96" style="flex:none"><path d="M10 32 48 18l38 14v40L48 86 10 72z" fill="${on ? '#d9a566' : '#ececec'}"/><path d="M10 32l38 14v40L10 72z" fill="${on ? '#c48f50' : '#e2e2e2'}"/><path d="M10 32 48 18l38 14-38 14z" fill="${on ? '#e8bd85' : '#f3f3f3'}"/><path d="M27 25.700 65 39.700v10l-7-2.600v-7.400L20 28.300z" fill="${on ? '#f6ddb8' : '#fafafa'}"/>${on ? '' : '<path d="M10 32 48 18l38 14v40L48 86 10 72zM10 32l38 14 38-14M48 46v40" fill="none" stroke="#c9c9c9" stroke-width="1.500" stroke-dasharray="4 4"/>'}</svg>`;
 export const keypad = (h = 58) => `<div class="c3 g8">${['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', '←'].map((k) => `<span class="r jc b6 f22" style="height:${h}px;border-radius:12px;background:${/[C←]/.test(k) ? '#e6e6e6' : '#fff'};border:1px solid #ddd">${k}</span>`).join('')}</div>`;
 export const step3 = (n) => `<div class="r g8 no">${['Count', 'Check', 'Saved'].map((l, k) => `<span class="r g8"><span class="r jc b7 f12" style="width:24px;height:24px;border-radius:99px;background:${k < n ? '#0b7a3b' : k === n ? '#222' : '#e6e6e6'};color:${k <= n ? '#fff' : '#6a6a6a'}">${k < n ? i('check', 14) : k + 1}</span><span class="f13 ${k === n ? 'b7' : 'mut'}">${l}</span></span>${k < 2 ? '<span style="width:28px;height:1px;background:#ccc"></span>' : ''}`).join('')}</div>`;
+// Goods that wait in the receiving area: name, sku, pieces, shelf, batch, expiry, since, receipt
+export const waiting = [
+  { n: 'Mango juice 250 ml', s: 'MJ-250', q: 90, to: 'A-01-03', b: 'MJ-2412', e: '30 Jun 2027', t: '11:20 AM', g: 'GRN-236', now: 0 },
+  { n: 'Hand wash 200 ml', s: 'HW-200', q: 240, to: 'A-01-01', b: 'HW-2712A', e: '29 Dec 2027', t: '10:21 AM', g: 'GRN-235', now: 1394 },
+  { n: 'Shampoo 180 ml', s: 'SH-180', q: 192, to: 'B-02-04', b: 'SH-2707H', e: '30 Jul 2027', t: '10:21 AM', g: 'GRN-235', now: 1749 },
+  { n: 'Coconut hair oil 200 ml', s: 'HO-200', q: 203, to: 'C-02-02', b: 'HO-2712E', e: '28 Dec 2027', t: '10:21 AM', g: 'GRN-235', now: 1622 },
+  { n: 'Beauty soap 100 g', s: 'BS-100', q: 288, to: 'C-04-03', b: 'BS-2801H', e: '28 Jan 2028', t: '10:21 AM', g: 'GRN-235', now: 930 },
+];
+// Floor seen from above. stops = [[rack, number, state]], state: on | done | ''
+const RX = { A: 150, B: 390, C: 630 };
+export const rackAt = (r) => [RX[r[0]] + (Number(r[3]) % 2 ? 0 : 92), Number(r[3]) < 3 ? 40 : 178];
+export const plan = (stops, o = {}) => {
+  const W = 850, H = 350, S = o.k || 1; const at = Object.fromEntries(stops.map(([r, n, st]) => [r, [n, st]]));
+  const pts = stops.map(([r]) => { const [x, y] = rackAt(r); return [x + 36, y < 100 ? 152 : 152]; });
+  const path = `M70 ${H - 84}V152${pts.map(([x]) => `H${x}`).join('')}`;
+  const legs = stops.map(([r]) => { const [x, y] = rackAt(r); return `M${x + 36} 152V${y < 100 ? 130 : 178}`; }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block;${o.style || ''}"><rect x="8" y="8" width="${W - 16}" height="${H - 16}" rx="18" fill="#fff" stroke="#ddd" stroke-width="2"/>${['A', 'B', 'C'].map((z) => `<rect x="${RX[z] - 14}" y="22" width="192" height="262" rx="14" fill="#f7f7f7"/><text x="${RX[z] + 82}" y="${H - 38}" text-anchor="middle" font-size="${17 * S}" font-weight="700" fill="#6a6a6a">Zone ${z}</text>`).join('')}<rect x="24" y="${H - 74}" width="92" height="48" rx="10" fill="#222"/><text x="70" y="${H - 44}" text-anchor="middle" font-size="${15 * S}" font-weight="700" fill="#fff">${o.from || 'Gate'}</text>${o.route === false ? '' : `<path d="${path}${legs}" fill="none" stroke="#FF385C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 11"/>`}${['A', 'B', 'C'].flatMap((z) => [1, 2, 3, 4].map((n) => { const r = `${z}-0${n}`; const [x, y] = rackAt(r); const a = at[r]; return `<rect x="${x}" y="${y}" width="72" height="90" rx="10" fill="${a ? (a[1] === 'done' ? '#0b7a3b' : a[1] === 'on' ? '#FF385C' : '#222') : '#e2e2e2'}"/>${a ? `<text x="${x + 36}" y="${y + 47}" text-anchor="middle" font-size="${30 * S}" font-weight="700" fill="#fff">${a[0]}</text><text x="${x + 36}" y="${y + 74}" text-anchor="middle" font-size="${14 * S}" font-weight="600" fill="#fff">${r}</text>` : `<text x="${x + 36}" y="${y + 51}" text-anchor="middle" font-size="${14 * S}" font-weight="600" fill="#8a8a8a">${r}</text>`}`; })).join('')}</svg>`;
+};
+// A rack seen from the front, floor level at the bottom. lv = [[code, pieces, state, sku]]
+export const rack = (lv, o = {}) => { const h = o.h || 104; return `<div class="c" style="border:${o.b || 10}px solid #3b4250;border-bottom:0;border-radius:8px 8px 0 0;background:#f3f4f6;${o.style || ''}">${lv.map(([code, p, stt, sku], k) => `<div class="r rel" style="height:${h}px;padding:0 16px;border-bottom:${o.b || 10}px solid ${stt === 'on' ? '#FF385C' : '#3b4250'};background:${stt === 'on' ? '#fff0f3' : 'transparent'}">${o.right ? '' : ''}<span class="r jc b7 no" style="background:${stt === 'on' ? '#FF385C' : '#fff'};color:${stt === 'on' ? '#fff' : '#222'};border-radius:8px;padding:6px 10px;border:1px solid ${stt === 'on' ? '#FF385C' : '#ccc'}">${code}</span><span class="r grow jc ae h100" style="gap:3px;padding-bottom:2px">${p ? Array.from({ length: Math.min(o.max || 5, Math.max(1, Math.round(p / 280) + 1)) }, () => cartonArt(o.box || 58)).join('') : stt === 'on' ? (o.drop || '') : ''}</span><span class="${stt === 'on' ? 'b7' : 'mut'} f13 nw no">${p ? num(p) : stt === 'on' ? (o.dropT || 'Empty') : 'Empty'}</span></div>`).join('')}</div>`; };
