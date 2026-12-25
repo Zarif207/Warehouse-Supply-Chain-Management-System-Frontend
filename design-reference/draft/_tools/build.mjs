@@ -59,7 +59,7 @@ async function check(spec) {
         }
         if (b.bottom <= height) { const top = document.elementFromPoint(Math.min(b.left + b.width / 2, width - 1), Math.max(0, b.top + b.height / 2)); if (top && (top === e || e.contains(top) || top.contains(e))) T.push([b, name, e]); }
       }
-      for (let x = 0; x < T.length; x++) for (let y = x + 1; y < T.length; y++) { const [a, an, ae] = T[x], [c, cn, ce] = T[y]; if (ae.closest('[data-over]') || ce.closest('[data-over]')) continue; const ox = Math.min(a.right, c.right) - Math.max(a.left, c.left), oy = Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top); if (ox > 3 && oy > 5) out.push(`overlap: "${an}" / "${cn}"`); }
+      for (let x = 0; x < T.length; x++) for (let y = x + 1; y < T.length; y++) { const [a, an, ae] = T[x], [c, cn, ce] = T[y]; if (ae.contains(ce) || ce.contains(ae) || ae.closest('[data-over]') || ce.closest('[data-over]')) continue; const ox = Math.min(a.right, c.right) - Math.max(a.left, c.left), oy = Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top); if (ox > 3 && oy > 5) out.push(`overlap: "${an}" / "${cn}"`); }
       for (const e of document.querySelectorAll('body *')) { if (e.closest('svg') || clipOk(e)) continue; const q = e.getBoundingClientRect(); const c = getComputedStyle(e); if ((c.borderBottomWidth !== '0px' || c.backgroundColor !== 'rgba(0, 0, 0, 0)') && q.height > 20 && q.bottom > height + 2 && q.top < height && !e.closest('.scrim')) { out.push(`box cut at the fold by ${Math.round(q.bottom - height)}px: ${e.className || e.tagName}`); break; } }
       return [...new Set(out)].slice(0, 9);
     }, f);
