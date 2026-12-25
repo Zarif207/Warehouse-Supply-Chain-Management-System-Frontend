@@ -12,7 +12,7 @@ Every screen of StockFlow, drawn four times. Nothing here is a decision. You pic
 
 | Group | Who works there | Flows |
 |---|---|---|
-| [_shell](_shell) | Everyone. Pick this first, every other screen sits inside it | |
+| [_shell](_shell) | Everyone. Pick this first, every other screen sits inside it. For example `lock SHELL-0 v1` | |
 | [01-company](01-company/README.md) | The owner: sign-up, company, team, settings | F1–F3, F5 |
 | [02-warehouse-manager](02-warehouse-manager/README.md) | Sadia: warehouses, products, buying, stock, reports | F4, F7–F9, F18 |
 | [03-warehouse-staff](03-warehouse-staff/README.md) | Jamal: receiving, shelves, picking, delivery, counts | F10, F11, F15, F16 |

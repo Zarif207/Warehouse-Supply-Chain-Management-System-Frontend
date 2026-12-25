@@ -2,7 +2,7 @@
 
 I did not stop to ask. Each line is a question I met while drawing, and the option I took. Change any of them later by naming the screen ID.
 
-**294 questions.** A ⚠ marks something the screen needs that no endpoint in `openapi/openapi.json` provides.
+**297 questions.** A ⚠ marks something the screen needs that no endpoint in `openapi/openapi.json` provides.
 
 ## Inputs and the whole run
 
@@ -24,11 +24,11 @@ I did not stop to ask. Each line is a question I met while drawing, and the opti
 
 | Screen | Question | What I drew |
 |---|---|---|
-| SH-0 | Does the menu show counts next to each page? | yes for tasks and for lists that wait for a person, no elsewhere. |
-| SH-0 | The plan card needs the trial end date, and there is no endpoint for an owner to read the subscription. | drawn, and logged as a gap under CO-16. |
-| SH-1 | Lists in the contract are paged with `page` and `limit`. Endless scrolling would need the same endpoint used differently. | page controls. |
-| SH-2 | Real-time SKU check has no endpoint; a duplicate is only known after saving (409). | the error shows under the field after Save. |
-| SH-3 | Can a person ask for access in the app? There is no endpoint for that. | a message to copy, or a way back to their tasks. No request button. |
+| SHELL-0 | Does the menu show counts next to each page? | yes for tasks and for lists that wait for a person, no elsewhere. |
+| SHELL-0 | The plan card needs the trial end date, and there is no endpoint for an owner to read the subscription. | drawn, and logged as a gap under CO-16. |
+| SHELL-1 | Lists in the contract are paged with `page` and `limit`. Endless scrolling would need the same endpoint used differently. | page controls. |
+| SHELL-2 | Real-time SKU check has no endpoint; a duplicate is only known after saving (409). | the error shows under the field after Save. |
+| SHELL-3 | Can a person ask for access in the app? There is no endpoint for that. | a message to copy, or a way back to their tasks. No request button. |
 
 ## 01-company
 
@@ -118,6 +118,7 @@ I did not stop to ask. Each line is a question I met while drawing, and the opti
 | WM-17 | The answer has no totals for the four numbers on top and no reorder level. | totals are added up over all pages; the reorder level comes from `GET /products`. |
 | WM-17 | `attention` mixes low and expiring. | the page splits them with the two flags in each row. |
 | WM-17 | There is no category filter on this endpoint. | the category chips filter through the product list. |
+| WM-18 | Moving goods from shelf to shelf. | ⚠ no endpoint. The contract knows the movement type RELOCATE, but nothing creates it. |
 | WM-18 | The answer does not say for which order pieces are held. | the order is found through `GET /sales-orders`. |
 | WM-18 | The movement list has no running total. | the page adds it up from the first movement, so all pages must be loaded for the statement. |
 | WM-18 | The Sankey picture works for one batch. | with several batches the person picks one first. |
@@ -170,6 +171,7 @@ I did not stop to ask. Each line is a question I met while drawing, and the opti
 | WS-06 | The totals of the receiving area and of quarantine in variation 3. | they come from `GET /dashboard` or `GET /inventory`, not from the receipt. |
 | WS-06 | Signature of the driver. | ⚠ no field. It is only a line on the printed page. |
 | WS-06 | Can a wrong receipt be changed? | ⚠ no endpoint. A manager would correct it with an adjustment. |
+| WS-07 | “Waits since” and the receipt number (variation 1). | ⚠ not in the answer of `GET /putaways`. They can be found in `GET /stock-movements`: the RECEIVE line of the batch has `createdAt` and `referenceNumber`. Or leave them out. |
 | WS-07 | Order of the walk. | ⚠ no endpoint. It is drawn by zone and rack, from A to C. |
 | WS-07 | What is the suggested shelf based on? | the shelf that already holds the product, else an empty one. |
 | WS-08 | How much room does a shelf have? | ⚠ no field in the contract. The page shows how many pieces lie there, not how many fit. |
@@ -256,7 +258,7 @@ I did not stop to ask. Each line is a question I met while drawing, and the opti
 | SH-02 | The business flow says the current form has no address field. | drawn with the address, because the contract has it. |
 | SH-03 | Orders of one shop. | ⚠ `GET /sales-orders` has no filter for a shop. The search by name can also find a second shop with a similar name. |
 | SH-03 | No endpoint changes the name, phone or address of a shop. | ⚠ no endpoint. No edit button is drawn. |
-| SH-03 | Who set the credit limit, and when (variation 2). | ⚠ not in the shop answer. It is in `GET /activities`, which only an owner or manager can read. |
+| SH-03 | Who set the credit limit, and when (variation 2). | ⚠ no endpoint. The shop answer has the limit but not who set it, and there is no activity history (see WM-26). |
 | SH-03 | Position on the map (variation 4). | ⚠ no endpoint. The pin stands in the middle of the area. |
 | SH-03 | Order the same again (variation 3). | opens SH-06 with the lines filled in. It needs no new endpoint. |
 | SH-04 | A limit of 0. | means no credit, each unpaid order shows a warning (default Q6). The slider says “No credit”. |
@@ -270,9 +272,9 @@ I did not stop to ask. Each line is a question I met while drawing, and the opti
 | SH-06 | Discounts. | P1 in the flow (SO-10), although the contract has the fields. Not drawn. |
 | SH-06 | Cartons as unit (variation 4). | the contract knows only pieces. The page multiplies by `cartonSize`. |
 | SH-07 | Changing a pending order. | ⚠ no endpoint. To change the pieces, staff cancel and enter it again. No Edit button is drawn. |
-| SH-07 | A message to staff after the answer (variation 4). | `GET /notifications` exists; that this event writes one is not in the flow. |
+| SH-07 | A message to staff after the answer (variation 4). | ⚠ no endpoint for messages in the app. The page reads the order again when it is opened. |
 | SH-07 | Phone number of Sadia. | ⚠ not in the answer. Call Sadia needs `GET /members`, which staff cannot read. |
-| SH-08 | Shelf and batch before confirming (variations 1 and 2). | ⚠ the contract gives `reservations` only after confirming. Before that the page can guess it from `GET /batches`, earliest expiry first. |
+| SH-08 | Shelf and batch before confirming (variations 1 and 2). | ⚠ the contract gives `reservations` only after confirming. Before that the page can guess it from `GET /inventory/products/{productId}`: `locations[]` has shelf, batch, `expiryDate`, `onHand` and `reserved`. Earliest expiry first. |
 | SH-08 | The credit already in use. | ⚠ `shop.due` holds only delivered orders. The sum of confirmed orders comes from `GET /sales-orders`, or from the refusal of the server. |
 | SH-08 | “Reduce to available” (Open D4). | ⚠ no endpoint changes a line. Not drawn; the order can only wait or be cancelled. |
 | SH-08 | A held batch that expires before it leaves (Open D10). | no answer in the flow. Not drawn. |
@@ -295,6 +297,7 @@ I did not stop to ask. Each line is a question I met while drawing, and the opti
 | SH-12 | More money than the debt. | the contract has a `balance`; the flow does not say if it is allowed. Drawn as allowed with a hint. |
 | SH-12 | Correcting a wrong amount. | ⚠ no endpoint, P1 (PAY-6). The hint before saving says that it cannot be changed. |
 | SH-12 | A paper slip for the shop (variation 3). | ⚠ no endpoint. The browser prints it. |
+| SH-13 | Credit for goods that came back. | ⚠ the contract has `returns[]`, but says that it is always empty. The line RET-39 needs number, day and amount there. |
 | SH-13 | Karim Store in this ledger. | It has three lines only: bill 1,400, paid 1,000, paid 400, owes 0. So Janata Grocery continues here from SH-12. |
 | SH-13 | The debt after each line (variations 1 and 3). | ⚠ not in the answer. The page counts it from `openingDue`, the bills, the payments and the returns. |
 | SH-13 | Pages and dates. | ⚠ the endpoint has no paging and no date filter, it sends all lines at once. The page cuts them itself. |
@@ -328,7 +331,7 @@ I did not stop to ask. Each line is a question I met while drawing, and the opti
 | PA-06 | The whole screen. | ⚠ no endpoint lists, reads or answers problem reports. P2 in the PRD. The records exist only in the test data of the frontend. |
 | PA-06 | The picture of the page. | drawn from the page name, it is not a real screenshot. The test data has only `pagePath`. |
 | PA-06 | Does the person get the answer by email? | the flow does not say. Drawn: by email and in StockFlow. |
-| PA-06 | Who may close a report. | the flow does not say. Drawn: the admin. |
+| PA-06 | Who may close a report. | the flow does not say. Drawn: the admin here, and the person who sent it in CO-18. |
 | PA-07 | The whole screen. | ⚠ no endpoint reads, answers or closes a problem report. P2 in the PRD. |
 | PA-07 | More than one answer for one report. | the test data has one answer. Variation 4 is a conversation and needs a list of messages. |
 | PA-07 | Ready answers (variation 3). | not in the PRD. They could be fixed texts in the frontend. |
