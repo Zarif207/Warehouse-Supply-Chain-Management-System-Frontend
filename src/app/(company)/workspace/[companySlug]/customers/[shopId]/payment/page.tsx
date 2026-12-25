@@ -1,4 +1,4 @@
-import { RecordPaymentHomeLayout } from "@/modules/company/payments/RecordPaymentHomeLayout";
+import { RecordPaymentHomeLayout } from "@/modules/company/invoices/RecordPaymentHomeLayout";
 
 export default function RecordPaymentPage(
   props: PageProps<"/workspace/[companySlug]/customers/[shopId]/payment">,

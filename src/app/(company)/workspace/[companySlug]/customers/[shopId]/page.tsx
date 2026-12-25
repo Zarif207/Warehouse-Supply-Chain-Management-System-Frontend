@@ -1,4 +1,4 @@
-import { ShopDetailsHomeLayout } from "@/modules/company/shops/ShopDetailsHomeLayout";
+import { ShopDetailsHomeLayout } from "@/modules/company/customers/ShopDetailsHomeLayout";
 
 export default function ShopDetailsPage(
   props: PageProps<"/workspace/[companySlug]/customers/[shopId]">,
