@@ -2,7 +2,7 @@
 
 I did not stop to ask. Each line is a question I met while drawing, and the option I took. Change any of them later by naming the screen ID.
 
-**57 questions.** A ⚠ marks something the screen needs that no endpoint in `openapi/openapi.json` provides.
+**125 questions.** A ⚠ marks something the screen needs that no endpoint in `openapi/openapi.json` provides.
 
 ## Inputs and the whole run
 
@@ -75,3 +75,76 @@ I did not stop to ask. Each line is a question I met while drawing, and the opti
 | CO-17 | Can opening stock go straight to a shelf without a receipt? | yes, as a movement of type OPENING. |
 | CO-18 | ⚠ no endpoint creates or lists problem reports (P2 in the flow). | drawn from the fields in the backend’s sample data: subject, page, status and replies. |
 | CO-18 | Where do help articles come from? | fixed text in the app, no content system. |
+
+## 02-warehouse-manager
+
+| Screen | Question | What I drew |
+|---|---|---|
+| WM-01 | Does a manager see the stock value? The contract returns it to both. | yes, for their own warehouse. |
+| WM-01 | The number of warehouses the plan allows has no endpoint for the owner. ⚠ no endpoint. | shown in variations 1 and 2, logged with CO-16. |
+| WM-02 | Variation 2 says that a code is free while typing. ⚠ no endpoint checks a code before saving. | drawn from the list of warehouses already loaded. |
+| WM-02 | Copying a layout is not in the flow. | offered as an option made from existing calls. |
+| WM-03 | A manager cannot read the member list, which is for the owner. ⚠ no endpoint for “people here”. | variation 1 shows names, the others only a count or the manager. |
+| WM-04 | ⚠ no endpoint renames, moves or deletes a zone, rack or shelf. WH-5 says a shelf with goods cannot be removed. | only “Remove” of an unsaved rack is drawn. |
+| WM-04 | The place on the floor (`gridX`, `gridY`) is required by the contract, but the flow does not ask for it. | variation 2 asks for it, the others put the rack in the next free place. |
+| WM-05 | ⚠ no endpoint returns what is on one shelf. | the panel is drawn with product, batch and expiry, because the map is of little use without it. |
+| WM-05 | ⚠ no endpoint moves goods between two shelves. | “Move the goods” is drawn in variation 1 only. |
+| WM-06 | The list cannot be filtered by category. `GET /products` has no such query. | chips and menu are drawn; the filter would run on the loaded list until the API has it. |
+| WM-06 | No upload exists for product pictures. ⚠ no endpoint. | simple pack drawings are used, one for each kind of product. |
+| WM-07 | D15: the flow says the form cannot make a category, but the contract has `POST /categories`. | a small “New category” choice is drawn. |
+| WM-07 | Is a selling price below the buying price refused? | no, the page only shows the loss in red. |
+| WM-07 | A product cannot be changed after saving. ⚠ no endpoint updates a product. | no edit screen exists in this set. WM-08 shows the facts as read-only. |
+| WM-08 | ⚠ no endpoint changes a price, a reorder point or stops a product. | no Edit button is drawn. It would sit beside “Order more”. |
+| WM-08 | ⚠ no endpoint finds orders by product. | drawn in variation 4 only. |
+| WM-08 | After the 10 damaged bottles go back, the order stays PARTLY_RECEIVED (D2). | shown as such. |
+| WM-09 | The list has no “pieces received”. | drawn, because half-arrived orders are the ones people look for. |
+| WM-09 | The status filter takes one status. | tabs that join two statuses need two calls. |
+| WM-10 | ⚠ no endpoint lists the products of one supplier. | variations 1 and 2 need it. `GET /products` returns `mainSupplier`, so the page can filter what it has loaded. |
+| WM-10 | The product lookup has no buying price. | the page reads it from the product after choosing. |
+| WM-10 | Orders are in pieces; people think in cartons. | variation 3 shows both, the others only pieces. |
+| WM-11 | ⚠ no endpoint tells a manager who will approve. | the owner’s name is drawn. “The owner” is the fallback. |
+| WM-11 | D22: should the owner get “Create and approve” in one step? | two steps, as the flow says. |
+| WM-12 | Quick reasons such as “Too many” are not in the contract. | they only fill the text of `reason`. |
+| WM-12 | Can the owner change the number of pieces while approving? | no. Send back and let Sadia change it, as the flow says. |
+| WM-13 | The contact person’s name is on the supplier (`contactPerson`), not on the order. | read from `GET /suppliers/{id}`. |
+| WM-13 | There is no partial yes (F9). | every variation shows all 100 pieces and never asks for a number. |
+| WM-13 | The promised date cannot be changed later (PO-9 is P1). ⚠ no endpoint. | no “change date” is drawn. |
+| WM-14 | D2: do the 10 damaged pieces still count as “to come”? The contract keeps them in `quantityOutstanding`. | yes, the order stays PARTLY_RECEIVED until 10 good ones come or it is closed. |
+| WM-14 | ⚠ no endpoint records a payment to a supplier. | the page shows what is owed and no Pay button. |
+| WM-15 | The dashboard has no “overdue” total, only `shopDue`. | the number of overdue shops is counted from the shop list. |
+| WM-15 | Is stock value in or without VAT, and does it include quarantine? | without quarantine, at buying price, as F18 says. |
+| WM-16 | The dashboard has no counts for picking, packed or receiving. | they are counted from the lists. One call for all of them would be better. |
+| WM-16 | Can an order be confirmed from the list without opening it? | yes, in variation 1, and it opens when stock or credit is a problem. |
+| WM-17 | The answer has no totals for the four numbers on top and no reorder level. | totals are added up over all pages; the reorder level comes from `GET /products`. |
+| WM-17 | `attention` mixes low and expiring. | the page splits them with the two flags in each row. |
+| WM-17 | There is no category filter on this endpoint. | the category chips filter through the product list. |
+| WM-18 | The answer does not say for which order pieces are held. | the order is found through `GET /sales-orders`. |
+| WM-18 | The movement list has no running total. | the page adds it up from the first movement, so all pages must be loaded for the statement. |
+| WM-18 | The Sankey picture works for one batch. | with several batches the person picks one first. |
+| WM-19 | There is no date filter and no filter by person or shelf. | the buttons are drawn; they need three more query fields. |
+| WM-19 | ⚠ no endpoint for a download. | the Download button waits for one. |
+| WM-19 | There are no day totals in the answer. | they are added up from the loaded rows and hidden while the day is not fully loaded. |
+| WM-20 | ⚠ no endpoint for a list of batches (P1, INV-4). | drawn from the PRD. It needs a batch list with expiry, free pieces, shelf and value. |
+| WM-20 | When is a batch “soon”? | 30 days, the same as `isExpiringSoon` in the demo data. |
+| WM-20 | Can expired pieces still be sold by mistake? | no. They never count as free. |
+| WM-21 | ⚠ no endpoint to block a batch, to allow it again, or for the list of shops (P1, INV-4). | drawn from the PRD. Movements know the sales order, so the shops can be found. |
+| WM-21 | This screen shows the batch after SO-5531 was delivered. | 70 on the shelf, 20 with the shop, 10 sent back: 100. |
+| WM-21 | Where is “called” stored? | on the recall, with name and time. It needs a field. |
+| WM-22 | ⚠ no endpoint for transfers (P1, INV-7). | drawn from the PRD and the demo records. Only the movements TRANSFER_OUT and TRANSFER_IN are in the contract. |
+| WM-22 | The route is a drawing, not a live position. | nothing in the plan tracks a truck. It shows sent and arrived only. |
+| WM-22 | Who may send a transfer from the other warehouse? | only its own manager or the owner. |
+| WM-23 | ⚠ no endpoint for sales per day, days left and the suggested amount (P2). | numbers come from the demo records. Until then the page can only list low stock. |
+| WM-23 | How is the amount found? | sales a day × 30 days + delivery days, minus free and coming, rounded up to cartons. To confirm. |
+| WM-23 | A new product has no sales yet. | it says “Not enough sales yet” and suggests nothing. |
+| WM-24 | ⚠ no endpoint for an alert list (P1, DASH-6). | the page can be built from the dashboard counts, the inventory and the shop list until there is one. |
+| WM-24 | “Remind me tomorrow” needs a place to be stored. | drawn in variation 3 only. |
+| WM-24 | There is no late amount in the contract, only `shopDue`. | BDT 111,887 is added up from the 13 late sales orders in the demo data. |
+| WM-25 | ⚠ no endpoint for sales per day, best shops, best products, dates or a download. | the dashboard backs the 30-day total, 7 days of pieces, stock value and dues. The rest is added up from the demo records and needs a report endpoint. |
+| WM-25 | Which day counts for a sale? | the day it was delivered, as `salesLast30Days` does. |
+| WM-25 | Weekly email in variation 2. | ⚠ no endpoint. Drawn as an idea. |
+| WM-26 | ⚠ no endpoint for the activity history. | rule 9 says every change keeps who, when and why. Drawn from the demo records; stock changes alone can come from `GET /stock-movements`. |
+| WM-26 | Values before and after in variation 4. | only possible if the backend stores both. The credit figures there are an example. |
+| WM-26 | How long is it kept? | not in the documents. To decide. |
+| WM-27 | ⚠ no endpoint for the assistant (P2). | drawn from section 2.20 and the demo records. |
+| WM-27 | May the assistant write anything by itself? | no. It fills in drafts. |
+| WM-27 | Variation 3 is a panel, the others are a page. | both can exist together. If only one is built, choose here. |
