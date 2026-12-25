@@ -48,6 +48,11 @@ for (const relativePath of ["AGENTS.md", ".ai/rules/INDEX.md"]) {
 	}
 }
 
+for (const relativePath of ["CLAUDE.md", "GEMINI.md", ".github/copilot-instructions.md"]) {
+	if (!(await exists(relativePath))) failures.push(`${relativePath} is missing`);
+	else if (!(await read(relativePath)).includes("AGENTS.md")) failures.push(`${relativePath} does not point to AGENTS.md`);
+}
+
 const memoryDirectory = path.join(root, ".ai/memory");
 const memoryFiles = (await readdir(memoryDirectory)).filter((name) => name.endsWith(".md"));
 function isMemoryEntry(value) {

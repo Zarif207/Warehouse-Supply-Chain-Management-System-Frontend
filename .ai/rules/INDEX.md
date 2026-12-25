@@ -17,4 +17,4 @@
 | `docs/design/README.md` | Approved screen designs: layout, section order, labels, copy and the artboard-to-route map | building or changing a screen |
 
 ## Sync map
-When a fact changes, update its home file and every file that links to it, in the same change. Tenant/cache isolation lives in `.ai/rules/multi-tenancy.md`; route and guard ownership lives in `.ai/rules/routing.md`; screen and props shape lives in `.ai/rules/jsx.md`; file placement lives in `.ai/rules/folder-structure.md`; screen layout, section order, labels and copy live in `docs/design/README.md`.
+When a fact changes, update its home file and every file that links to it, in the same change. Tenant/cache isolation lives in `.ai/rules/multi-tenancy.md`; route and guard ownership lives in `.ai/rules/routing.md`; screen and props shape lives in `.ai/rules/jsx.md`; file placement lives in `.ai/rules/folder-structure.md`; screen layout, section order, labels and copy live in `docs/design/README.md`; the mandatory reusable components live in the `AGENTS.md` table, and `openspec/config.yaml` points to it.

@@ -25,7 +25,7 @@ Precedence: The Vercel skill wins over a conflicting pattern; finish the task an
 - Render static frame, headings and controls immediately. Put a shape-matching loading boundary only around the data area; keep the previous result during filter updates. Empty and error states stay distinct and local to the failing section.
 - Pagination uses the shared infinite-scroll pattern: the list owns one provider/renderer, appends the next page, and shows one shape-matching skeleton for incoming rows. Keep headings and filters visible; do not replace the whole page during pagination.
 - Prefer React Suspense where data suspends. Do not add mount checks that force a client-only skeleton or flash after hydration.
-- Use an explicit boolean condition for conditional JSX; use a ternary when a numeric or otherwise renderable value could be `0` or `NaN`. Avoid nested ternaries and guard nullable reads or return early. Use `<Activity>` for expensive hidden panels whose state should survive.
+- Use `ShowIf` for conditional JSX and the other mandatory components listed in `AGENTS.md`. Pass `ShowIf` a real boolean, and use a ternary to choose between two views. Avoid nested ternaries and guard nullable reads or return early. Use `<Activity>` for expensive hidden panels whose state should survive.
 - Use a real error boundary for render failures; queries must throw/reset through the query library for the boundary to catch them. See `error-handling.md`.
 - Heavy modal pages/widgets load on demand and preload on hover/focus. Keep markup and behavior unchanged in performance-only edits.
 

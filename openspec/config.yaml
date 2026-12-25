@@ -27,6 +27,11 @@ context: |
   - Mock data is swapped only at the service boundary, development only, never
     a production fallback.
   - The UI owns labels and timezone (Asia/Dhaka); it never does float math on money.
+  - Every screen uses the components in the AGENTS.md table "Reusable components: mandatory"
+    (MultipageModal, ShowIf, BaseButton, BaseImage, CustomSuspense, NoResultFoundWrapper), even
+    when the chosen design image shows something else. Name the ones a page needs in its tasks.
+  - Before planning any screen, read `docs/design/ui-references.md` (what to copy and what to avoid
+    for loading, modals and motion). It applies to every proposal, design and task list.
 
 rules:
   proposal:
@@ -36,6 +41,7 @@ rules:
   specs:
     - Cover loading, empty, error (401, 403, 404, 409, 422) and no-permission states for every page touched.
     - For tenant data, include a scenario for switching company.
+    - State which parts of a page stay visible while loading and which areas show a skeleton.
   tasks:
     - Group tasks per page; each page ends with removing its *.demo.ts import.
     - End with npm run lint, npm run build and a manual check against mock-data.

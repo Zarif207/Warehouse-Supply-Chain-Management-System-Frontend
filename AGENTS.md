@@ -18,6 +18,7 @@ StockFlow is a multi-tenant warehouse and supply-chain app built with Next.js Ap
 | Errors, forms, validation and images | `.ai/rules/error-handling.md` |
 | File placement and module structure | `.ai/rules/folder-structure.md` |
 | Routes, groups, guards and URL map | `.ai/rules/routing.md` |
+| What to copy and avoid: loading, skeletons, modals, motion | `docs/design/ui-references.md` |
 | Screen layout, sections, labels and copy | `docs/design/README.md`, then only the matching artboard in `docs/design/artboards/` |
 | Styling, design system and reusable UI | `.ai/rules/design-system.md` and `.ai/PROJECT-CHOICES.md` |
 | Links, prefetch and loading | `.ai/rules/navigation.md` |
@@ -33,6 +34,22 @@ StockFlow is a multi-tenant warehouse and supply-chain app built with Next.js Ap
 - A user instruction in the current task overrides a rule; log the correction in memory. Then follow Vercel skill, `.ai/rules`, and your judgment, in that order. For uncovered decisions, use the Vercel skill, then current Next docs; cite the source.
 - Finish the task. End with `🔴 Red flags` for heavy work, rules not followed, better options, or conflicts.
 - On touched files, remove dead code, stray `console.log`, and barrels. A performance change must not change markup or behavior; report it as follow-up.
+
+## Reusable components: mandatory
+Use these in every new or changed screen; never rebuild one or write its check by hand. Import the file directly. A design image or an older screen that does it differently does not override this.
+
+| Need | Use |
+|---|---|
+| Form or flow with more than one step, or a result page | `MultipageModal` with `successErrorModalPages()` from `src/components/reusable-components/modal/multipage-modal/`; `Dialog` only for one short step |
+| Any area that can grow or shrink (modal page, list card, error message, opening options) | `SmoothResizeWrapper` from `src/components/reusable-components/layouts/wrapper/smooth-resize/SmoothResizeWrapper.tsx`; `MultipageModal` already has it |
+| Side panel: a short form, a record's details, picking from a list | `Drawer` from `src/components/reusable-components/overlays/drawer/Drawer.tsx` |
+| Conditional JSX | `ShowIf` from `src/components/reusable-components/guard/ShowIf.tsx`; if the content reads a value that can be missing, use `?.` or return early |
+| Any button, above all primary and submit | `BaseButton` from `src/components/reusable-components/buttons/BaseButton.tsx`; pass `isLoading={mutation.isPending}` |
+| Content image | `BaseImage` from `src/components/reusable-components/images/BaseImage.tsx`, not the raw Next image |
+| Loading of data read in the browser | `CustomSuspense` from `src/components/reusable-components/layouts/wrapper/CustomSuspense.tsx` with a shape-matching skeleton; React `Suspense` where the child suspends |
+| List that can be empty | `NoResultFoundWrapper` from `src/components/reusable-components/placeholder/NoResultFoundWrapper.tsx`, not a length check |
+
+Order in a data section: error (`ErrorState`, `AccessDenied`), then `CustomSuspense`, then `NoResultFoundWrapper`, then the rows. If another shared piece is missing, polish the copy in `.ai/reference/reusable-components/` and add it to this table.
 
 ## Shared memory
 - Before adding, search for a similar entry and update it instead of duplicating. Append one line to the right file when corrected or when a decision applies beyond this task: `- YYYY-MM-DD | scope:<area> | <imperative rule or decision> | why: <short reason>`.

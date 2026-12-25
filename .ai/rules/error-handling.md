@@ -20,8 +20,8 @@ Precedence: The Vercel skill wins over a conflicting pattern; finish the task an
 | Mutation failure | Mutation hook; show backend message in section, toast or modal |
 | Unhandled browser error | One app-root listener each for `error` and `unhandledrejection`; register once |
 | Monitoring | One report function in `src/lib/`; load SDK after hydration; use `after()` for server-side non-blocking reports |
-| Broken image | Simple reusable image with lazy loading and fallback |
-| Empty results | Empty-state wrapper, separate from error UI |
+| Broken image | `BaseImage`: lazy loading and fallback |
+| Empty results | `NoResultFoundWrapper`, rendered only when there is no error |
 
 - Never reshape backend response/error data into a global app error model. Preserve backend messages, including validation responses.
 - Display only backend messages intended for users; never expose stack traces, internal URLs, cookies, tokens or request headers. Logs and monitoring omit credentials and sensitive payloads.

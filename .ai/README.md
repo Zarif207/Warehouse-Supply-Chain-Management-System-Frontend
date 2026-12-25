@@ -3,7 +3,7 @@
 ## Start a session
 1. Open this repo and let your coding agent read `AGENTS.md`.
 2. Use its router to open only the rules needed for your task; search memory with the relevant `scope:<area>` before coding.
-3. Follow the shared architecture in `.ai/`; do not copy rules into tool-specific folders.
+3. Follow the shared architecture in `.ai/`; do not copy rules into tool-specific folders. `CLAUDE.md`, `GEMINI.md` and `.github/copilot-instructions.md` only point to `AGENTS.md`; Codex and Cursor read it directly.
 
 ## Log a correction
 When the user corrects a pattern or makes a lasting decision, search the matching file under `.ai/memory/` for duplicates, then append one line in the required format. Promote stable rules to their home file when needed.
