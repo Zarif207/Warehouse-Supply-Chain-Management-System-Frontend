@@ -32,25 +32,24 @@ export const memberSchema = z.object({
 });
 export type TMember = z.infer<typeof memberSchema>;
 
-// What the owner controls for one person.
-export type TAccess = {
+// The answer of inviting and of sending again: the link is shown once.
+export const invitedMemberSchema = memberSchema.extend({ inviteUrl: z.string() });
+export type TInvitedMember = z.infer<typeof invitedMemberSchema>;
+
+export type TInviteValues = {
+  name: string;
+  email: string;
   role: TGrantableRole;
   warehouseIds: string[];
   canApprovePo: boolean;
   // `null` when the person cannot approve.
   approvalLimitAmount: string | null;
-  isSalesRep: boolean;
-  canAddShops: boolean;
 };
-
-export type TInviteValues = TAccess & { name: string; email: string };
 
 export type TMemberFilters = {
   q: string;
-  // "SR" is the staff with `isSalesRep`.
-  role: "all" | TGrantableRole | "SR";
-  // "current" is active and invited people together.
-  status: "current" | "all" | TMemberStatus;
+  role: "all" | TGrantableRole;
+  status: "all" | TMemberStatus;
 };
 
 export const invitationValidDays = 7;

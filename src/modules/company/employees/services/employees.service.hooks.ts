@@ -1,18 +1,15 @@
 "use client";
 
-import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useInfiniteQuery,
+  useMutation,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { createApiKeys } from "@/configs/api_keys";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
-import type { TAccess, TInviteValues, TMemberFilters } from "../employees.types";
-import {
-  getMembers,
-  inviteMember,
-  runInvitationCommand,
-  runMemberCommand,
-  updateMember,
-  type TInvitationCommand,
-  type TMemberCommand,
-} from "./employees.service";
+import type { TInviteValues, TMemberFilters } from "../employees.types";
+import { getMembers, inviteMember, resendInvitation } from "./employees.service";
 
 function useMemberKeys() {
   const { activeCompany, role } = useWorkspaceSession();
@@ -27,11 +24,13 @@ export function useMembers(filters: TMemberFilters, enabled = true) {
     initialPageParam: 1,
     getNextPageParam: (last) =>
       last.meta && last.meta.page < last.meta.totalPages ? last.meta.page + 1 : undefined,
+    // The list stays while a new word is searched.
+    placeholderData: keepPreviousData,
     enabled,
   });
 }
 
-// Members change the user count of the plan and the staff pickers elsewhere, so reload them all.
+// Members change the staff pickers and the setup list elsewhere, so reload them all.
 function useRefresh() {
   const queryClient = useQueryClient();
   const keys = useMemberKeys();
@@ -41,33 +40,21 @@ function useRefresh() {
 export function useInviteMember() {
   const refresh = useRefresh();
   return useMutation({
+    meta: { showsErrorInPlace: true },
     mutationFn: (values: TInviteValues) => inviteMember(values),
-    onSuccess: refresh,
+    onSuccess: () => {
+      void refresh();
+    },
   });
 }
 
-export function useUpdateMember(id: string) {
+export function useResendInvitation() {
   const refresh = useRefresh();
   return useMutation({
-    mutationFn: (access: TAccess) => updateMember(id, access),
-    onSuccess: refresh,
-  });
-}
-
-export function useMemberCommand() {
-  const refresh = useRefresh();
-  return useMutation({
-    mutationFn: (input: { id: string; command: TMemberCommand }) =>
-      runMemberCommand(input.id, input.command),
-    onSettled: refresh,
-  });
-}
-
-export function useInvitationCommand() {
-  const refresh = useRefresh();
-  return useMutation({
-    mutationFn: (input: { invitationId: string; command: TInvitationCommand }) =>
-      runInvitationCommand(input.invitationId, input.command),
-    onSettled: refresh,
+    mutationFn: (invitationId: string) => resendInvitation(invitationId),
+    // Also after a 409: the person has joined meanwhile.
+    onSettled: () => {
+      void refresh();
+    },
   });
 }
