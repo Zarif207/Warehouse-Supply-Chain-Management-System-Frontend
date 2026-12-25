@@ -1,116 +1,111 @@
-import { z } from "zod";
-import { env } from "@/configs/env_config";
 import { apiClient } from "@/lib/apiClient";
-import { loadMockCommand, loadMockRecords } from "@/lib/mockAdapter";
-import type { TApiResult, TOffsetMeta } from "@/types/api/envelope";
 import {
+  deliveryOrderSchema,
+  deliveryPersonSchema,
   deliverySchema,
-  type TCompleteDeliveryValues,
+  dispatchOrderSchema,
+  type TCompleteInput,
   type TDelivery,
-  type TFailureReason,
+  type TDeliveryOrder,
+  type TDeliveryPerson,
+  type TDispatchOrder,
+  type TFailInput,
 } from "../dispatch.types";
 
-const PAGE_SIZE = 20;
+// The largest page the backend gives.
+const PAGE_SIZE = 100;
 
-// A tab asks for one or more delivery statuses; "ready" also includes failed deliveries to retry.
-export type TDeliveryListParams = { statuses: string[]; page: number };
-
-export async function getDeliveries(
-  params: TDeliveryListParams,
-  signal?: AbortSignal,
-): Promise<TApiResult<TDelivery[], TOffsetMeta>> {
-  const { statuses, page } = params;
-  if (env.apiMocks) {
-    return loadMockRecords<TDelivery>("deliveries", {
-      page,
-      limit: PAGE_SIZE,
-      filter: (row) => statuses.includes(row.status),
+export async function getDeliveries(status: string, signal?: AbortSignal): Promise<TDelivery[]> {
+  const deliveries: TDelivery[] = [];
+  for (let page = 1; ; page += 1) {
+    const { data } = await apiClient<TDelivery[]>("/deliveries", {
+      query: { status, page, limit: PAGE_SIZE },
+      signal,
+      schema: deliverySchema.array(),
     });
+    deliveries.push(...data);
+    if (data.length < PAGE_SIZE) return deliveries;
   }
-  return apiClient<TDelivery[], TOffsetMeta>("/deliveries", {
-    query: { page, limit: PAGE_SIZE, status: statuses.join(",") },
+}
+
+// There is no `GET /deliveries/{id}`: the open ones are searched first, then the finished ones.
+export async function findDelivery(
+  deliveryId: string,
+  signal?: AbortSignal,
+): Promise<TDelivery | null> {
+  for (const status of ["ASSIGNED,OUT,FAILED", "DELIVERED,PARTLY_DELIVERED"]) {
+    const found = (await getDeliveries(status, signal)).find((item) => item.id === deliveryId);
+    if (found) return found;
+  }
+  return null;
+}
+
+export async function getDispatchOrders(
+  status: "PICKING" | "PACKED",
+  signal?: AbortSignal,
+): Promise<TDispatchOrder[]> {
+  const { data } = await apiClient<TDispatchOrder[]>("/sales-orders", {
+    query: { status, limit: PAGE_SIZE },
     signal,
-    schema: z.array(deliverySchema),
+    schema: dispatchOrderSchema.array(),
+  });
+  return data;
+}
+
+export async function getDeliveryOrder(
+  salesOrderId: string,
+  signal?: AbortSignal,
+): Promise<TDeliveryOrder> {
+  const { data } = await apiClient(`/sales-orders/${salesOrderId}`, {
+    signal,
+    schema: deliveryOrderSchema,
+  });
+  return data;
+}
+
+export async function getDeliveryPeople(signal?: AbortSignal): Promise<TDeliveryPerson[]> {
+  const { data } = await apiClient<TDeliveryPerson[]>("/members", {
+    query: { status: "ACTIVE", role: "STAFF", limit: PAGE_SIZE },
+    signal,
+    schema: deliveryPersonSchema.array(),
+  });
+  return data;
+}
+
+export async function assignDelivery(input: {
+  salesOrderId: string;
+  memberId: string;
+}): Promise<void> {
+  await apiClient(`/sales-orders/${input.salesOrderId}/deliveries`, {
+    method: "POST",
+    body: { assignedToMemberId: input.memberId },
   });
 }
 
-export async function dispatchDelivery(id: string): Promise<void> {
-  if (env.apiMocks) {
-    await loadMockCommand("deliveries.dispatch");
-    return;
-  }
-  await apiClient(`/deliveries/${id}/dispatch`, { method: "POST" });
+export async function retryDelivery(input: {
+  deliveryId: string;
+  memberId: string;
+}): Promise<void> {
+  await apiClient(`/deliveries/${input.deliveryId}/retry`, {
+    method: "POST",
+    body: { assignedToMemberId: input.memberId },
+  });
 }
 
-// Completing a delivery moves money and stock, so a retry must not run twice: the key is made once
-// by the caller for one submit of the form and sent again on a retry.
-export async function completeDelivery(
-  id: string,
-  values: TCompleteDeliveryValues,
-  idempotencyKey: string,
-): Promise<void> {
-  if (env.apiMocks) {
-    await loadMockCommand("deliveries.complete");
-    return;
-  }
-  await apiClient(`/deliveries/${id}/complete`, {
+export async function sendOutDelivery(deliveryId: string): Promise<void> {
+  await apiClient(`/deliveries/${deliveryId}/dispatch`, { method: "POST" });
+}
+
+export async function completeDelivery(input: TCompleteInput): Promise<void> {
+  const { deliveryId, payment, idempotencyKey } = input;
+  await apiClient(`/deliveries/${deliveryId}/complete`, {
     method: "POST",
-    body: values,
+    body: { payment },
     idempotencyKey,
   });
 }
 
-export async function failDelivery(
-  id: string,
-  values: { reason: TFailureReason; note: string },
-): Promise<void> {
-  if (env.apiMocks) {
-    await loadMockCommand("deliveries.fail");
-    return;
-  }
-  await apiClient(`/deliveries/${id}/fail`, { method: "POST", body: values });
-}
-
-export async function retryDelivery(id: string, assignedToMemberId: string): Promise<void> {
-  if (env.apiMocks) {
-    await loadMockCommand("deliveries.retry");
-    return;
-  }
-  await apiClient(`/deliveries/${id}/retry`, { method: "POST", body: { assignedToMemberId } });
-}
-
-// Bring the goods of a failed delivery back to quarantine.
-export async function returnDelivery(id: string): Promise<void> {
-  if (env.apiMocks) {
-    await loadMockCommand("deliveries.return");
-    return;
-  }
-  await apiClient(`/deliveries/${id}/return`, { method: "POST" });
-}
-
-export type TOverrideValues = {
-  reason: string;
-  lines: { salesOrderItemId: string; quantityAccepted: number; returnReason?: string }[];
-};
-
-// A manager finishes a delivery after five wrong codes.
-export async function overrideDelivery(id: string, values: TOverrideValues): Promise<void> {
-  if (env.apiMocks) {
-    await loadMockCommand("deliveries.override");
-    return;
-  }
-  await apiClient(`/deliveries/${id}/override`, { method: "POST", body: values });
-}
-
-// The code is shown once and never kept: the response is returned to the caller and not cached.
-export async function reissueCode(id: string): Promise<string> {
-  if (env.apiMocks) {
-    const mock = await loadMockCommand<{ code: string }>("deliveries.reissue-code");
-    return mock.data.code;
-  }
-  const result = await apiClient<{ code: string }>(`/deliveries/${id}/reissue-code`, {
-    method: "POST",
-    schema: z.object({ code: z.string() }),
-  });
-  return result.data.code;
+export async function failDelivery(input: TFailInput): Promise<void> {
+  const { deliveryId, ...body } = input;
+  await apiClient(`/deliveries/${deliveryId}/fail`, { method: "POST", body });
 }

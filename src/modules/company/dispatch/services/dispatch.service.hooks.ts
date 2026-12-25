@@ -1,19 +1,19 @@
 "use client";
 
-import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createApiKeys } from "@/configs/api_keys";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
-import type { TCompleteDeliveryValues, TFailureReason } from "../dispatch.types";
 import {
+  assignDelivery,
   completeDelivery,
-  dispatchDelivery,
   failDelivery,
+  findDelivery,
   getDeliveries,
-  overrideDelivery,
-  reissueCode,
+  getDeliveryOrder,
+  getDeliveryPeople,
+  getDispatchOrders,
   retryDelivery,
-  returnDelivery,
-  type TOverrideValues,
+  sendOutDelivery,
 } from "./dispatch.service";
 
 function useDispatchKeys() {
@@ -21,68 +21,79 @@ function useDispatchKeys() {
   return createApiKeys({ companyId: activeCompany.id, role });
 }
 
-export function useDeliveries(statuses: string[]) {
+// Everything still moving, and the failed attempts that may wait for a new one.
+export function useOpenDeliveries(enabled = true) {
   const keys = useDispatchKeys();
-  return useInfiniteQuery({
-    queryKey: keys.list("deliveries", { status: statuses.join(",") }),
-    queryFn: ({ pageParam, signal }) => getDeliveries({ statuses, page: pageParam }, signal),
-    initialPageParam: 1,
-    getNextPageParam: (last) =>
-      last.meta && last.meta.page < last.meta.totalPages ? last.meta.page + 1 : undefined,
+  return useQuery({
+    queryKey: keys.list("deliveries", { status: "ASSIGNED,OUT,FAILED" }),
+    queryFn: ({ signal }) => getDeliveries("ASSIGNED,OUT,FAILED", signal),
+    enabled,
   });
 }
 
-// A delivery change moves the order, stock, invoice and the shop's due.
-function useRefresh() {
-  const queryClient = useQueryClient();
+export function useDelivery(deliveryId: string) {
   const keys = useDispatchKeys();
-  return () => queryClient.invalidateQueries({ queryKey: keys.root });
-}
-
-export function useDispatchDelivery() {
-  const refresh = useRefresh();
-  return useMutation({ mutationFn: dispatchDelivery, onSettled: refresh });
-}
-
-export function useCompleteDelivery(id: string) {
-  const refresh = useRefresh();
-  return useMutation({
-    mutationFn: (input: { values: TCompleteDeliveryValues; idempotencyKey: string }) =>
-      completeDelivery(id, input.values, input.idempotencyKey),
-    onSettled: refresh,
+  return useQuery({
+    queryKey: keys.detail("deliveries", deliveryId),
+    queryFn: ({ signal }) => findDelivery(deliveryId, signal),
   });
 }
 
-export function useFailDelivery(id: string) {
-  const refresh = useRefresh();
-  return useMutation({
-    mutationFn: (values: { reason: TFailureReason; note: string }) => failDelivery(id, values),
-    onSettled: refresh,
+export function useDispatchOrders(status: "PICKING" | "PACKED", enabled: boolean) {
+  const keys = useDispatchKeys();
+  return useQuery({
+    queryKey: keys.list("sales-orders", { status, for: "dispatch" }),
+    queryFn: ({ signal }) => getDispatchOrders(status, signal),
+    enabled,
   });
 }
 
-export function useRetryDelivery(id: string) {
-  const refresh = useRefresh();
-  return useMutation({
-    mutationFn: (memberId: string) => retryDelivery(id, memberId),
-    onSettled: refresh,
+export function useDeliveryOrder(salesOrderId: string | null) {
+  const keys = useDispatchKeys();
+  return useQuery({
+    queryKey: keys.custom("sales-orders", salesOrderId ?? "none", "delivery"),
+    queryFn: ({ signal }) => getDeliveryOrder(salesOrderId ?? "", signal),
+    enabled: salesOrderId !== null,
   });
 }
 
-export function useReturnDelivery(id: string) {
-  const refresh = useRefresh();
-  return useMutation({ mutationFn: () => returnDelivery(id), onSettled: refresh });
-}
-
-export function useOverrideDelivery(id: string) {
-  const refresh = useRefresh();
-  return useMutation({
-    mutationFn: (values: TOverrideValues) => overrideDelivery(id, values),
-    onSettled: refresh,
+export function useDeliveryPeople(enabled: boolean) {
+  const keys = useDispatchKeys();
+  return useQuery({
+    queryKey: keys.list("members", { role: "STAFF", for: "dispatch" }),
+    queryFn: ({ signal }) => getDeliveryPeople(signal),
+    enabled,
   });
 }
 
-// No query: a code must not be cached or refetched. The caller keeps it in state while it shows.
-export function useReissueCode(id: string) {
-  return useMutation({ mutationFn: () => reissueCode(id), gcTime: 0 });
+// Every delivery change moves orders, stock and money, so the company's data is read again. The
+// refusals are written beside the button that was pressed.
+function useDeliveryMutation<TInput>(mutationFn: (input: TInput) => Promise<void>) {
+  const client = useQueryClient();
+  const keys = useDispatchKeys();
+  return useMutation({
+    mutationFn,
+    meta: { showsErrorInPlace: true },
+    onSuccess: () => client.invalidateQueries({ queryKey: keys.root }),
+  });
+}
+
+export function useAssignDelivery() {
+  return useDeliveryMutation(assignDelivery);
+}
+
+export function useRetryDelivery() {
+  return useDeliveryMutation(retryDelivery);
+}
+
+export function useSendOutDelivery() {
+  return useDeliveryMutation(sendOutDelivery);
+}
+
+export function useCompleteDelivery() {
+  return useDeliveryMutation(completeDelivery);
+}
+
+export function useFailDelivery() {
+  return useDeliveryMutation(failDelivery);
 }
