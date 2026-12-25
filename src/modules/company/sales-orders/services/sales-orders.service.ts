@@ -2,13 +2,20 @@ import { z } from "zod";
 import { env } from "@/configs/env_config";
 import { apiClient } from "@/lib/apiClient";
 import { ApiError } from "@/lib/apiError";
-import { loadMockCommand, loadMockRecords } from "@/lib/mockAdapter";
+import { loadMockRecords } from "@/lib/mockAdapter";
 import type { TApiResult, TOffsetMeta } from "@/types/api/envelope";
 import {
+  deliveryAttemptSchema,
+  orderShopSchema,
   productLookupSchema,
+  productStockSchema,
   salesOrderDetailSchema,
   salesOrderRowSchema,
+  type TDeliveryAttempt,
+  type TOrderPageQuery,
+  type TOrderShop,
   type TProductLookup,
+  type TProductStock,
   type TSalesOrderDetail,
   type TSalesOrderFilters,
   type TSalesOrderFormValues,
@@ -19,21 +26,33 @@ const PAGE_SIZE = 20;
 
 export type TSalesOrderListParams = TSalesOrderFilters & { page: number };
 
-// Mock only: the real server filters, so this mirrors the filters of the page.
+// One page of the list screen.
+export async function getOrderPage(
+  params: TOrderPageQuery,
+  signal?: AbortSignal,
+): Promise<TApiResult<TSalesOrderRow[], TOffsetMeta>> {
+  const { search, warehouseId, status, overdue, page, limit } = params;
+  return apiClient<TSalesOrderRow[], TOffsetMeta>("/sales-orders", {
+    query: {
+      page,
+      limit,
+      search: search.trim() || undefined,
+      warehouseId: warehouseId || undefined,
+      status,
+      due: overdue ? "overdue" : undefined,
+      sortBy: "createdAt",
+      sortOrder: "desc",
+    },
+    signal,
+    schema: z.array(salesOrderRowSchema),
+  });
+}
+
+// Mock only, for the screens of a later step that still page through everything.
 function matches(row: TSalesOrderRow, filters: TSalesOrderFilters) {
   if (filters.warehouseId !== "all" && row.warehouse.id !== filters.warehouseId) return false;
   if (filters.status !== "all" && row.status !== filters.status) return false;
   if (filters.due === "overdue" && !row.isOverdue) return false;
-  if (
-    filters.due === "today" &&
-    row.requestedDeliveryDate !== new Date().toISOString().slice(0, 10)
-  ) {
-    return false;
-  }
-  if (filters.rep === "phone" && row.salesRep) return false;
-  if (filters.rep !== "all" && filters.rep !== "phone" && row.salesRep?.id !== filters.rep) {
-    return false;
-  }
   const needle = filters.query.trim().toLowerCase();
   return !needle || `${row.soNumber} ${row.shop.name}`.toLowerCase().includes(needle);
 }
@@ -58,8 +77,6 @@ export async function getSalesOrders(
       warehouseId: filters.warehouseId === "all" ? undefined : filters.warehouseId,
       status: filters.status === "all" ? undefined : filters.status,
       due: filters.due === "all" ? undefined : filters.due,
-      salesRepId: filters.rep === "all" || filters.rep === "phone" ? undefined : filters.rep,
-      phoneOrders: filters.rep === "phone" ? true : undefined,
     },
     signal,
     schema: z.array(salesOrderRowSchema),
@@ -85,71 +102,110 @@ export async function getSalesOrder(id: string, signal?: AbortSignal): Promise<T
   ).data;
 }
 
-// The order form's product picker: sellable pieces and the selling price.
-export async function getProductLookup(signal?: AbortSignal): Promise<TProductLookup[]> {
-  if (env.apiMocks) {
-    const { loadMock } = await import("@/lib/mockAdapter");
-    return (await loadMock<TProductLookup[]>("products.lookup")).data;
-  }
+export async function getDeliveryAttempts(
+  salesOrderId: string,
+  signal?: AbortSignal,
+): Promise<TDeliveryAttempt[]> {
+  return (
+    await apiClient<TDeliveryAttempt[]>("/deliveries", {
+      query: { salesOrderId, limit: 20, sortBy: "createdAt", sortOrder: "asc" },
+      signal,
+      schema: z.array(deliveryAttemptSchema),
+    })
+  ).data;
+}
+
+// What can be sold from one warehouse, with the selling price.
+export async function getProductLookup(
+  params: { warehouseId: string; search: string },
+  signal?: AbortSignal,
+): Promise<TProductLookup[]> {
   return (
     await apiClient<TProductLookup[]>("/products/lookup", {
-      query: { limit: 200 },
+      query: {
+        warehouseId: params.warehouseId,
+        search: params.search.trim() || undefined,
+        // The most one call gives.
+        limit: 200,
+      },
       signal,
       schema: z.array(productLookupSchema),
     })
   ).data;
 }
 
-export async function createSalesOrder(values: TSalesOrderFormValues): Promise<void> {
-  if (env.apiMocks) {
-    await loadMockCommand("sales-orders.create");
-    return;
-  }
-  await apiClient("/sales-orders", { method: "POST", body: values });
+// Only the owner and managers get a buying price; it warns about selling below cost.
+export async function getBuyingPrice(
+  productId: string,
+  signal?: AbortSignal,
+): Promise<string | null> {
+  const schema = z.object({ buyingPrice: z.string().nullable() });
+  return (await apiClient<z.infer<typeof schema>>(`/products/${productId}`, { signal, schema }))
+    .data.buyingPrice;
 }
 
-type TCommand = "confirm" | "reduce" | "cancel" | "start-picking";
+export async function getShopChoices(search: string, signal?: AbortSignal): Promise<TOrderShop[]> {
+  return (
+    await apiClient<TOrderShop[]>("/shops", {
+      query: { search: search.trim() || undefined, limit: 50, sortBy: "name", sortOrder: "asc" },
+      signal,
+      schema: z.array(orderShopSchema),
+    })
+  ).data;
+}
+
+export async function getShop(shopId: string, signal?: AbortSignal): Promise<TOrderShop> {
+  return (await apiClient<TOrderShop>(`/shops/${shopId}`, { signal, schema: orderShopSchema }))
+    .data;
+}
+
+export async function getProductStock(
+  productId: string,
+  signal?: AbortSignal,
+): Promise<TProductStock> {
+  return (
+    await apiClient<TProductStock>(`/inventory/products/${productId}`, {
+      signal,
+      schema: productStockSchema,
+    })
+  ).data;
+}
+
+// The same key for the same order makes a double press create one order only.
+export async function createSalesOrder(
+  values: TSalesOrderFormValues,
+  idempotencyKey: string,
+): Promise<TSalesOrderDetail> {
+  return (
+    await apiClient<TSalesOrderDetail>("/sales-orders", {
+      method: "POST",
+      body: values,
+      idempotencyKey,
+      schema: salesOrderDetailSchema,
+    })
+  ).data;
+}
 
 export type TOrderCommandInput =
-  | { command: "confirm"; creditOverrideReason?: string }
-  | { command: "reduce"; lines: { salesOrderItemId: string; quantityOrdered: number }[] }
-  | { command: "cancel"; reason: string }
-  | { command: "start-picking" };
+  { command: "confirm"; creditOverrideReason?: string } | { command: "cancel"; reason: string };
 
-const commandMocks: Record<TCommand, string> = {
-  confirm: "sales-orders.confirm",
-  reduce: "sales-orders.reduce",
-  cancel: "sales-orders.cancel",
-  "start-picking": "sales-orders.start-picking",
-};
-
-export async function runSalesOrderCommand(id: string, input: TOrderCommandInput): Promise<void> {
-  if (env.apiMocks) {
-    await loadMockCommand(commandMocks[input.command]);
-    return;
-  }
+export async function runSalesOrderCommand(
+  id: string,
+  input: TOrderCommandInput,
+): Promise<TSalesOrderDetail> {
   const { command, ...body } = input;
-  await apiClient(`/sales-orders/${id}/${command}`, {
-    method: "POST",
-    body: Object.keys(body).length > 0 ? body : undefined,
-  });
-}
-
-// Assigns the delivery to a staff member; the backend creates the delivery record.
-export async function assignDelivery(id: string, assignedToMemberId: string): Promise<void> {
-  if (env.apiMocks) {
-    await loadMockCommand("sales-orders.deliveries.create");
-    return;
-  }
-  await apiClient(`/sales-orders/${id}/deliveries`, {
-    method: "POST",
-    body: { assignedToMemberId },
-  });
+  return (
+    await apiClient<TSalesOrderDetail>(`/sales-orders/${id}/${command}`, {
+      method: "POST",
+      body,
+      schema: salesOrderDetailSchema,
+    })
+  ).data;
 }
 
 export type TStaffMember = { id: string; name: string };
 
-// Staff who can deliver an order. Needs `GET /members?role=STAFF`.
+// Staff who can deliver or count. Used by screens of other modules.
 export async function getStaffMembers(signal?: AbortSignal): Promise<TStaffMember[]> {
   if (env.apiMocks) {
     const { data } = await loadMockRecords<TStaffMember & { role: string; status: string }>(

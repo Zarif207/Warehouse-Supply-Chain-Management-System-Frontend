@@ -1,9 +1,7 @@
 import { z } from "zod";
-import { deliverySchema } from "@/modules/company/dispatch/dispatch.types";
 import { moneySchema, refSchema } from "@/types/api/common";
 
-// Status names come from the PRD "Order statuses" table, in the backend's uppercase form. A failed
-// delivery has no order status: the failure shows from the latest delivery (Q20).
+// Status names come from the PRD "Order statuses" table, in the backend's uppercase form.
 export const salesOrderStatuses = [
   "PENDING",
   "CONFIRMED",
@@ -12,12 +10,13 @@ export const salesOrderStatuses = [
   "OUT_FOR_DELIVERY",
   "DELIVERED",
   "PARTLY_DELIVERED",
+  "DELIVERY_FAILED",
   "RETURNED",
   "CANCELLED",
 ] as const;
 export type TSalesOrderStatus = (typeof salesOrderStatuses)[number];
 
-// Three stored states; OVERDUE is derived from `isOverdue` (F3).
+// Three stored states; OVERDUE is derived from `isOverdue`.
 export const paymentStatuses = ["UNPAID", "PARTLY_PAID", "PAID"] as const;
 export type TPaymentStatus = (typeof paymentStatuses)[number];
 
@@ -94,12 +93,19 @@ const shopDetailSchema = refSchema.extend({
   balance: moneySchema,
 });
 
+// The newest delivery attempt of the order, when there is one.
+const deliverySummarySchema = z.object({
+  id: z.string(),
+  status: z.string(),
+  attemptNo: z.number(),
+});
+
 export const salesOrderDetailSchema = salesOrderRowSchema.extend({
   shop: shopDetailSchema,
   deliveryAddress: z.string().nullable(),
   notes: z.string().nullable(),
   items: z.array(salesOrderItemSchema),
-  delivery: deliverySchema.nullable(),
+  delivery: deliverySummarySchema.nullable(),
   invoices: z.array(
     z.object({
       id: z.string(),
@@ -121,7 +127,20 @@ export const salesOrderDetailSchema = salesOrderRowSchema.extend({
 });
 export type TSalesOrderDetail = z.infer<typeof salesOrderDetailSchema>;
 
-// A row of `GET /products/lookup`, used by the order form.
+// A row of `GET /deliveries?salesOrderId=`: one try to bring the order to the shop.
+export const deliveryAttemptSchema = z.object({
+  id: z.string(),
+  attemptNo: z.number(),
+  assignedTo: refSchema.nullable(),
+  status: z.string(),
+  dispatchedAt: z.string().nullable(),
+  completedAt: z.string().nullable(),
+  failureReason: z.string().nullable(),
+  note: z.string().nullable(),
+});
+export type TDeliveryAttempt = z.infer<typeof deliveryAttemptSchema>;
+
+// A row of `GET /products/lookup`.
 export const productLookupSchema = z.object({
   id: z.string(),
   name: z.string(),
@@ -133,6 +152,45 @@ export const productLookupSchema = z.object({
 });
 export type TProductLookup = z.infer<typeof productLookupSchema>;
 
+// A shop as the order pages need it, from `GET /shops` and `GET /shops/{id}`.
+export const orderShopSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  contactPerson: z.string().nullable(),
+  phone: z.string(),
+  area: z.string().nullable(),
+  address: z.string().nullable(),
+  homeWarehouse: warehouseRefSchema.nullable(),
+  creditLimit: moneySchema,
+  due: moneySchema,
+  isActive: z.boolean(),
+});
+export type TOrderShop = z.infer<typeof orderShopSchema>;
+
+// Where one product stands, shelf by shelf: `GET /inventory/products/{productId}`.
+export const productStockSchema = z.object({
+  warehouses: z.array(
+    z.object({
+      warehouse: z.object({ id: z.string() }),
+      locations: z.array(
+        z.object({
+          batch: z
+            .object({
+              id: z.string(),
+              batchNumber: z.string(),
+              expiryDate: z.string().nullable(),
+            })
+            .nullable(),
+          shelf: z.object({ id: z.string(), code: z.string(), type: z.string() }),
+          onHand: z.number(),
+          reserved: z.number(),
+        }),
+      ),
+    }),
+  ),
+});
+export type TProductStock = z.infer<typeof productStockSchema>;
+
 export type TSalesOrderFilters = {
   query: string;
   // A warehouse id, or "all".
@@ -141,15 +199,25 @@ export type TSalesOrderFilters = {
   due: string;
   // A member id, "phone" or "all".
   rep: string;
-  // A status, or "all". The board loads the five working statuses.
+  // A status, or "all".
   status: string;
 };
 
-// Body of `POST /sales-orders`. `discount` and `unitSellingPrice` are for managers only (F2).
+// What one page of the sales order list asks for.
+export type TOrderPageQuery = {
+  search: string;
+  warehouseId: string;
+  status?: TSalesOrderStatus;
+  overdue: boolean;
+  page: number;
+  limit: number;
+};
+
+// Body of `POST /sales-orders`. The price and the discount are for the owner and managers only.
 export type TSalesOrderFormValues = {
   shopId: string;
   warehouseId: string;
-  requestedDeliveryDate: string;
+  requestedDeliveryDate?: string;
   discountType?: "PERCENT" | "AMOUNT";
   discountValue?: string;
   lines: { productId: string; quantityOrdered: number; unitSellingPrice?: string }[];

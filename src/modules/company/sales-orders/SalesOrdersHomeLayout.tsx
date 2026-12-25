@@ -1,11 +1,14 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import { Suspense, use } from "react";
-import { AccessDenied } from "@/components/AccessDenied";
+import { Link } from "@/components/navigation/Link";
 import { PageHeader } from "@/components/PageHeader";
+import { PageBody } from "@/components/Panel";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
-import { SalesOrdersSection } from "./sections/SalesOrdersSection";
+import { OrdersSection } from "./sections/OrdersSection";
 
 type TSalesOrdersHomeLayoutProps = {
   params: Promise<{ companySlug: string }>;
@@ -15,39 +18,50 @@ export function SalesOrdersHomeLayout(props: TSalesOrdersHomeLayoutProps) {
   const { params } = props;
 
   return (
-    <Suspense fallback={<SalesOrdersSkeleton />}>
-      <SalesOrdersContent params={params} />
-    </Suspense>
+    <PageBody>
+      <Suspense fallback={<SalesOrdersSkeleton />}>
+        <SalesOrdersContent params={params} />
+      </Suspense>
+    </PageBody>
   );
 }
 
 function SalesOrdersContent(props: TSalesOrdersHomeLayoutProps) {
   const { params } = props;
   const { companySlug } = use(params);
-  const { role, permissions } = useWorkspaceSession();
-
-  // Staff see sales orders only when they have the SR permission to enter them.
-  const canEnter = role !== "staff" || permissions.includes("take-sales-orders");
-  if (!canEnter) {
-    return <AccessDenied backHref={`/workspace/${companySlug}/dashboard`} />;
-  }
+  const { role, membership } = useWorkspaceSession();
+  const base = `/workspace/${companySlug}`;
+  // Staff enter orders only with the "Take sales orders" permission (PRD, Roles).
+  const canEnter = role !== "staff" || membership.permissions.isSalesRep;
 
   return (
-    <div className="flex flex-col gap-8">
+    <>
       <PageHeader
         title="Sales orders"
-        description="Stock is reserved the moment an order is confirmed. A Pending order reserves nothing."
+        actions={
+          canEnter ? (
+            <Button asChild>
+              <Link href={`${base}/sales-orders/new`}>
+                <Plus aria-hidden="true" />
+                New order
+              </Link>
+            </Button>
+          ) : undefined
+        }
       />
-      <SalesOrdersSection companySlug={companySlug} />
-    </div>
+      <Suspense fallback={<Skeleton className="h-96 w-full rounded-md" />}>
+        <OrdersSection base={base} canEnter={canEnter} />
+      </Suspense>
+    </>
   );
 }
 
 function SalesOrdersSkeleton() {
   return (
-    <div className="flex flex-col gap-4" aria-hidden="true">
-      <Skeleton className="h-14 w-full" />
-      <Skeleton className="h-96 w-full" />
+    <div className="flex flex-col gap-5" aria-hidden="true">
+      <Skeleton className="h-28 w-full rounded-md" />
+      <Skeleton className="h-20 w-full rounded-md" />
+      <Skeleton className="h-96 w-full rounded-md" />
     </div>
   );
 }
