@@ -44,3 +44,9 @@ export const shops = [
 ].map(([name, contact, area, limit, days, owes, note]) => ({ name, contact, area, limit, days, owes, note, cell: who(name, area), left: limit - owes }));
 export const shelves = { 'A-01': [1394, 402, 90, 0], 'A-02': [324, 990, 581, 450], 'A-03': [584, 705, 0, 414], 'A-04': [823, 594, 713, 808] };
 export { st, bdt, num, av };
+// name, role, warehouse, status, approval limit, last active, open tasks, cash to hand over, invitation
+export const team = [
+  ['Shakil', 'Owner', 'All warehouses', 'ACTIVE', null, '10 min ago', 3, 0], ['Sadia', 'Manager', 'Dhaka', 'ACTIVE', 3000, 'Now', 4, 0], ['Imran', 'Manager', 'Chattogram', 'ACTIVE', 50000, '1 hour ago', 2, 0], ['Jamal', 'Staff', 'Dhaka', 'ACTIVE', null, 'Now', 6, 1000],
+  ['Rafi', 'Staff', 'Dhaka', 'ACTIVE', null, '20 min ago', 2, 0], ['Nasima', 'Staff', 'Dhaka', 'ACTIVE', null, '35 min ago', 5, 0], ['Lima', 'Staff', 'Dhaka', 'ACTIVE', null, 'Yesterday', 1, 0], ['Babul', 'Staff', 'Chattogram', 'ACTIVE', null, '2 hours ago', 1, 0],
+  ['Mitu', 'Staff', 'Dhaka', 'INVITED', null, '', 0, 0, 'Link works until 24 Dec'], ['Kajol', 'Staff', 'Chattogram', 'EXPIRED', null, '', 0, 0, 'Link expired 14 Dec'], ['Habib', 'Staff', 'Chattogram', 'INACTIVE', null, '3 Nov', 0, 0],
+].map(([name, role, wh, status, limit, seen, tasks, cash, inv]) => ({ name, role, wh, status, limit, seen, tasks, cash, inv, email: `${name.toLowerCase()}@example.com`, st: st(status), cell: who(name, `${name.toLowerCase()}@example.com`, 36) }));

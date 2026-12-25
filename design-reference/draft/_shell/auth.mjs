@@ -1,6 +1,6 @@
 // Signed-out pages have no app shell. These four frames keep them one family with the home page hero.
 // Frame n is always variation n, so one choice can hold for every signed-out page.
-import { art, i, logo, btn, fld } from './kit.mjs';
+import { art, i, logo, btn, fld, av, steps } from './kit.mjs';
 const DOT = 'background:#222 radial-gradient(#3a3a3a 1px,transparent 1.3px) 0 0/18px 18px;color:#fff';
 export const chipW = (ic, a, b, st = '') => `<span class="r g10 float" style="background:#fff;color:#222;border-radius:14px;padding:10px 16px 10px 10px;${st}"><span class="ico" style="width:36px;height:36px;background:#FF385C;color:#fff">${i(ic, 18)}</span><span class="c"><b class="b6 f14 nw">${a}</b><span class="f12 mut nw">${b}</span></span></span>`;
 const foot = '<span class="f13 mut">© 2026 StockFlow</span>';
@@ -18,3 +18,7 @@ export const strength = (ok = 4) => `<div class="r g6">${[0, 1, 2, 3].map((k) =>
 export const pass = (label = 'Password', v = '••••••••••••••', o = {}) => fld(label, v, { cls: 'lg', icon: 'lock', end: `<span class="mut">${i('eye', 18)}</span>`, ...o });
 export const mailF = (v, o = {}) => fld('Email', v, { cls: 'lg', icon: 'mail', ...o });
 export const big = (l, ic = '') => btn(l, 'p lg full', ic);
+// Setup pages: logged in, but no company menu yet. One slim header with the five steps.
+
+export const setupHead = (at) => `<header class="r jb no bgw bb" style="height:76px;padding:0 40px;gap:48px">${logo(32)}<div style="width:760px">${steps(['Company', 'Warehouse', 'Team', 'Opening stock'], at)}</div><span class="r g10">${av('Shakil', 34)}<span class="mut b5">Log out</span></span></header>`;
+export const setup = (at, body, foot = '') => `<div class="c" style="width:1440px;height:900px;background:#f7f7f7">${setupHead(at)}<div class="c grow" style="min-height:0">${body}</div>${foot ? `<div class="r jb no bgw bt" style="height:80px;padding:0 40px">${foot}</div>` : ''}</div>`;
