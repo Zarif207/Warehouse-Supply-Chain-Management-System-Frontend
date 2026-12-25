@@ -1,0 +1,449 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&display=swap">
+<style>*{box-sizing:border-box;margin:0;padding:0}html,body{width:1920px;height:1738px;overflow:hidden}
+body{background:#0b0b0d;color:#f4f4f5;font-family:Inter,sans-serif;padding:48px}
+.hd{height:96px;display:flex;gap:24px;align-items:flex-start}.hd h1{font-size:30px;font-weight:600;letter-spacing:-.02em}.hd p{margin-top:6px;font-size:14px;color:rgba(244,244,245,.6);max-width:1300px;line-height:1.45}
+.hd img{height:72px;border-radius:10px;border:1px solid rgba(255,255,255,.15);margin-left:auto}
+.g{display:grid;grid-template-columns:repeat(3,596px);gap:18px}
+.c .f{width:596px;height:339px;overflow:hidden;border-radius:14px;border:1px solid rgba(255,255,255,.12)}
+.c iframe{width:1440px;height:820px;border:0;transform:scale(0.41388888888888886);transform-origin:0 0}
+.c .l{height:34px;display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(244,244,245,.85)}.c .l b{font:400 11px 'JetBrains Mono';color:#ee0000;letter-spacing:.12em}</style>
+<div class="hd"><div><h1>Website hero — round 4, built on the three.js studio render</h1><p>The container is our own render (design-reference/assets/container-render.png): geometry generated in three.js, lit with a CC0 Poly Haven HDRI, surface detail from CC0 scanned PBR maps, brand red kept as the albedo. Nothing is taken from another studio’s artwork. The PNG carries a baked contact shadow, so it reads best on light surfaces; on the dark variants the shadow all but disappears, which is why those stage the object differently.</p></div></div>
+<div class="g"><div class="c"><div class="f"><iframe srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base href=&quot;file:///E:/Projects/warehouse-management/Warehouse-Supply-Chain-Management-System-Frontend/design-reference/source/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box;margin:0;padding:0}html,body{width:1440px;height:820px;overflow:hidden}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#222222;background:#ffffff}
+    h1{font-weight:700;letter-spacing:-.022em;line-height:1.06;font-size:58px}
+    .lead{font-size:18px;line-height:1.55;max-width:34em}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:500;border:1px solid #dddddd;border-radius:999px;padding:7px 16px}
+    .eyebrow.dk{border-color:rgb(255 255 255/.22);background:rgb(255 255 255/.08);color:#f7d4d6}
+    .dot{width:8px;height:8px;border-radius:999px;background:#ee0000;flex:none}
+    .btns{display:flex;gap:12px;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 28px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;white-space:nowrap}
+    .fill{background:#ee0000;color:#fff}
+    .ghost{background:#ffffff;color:#222222;border:1px solid #dddddd}
+    .white{background:#fff;color:#222222}
+    .ghost-dark{background:transparent;color:#fff;border:1px solid rgb(255 255 255/.32)}
+    .ul{background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C45 3 95 2 128 6s52 5 69-1' fill='none' stroke='%23EE0000' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E&quot;) 0 100% / 100% 0.3em no-repeat;padding-bottom:.14em}
+    .trial{font-size:16px;font-weight:700;color:#ee0000}
+    ul{list-style:none}
+    .proofs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .proofs b{display:block;font-size:16px;font-weight:600;margin-bottom:4px}
+    .proofs span{font-size:14px;line-height:1.43;color:#6a6a6a}
+    .can{display:block;width:100%;height:100%;object-fit:contain}
+    .chip{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#222222;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;box-shadow:0 0 0 1px rgb(0 0 0/2%),0 2px 6px rgb(0 0 0/4%),0 4px 8px rgb(0 0 0/10%)}
+    .chip i{width:8px;height:8px;border-radius:999px;background:#ee0000;flex:none}
+    .meta{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#929292}
+    .dots{background-image:radial-gradient(rgb(248 113 113/16%) 1px,transparent 1px);background-size:26px 26px}
+    .tint{color:#f7d4d6}
+    .sec{height:820px;position:relative;overflow:hidden}
+    .col{display:flex;flex-direction:column;align-items:flex-start}
+  .h{background:#ffffff;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:0 88px}
+        .l{gap:22px}
+        .lead{color:#3f3f3f}
+        .proofs{border-top:1px solid #ebebeb;padding-top:22px;width:100%}
+        .r{height:460px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;section class=&quot;sec h&quot;&gt;
+        &lt;div class=&quot;col l&quot;&gt;
+          &lt;p class=&quot;eyebrow &quot;&gt;&lt;i class=&quot;dot&quot;&gt;&lt;/i&gt;Warehouse and supply chain, live&lt;/p&gt;
+          &lt;h1&gt;From supplier to doorstep,&lt;br&gt;&lt;span class=&quot;&quot;&gt;every case &lt;span class=&quot;ul&quot;&gt;in sight.&lt;/span&gt;&lt;/span&gt;&lt;/h1&gt;
+          &lt;p class=&quot;lead&quot;&gt;Purchase orders, receiving, shelves, picking, transfers and delivery in one system. The batch that expires first ships first, and the reorder planner warns you before shelves go empty.&lt;/p&gt;
+          &lt;div class=&quot;btns&quot;&gt;&lt;a class=&quot;btn fill&quot; href=&quot;#&quot;&gt;Start free trial&lt;/a&gt;&lt;a class=&quot;btn ghost&quot; href=&quot;#&quot;&gt;Explore the live demo&lt;/a&gt;&lt;/div&gt;
+          &lt;p class=&quot;trial&quot;&gt;30-day free trial&lt;/p&gt;
+          &lt;ul class=&quot;proofs&quot;&gt;&lt;li&gt;&lt;b&gt;3 numbers&lt;/b&gt;&lt;span&gt;on hand, reserved, available&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Expiry first&lt;/b&gt;&lt;span&gt;soonest batch always ships&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Every change&lt;/b&gt;&lt;span&gt;logged, approved, locked&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;r&quot;&gt;&lt;img class=&quot;can &quot; src=&quot;../assets/container-render.png&quot; alt=&quot;&quot;&gt;&lt;/div&gt;
+      &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div><div class="l"><b>01</b>Studio split, white</div></div><div class="c"><div class="f"><iframe srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base href=&quot;file:///E:/Projects/warehouse-management/Warehouse-Supply-Chain-Management-System-Frontend/design-reference/source/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box;margin:0;padding:0}html,body{width:1440px;height:820px;overflow:hidden}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#222222;background:#ffffff}
+    h1{font-weight:700;letter-spacing:-.022em;line-height:1.06;font-size:58px}
+    .lead{font-size:18px;line-height:1.55;max-width:34em}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:500;border:1px solid #dddddd;border-radius:999px;padding:7px 16px}
+    .eyebrow.dk{border-color:rgb(255 255 255/.22);background:rgb(255 255 255/.08);color:#f7d4d6}
+    .dot{width:8px;height:8px;border-radius:999px;background:#ee0000;flex:none}
+    .btns{display:flex;gap:12px;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 28px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;white-space:nowrap}
+    .fill{background:#ee0000;color:#fff}
+    .ghost{background:#ffffff;color:#222222;border:1px solid #dddddd}
+    .white{background:#fff;color:#222222}
+    .ghost-dark{background:transparent;color:#fff;border:1px solid rgb(255 255 255/.32)}
+    .ul{background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C45 3 95 2 128 6s52 5 69-1' fill='none' stroke='%23EE0000' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E&quot;) 0 100% / 100% 0.3em no-repeat;padding-bottom:.14em}
+    .trial{font-size:16px;font-weight:700;color:#ee0000}
+    ul{list-style:none}
+    .proofs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .proofs b{display:block;font-size:16px;font-weight:600;margin-bottom:4px}
+    .proofs span{font-size:14px;line-height:1.43;color:#6a6a6a}
+    .can{display:block;width:100%;height:100%;object-fit:contain}
+    .chip{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#222222;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;box-shadow:0 0 0 1px rgb(0 0 0/2%),0 2px 6px rgb(0 0 0/4%),0 4px 8px rgb(0 0 0/10%)}
+    .chip i{width:8px;height:8px;border-radius:999px;background:#ee0000;flex:none}
+    .meta{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#929292}
+    .dots{background-image:radial-gradient(rgb(248 113 113/16%) 1px,transparent 1px);background-size:26px 26px}
+    .tint{color:#f7d4d6}
+    .sec{height:820px;position:relative;overflow:hidden}
+    .col{display:flex;flex-direction:column;align-items:flex-start}
+  .h{background:#0f0f11;display:grid;grid-template-columns:1fr 1.08fr;gap:40px;align-items:center;padding:0 88px}
+        .field{position:absolute;inset:0 0 0 46%;background:linear-gradient(140deg,#ee0000,#c50000);clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
+        .l{gap:22px;position:relative;z-index:2}
+        h1{color:#fff}.lead{color:rgb(255 255 255/.72)}
+        .r{position:relative;z-index:2;height:470px}
+        .c1{position:absolute;left:0;bottom:56px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;section class=&quot;sec h&quot;&gt;
+        &lt;div class=&quot;field&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;col l&quot;&gt;
+          &lt;p class=&quot;eyebrow dk&quot;&gt;&lt;i class=&quot;dot&quot;&gt;&lt;/i&gt;Warehouse and supply chain, live&lt;/p&gt;
+          &lt;h1&gt;From supplier to doorstep,&lt;br&gt;&lt;span class=&quot;tint&quot;&gt;every case &lt;span class=&quot;ul&quot;&gt;in sight.&lt;/span&gt;&lt;/span&gt;&lt;/h1&gt;
+          &lt;p class=&quot;lead&quot;&gt;Purchase orders, receiving, shelves, picking, transfers and delivery in one system. The batch that expires first ships first, and the reorder planner warns you before shelves go empty.&lt;/p&gt;
+          &lt;div class=&quot;btns&quot;&gt;&lt;a class=&quot;btn white&quot; href=&quot;#&quot;&gt;Start free trial&lt;/a&gt;&lt;a class=&quot;btn ghost-dark&quot; href=&quot;#&quot;&gt;Explore the live demo&lt;/a&gt;&lt;/div&gt;
+          &lt;p class=&quot;trial tint&quot;&gt;30-day free trial&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;r&quot;&gt;&lt;img class=&quot;can &quot; src=&quot;../assets/container-render-dark.png&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;chip c1&quot;&gt;&lt;i&gt;&lt;/i&gt;Dock 1 · PO-1042 unloading&lt;/span&gt;&lt;/div&gt;
+      &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div><div class="l"><b>02</b>Red field, object on top</div></div><div class="c"><div class="f"><iframe srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base href=&quot;file:///E:/Projects/warehouse-management/Warehouse-Supply-Chain-Management-System-Frontend/design-reference/source/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box;margin:0;padding:0}html,body{width:1440px;height:820px;overflow:hidden}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#222222;background:#ffffff}
+    h1{font-weight:700;letter-spacing:-.022em;line-height:1.06;font-size:58px}
+    .lead{font-size:18px;line-height:1.55;max-width:34em}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:500;border:1px solid #dddddd;border-radius:999px;padding:7px 16px}
+    .eyebrow.dk{border-color:rgb(255 255 255/.22);background:rgb(255 255 255/.08);color:#f7d4d6}
+    .dot{width:8px;height:8px;border-radius:999px;background:#ee0000;flex:none}
+    .btns{display:flex;gap:12px;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 28px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;white-space:nowrap}
+    .fill{background:#ee0000;color:#fff}
+    .ghost{background:#ffffff;color:#222222;border:1px solid #dddddd}
+    .white{background:#fff;color:#222222}
+    .ghost-dark{background:transparent;color:#fff;border:1px solid rgb(255 255 255/.32)}
+    .ul{background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C45 3 95 2 128 6s52 5 69-1' fill='none' stroke='%23EE0000' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E&quot;) 0 100% / 100% 0.3em no-repeat;padding-bottom:.14em}
+    .trial{font-size:16px;font-weight:700;color:#ee0000}
+    ul{list-style:none}
+    .proofs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .proofs b{display:block;font-size:16px;font-weight:600;margin-bottom:4px}
+    .proofs span{font-size:14px;line-height:1.43;color:#6a6a6a}
+    .can{display:block;width:100%;height:100%;object-fit:contain}
+    .chip{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#222222;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;box-shadow:0 0 0 1px rgb(0 0 0/2%),0 2px 6px rgb(0 0 0/4%),0 4px 8px rgb(0 0 0/10%)}
+    .chip i{width:8px;height:8px;border-radius:999px;background:#ee0000;flex:none}
+    .meta{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#929292}
+    .dots{background-image:radial-gradient(rgb(248 113 113/16%) 1px,transparent 1px);background-size:26px 26px}
+    .tint{color:#f7d4d6}
+    .sec{height:820px;position:relative;overflow:hidden}
+    .col{display:flex;flex-direction:column;align-items:flex-start}
+  .h{background:#f7f7f7;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:0 88px}
+        .gt{position:absolute;right:56px;top:104px;font-size:150px;font-weight:900;letter-spacing:-.05em;color:rgb(34 34 34/5%);line-height:1;pointer-events:none}
+        .l{gap:22px;position:relative;z-index:2}
+        .lead{color:#3f3f3f}
+        .proofs{border-top:1px solid #dddddd;padding-top:22px;width:100%}
+        .r{position:relative;z-index:2;height:470px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;section class=&quot;sec h&quot;&gt;
+        &lt;span class=&quot;gt&quot;&gt;STOCKFLOW&lt;/span&gt;
+        &lt;div class=&quot;col l&quot;&gt;
+          &lt;p class=&quot;eyebrow &quot;&gt;&lt;i class=&quot;dot&quot;&gt;&lt;/i&gt;Warehouse and supply chain, live&lt;/p&gt;
+          &lt;h1&gt;From supplier to doorstep,&lt;br&gt;&lt;span class=&quot;&quot;&gt;every case &lt;span class=&quot;ul&quot;&gt;in sight.&lt;/span&gt;&lt;/span&gt;&lt;/h1&gt;
+          &lt;p class=&quot;lead&quot;&gt;Purchase orders, receiving, shelves, picking, transfers and delivery in one system. The batch that expires first ships first, and the reorder planner warns you before shelves go empty.&lt;/p&gt;
+          &lt;div class=&quot;btns&quot;&gt;&lt;a class=&quot;btn fill&quot; href=&quot;#&quot;&gt;Start free trial&lt;/a&gt;&lt;a class=&quot;btn ghost&quot; href=&quot;#&quot;&gt;Explore the live demo&lt;/a&gt;&lt;/div&gt;
+          &lt;p class=&quot;trial&quot;&gt;30-day free trial&lt;/p&gt;
+          &lt;ul class=&quot;proofs&quot;&gt;&lt;li&gt;&lt;b&gt;3 numbers&lt;/b&gt;&lt;span&gt;on hand, reserved, available&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Expiry first&lt;/b&gt;&lt;span&gt;soonest batch always ships&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Every change&lt;/b&gt;&lt;span&gt;logged, approved, locked&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;r&quot;&gt;&lt;img class=&quot;can &quot; src=&quot;../assets/container-render.png&quot; alt=&quot;&quot;&gt;&lt;/div&gt;
+      &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div><div class="l"><b>03</b>Ghost type behind</div></div><div class="c"><div class="f"><iframe srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base href=&quot;file:///E:/Projects/warehouse-management/Warehouse-Supply-Chain-Management-System-Frontend/design-reference/source/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box;margin:0;padding:0}html,body{width:1440px;height:820px;overflow:hidden}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#222222;background:#ffffff}
+    h1{font-weight:700;letter-spacing:-.022em;line-height:1.06;font-size:58px}
+    .lead{font-size:18px;line-height:1.55;max-width:34em}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:500;border:1px solid #dddddd;border-radius:999px;padding:7px 16px}
+    .eyebrow.dk{border-color:rgb(255 255 255/.22);background:rgb(255 255 255/.08);color:#f7d4d6}
+    .dot{width:8px;height:8px;border-radius:999px;background:#ee0000;flex:none}
+    .btns{display:flex;gap:12px;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 28px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;white-space:nowrap}
+    .fill{background:#ee0000;color:#fff}
+    .ghost{background:#ffffff;color:#222222;border:1px solid #dddddd}
+    .white{background:#fff;color:#222222}
+    .ghost-dark{background:transparent;color:#fff;border:1px solid rgb(255 255 255/.32)}
+    .ul{background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C45 3 95 2 128 6s52 5 69-1' fill='none' stroke='%23EE0000' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E&quot;) 0 100% / 100% 0.3em no-repeat;padding-bottom:.14em}
+    .trial{font-size:16px;font-weight:700;color:#ee0000}
+    ul{list-style:none}
+    .proofs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .proofs b{display:block;font-size:16px;font-weight:600;margin-bottom:4px}
+    .proofs span{font-size:14px;line-height:1.43;color:#6a6a6a}
+    .can{display:block;width:100%;height:100%;object-fit:contain}
+    .chip{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#222222;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;box-shadow:0 0 0 1px rgb(0 0 0/2%),0 2px 6px rgb(0 0 0/4%),0 4px 8px rgb(0 0 0/10%)}
+    .chip i{width:8px;height:8px;border-radius:999px;background:#ee0000;flex:none}
+    .meta{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#929292}
+    .dots{background-image:radial-gradient(rgb(248 113 113/16%) 1px,transparent 1px);background-size:26px 26px}
+    .tint{color:#f7d4d6}
+    .sec{height:820px;position:relative;overflow:hidden}
+    .col{display:flex;flex-direction:column;align-items:flex-start}
+  .h{background:#fff;display:flex;flex-direction:column;align-items:center;padding:56px 88px 0;gap:26px}
+        .l{gap:18px;align-items:center;text-align:center}
+        h1{font-size:54px}.lead{color:#3f3f3f;max-width:30em}
+        .stage{position:relative;width:100%;flex:1;min-height:0}
+        .can{height:100%}
+        .c1{position:absolute;left:150px;top:26px}
+        .c2{position:absolute;right:150px;top:92px}
+        .c3{position:absolute;left:250px;bottom:86px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;section class=&quot;sec h&quot;&gt;
+        &lt;div class=&quot;col l&quot;&gt;
+          &lt;p class=&quot;eyebrow &quot;&gt;&lt;i class=&quot;dot&quot;&gt;&lt;/i&gt;Warehouse and supply chain, live&lt;/p&gt;
+          &lt;h1&gt;From supplier to doorstep,&lt;br&gt;&lt;span class=&quot;&quot;&gt;every case &lt;span class=&quot;ul&quot;&gt;in sight.&lt;/span&gt;&lt;/span&gt;&lt;/h1&gt;
+          &lt;p class=&quot;lead&quot;&gt;Purchase orders, receiving, shelves, picking, transfers and delivery in one system. The batch that expires first ships first, and the reorder planner warns you before shelves go empty.&lt;/p&gt;
+          &lt;div class=&quot;btns&quot;&gt;&lt;a class=&quot;btn fill&quot; href=&quot;#&quot;&gt;Start free trial&lt;/a&gt;&lt;a class=&quot;btn ghost&quot; href=&quot;#&quot;&gt;Explore the live demo&lt;/a&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;stage&quot;&gt;&lt;img class=&quot;can &quot; src=&quot;../assets/container-render.png&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;chip c1&quot;&gt;&lt;i&gt;&lt;/i&gt;Dock 1 · PO-1042 unloading&lt;/span&gt;&lt;span class=&quot;chip c2&quot;&gt;&lt;i&gt;&lt;/i&gt;SF-07 · putting away to B-07-1&lt;/span&gt;&lt;span class=&quot;chip c3&quot;&gt;&lt;i&gt;&lt;/i&gt;Dock 2 · van loading parcels&lt;/span&gt;&lt;/div&gt;
+      &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div><div class="l"><b>04</b>Centre stage, chips around</div></div><div class="c"><div class="f"><iframe srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base href=&quot;file:///E:/Projects/warehouse-management/Warehouse-Supply-Chain-Management-System-Frontend/design-reference/source/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box;margin:0;padding:0}html,body{width:1440px;height:820px;overflow:hidden}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#222222;background:#ffffff}
+    h1{font-weight:700;letter-spacing:-.022em;line-height:1.06;font-size:58px}
+    .lead{font-size:18px;line-height:1.55;max-width:34em}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:500;border:1px solid #dddddd;border-radius:999px;padding:7px 16px}
+    .eyebrow.dk{border-color:rgb(255 255 255/.22);background:rgb(255 255 255/.08);color:#f7d4d6}
+    .dot{width:8px;height:8px;border-radius:999px;background:#ee0000;flex:none}
+    .btns{display:flex;gap:12px;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 28px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;white-space:nowrap}
+    .fill{background:#ee0000;color:#fff}
+    .ghost{background:#ffffff;color:#222222;border:1px solid #dddddd}
+    .white{background:#fff;color:#222222}
+    .ghost-dark{background:transparent;color:#fff;border:1px solid rgb(255 255 255/.32)}
+    .ul{background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C45 3 95 2 128 6s52 5 69-1' fill='none' stroke='%23EE0000' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E&quot;) 0 100% / 100% 0.3em no-repeat;padding-bottom:.14em}
+    .trial{font-size:16px;font-weight:700;color:#ee0000}
+    ul{list-style:none}
+    .proofs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .proofs b{display:block;font-size:16px;font-weight:600;margin-bottom:4px}
+    .proofs span{font-size:14px;line-height:1.43;color:#6a6a6a}
+    .can{display:block;width:100%;height:100%;object-fit:contain}
+    .chip{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#222222;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;box-shadow:0 0 0 1px rgb(0 0 0/2%),0 2px 6px rgb(0 0 0/4%),0 4px 8px rgb(0 0 0/10%)}
+    .chip i{width:8px;height:8px;border-radius:999px;background:#ee0000;flex:none}
+    .meta{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#929292}
+    .dots{background-image:radial-gradient(rgb(248 113 113/16%) 1px,transparent 1px);background-size:26px 26px}
+    .tint{color:#f7d4d6}
+    .sec{height:820px;position:relative;overflow:hidden}
+    .col{display:flex;flex-direction:column;align-items:flex-start}
+  .h{background:#eef2e8;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 0 0 88px}
+        .l{gap:22px;padding-right:32px}
+        .lead{color:#3f3f3f}
+        .proofs{border-top:1px solid rgb(34 34 34/12%);padding-top:22px;width:100%}
+        .r{height:540px;margin-right:-150px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;section class=&quot;sec h&quot;&gt;
+        &lt;div class=&quot;col l&quot;&gt;
+          &lt;p class=&quot;eyebrow &quot;&gt;&lt;i class=&quot;dot&quot;&gt;&lt;/i&gt;Warehouse and supply chain, live&lt;/p&gt;
+          &lt;h1&gt;From supplier to doorstep,&lt;br&gt;&lt;span class=&quot;&quot;&gt;every case &lt;span class=&quot;ul&quot;&gt;in sight.&lt;/span&gt;&lt;/span&gt;&lt;/h1&gt;
+          &lt;p class=&quot;lead&quot;&gt;Purchase orders, receiving, shelves, picking, transfers and delivery in one system. The batch that expires first ships first, and the reorder planner warns you before shelves go empty.&lt;/p&gt;
+          &lt;div class=&quot;btns&quot;&gt;&lt;a class=&quot;btn fill&quot; href=&quot;#&quot;&gt;Start free trial&lt;/a&gt;&lt;a class=&quot;btn ghost&quot; href=&quot;#&quot;&gt;Explore the live demo&lt;/a&gt;&lt;/div&gt;
+          &lt;p class=&quot;trial&quot;&gt;30-day free trial&lt;/p&gt;
+          &lt;ul class=&quot;proofs&quot;&gt;&lt;li&gt;&lt;b&gt;3 numbers&lt;/b&gt;&lt;span&gt;on hand, reserved, available&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Expiry first&lt;/b&gt;&lt;span&gt;soonest batch always ships&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Every change&lt;/b&gt;&lt;span&gt;logged, approved, locked&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;r&quot;&gt;&lt;img class=&quot;can &quot; src=&quot;../assets/container-render.png&quot; alt=&quot;&quot;&gt;&lt;/div&gt;
+      &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div><div class="l"><b>05</b>Bleed off the right edge</div></div><div class="c"><div class="f"><iframe srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base href=&quot;file:///E:/Projects/warehouse-management/Warehouse-Supply-Chain-Management-System-Frontend/design-reference/source/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box;margin:0;padding:0}html,body{width:1440px;height:820px;overflow:hidden}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#222222;background:#ffffff}
+    h1{font-weight:700;letter-spacing:-.022em;line-height:1.06;font-size:58px}
+    .lead{font-size:18px;line-height:1.55;max-width:34em}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:500;border:1px solid #dddddd;border-radius:999px;padding:7px 16px}
+    .eyebrow.dk{border-color:rgb(255 255 255/.22);background:rgb(255 255 255/.08);color:#f7d4d6}
+    .dot{width:8px;height:8px;border-radius:999px;background:#ee0000;flex:none}
+    .btns{display:flex;gap:12px;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 28px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;white-space:nowrap}
+    .fill{background:#ee0000;color:#fff}
+    .ghost{background:#ffffff;color:#222222;border:1px solid #dddddd}
+    .white{background:#fff;color:#222222}
+    .ghost-dark{background:transparent;color:#fff;border:1px solid rgb(255 255 255/.32)}
+    .ul{background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C45 3 95 2 128 6s52 5 69-1' fill='none' stroke='%23EE0000' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E&quot;) 0 100% / 100% 0.3em no-repeat;padding-bottom:.14em}
+    .trial{font-size:16px;font-weight:700;color:#ee0000}
+    ul{list-style:none}
+    .proofs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .proofs b{display:block;font-size:16px;font-weight:600;margin-bottom:4px}
+    .proofs span{font-size:14px;line-height:1.43;color:#6a6a6a}
+    .can{display:block;width:100%;height:100%;object-fit:contain}
+    .chip{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#222222;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;box-shadow:0 0 0 1px rgb(0 0 0/2%),0 2px 6px rgb(0 0 0/4%),0 4px 8px rgb(0 0 0/10%)}
+    .chip i{width:8px;height:8px;border-radius:999px;background:#ee0000;flex:none}
+    .meta{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#929292}
+    .dots{background-image:radial-gradient(rgb(248 113 113/16%) 1px,transparent 1px);background-size:26px 26px}
+    .tint{color:#f7d4d6}
+    .sec{height:820px;position:relative;overflow:hidden}
+    .col{display:flex;flex-direction:column;align-items:flex-start}
+  .h{background:#f7f7f7;padding:52px 72px}
+        .grid{height:100%;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1.55fr 1fr;gap:16px}
+        .cell{background:#fff;border:1px solid #ebebeb;border-radius:22px;padding:34px}
+        .head{grid-column:span 2;gap:18px;justify-content:center}
+        h1{font-size:44px}.lead{font-size:16px;color:#3f3f3f}
+        .btn{height:48px;padding:0 22px;font-size:15px}
+        .obj{grid-column:span 2;padding:20px;display:grid;place-items:center}
+        .pf,.tr{display:flex;flex-direction:column;justify-content:flex-end;gap:5px}
+        .pf b,.tr b{font-size:19px;font-weight:600}
+        .pf span,.tr span{font-size:14px;color:#6a6a6a}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;section class=&quot;sec h&quot;&gt;
+        &lt;div class=&quot;grid&quot;&gt;
+          &lt;div class=&quot;cell head col&quot;&gt;
+            &lt;p class=&quot;eyebrow &quot;&gt;&lt;i class=&quot;dot&quot;&gt;&lt;/i&gt;Warehouse and supply chain, live&lt;/p&gt;
+            &lt;h1&gt;From supplier to doorstep,&lt;br&gt;&lt;span class=&quot;&quot;&gt;every case &lt;span class=&quot;ul&quot;&gt;in sight.&lt;/span&gt;&lt;/span&gt;&lt;/h1&gt;
+            &lt;p class=&quot;lead&quot;&gt;Purchase orders, receiving, shelves, picking, transfers and delivery in one system. The batch that expires first ships first, and the reorder planner warns you before shelves go empty.&lt;/p&gt;
+            &lt;div class=&quot;btns&quot;&gt;&lt;a class=&quot;btn fill&quot; href=&quot;#&quot;&gt;Start free trial&lt;/a&gt;&lt;a class=&quot;btn ghost&quot; href=&quot;#&quot;&gt;Explore the live demo&lt;/a&gt;&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;cell obj&quot;&gt;&lt;img class=&quot;can &quot; src=&quot;../assets/container-render.png&quot; alt=&quot;&quot;&gt;&lt;/div&gt;
+          &lt;div class=&quot;cell pf&quot;&gt;&lt;b&gt;3 numbers&lt;/b&gt;&lt;span&gt;on hand, reserved, available&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;cell pf&quot;&gt;&lt;b&gt;Expiry first&lt;/b&gt;&lt;span&gt;soonest batch always ships&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;cell pf&quot;&gt;&lt;b&gt;Every change&lt;/b&gt;&lt;span&gt;logged, approved, locked&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;cell tr&quot;&gt;&lt;b class=&quot;trial&quot;&gt;30-day free trial&lt;/b&gt;&lt;span&gt;StockFlow — Inventory&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div><div class="l"><b>06</b>Bento, object tile</div></div><div class="c"><div class="f"><iframe srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base href=&quot;file:///E:/Projects/warehouse-management/Warehouse-Supply-Chain-Management-System-Frontend/design-reference/source/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box;margin:0;padding:0}html,body{width:1440px;height:820px;overflow:hidden}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#222222;background:#ffffff}
+    h1{font-weight:700;letter-spacing:-.022em;line-height:1.06;font-size:58px}
+    .lead{font-size:18px;line-height:1.55;max-width:34em}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:500;border:1px solid #dddddd;border-radius:999px;padding:7px 16px}
+    .eyebrow.dk{border-color:rgb(255 255 255/.22);background:rgb(255 255 255/.08);color:#f7d4d6}
+    .dot{width:8px;height:8px;border-radius:999px;background:#ee0000;flex:none}
+    .btns{display:flex;gap:12px;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 28px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;white-space:nowrap}
+    .fill{background:#ee0000;color:#fff}
+    .ghost{background:#ffffff;color:#222222;border:1px solid #dddddd}
+    .white{background:#fff;color:#222222}
+    .ghost-dark{background:transparent;color:#fff;border:1px solid rgb(255 255 255/.32)}
+    .ul{background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C45 3 95 2 128 6s52 5 69-1' fill='none' stroke='%23EE0000' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E&quot;) 0 100% / 100% 0.3em no-repeat;padding-bottom:.14em}
+    .trial{font-size:16px;font-weight:700;color:#ee0000}
+    ul{list-style:none}
+    .proofs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .proofs b{display:block;font-size:16px;font-weight:600;margin-bottom:4px}
+    .proofs span{font-size:14px;line-height:1.43;color:#6a6a6a}
+    .can{display:block;width:100%;height:100%;object-fit:contain}
+    .chip{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#222222;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;box-shadow:0 0 0 1px rgb(0 0 0/2%),0 2px 6px rgb(0 0 0/4%),0 4px 8px rgb(0 0 0/10%)}
+    .chip i{width:8px;height:8px;border-radius:999px;background:#ee0000;flex:none}
+    .meta{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#929292}
+    .dots{background-image:radial-gradient(rgb(248 113 113/16%) 1px,transparent 1px);background-size:26px 26px}
+    .tint{color:#f7d4d6}
+    .sec{height:820px;position:relative;overflow:hidden}
+    .col{display:flex;flex-direction:column;align-items:flex-start}
+  .h{background:#0f0f11;display:grid;grid-template-columns:1fr 1.06fr;gap:48px;align-items:center;padding:0 88px}
+        .glow{position:absolute;right:-6%;top:50%;transform:translateY(-50%);width:820px;height:820px;border-radius:999px;background:radial-gradient(circle,rgb(238 0 0/26%) 0%,rgb(238 0 0/6%) 42%,transparent 68%)}
+        .l{gap:22px;position:relative;z-index:2}
+        h1{color:#fff}.lead{color:rgb(255 255 255/.7)}
+        .r{position:relative;z-index:2;height:470px}
+        .c2{position:absolute;right:10px;top:40px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;section class=&quot;sec h&quot;&gt;
+        &lt;div class=&quot;glow&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;col l&quot;&gt;
+          &lt;p class=&quot;eyebrow dk&quot;&gt;&lt;i class=&quot;dot&quot;&gt;&lt;/i&gt;Warehouse and supply chain, live&lt;/p&gt;
+          &lt;h1&gt;From supplier to doorstep,&lt;br&gt;&lt;span class=&quot;tint&quot;&gt;every case &lt;span class=&quot;ul&quot;&gt;in sight.&lt;/span&gt;&lt;/span&gt;&lt;/h1&gt;
+          &lt;p class=&quot;lead&quot;&gt;Purchase orders, receiving, shelves, picking, transfers and delivery in one system. The batch that expires first ships first, and the reorder planner warns you before shelves go empty.&lt;/p&gt;
+          &lt;div class=&quot;btns&quot;&gt;&lt;a class=&quot;btn fill&quot; href=&quot;#&quot;&gt;Start free trial&lt;/a&gt;&lt;a class=&quot;btn ghost-dark&quot; href=&quot;#&quot;&gt;Explore the live demo&lt;/a&gt;&lt;/div&gt;
+          &lt;p class=&quot;trial&quot;&gt;30-day free trial&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;r&quot;&gt;&lt;img class=&quot;can &quot; src=&quot;../assets/container-render-dark.png&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;chip c2&quot;&gt;&lt;i&gt;&lt;/i&gt;SF-07 · putting away to B-07-1&lt;/span&gt;&lt;/div&gt;
+      &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div><div class="l"><b>07</b>Night stage, spotlight</div></div><div class="c"><div class="f"><iframe srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base href=&quot;file:///E:/Projects/warehouse-management/Warehouse-Supply-Chain-Management-System-Frontend/design-reference/source/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box;margin:0;padding:0}html,body{width:1440px;height:820px;overflow:hidden}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#222222;background:#ffffff}
+    h1{font-weight:700;letter-spacing:-.022em;line-height:1.06;font-size:58px}
+    .lead{font-size:18px;line-height:1.55;max-width:34em}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:500;border:1px solid #dddddd;border-radius:999px;padding:7px 16px}
+    .eyebrow.dk{border-color:rgb(255 255 255/.22);background:rgb(255 255 255/.08);color:#f7d4d6}
+    .dot{width:8px;height:8px;border-radius:999px;background:#ee0000;flex:none}
+    .btns{display:flex;gap:12px;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 28px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;white-space:nowrap}
+    .fill{background:#ee0000;color:#fff}
+    .ghost{background:#ffffff;color:#222222;border:1px solid #dddddd}
+    .white{background:#fff;color:#222222}
+    .ghost-dark{background:transparent;color:#fff;border:1px solid rgb(255 255 255/.32)}
+    .ul{background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C45 3 95 2 128 6s52 5 69-1' fill='none' stroke='%23EE0000' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E&quot;) 0 100% / 100% 0.3em no-repeat;padding-bottom:.14em}
+    .trial{font-size:16px;font-weight:700;color:#ee0000}
+    ul{list-style:none}
+    .proofs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .proofs b{display:block;font-size:16px;font-weight:600;margin-bottom:4px}
+    .proofs span{font-size:14px;line-height:1.43;color:#6a6a6a}
+    .can{display:block;width:100%;height:100%;object-fit:contain}
+    .chip{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#222222;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;box-shadow:0 0 0 1px rgb(0 0 0/2%),0 2px 6px rgb(0 0 0/4%),0 4px 8px rgb(0 0 0/10%)}
+    .chip i{width:8px;height:8px;border-radius:999px;background:#ee0000;flex:none}
+    .meta{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#929292}
+    .dots{background-image:radial-gradient(rgb(248 113 113/16%) 1px,transparent 1px);background-size:26px 26px}
+    .tint{color:#f7d4d6}
+    .sec{height:820px;position:relative;overflow:hidden}
+    .col{display:flex;flex-direction:column;align-items:flex-start}
+  .h{background:#fff;display:flex;flex-direction:column;padding:44px 88px 48px}
+        .top{display:flex;justify-content:space-between;border-bottom:1px solid #222222;padding-bottom:14px}
+        .body{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+        .l{gap:24px}
+        h1{font-size:60px}.lead{color:#3f3f3f}
+        .r{height:100%;max-height:430px}
+        .proofs{border-top:1px solid #ebebeb;padding-top:22px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;section class=&quot;sec h&quot;&gt;
+        &lt;div class=&quot;top&quot;&gt;&lt;span class=&quot;meta&quot;&gt;StockFlow — Inventory&lt;/span&gt;&lt;span class=&quot;meta&quot;&gt;01 — Hero&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;body&quot;&gt;
+          &lt;div class=&quot;col l&quot;&gt;
+            &lt;h1&gt;From supplier to doorstep,&lt;br&gt;&lt;span class=&quot;&quot;&gt;every case &lt;span class=&quot;ul&quot;&gt;in sight.&lt;/span&gt;&lt;/span&gt;&lt;/h1&gt;
+            &lt;p class=&quot;lead&quot;&gt;Purchase orders, receiving, shelves, picking, transfers and delivery in one system. The batch that expires first ships first, and the reorder planner warns you before shelves go empty.&lt;/p&gt;
+            &lt;div class=&quot;btns&quot;&gt;&lt;a class=&quot;btn fill&quot; href=&quot;#&quot;&gt;Start free trial&lt;/a&gt;&lt;a class=&quot;btn ghost&quot; href=&quot;#&quot;&gt;Explore the live demo&lt;/a&gt;&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;r&quot;&gt;&lt;img class=&quot;can &quot; src=&quot;../assets/container-render.png&quot; alt=&quot;&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;ul class=&quot;proofs&quot;&gt;&lt;li&gt;&lt;b&gt;3 numbers&lt;/b&gt;&lt;span&gt;on hand, reserved, available&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Expiry first&lt;/b&gt;&lt;span&gt;soonest batch always ships&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Every change&lt;/b&gt;&lt;span&gt;logged, approved, locked&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;
+      &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div><div class="l"><b>08</b>Editorial rules</div></div><div class="c"><div class="f"><iframe srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base href=&quot;file:///E:/Projects/warehouse-management/Warehouse-Supply-Chain-Management-System-Frontend/design-reference/source/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box;margin:0;padding:0}html,body{width:1440px;height:820px;overflow:hidden}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#222222;background:#ffffff}
+    h1{font-weight:700;letter-spacing:-.022em;line-height:1.06;font-size:58px}
+    .lead{font-size:18px;line-height:1.55;max-width:34em}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:500;border:1px solid #dddddd;border-radius:999px;padding:7px 16px}
+    .eyebrow.dk{border-color:rgb(255 255 255/.22);background:rgb(255 255 255/.08);color:#f7d4d6}
+    .dot{width:8px;height:8px;border-radius:999px;background:#ee0000;flex:none}
+    .btns{display:flex;gap:12px;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 28px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;white-space:nowrap}
+    .fill{background:#ee0000;color:#fff}
+    .ghost{background:#ffffff;color:#222222;border:1px solid #dddddd}
+    .white{background:#fff;color:#222222}
+    .ghost-dark{background:transparent;color:#fff;border:1px solid rgb(255 255 255/.32)}
+    .ul{background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C45 3 95 2 128 6s52 5 69-1' fill='none' stroke='%23EE0000' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E&quot;) 0 100% / 100% 0.3em no-repeat;padding-bottom:.14em}
+    .trial{font-size:16px;font-weight:700;color:#ee0000}
+    ul{list-style:none}
+    .proofs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .proofs b{display:block;font-size:16px;font-weight:600;margin-bottom:4px}
+    .proofs span{font-size:14px;line-height:1.43;color:#6a6a6a}
+    .can{display:block;width:100%;height:100%;object-fit:contain}
+    .chip{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#222222;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;box-shadow:0 0 0 1px rgb(0 0 0/2%),0 2px 6px rgb(0 0 0/4%),0 4px 8px rgb(0 0 0/10%)}
+    .chip i{width:8px;height:8px;border-radius:999px;background:#ee0000;flex:none}
+    .meta{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#929292}
+    .dots{background-image:radial-gradient(rgb(248 113 113/16%) 1px,transparent 1px);background-size:26px 26px}
+    .tint{color:#f7d4d6}
+    .sec{height:820px;position:relative;overflow:hidden}
+    .col{display:flex;flex-direction:column;align-items:flex-start}
+  .h{background:#eef2e8;display:grid;place-items:center;padding:52px 72px}
+        .card{width:100%;height:100%;background:#fff;border-radius:30px;box-shadow:0 1px 2px rgb(0 0 0/4%),0 18px 48px rgb(0 0 0/8%);display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;padding:0 64px}
+        .l{gap:20px}
+        h1{font-size:52px}.lead{font-size:17px;color:#3f3f3f}
+        .r{position:relative;height:420px}
+        .c3{position:absolute;left:10px;bottom:30px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;section class=&quot;sec h&quot;&gt;
+        &lt;div class=&quot;card&quot;&gt;
+          &lt;div class=&quot;col l&quot;&gt;
+            &lt;p class=&quot;eyebrow &quot;&gt;&lt;i class=&quot;dot&quot;&gt;&lt;/i&gt;Warehouse and supply chain, live&lt;/p&gt;
+            &lt;h1&gt;From supplier to doorstep,&lt;br&gt;&lt;span class=&quot;&quot;&gt;every case &lt;span class=&quot;ul&quot;&gt;in sight.&lt;/span&gt;&lt;/span&gt;&lt;/h1&gt;
+            &lt;p class=&quot;lead&quot;&gt;Purchase orders, receiving, shelves, picking, transfers and delivery in one system. The batch that expires first ships first, and the reorder planner warns you before shelves go empty.&lt;/p&gt;
+            &lt;div class=&quot;btns&quot;&gt;&lt;a class=&quot;btn fill&quot; href=&quot;#&quot;&gt;Start free trial&lt;/a&gt;&lt;a class=&quot;btn ghost&quot; href=&quot;#&quot;&gt;Explore the live demo&lt;/a&gt;&lt;/div&gt;
+            &lt;p class=&quot;trial&quot;&gt;30-day free trial&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;r&quot;&gt;&lt;img class=&quot;can &quot; src=&quot;../assets/container-render.png&quot; alt=&quot;&quot;&gt;&lt;span class=&quot;chip c3&quot;&gt;&lt;i&gt;&lt;/i&gt;Dock 2 · van loading parcels&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div><div class="l"><b>09</b>Wash card, raised object</div></div><div class="c"><div class="f"><iframe srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base href=&quot;file:///E:/Projects/warehouse-management/Warehouse-Supply-Chain-Management-System-Frontend/design-reference/source/&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box;margin:0;padding:0}html,body{width:1440px;height:820px;overflow:hidden}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#222222;background:#ffffff}
+    h1{font-weight:700;letter-spacing:-.022em;line-height:1.06;font-size:58px}
+    .lead{font-size:18px;line-height:1.55;max-width:34em}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:500;border:1px solid #dddddd;border-radius:999px;padding:7px 16px}
+    .eyebrow.dk{border-color:rgb(255 255 255/.22);background:rgb(255 255 255/.08);color:#f7d4d6}
+    .dot{width:8px;height:8px;border-radius:999px;background:#ee0000;flex:none}
+    .btns{display:flex;gap:12px;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 28px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;white-space:nowrap}
+    .fill{background:#ee0000;color:#fff}
+    .ghost{background:#ffffff;color:#222222;border:1px solid #dddddd}
+    .white{background:#fff;color:#222222}
+    .ghost-dark{background:transparent;color:#fff;border:1px solid rgb(255 255 255/.32)}
+    .ul{background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C45 3 95 2 128 6s52 5 69-1' fill='none' stroke='%23EE0000' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E&quot;) 0 100% / 100% 0.3em no-repeat;padding-bottom:.14em}
+    .trial{font-size:16px;font-weight:700;color:#ee0000}
+    ul{list-style:none}
+    .proofs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .proofs b{display:block;font-size:16px;font-weight:600;margin-bottom:4px}
+    .proofs span{font-size:14px;line-height:1.43;color:#6a6a6a}
+    .can{display:block;width:100%;height:100%;object-fit:contain}
+    .chip{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#222222;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;box-shadow:0 0 0 1px rgb(0 0 0/2%),0 2px 6px rgb(0 0 0/4%),0 4px 8px rgb(0 0 0/10%)}
+    .chip i{width:8px;height:8px;border-radius:999px;background:#ee0000;flex:none}
+    .meta{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#929292}
+    .dots{background-image:radial-gradient(rgb(248 113 113/16%) 1px,transparent 1px);background-size:26px 26px}
+    .tint{color:#f7d4d6}
+    .sec{height:820px;position:relative;overflow:hidden}
+    .col{display:flex;flex-direction:column;align-items:flex-start}
+  .h{background:#fff;display:grid;grid-template-columns:1.02fr 1fr;gap:48px;align-items:center;padding:0 88px}
+        .wedge{position:absolute;right:0;top:0;bottom:0;width:58%;background:#eef2e8;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)}
+        .l{gap:22px;position:relative;z-index:2}
+        .lead{color:#3f3f3f}
+        .proofs{border-top:1px solid #ebebeb;padding-top:22px;width:100%}
+        .r{position:relative;z-index:2;height:450px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;section class=&quot;sec h&quot;&gt;
+        &lt;div class=&quot;wedge&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;col l&quot;&gt;
+          &lt;p class=&quot;eyebrow &quot;&gt;&lt;i class=&quot;dot&quot;&gt;&lt;/i&gt;Warehouse and supply chain, live&lt;/p&gt;
+          &lt;h1&gt;From supplier to doorstep,&lt;br&gt;&lt;span class=&quot;&quot;&gt;every case &lt;span class=&quot;ul&quot;&gt;in sight.&lt;/span&gt;&lt;/span&gt;&lt;/h1&gt;
+          &lt;p class=&quot;lead&quot;&gt;Purchase orders, receiving, shelves, picking, transfers and delivery in one system. The batch that expires first ships first, and the reorder planner warns you before shelves go empty.&lt;/p&gt;
+          &lt;div class=&quot;btns&quot;&gt;&lt;a class=&quot;btn fill&quot; href=&quot;#&quot;&gt;Start free trial&lt;/a&gt;&lt;a class=&quot;btn ghost&quot; href=&quot;#&quot;&gt;Explore the live demo&lt;/a&gt;&lt;/div&gt;
+          &lt;ul class=&quot;proofs&quot;&gt;&lt;li&gt;&lt;b&gt;3 numbers&lt;/b&gt;&lt;span&gt;on hand, reserved, available&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Expiry first&lt;/b&gt;&lt;span&gt;soonest batch always ships&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Every change&lt;/b&gt;&lt;span&gt;logged, approved, locked&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;r&quot;&gt;&lt;img class=&quot;can &quot; src=&quot;../assets/container-render.png&quot; alt=&quot;&quot;&gt;&lt;/div&gt;
+      &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div><div class="l"><b>10</b>Red wedge, text over</div></div></div>

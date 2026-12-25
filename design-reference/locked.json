@@ -1,0 +1,24 @@
+[
+  {
+    "num": "01",
+    "section": "hero-render",
+    "variant": 9,
+    "name": "Wash card, raised object",
+    "reference": "reference/hero-render-9.png",
+    "source": "source/hero-render-variants.mjs",
+    "spec": "sections/01-hero-render.md",
+    "date": "2026-12-24",
+    "note": "Locked layout 09. Use the existing hero animation (Scene3D name=hero, the running vehicles scene) in the object slot, not the static container render."
+  },
+  {
+    "num": "02",
+    "section": "hero-full",
+    "variant": 6,
+    "name": "Oversized red stop",
+    "reference": "reference/hero-full-6.png",
+    "source": "source/hero-full-variants.mjs",
+    "spec": "sections/02-hero-full.md",
+    "date": "2026-12-25",
+    "note": "Oversized red stop — checkmarked on the round 8 sheet. Lock to design-reference/hero/v1."
+  }
+]
