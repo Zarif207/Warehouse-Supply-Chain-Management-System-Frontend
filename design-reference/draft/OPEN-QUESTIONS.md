@@ -2,7 +2,7 @@
 
 I did not stop to ask. Each line is a question I met while drawing, and the option I took. Change any of them later by naming the screen ID.
 
-**183 questions.** A ⚠ marks something the screen needs that no endpoint in `openapi/openapi.json` provides.
+**210 questions.** A ⚠ marks something the screen needs that no endpoint in `openapi/openapi.json` provides.
 
 ## Inputs and the whole run
 
@@ -211,3 +211,35 @@ I did not stop to ask. Each line is a question I met while drawing, and the opti
 | WS-19 | Recording a return from a shop (DEL-7, P1). | ⚠ no endpoint. “Record a return” is drawn but leads nowhere today. |
 | WS-19 | Why a piece is in quarantine and from whom. | ⚠ not in the answer of `GET /inventory`. The drawings take it from the receipt and the return. |
 | WS-19 | Is the mango juice returned by Karim Store sold again (D12)? | no. It is damaged, so only send back or throw away make sense. |
+
+## 04-suppliers
+
+| Screen | Question | What I drew |
+|---|---|---|
+| SU-01 | Sorting by debt (variation 2). | ⚠ the contract sorts only by name and date. The page can sort one loaded page itself. |
+| SU-01 | The total of all debts. | ⚠ not in the answer. It is the sum of all pages. |
+| SU-01 | Products on the card (variations 3 and 4). | the list gives only `productCount`; the products come from `GET /suppliers/{id}`. |
+| SU-02 | Changing a supplier later. | ⚠ no endpoint. There is no PATCH for suppliers, so a wrong phone number stays wrong. |
+| SU-02 | Switching a supplier off. | ⚠ no endpoint, although `isActive` exists. |
+| SU-03 | Due date of the debt (18 January). | worked out from the receiving day and `paymentTermsDays`. ⚠ the contract has no due date for supplier debts. |
+| SU-03 | Paying a supplier (RCV-11, P1). | ⚠ no endpoint, so no Pay button is drawn. |
+| SU-03 | Pieces on the way for each product (variation 2). | added up from the open orders on the page. |
+| SU-04 | Who may invite suppliers (D5)? | the owner only, as in the contract. |
+| SU-04 | Changing the email here. | ⚠ no endpoint. The call takes no address and a supplier cannot be edited, so the field shows the saved one. |
+| SU-04 | An email for each new order (PO-8, P1). | variation 4 mentions it. ⚠ not in the contract. |
+| SU-04 | Sending the invitation again. | the same call is used. The contract does not say what happens to the old link. |
+| SU-05 | The page does not know if the address already has a login. | ⚠ the lookup does not say it. Variations 1 and 4 start with login and offer to create one. |
+| SU-05 | The name of the other distributor. | Meghna Distributors, one of the companies on the platform. Variation 2 can show it because the person is logged in (`supplierCompanies`). |
+| SU-06 | Numbers for the other company in the picker. | ⚠ the contract gives numbers only for the open company, so no badge is drawn on Meghna Distributors. |
+| SU-06 | The day City Traders should pay (variation 3). | ⚠ payment days are not in the portal answers. |
+| SU-07 | “On the way” (variation 2). | the contract has no status for it. It means accepted and not received. |
+| SU-07 | Changing the promised day later (PO-9, P1). | ⚠ no endpoint. |
+| SU-08 | A supplier can bring only a part. | there is no partial yes. They say yes, and the rest is closed later (WM-14). |
+| SU-08 | The four reasons. | the contract takes free text. The page sends the chosen sentence. |
+| SU-08 | Changing the day after saying yes (PO-9, P1). | ⚠ no endpoint. |
+| SU-09 | Why were they broken? | ⚠ not in the portal answer. The damage note stays inside the company. |
+| SU-09 | The supplier does not agree. | ⚠ no endpoint. They have to call. |
+| SU-09 | PDF of the receipt. | ⚠ no endpoint. The browser can print the page. |
+| SU-10 | List of payments (RCV-11, P1). | ⚠ no endpoint. All four variations show the empty place where payments will stand, because no payment to a supplier exists in the worked example. |
+| SU-10 | Paid amount for each order. | ⚠ not in the portal answer. |
+| SU-10 | Phone number of City Traders (variation 4). | ⚠ not in the portal answer. |
