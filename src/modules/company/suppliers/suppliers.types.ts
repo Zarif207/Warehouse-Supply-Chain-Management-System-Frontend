@@ -1,20 +1,20 @@
 import { z } from "zod";
 import { moneySchema, refSchema } from "@/types/api/common";
 
-// Shape of `GET /suppliers` and `GET /suppliers/{id}`, from `mock-data/api/suppliers*.json`.
 export const portalStatuses = ["NONE", "INVITED", "ACTIVE"] as const;
 
+// One row of `GET /suppliers`.
 export const supplierSchema = z.object({
   id: z.string(),
   name: z.string(),
   contactPerson: z.string().nullable(),
-  phone: z.string(),
+  phone: z.string().nullable(),
   email: z.string().nullable(),
   address: z.string().nullable(),
   city: z.string().nullable(),
   // Days the supplier needs to deliver; the reorder planner uses it.
   leadTimeDays: z.number(),
-  paymentTermsDays: z.number(),
+  paymentTermsDays: z.number().nullable(),
   isActive: z.boolean(),
   createdAt: z.string(),
   updatedAt: z.string(),
@@ -28,12 +28,23 @@ export const supplierSchema = z.object({
 });
 export type TSupplier = z.infer<typeof supplierSchema>;
 
+// `GET /suppliers/{id}`.
 export const supplierDetailSchema = supplierSchema.extend({
   products: z.array(
     z.object({ id: z.string(), name: z.string(), sku: z.string(), buyingPrice: moneySchema }),
   ),
 });
 export type TSupplierDetail = z.infer<typeof supplierDetailSchema>;
+
+// The answer of `POST /suppliers/{id}/invitations`. The link is shown only here.
+export const supplierInvitationSchema = z.object({
+  id: z.string(),
+  status: z.string(),
+  email: z.string(),
+  expiresAt: z.string(),
+  inviteUrl: z.string(),
+});
+export type TSupplierInvitation = z.infer<typeof supplierInvitationSchema>;
 
 // Values of the filters on the list. Sent to the server as query parameters.
 export type TSupplierFilters = {
@@ -44,26 +55,24 @@ export type TSupplierFilters = {
   owing: string;
 };
 
+// The fields of "New supplier", as typed.
 export type TSupplierFormValues = {
   name: string;
-  contactPerson: string;
   phone: string;
-  email: string;
+  contactPerson: string;
+  city: string;
   address: string;
-  leadTimeDays: number;
-  paymentTermsDays: number;
+  email: string;
+  leadTimeDays: string;
+  paymentTermsDays: string;
 };
 
-// DM-17 and the `payment_method` enum of the contract. There is no cheque.
+export const invitationValidDays = 7;
+
+// The payment records below are read by the supplier portal; the company screens for them wait for
+// the payments API.
 export const paymentMethods = ["CASH", "BKASH", "NAGAD", "BANK_TRANSFER"] as const;
 export type TPaymentMethod = (typeof paymentMethods)[number];
-
-export const paymentMethodLabels: Record<TPaymentMethod, string> = {
-  CASH: "Cash",
-  BKASH: "bKash",
-  NAGAD: "Nagad",
-  BANK_TRANSFER: "Bank transfer",
-};
 
 // Payments cannot be edited or deleted. A mistake is fixed with a reversal entry.
 const paymentSchema = z.object({
@@ -78,14 +87,6 @@ const paymentSchema = z.object({
   createdAt: z.string(),
 });
 export type TSupplierPayment = z.infer<typeof paymentSchema>;
-
-// What one payment form collects. `purchaseOrderId` waits for the purchasing change.
-export type TSupplierPaymentValues = {
-  amount: string;
-  method: TPaymentMethod;
-  paidOn: string;
-  reference: string;
-};
 
 // A debit note lowers what the company owes, for pieces found bad after receiving.
 const debitNoteSchema = z.object({
@@ -109,7 +110,6 @@ const receiptSchema = z.object({
 });
 export type TSupplierReceipt = z.infer<typeof receiptSchema>;
 
-// `GET /suppliers/{id}/payables`: due = openingDue + good value of receipts - debit notes - payments.
 export const supplierPayablesSchema = z.object({
   supplier: refSchema,
   due: moneySchema,
