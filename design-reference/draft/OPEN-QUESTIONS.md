@@ -2,7 +2,7 @@
 
 I did not stop to ask. Each line is a question I met while drawing, and the option I took. Change any of them later by naming the screen ID.
 
-**261 questions.** A ⚠ marks something the screen needs that no endpoint in `openapi/openapi.json` provides.
+**294 questions.** A ⚠ marks something the screen needs that no endpoint in `openapi/openapi.json` provides.
 
 ## Inputs and the whole run
 
@@ -299,3 +299,41 @@ I did not stop to ask. Each line is a question I met while drawing, and the opti
 | SH-13 | The debt after each line (variations 1 and 3). | ⚠ not in the answer. The page counts it from `openingDue`, the bills, the payments and the returns. |
 | SH-13 | Pages and dates. | ⚠ the endpoint has no paging and no date filter, it sends all lines at once. The page cuts them itself. |
 | SH-13 | A payment that was wrong. | `reversesPaymentId` exists for the opposite entry, but ⚠ no endpoint creates one (PAY-6, P1). |
+
+## 06-platform-admin
+
+| Screen | Question | What I drew |
+|---|---|---|
+| PA-01 | Late payment and ended trial (variation 2). | the state of the subscription is in `recentCompanies` only for the newest. For all it comes from `GET /platform/companies`. |
+| PA-01 | The open report (variation 2). | ⚠ no endpoint lists problem reports. |
+| PA-01 | The line since August (variation 3). | ⚠ no endpoint. The page counts `createdAt` of all companies. |
+| PA-01 | A company with an ended trial and no plan. | `plansInUse` has no number for it. Drawn as “No plan”, the difference to the total. |
+| PA-02 | Price of a plan (variation 3). | ⚠ no endpoint gives it. The two prices are fixed in the setup script (F1). |
+| PA-02 | Filter for a trial. | the filter `plan` takes a code; for a trial the contract does not say what to send. |
+| PA-02 | Opening one company (variation 2). | ⚠ no endpoint for one company. The row already has all fields. |
+| PA-03 | Suspend and reactivate. | ⚠ no endpoint, P1 in the flow. The screen is ready, the buttons cannot work yet. |
+| PA-03 | A reason. | the flow does not ask for one. Drawn, because the owner will ask why. It can be left out. |
+| PA-03 | Since when the payment is late. | ⚠ not in the answer. The contract has only PAST_DUE. The day in the text is typed by the admin. |
+| PA-03 | What members see after login. | the flow does not say it. Drawn as one message with a contact button (variation 3). |
+| PA-03 | No endpoint for one company. | ⚠ the page takes the row from the list. |
+| PA-04 | Reading, changing and hiding a plan. | ⚠ no endpoint, P1 in the flow. The values come from the setup script (F1): Starter 500, 1, 5; Business 1,500, 5, 30. |
+| PA-04 | Lower limits than a company already uses. | the flow does not say what happens. Drawn: a check shows who would lose room (variation 3). |
+| PA-04 | Does a new price count for companies that already pay? | the flow does not say. Not drawn. |
+| PA-04 | A third plan. | the flow only knows two. No “New plan” button is drawn. |
+| PA-05 | The state of a subscription as a filter. | ⚠ the contract filters only by plan and company status. The tabs count on the loaded list. |
+| PA-05 | Prices and the sum each month (variations 1 and 4). | ⚠ no endpoint gives a price. The sum uses the two prices of the setup script. |
+| PA-05 | When a paid month ends. | ⚠ `currentPeriodEnd` is only in the answer of `POST /companies`, not in this list. |
+| PA-05 | Giving a company a longer trial. | ⚠ no endpoint and not in the flow. No button is drawn. |
+| PA-05 | Does a trial count as a plan? | no. During the trial `plan` is empty and the limits are those of Business. |
+| PA-06 | The whole screen. | ⚠ no endpoint lists, reads or answers problem reports. P2 in the PRD. The records exist only in the test data of the frontend. |
+| PA-06 | The picture of the page. | drawn from the page name, it is not a real screenshot. The test data has only `pagePath`. |
+| PA-06 | Does the person get the answer by email? | the flow does not say. Drawn: by email and in StockFlow. |
+| PA-06 | Who may close a report. | the flow does not say. Drawn: the admin. |
+| PA-07 | The whole screen. | ⚠ no endpoint reads, answers or closes a problem report. P2 in the PRD. |
+| PA-07 | More than one answer for one report. | the test data has one answer. Variation 4 is a conversation and needs a list of messages. |
+| PA-07 | Ready answers (variation 3). | not in the PRD. They could be fixed texts in the frontend. |
+| PA-07 | The picture of the page. | a drawing made from the page name, not a real screenshot. The admin must never see data of a company. |
+| PA-08 | Trial length. | ⚠ no endpoint. The setup script writes 30 days into the settings (F1). |
+| PA-08 | Email and File storage. | ⚠ not part of the two checks. The test data of the frontend calls Email slow, but nothing can tell us that. Drawn as “Not checked” (variations 1 and 3), left out in 2 and 4. |
+| PA-08 | Is a new trial length for running trials too? | the flow does not say. Drawn: only for new companies. |
+| PA-08 | A history of the checks. | ⚠ no endpoint. Not drawn. |
