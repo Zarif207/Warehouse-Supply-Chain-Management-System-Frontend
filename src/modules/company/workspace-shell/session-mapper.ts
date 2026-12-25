@@ -1,5 +1,5 @@
 import type { TBackendRole, TMe, TMembership } from "@/types/session/me.types";
-import type { TStaffPermission, TWorkspaceRole } from "./workspace-nav";
+import type { TWorkspaceRole } from "./workspace-nav";
 
 export type TWorkspaceCompany = {
   id: string;
@@ -8,31 +8,19 @@ export type TWorkspaceCompany = {
 };
 
 export type TWorkspaceSession = {
+  me: TMe;
   userName: string;
   role: TWorkspaceRole;
-  permissions: TStaffPermission[];
   companies: TWorkspaceCompany[];
   activeCompany: TWorkspaceCompany;
   membership: TMembership;
 };
 
-const roleMap: Record<TBackendRole, TWorkspaceRole> = {
+export const roleMap: Record<TBackendRole, TWorkspaceRole> = {
   OWNER: "owner",
   MANAGER: "manager",
   STAFF: "staff",
 };
-
-// The one place that turns the backend role and permission flags into the UI role and the menu
-// permissions. A sales rep is staff with `isSalesRep`, never a role of its own.
-export function mapMembership(membership: TMembership): {
-  role: TWorkspaceRole;
-  permissions: TStaffPermission[];
-} {
-  const permissions: TStaffPermission[] = membership.permissions.isSalesRep
-    ? ["take-sales-orders"]
-    : [];
-  return { role: roleMap[membership.role], permissions };
-}
 
 export function toWorkspaceCompany(membership: TMembership): TWorkspaceCompany {
   const { id, slug, name } = membership.company;
@@ -41,8 +29,9 @@ export function toWorkspaceCompany(membership: TMembership): TWorkspaceCompany {
 
 export function buildWorkspaceSession(me: TMe, membership: TMembership): TWorkspaceSession {
   return {
+    me,
     userName: me.user.name,
-    ...mapMembership(membership),
+    role: roleMap[membership.role],
     companies: me.memberships.map(toWorkspaceCompany),
     activeCompany: toWorkspaceCompany(membership),
     membership,

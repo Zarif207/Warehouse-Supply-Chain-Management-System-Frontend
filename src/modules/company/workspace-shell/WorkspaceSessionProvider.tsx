@@ -1,12 +1,20 @@
 "use client";
 
+import { CirclePause } from "lucide-react";
 import { notFound, useParams } from "next/navigation";
 import { createContext, useContext, useEffect, type ReactNode } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
+import { StateFrame, StateIcon } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError } from "@/lib/apiError";
-import { useMe, useSwitchCompany } from "@/modules/shared/session/services/session.service.hooks";
+import { getHomeRoute } from "@/modules/shared/session/home-route";
+import {
+  useMe,
+  useSignOut,
+  useSwitchCompany,
+} from "@/modules/shared/session/services/session.service.hooks";
 import { buildWorkspaceSession, type TWorkspaceSession } from "./session-mapper";
 
 const WorkspaceSessionContext = createContext<TWorkspaceSession | null>(null);
@@ -19,11 +27,19 @@ export function useWorkspaceSession() {
   return session;
 }
 
+// The frame is there at once; only names and rows are missing.
 export function SessionSkeleton() {
   return (
-    <div className="flex flex-col gap-4 p-8" aria-busy="true" aria-label="Loading workspace">
-      <Skeleton className="h-10 w-64" />
-      <Skeleton className="h-64 w-full" />
+    <div className="flex min-h-svh bg-surface-soft" aria-busy="true" aria-label="Loading workspace">
+      <div className="hidden w-19 shrink-0 bg-ink md:block" />
+      <div className="hidden w-53 shrink-0 border-r border-hairline bg-canvas xl:block" />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <div className="h-16 shrink-0 border-b border-hairline bg-canvas" />
+        <div className="flex flex-col gap-5 px-4 py-5 sm:px-8">
+          <Skeleton className="h-28 w-full rounded-md" />
+          <Skeleton className="h-80 w-full rounded-md" />
+        </div>
+      </div>
     </div>
   );
 }
@@ -37,6 +53,7 @@ export function WorkspaceSessionProvider(props: { children: ReactNode }) {
   const { companySlug } = useParams<{ companySlug: string }>();
   const me = useMe();
   const switcher = useSwitchCompany();
+  const signOut = useSignOut();
 
   const membership = me.data?.memberships.find((item) => item.company.slug === companySlug);
   const needsSwitch =
@@ -54,21 +71,18 @@ export function WorkspaceSessionProvider(props: { children: ReactNode }) {
   if (me.isError) {
     // A 401 is already redirecting to /login; do not flash an error meanwhile.
     if (isApiError(me.error) && me.error.kind === "unauthenticated") return <SessionSkeleton />;
-    return <ErrorState message="We could not load your session." onRetry={() => me.refetch()} />;
+    return <ErrorState className="min-h-svh" error={me.error} onRetry={() => me.refetch()} />;
   }
 
   if (me.data.memberships.length === 0) {
-    const home = me.data.user.isPlatformAdmin
-      ? "/platform/dashboard"
-      : me.data.supplierCompanies.length > 0
-        ? "/portal/dashboard"
-        : "/login";
+    const home = getHomeRoute(me.data);
     return (
       <AccessDenied
+        className="min-h-svh"
         title="No company workspace"
-        message="Your account is not a member of any company workspace."
+        message="Your account does not work for a company yet."
         backHref={home}
-        backLabel="Go to your home"
+        backLabel={home.startsWith("/register-company") ? "Create your company" : "Go to your home"}
       />
     );
   }
@@ -76,14 +90,24 @@ export function WorkspaceSessionProvider(props: { children: ReactNode }) {
   if (!membership) notFound();
   if (needsSwitch || switcher.isPending) return <SessionSkeleton />;
   if (switcher.isError) {
-    return <ErrorState message={switcher.error.message} onRetry={() => switcher.reset()} />;
+    return (
+      <ErrorState className="min-h-svh" error={switcher.error} onRetry={() => switcher.reset()} />
+    );
   }
 
   if (membership.company.status === "SUSPENDED") {
     return (
-      <ErrorState
-        title="This company is suspended"
-        message="The platform has suspended this company, so its workspace is not available. Contact StockFlow support."
+      <StateFrame
+        className="min-h-svh"
+        role="status"
+        mark={<StateIcon icon={CirclePause} />}
+        title="This company is paused"
+        description="The platform has paused this company, so its workspace is closed. Contact StockFlow support."
+        action={
+          <BaseButton variant="secondary" onClick={() => signOut.mutate()}>
+            Log out
+          </BaseButton>
+        }
       />
     );
   }

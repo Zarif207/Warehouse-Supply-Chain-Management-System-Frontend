@@ -1,159 +1,154 @@
 import {
-  ArrowLeftRight,
-  BarChart3,
-  BookOpenCheck,
-  Boxes,
-  ClipboardCheck,
-  CalendarClock,
+  Building2,
   ClipboardList,
   FileText,
-  History,
-  LayoutDashboard,
-  ListChecks,
-  ScanLine,
-  Layers,
+  House,
+  LayoutList,
   type LucideIcon,
   Package,
   PackageCheck,
-  Settings,
+  Rows3,
   ShoppingCart,
-  Sparkles,
   Store,
   Truck,
-  Undo2,
   Users,
   Warehouse,
 } from "lucide-react";
 
 // Roles that use the company workspace. Suppliers use the separate /portal group.
 export type TWorkspaceRole = "owner" | "manager" | "staff";
-export type TStaffPermission = "take-sales-orders";
 
-export type TWorkspaceNavItem = {
+export type TNavPage = {
   label: string;
-  // Path segment after /workspace/[companySlug]/
+  // Path after /workspace/[companySlug]/
   segment: string;
   icon: LucideIcon;
   roles: TWorkspaceRole[];
-  // Staff see the item only when the owner turned this permission on (an SR is staff with it).
-  staffPermission?: TStaffPermission;
 };
 
-export type TWorkspaceNavGroup = {
+export type TNavArea = {
+  key: "home" | "buying" | "selling" | "stock" | "company";
   label: string;
-  items: TWorkspaceNavItem[];
+  icon: LucideIcon;
+  pages: TNavPage[];
 };
 
 const ALL: TWorkspaceRole[] = ["owner", "manager", "staff"];
 const MANAGEMENT: TWorkspaceRole[] = ["owner", "manager"];
 
-// Groups and labels follow docs/design Sidebar. Visibility follows the PRD "Roles and permissions"
-// table. This only shapes the menu; the backend authorizes every request. The warehouse map
-// is reached from a warehouse, not from the sidebar.
-export const workspaceNav: TWorkspaceNavGroup[] = [
+// Only pages of the first build pass are listed (docs/planning/priority-plan.md); an area without a
+// page is not shown. The menu only shapes the screen; the backend authorizes every request.
+const workspaceAreas: TNavArea[] = [
   {
-    label: "Overview",
-    items: [
-      { label: "Dashboard", segment: "dashboard", icon: LayoutDashboard, roles: ALL },
-      { label: "My tasks", segment: "my-tasks", icon: ListChecks, roles: ["manager", "staff"] },
-      { label: "AI assistant", segment: "ai-assistant", icon: Sparkles, roles: MANAGEMENT },
-    ],
+    key: "home",
+    label: "Home",
+    icon: House,
+    pages: [{ label: "Get started", segment: "dashboard", icon: LayoutList, roles: ["owner"] }],
   },
   {
+    key: "buying",
     label: "Buying",
-    items: [
+    icon: ShoppingCart,
+    pages: [
       {
         label: "Purchase orders",
         segment: "purchase-orders",
         icon: ClipboardList,
         roles: MANAGEMENT,
       },
-      {
-        label: "Reorder planner",
-        segment: "reorder-planner",
-        icon: CalendarClock,
-        roles: MANAGEMENT,
-      },
-      { label: "Receiving", segment: "receiving", icon: PackageCheck, roles: ALL },
+      { label: "Arrivals", segment: "receiving", icon: PackageCheck, roles: ALL },
+      { label: "Put on a shelf", segment: "receiving/putaway", icon: Rows3, roles: ALL },
       { label: "Suppliers", segment: "suppliers", icon: Truck, roles: MANAGEMENT },
     ],
   },
   {
+    key: "selling",
     label: "Selling",
-    items: [
-      {
-        label: "Sales orders",
-        segment: "sales-orders",
-        icon: ShoppingCart,
-        roles: ["owner", "manager", "staff"],
-        staffPermission: "take-sales-orders",
-      },
-      { label: "Pick, pack & deliver", segment: "picking", icon: ClipboardCheck, roles: ALL },
-      {
-        label: "Invoices",
-        segment: "invoices",
-        icon: FileText,
-        roles: ["owner", "manager", "staff"],
-        staffPermission: "take-sales-orders",
-      },
-      {
-        label: "Shops & dues",
-        segment: "customers",
-        icon: Store,
-        roles: ["owner", "manager", "staff"],
-        staffPermission: "take-sales-orders",
-      },
-      { label: "Returns", segment: "returns", icon: Undo2, roles: MANAGEMENT },
+    icon: Store,
+    pages: [
+      { label: "Sales orders", segment: "sales-orders", icon: ClipboardList, roles: ALL },
+      { label: "Pick and pack", segment: "picking", icon: PackageCheck, roles: ALL },
+      { label: "Dispatch", segment: "dispatch", icon: Truck, roles: ALL },
+      { label: "Invoices", segment: "invoices", icon: FileText, roles: ALL },
+      { label: "Shops and dues", segment: "customers", icon: Store, roles: ALL },
     ],
   },
   {
+    key: "stock",
     label: "Stock",
-    items: [
-      { label: "Products", segment: "products", icon: Package, roles: MANAGEMENT },
-      { label: "Inventory", segment: "inventory", icon: Boxes, roles: ALL },
-      { label: "Batches", segment: "batches", icon: Layers, roles: MANAGEMENT },
-      { label: "Scan", segment: "scan", icon: ScanLine, roles: ALL },
-      { label: "Transfers", segment: "transfers", icon: ArrowLeftRight, roles: ALL },
-      { label: "Stock counts", segment: "stock-adjustments", icon: ClipboardCheck, roles: ALL },
-      {
-        label: "Opening stock",
-        segment: "opening-balances",
-        icon: BookOpenCheck,
-        roles: MANAGEMENT,
-      },
-    ],
+    icon: Package,
+    pages: [{ label: "Products", segment: "products", icon: Package, roles: ALL }],
   },
   {
+    key: "company",
     label: "Company",
-    items: [
-      { label: "Reports", segment: "reports", icon: BarChart3, roles: MANAGEMENT },
-      { label: "Activity", segment: "activity", icon: History, roles: MANAGEMENT },
-      { label: "Warehouses", segment: "warehouses", icon: Warehouse, roles: ["owner"] },
-      { label: "Employees", segment: "employees", icon: Users, roles: ["owner"] },
-      { label: "Settings", segment: "settings", icon: Settings, roles: ["owner"] },
+    icon: Building2,
+    pages: [
+      { label: "Warehouses", segment: "warehouses", icon: Warehouse, roles: MANAGEMENT },
+      { label: "Team", segment: "employees", icon: Users, roles: MANAGEMENT },
     ],
   },
 ];
 
-type TNavAccess = {
-  role: TWorkspaceRole;
-  permissions: TStaffPermission[];
-};
-
-export function getVisibleNav(access: TNavAccess): TWorkspaceNavGroup[] {
-  return workspaceNav
-    .map((group) => ({
-      ...group,
-      items: group.items.filter((item) => canSeeItem(item, access)),
-    }))
-    .filter((group) => group.items.length > 0);
+// The areas and pages a role may open. "Get started" leaves the menu once the setup is finished.
+export function getAreas(role: TWorkspaceRole, options: { showSetup: boolean }): TNavArea[] {
+  return workspaceAreas
+    .filter((area) => area.key !== "home" || options.showSetup)
+    .map((area) => ({ ...area, pages: area.pages.filter((page) => page.roles.includes(role)) }))
+    .filter((area) => area.pages.length > 0);
 }
 
-function canSeeItem(item: TWorkspaceNavItem, access: TNavAccess) {
-  const { role, permissions } = access;
-  if (!item.roles.includes(role)) return false;
-  if (role === "staff" && item.staffPermission) {
-    return permissions.includes(item.staffPermission);
+// The page of a path such as "receiving/putaway"; the longest segment wins.
+export function findActivePage(areas: TNavArea[], path: string) {
+  let best: { area: TNavArea; page: TNavPage } | null = null;
+  for (const area of areas) {
+    for (const page of area.pages) {
+      const isHit = path === page.segment || path.startsWith(`${page.segment}/`);
+      if (isHit && page.segment.length > (best?.page.segment.length ?? 0)) best = { area, page };
+    }
   }
-  return true;
+  return best;
+}
+
+export type TPhoneItem = {
+  label: string;
+  // Where it leads.
+  segment: string;
+  icon: LucideIcon;
+  // The pages during which it is highlighted.
+  segments: string[];
+};
+
+// The bottom bar of a phone, before "More".
+export function getPhoneItems(role: TWorkspaceRole, areas: TNavArea[]): TPhoneItem[] {
+  if (role === "staff") {
+    const staffItem = (label: string, segment: string, icon: LucideIcon) => ({
+      label,
+      segment,
+      icon,
+      segments: [segment],
+    });
+    return [
+      staffItem("Receive", "receiving", PackageCheck),
+      staffItem("Shelves", "receiving/putaway", Rows3),
+      staffItem("Pick", "picking", ClipboardList),
+      staffItem("Deliver", "dispatch", Truck),
+    ];
+  }
+  return areas
+    .filter((area) => area.key !== "company")
+    .slice(0, 4)
+    .map((area) => ({
+      label: area.label,
+      segment: area.pages[0].segment,
+      icon: area.icon,
+      segments: area.pages.map((page) => page.segment),
+    }));
+}
+
+// Where each role lands until the dashboards are built. The owner's page moves on by itself once
+// the setup is finished.
+export function getStartSegment(role: TWorkspaceRole) {
+  if (role === "owner") return "dashboard";
+  return role === "manager" ? "purchase-orders" : "receiving";
 }
