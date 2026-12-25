@@ -1,0 +1,170 @@
+/*
+ * The proposed StockFlow theme. It applies only while a /demo-ui page is open, overlays included, so
+ * nothing here reaches another module. After approval, copy the approved values into the `@theme`
+ * block of src/app/globals.css and delete them here.
+ */
+:root:has([data-ui-lab]),
+.lab-light {
+  color-scheme: light;
+
+  /* F2 Text */
+  --color-ink: #222222;
+  --color-body: #3f3f3f;
+  --color-muted: #6a6a6a;
+  --color-muted-soft: #929292;
+  --color-link: #1d5fd1;
+
+  /* F3 Accent */
+  --color-primary: #e31c4c;
+  --color-primary-hover: #cc1743;
+  --color-primary-active: #b3123a;
+  --color-primary-disabled: #ececee;
+  --color-on-primary-disabled: #6a6a6a;
+
+  --color-primary-soft: #fdecf0;
+  --color-primary-text: #c01240;
+
+  /* F4 Surfaces */
+  --color-canvas: #ffffff;
+  --color-surface-soft: #f5f5f6;
+  --color-surface-strong: #ededef;
+  --color-hairline-soft: #e6e6e9;
+  --color-hairline: #d9d9dd;
+  --color-border-strong: #b9b9bf;
+
+  /* H1, H4 Meaning */
+  --color-error: #ee0000;
+  --color-error-soft: #fbe3e4;
+  --color-error-strong: #b80000;
+  --color-success: #067647;
+  --color-success-soft: #e7f8ef;
+  --color-success-border: #abefc6;
+  --color-warning: #8a4b00;
+  --color-warning-soft: #fff4e0;
+  --color-info-soft: #eaf1fd;
+  --color-danger: #b42318;
+  --color-danger-hover: #912018;
+
+  /* E1, E3 Fields */
+  --color-field-border: #8c8c90;
+  --color-field-label: var(--color-ink);
+  --radius-field: 9999px;
+  --radius-textarea: 20px;
+  --spacing-field: 48px;
+  --spacing-field-x: 20px;
+  --text-label: 15px;
+  --text-label--line-height: 1.4;
+
+  /* F5 Radius */
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* F1 Type */
+  --text-display-xl: 30px;
+  --text-display-xl--line-height: 1.25;
+  --text-display-xl--letter-spacing: -0.6px;
+  --text-display-lg: 24px;
+  --text-display-lg--line-height: 1.3;
+  --text-display-lg--letter-spacing: -0.4px;
+  --text-display-lg--font-weight: 700;
+  --text-display-md: 20px;
+  --text-display-md--line-height: 1.4;
+  --text-display-sm: 18px;
+  --text-display-sm--line-height: 1.4;
+  --text-title-md--line-height: 1.5;
+  --text-title-sm--line-height: 1.5;
+  --text-body-sm: 15px;
+  --text-body-sm--line-height: 1.5;
+  --text-caption--line-height: 1.45;
+  --text-caption-sm--line-height: 1.4;
+  --text-badge: 13px;
+  --text-badge--line-height: 1.4;
+  --text-badge--font-weight: 500;
+}
+
+/* F9 Dark theme */
+:root:has([data-ui-lab="dark"]),
+.lab-dark {
+  color-scheme: dark;
+
+  --color-primary: #d9264d;
+  --color-primary-hover: #e23a5f;
+  --color-primary-active: #b81d41;
+  --color-primary-disabled: #2c2c31;
+  --color-on-primary-disabled: #a5a5ad;
+  --color-primary-soft: #3a1a23;
+  --color-primary-text: #ff93a8;
+
+  --color-ink: #f1f1f3;
+  --color-body: #d6d6db;
+  --color-muted: #a5a5ad;
+  --color-muted-soft: #7c7c86;
+  --color-link: #8fb8ff;
+
+  --color-canvas: #1b1b1f;
+  --color-surface-card: #1b1b1f;
+  --color-surface-soft: #121215;
+  --color-surface-strong: #2c2c31;
+  --color-hairline: #3c3c43;
+  --color-hairline-soft: #2c2c31;
+  --color-border-strong: #5c5c66;
+  --color-field-border: #7f7f89;
+
+  --color-error: #ff6b6b;
+  --color-error-soft: #3b1a1b;
+  --color-error-strong: #ffa3a3;
+  --color-success: #6fd6a4;
+  --color-success-soft: #12291e;
+  --color-success-border: #245a40;
+  --color-warning: #f2b45a;
+  --color-warning-soft: #33260f;
+  --color-info-soft: #16253d;
+  --color-danger: #c4322a;
+  --color-danger-hover: #d5453c;
+}
+
+/* F8 Icons: a slightly lighter line than the lucide default, to match Figtree */
+:root:has([data-ui-lab]) .lucide {
+  stroke-width: 1.75;
+}
+
+/*
+ * Today's values, for the "before" half of a comparison. Same components, old tokens.
+ */
+.lab-before {
+  color-scheme: light;
+  --color-ink: #222222;
+  --color-muted: #6a6a6a;
+  --color-muted-soft: #929292;
+  --color-canvas: #ffffff;
+  --color-surface-soft: #f7f7f7;
+  --color-surface-strong: #f2f2f2;
+  --color-hairline: #dddddd;
+  --color-hairline-soft: #ebebeb;
+  --color-primary: #ff385c;
+  --color-primary-hover: #ff385c;
+  --color-primary-active: #e00b41;
+  --color-primary-disabled: #ffd1da;
+  --color-on-primary-disabled: #ffffff;
+  --color-field-border: #dddddd;
+  --color-field-label: #6a6a6a;
+  --radius-field: 8px;
+  --radius-textarea: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --spacing-field: 56px;
+  --spacing-field-x: 12px;
+  --text-label: 14px;
+  --text-display-lg: 22px;
+  --text-display-lg--line-height: 1.18;
+  --text-display-lg--letter-spacing: -0.44px;
+  --text-display-lg--font-weight: 500;
+  --text-display-md: 21px;
+  --text-display-md--line-height: 1.43;
+  --text-display-sm: 20px;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 1.43;
+  --text-badge: 11px;
+  --text-badge--line-height: 1.18;
+  --text-badge--font-weight: 600;
+}
