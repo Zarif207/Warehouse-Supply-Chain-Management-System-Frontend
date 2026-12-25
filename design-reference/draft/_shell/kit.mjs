@@ -66,6 +66,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}ul{
 .ico{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:#f2f2f2;flex:none;color:#222}
 .scrim{position:absolute;inset:0;background:rgb(0 0 0/38%)}.dlg{position:absolute;background:#fff;border-radius:20px;box-shadow:0 0 0 1px rgb(0 0 0/4%),0 12px 40px rgb(0 0 0/22%)}
 .ban{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;border-radius:12px;font-size:14px;line-height:1.45}.ban.amb{background:#fffaeb;color:#7a2e0e}.ban.err{background:#fdeceb;color:#8f0000}.ban.ok{background:#ecfdf3;color:#05603a}.ban.inf{background:#f7f7f7;color:#3f3f3f}
+.ban.wht{background:#fff;border:1px solid #ddd;color:#3f3f3f}
 .app{display:flex;width:1440px;height:900px;background:#f7f7f7;overflow:hidden;position:relative}
 .sb{width:248px;flex:none;background:#fff;border-right:1px solid #ddd;display:flex;flex-direction:column;padding:18px 14px 14px}
 .sb .it{display:flex;align-items:center;gap:11px;height:38px;padding:0 11px;border-radius:8px;font-size:14px;font-weight:500;color:#3f3f3f}.sb .it.on{background:#222;color:#fff}.sb .it .n{margin-left:auto;font-size:12px;font-weight:600;padding:1px 7px;border-radius:99px;background:#f2f2f2;color:#3f3f3f}.sb .it.on .n{background:rgb(255 255 255/18%);color:#fff}.sb .it .ch{margin-left:auto;color:#929292}.sb .sub{margin:2px 0 6px 20px;padding-left:9px;border-left:1px solid #ddd;display:flex;flex-direction:column;gap:1px}.sb .sub .it{height:34px;font-size:13.500px}
