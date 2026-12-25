@@ -11,7 +11,7 @@ const cols = ['Order', 'Supplier', 'Warehouse', 'Status', 'Received', 'Expected'
 const row = (p) => [P(p), p.sup, wh(p.wh), p.st, got(p), due(p), `<b class="b6">${p.money}</b>`];
 
 const v1 = frame(`<div class="r jb">${chips(['All 71', 'Waiting for approval 2', 'Accepted 2', 'Partly received 1', 'Received 1', 'Closed 60'])}</div>
-<div class="card c" style="overflow:hidden"><div class="r jb" style="padding:14px 20px">${search()}<span class="r g8">${btn('Supplier', 'sm', 'factory')}${btn('Expected date', 'sm', 'cal')}${btn('Newest first', 'sm', 'sort')}</span></div>${table(cols, pos.slice(0, 9).map(row))}${pager('Showing 1 to 9 of 71', '1 of 8')}</div>`);
+<div class="card c" style="overflow:hidden"><div class="r jb" style="padding:14px 20px">${search()}<span class="r g8">${btn('Supplier', 'sm', 'factory')}${btn('Expected date', 'sm', 'cal')}${btn('Newest first', 'sm', 'sort')}</span></div>${table(cols, pos.slice(0, 9).map(row), 'pt')}${pager('Showing 1 to 9 of 71', '1 of 8')}</div>`);
 
 const v2 = frame(`${tabs([['All', 71], ['Waiting', 2], ['Coming', 3], ['Partly in', 1], ['Closed', 60]], 0)}<div class="r jb">${search(360)}<span class="r g8">${btn('Filters', 'sm', 'filter')}${btn('Columns', 'sm', 'columns')}</span></div>
 <div class="c" style="background:#fff;margin:0 -32px -28px;border-top:1px solid #ddd;flex:1">${table(cols, pos.slice(0, 11).map(row), 'd')}<span class="grow"></span>${pager('Showing 1 to 11 of 71', '1 of 7')}</div>`);
