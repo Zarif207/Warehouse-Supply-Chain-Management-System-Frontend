@@ -1,3 +1,5 @@
+import type { TStatusTone } from "@/components/status/StatusPill";
+import { formatDayMonth } from "@/lib/formatDate";
 import { addMoney, compareMoney, multiplyMoney, subtractMoney } from "@/lib/money";
 import type {
   TPurchaseOrderDetail,
@@ -18,33 +20,53 @@ export const purchaseOrderStatusLabels: Record<TPurchaseOrderStatus, string> = {
   CANCELLED: "Cancelled",
 };
 
-// Order of the tabs on the list page. Declined and Closed have their own tabs (F18).
-export const purchaseOrderTabOrder: TPurchaseOrderStatus[] = [
-  "DRAFT",
-  "WAITING_FOR_APPROVAL",
-  "APPROVED",
-  "ACCEPTED",
-  "PARTLY_RECEIVED",
-  "RECEIVED",
-  "DECLINED",
-  "CLOSED",
-  "CANCELLED",
-];
+export const purchaseOrderTones: Record<TPurchaseOrderStatus, TStatusTone> = {
+  DRAFT: "neutral",
+  WAITING_FOR_APPROVAL: "waiting",
+  APPROVED: "progress",
+  ACCEPTED: "progress",
+  DECLINED: "problem",
+  PARTLY_RECEIVED: "waiting",
+  RECEIVED: "done",
+  CLOSED: "neutral",
+  CANCELLED: "neutral",
+};
 
-// The steps of the happy path shown on the details page. "Waiting for approval" is a real step
-// between draft and approved (F18).
-export const purchaseOrderProgressSteps: TPurchaseOrderStatus[] = [
-  "DRAFT",
-  "WAITING_FOR_APPROVAL",
-  "APPROVED",
-  "ACCEPTED",
-  "PARTLY_RECEIVED",
-  "RECEIVED",
-];
+// The four columns of the board (10.1); the tabs of the list follow them.
+export const orderGroups = [
+  {
+    key: "waiting",
+    label: "Waiting for approval",
+    dot: "bg-amber",
+    statuses: ["WAITING_FOR_APPROVAL"],
+  },
+  { key: "supplier", label: "With supplier", dot: "bg-info", statuses: ["APPROVED"] },
+  { key: "way", label: "On the way", dot: "bg-luxe", statuses: ["ACCEPTED", "PARTLY_RECEIVED"] },
+  {
+    key: "finished",
+    label: "Finished",
+    dot: "bg-success",
+    statuses: ["RECEIVED", "CLOSED", "DECLINED", "CANCELLED"],
+  },
+] as const satisfies readonly {
+  key: string;
+  label: string;
+  dot: string;
+  statuses: readonly TPurchaseOrderStatus[];
+}[];
 
-// Goods are still on their way to the warehouse.
-export function isOnOrder(order: Pick<TPurchaseOrderRow, "status">) {
-  return ["APPROVED", "ACCEPTED", "PARTLY_RECEIVED"].includes(order.status);
+export type TOrderGroup = (typeof orderGroups)[number];
+
+const open: TPurchaseOrderStatus[] = ["APPROVED", "ACCEPTED", "PARTLY_RECEIVED"];
+
+// The line under the number: how late the goods are, or the day they were promised.
+export function orderDay(order: TPurchaseOrderRow) {
+  if (order.lateDays > 0 && open.includes(order.status)) {
+    return { text: formatLate(order.lateDays), isLate: true };
+  }
+  return order.promisedDeliveryDate
+    ? { text: formatDayMonth(order.promisedDeliveryDate), isLate: false }
+    : null;
 }
 
 export function getOrderTotals(order: TPurchaseOrderDetail) {
@@ -74,8 +96,8 @@ export function getOrderDue(order: TPurchaseOrderDetail) {
     : "0.00";
 }
 
-// F9: the owner approves any amount. A manager with the approve permission approves up to the
-// limit the owner set for that person; a missing limit means no cap is set.
+// The owner approves any amount. A manager with the approve permission approves up to the limit
+// the owner set for that person; a missing limit means no cap is set.
 export function canApproveOrder(input: {
   role: string;
   canApprovePo: boolean;
@@ -87,13 +109,9 @@ export function canApproveOrder(input: {
   return input.approvalLimit === null || compareMoney(input.total, input.approvalLimit) <= 0;
 }
 
-// ISO date to "16 Dec". Fixed to UTC so the server and the browser print the same text.
+// ISO date to "16 Dec".
 export function formatOrderDate(iso: string) {
-  return new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    timeZone: "UTC",
-  });
+  return formatDayMonth(iso.slice(0, 10));
 }
 
 export function formatLate(days: number) {

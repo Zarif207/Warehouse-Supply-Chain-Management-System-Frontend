@@ -109,6 +109,16 @@ const statusHistorySchema = z.object({
 });
 export type TStatusHistory = z.infer<typeof statusHistorySchema>;
 
+// One row of `GET /products/lookup`: what stands free in a warehouse.
+export const productLookupSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  sku: z.string(),
+  cartonSize: z.number(),
+  available: z.number(),
+});
+export type TProductLookup = z.infer<typeof productLookupSchema>;
+
 // `GET /purchase-orders/{id}`.
 export const purchaseOrderDetailSchema = purchaseOrderRowSchema.extend({
   supplier: refSchema.extend({
@@ -141,19 +151,24 @@ export const reorderSuggestionSchema = z.object({
 });
 export type TReorderSuggestion = z.infer<typeof reorderSuggestionSchema>;
 
-export type TPurchaseOrderFilters = {
-  query: string;
-  // A status, or "all".
-  status: string;
-  // Only the orders of one supplier, for the supplier page.
-  supplierId?: string;
+export type TOrderSort = "newest" | "oldest" | "largest" | "wanted";
+
+// What one question to `GET /purchase-orders` asks for.
+export type TOrderQuery = {
+  status?: TPurchaseOrderStatus;
+  search: string;
+  supplierId: string;
+  sort: TOrderSort;
+  page: number;
+  limit: number;
 };
 
-// Body of `POST /purchase-orders`.
+// Body of `POST /purchase-orders` and `PATCH /purchase-orders/{id}`.
 export type TPurchaseOrderFormValues = {
   supplierId: string;
   warehouseId: string;
-  requestedDeliveryDate: string;
+  // Left out when the company asks for no day.
+  requestedDeliveryDate?: string;
   notes: string | null;
   lines: { productId: string; quantityOrdered: number; unitBuyingPrice: string }[];
 };

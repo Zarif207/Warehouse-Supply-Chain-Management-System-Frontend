@@ -1,55 +1,43 @@
 import { z } from "zod";
 import { env } from "@/configs/env_config";
 import { apiClient } from "@/lib/apiClient";
-import { ApiError } from "@/lib/apiError";
-import { loadMockCommand, loadMockRecords } from "@/lib/mockAdapter";
+import { loadMockRecords } from "@/lib/mockAdapter";
 import type { TApiResult, TOffsetMeta } from "@/types/api/envelope";
 import {
+  productLookupSchema,
   purchaseOrderDetailSchema,
   purchaseOrderRowSchema,
   reorderSuggestionSchema,
+  type TOrderQuery,
+  type TOrderSort,
   type TPhoneResponse,
+  type TProductLookup,
   type TPurchaseOrderDetail,
-  type TPurchaseOrderFilters,
   type TPurchaseOrderFormValues,
   type TPurchaseOrderRow,
   type TReorderSuggestion,
 } from "../purchase-orders.types";
 
-const PAGE_SIZE = 20;
+const sorts: Record<TOrderSort, { sortBy: string; sortOrder: string }> = {
+  newest: { sortBy: "createdAt", sortOrder: "desc" },
+  oldest: { sortBy: "createdAt", sortOrder: "asc" },
+  largest: { sortBy: "totalAmount", sortOrder: "desc" },
+  wanted: { sortBy: "requestedDeliveryDate", sortOrder: "asc" },
+};
 
-export type TPurchaseOrderListParams = TPurchaseOrderFilters & { page: number };
-
-// Mock only: the real server filters, so this mirrors the filters of the page.
-function matchesFilters(row: TPurchaseOrderRow, filters: TPurchaseOrderFilters) {
-  if (filters.status !== "all" && row.status !== filters.status) return false;
-  if (filters.supplierId && row.supplier.id !== filters.supplierId) return false;
-  const needle = filters.query.trim().toLowerCase();
-  if (!needle) return true;
-  return `${row.poNumber} ${row.supplier.name} ${row.warehouse.name}`
-    .toLowerCase()
-    .includes(needle);
-}
-
-export async function getPurchaseOrders(
-  params: TPurchaseOrderListParams,
+export async function getOrders(
+  params: TOrderQuery,
   signal?: AbortSignal,
 ): Promise<TApiResult<TPurchaseOrderRow[], TOffsetMeta>> {
-  const { page, query, status, supplierId } = params;
-  if (env.apiMocks) {
-    return loadMockRecords<TPurchaseOrderRow>("purchase-orders", {
-      page,
-      limit: PAGE_SIZE,
-      filter: (row) => matchesFilters(row, { query, status, supplierId }),
-    });
-  }
+  const { status, search, supplierId, sort, page, limit } = params;
   return apiClient<TPurchaseOrderRow[], TOffsetMeta>("/purchase-orders", {
     query: {
+      status,
+      search: search.trim() || undefined,
+      supplierId: supplierId || undefined,
+      ...sorts[sort],
       page,
-      limit: PAGE_SIZE,
-      search: query.trim() || undefined,
-      status: status === "all" ? undefined : status,
-      supplierId,
+      limit,
     },
     signal,
     schema: z.array(purchaseOrderRowSchema),
@@ -60,16 +48,6 @@ export async function getPurchaseOrder(
   id: string,
   signal?: AbortSignal,
 ): Promise<TPurchaseOrderDetail> {
-  if (env.apiMocks) {
-    const { data } = await loadMockRecords<TPurchaseOrderDetail>("purchase-orders.details", {
-      limit: 1000,
-    });
-    const order = data.find((item) => item.id === id);
-    if (!order) {
-      throw new ApiError({ status: 404, code: "NOT_FOUND", message: "Purchase order not found." });
-    }
-    return order;
-  }
   return (
     await apiClient<TPurchaseOrderDetail>(`/purchase-orders/${id}`, {
       signal,
@@ -78,61 +56,105 @@ export async function getPurchaseOrder(
   ).data;
 }
 
+export async function getProductLookup(
+  params: { warehouseId: string; search: string },
+  signal?: AbortSignal,
+): Promise<TProductLookup[]> {
+  return (
+    await apiClient<TProductLookup[]>("/products/lookup", {
+      query: {
+        warehouseId: params.warehouseId,
+        search: params.search.trim() || undefined,
+        // The most one call gives.
+        limit: 200,
+      },
+      signal,
+      schema: z.array(productLookupSchema),
+    })
+  ).data;
+}
+
+// The lookup above does not say what a product costs, and this call does.
+export async function getBuyingPrices(search: string, signal?: AbortSignal) {
+  return (
+    await apiClient<{ id: string; buyingPrice: string | null }[]>("/products", {
+      query: { search: search.trim() || undefined, limit: 100 },
+      signal,
+      schema: z.array(z.object({ id: z.string(), buyingPrice: z.string().nullable() })),
+    })
+  ).data;
+}
+
 export async function getReorderSuggestions(
   page: number,
   signal?: AbortSignal,
 ): Promise<TApiResult<TReorderSuggestion[], TOffsetMeta>> {
+  const limit = 20;
   if (env.apiMocks) {
-    return loadMockRecords<TReorderSuggestion>("reorder-suggestions", { page, limit: PAGE_SIZE });
+    return loadMockRecords<TReorderSuggestion>("reorder-suggestions", { page, limit });
   }
   return apiClient<TReorderSuggestion[], TOffsetMeta>("/reorder-suggestions", {
-    query: { page, limit: PAGE_SIZE },
+    query: { page, limit },
     signal,
     schema: z.array(reorderSuggestionSchema),
   });
 }
 
-export async function createPurchaseOrder(values: TPurchaseOrderFormValues): Promise<void> {
-  if (env.apiMocks) {
-    await loadMockCommand("purchase-orders.create");
-    return;
-  }
-  await apiClient("/purchase-orders", { method: "POST", body: values });
+// The same key for the same order makes a double press create one order only.
+export async function createPurchaseOrder(
+  values: TPurchaseOrderFormValues,
+  idempotencyKey: string | true = true,
+): Promise<TPurchaseOrderDetail> {
+  return (
+    await apiClient<TPurchaseOrderDetail>("/purchase-orders", {
+      method: "POST",
+      body: values,
+      idempotencyKey,
+      schema: purchaseOrderDetailSchema,
+    })
+  ).data;
 }
 
-type TCommand = "submit" | "approve" | "send-back" | "cancel" | "close";
+export async function updatePurchaseOrder(
+  id: string,
+  values: TPurchaseOrderFormValues,
+): Promise<TPurchaseOrderDetail> {
+  return (
+    await apiClient<TPurchaseOrderDetail>(`/purchase-orders/${id}`, {
+      method: "PATCH",
+      body: values,
+      schema: purchaseOrderDetailSchema,
+    })
+  ).data;
+}
 
-const commandMocks: Record<TCommand, string> = {
-  submit: "purchase-orders.submit",
-  approve: "purchase-orders.approve",
-  "send-back": "purchase-orders.send-back",
-  cancel: "purchase-orders.cancel",
-  close: "purchase-orders.close",
-};
+export type TOrderCommand = "submit" | "approve" | "send-back" | "cancel" | "close";
 
-// `submit` and `approve` have no body; the others carry the reason the audit trail shows.
+// `submit` and `approve` have no body; the others carry the reason the history shows.
 export async function runOrderCommand(
   id: string,
-  command: TCommand,
+  command: TOrderCommand,
   reason?: string,
-): Promise<void> {
-  if (env.apiMocks) {
-    await loadMockCommand(commandMocks[command]);
-    return;
-  }
-  await apiClient(`/purchase-orders/${id}/${command}`, {
-    method: "POST",
-    body: reason === undefined ? undefined : { reason },
-  });
+): Promise<TPurchaseOrderDetail> {
+  return (
+    await apiClient<TPurchaseOrderDetail>(`/purchase-orders/${id}/${command}`, {
+      method: "POST",
+      body: reason ? { reason } : command === "submit" || command === "approve" ? undefined : {},
+      schema: purchaseOrderDetailSchema,
+    })
+  ).data;
 }
 
-// F8: the manager records what the supplier said on the phone.
-export async function recordPhoneResponse(id: string, response: TPhoneResponse): Promise<void> {
-  if (env.apiMocks) {
-    await loadMockCommand(
-      response.accepted ? "purchase-orders.phone-accept" : "purchase-orders.phone-decline",
-    );
-    return;
-  }
-  await apiClient(`/purchase-orders/${id}/phone-response`, { method: "POST", body: response });
+// The manager records what the supplier said on the phone.
+export async function recordPhoneResponse(
+  id: string,
+  response: TPhoneResponse,
+): Promise<TPurchaseOrderDetail> {
+  return (
+    await apiClient<TPurchaseOrderDetail>(`/purchase-orders/${id}/phone-response`, {
+      method: "POST",
+      body: response,
+      schema: purchaseOrderDetailSchema,
+    })
+  ).data;
 }
