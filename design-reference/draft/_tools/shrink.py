@@ -8,8 +8,8 @@ from PIL import Image
 im = Image.open(sys.argv[1]).convert("RGB")
 counts = sorted(im.getcolors(1 << 24), reverse=True)
 for step in (14, 10, 7, 4, 0):
-    picked = []
-    for n, c in counts[:40000]:
+    picked = [c for _, c in counts[:70]]
+    for n, c in counts[70:40000]:
         if all((c[0] - p[0]) ** 2 + (c[1] - p[1]) ** 2 + (c[2] - p[2]) ** 2 > step * step for p in picked):
             picked.append(c)
             if len(picked) == 256:
