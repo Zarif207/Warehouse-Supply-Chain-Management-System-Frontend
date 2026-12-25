@@ -25,7 +25,7 @@ export function AuthSubmitButton({
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      className="auth-action flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-active disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-primary"
+      className="auth-action flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-active disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-primary"
     >
       {loading ? <LoadingIcon /> : null}
       <span>{loading ? loadingLabel : children}</span>

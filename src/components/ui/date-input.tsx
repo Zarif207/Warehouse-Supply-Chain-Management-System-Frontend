@@ -70,7 +70,7 @@ export function DateInput(props: ComponentProps<"input">) {
           aria-invalid={ariaInvalid}
           className={cn(
             fieldStyles,
-            "flex h-14 cursor-pointer items-center justify-between gap-2 text-left whitespace-nowrap",
+            "flex h-field cursor-pointer items-center justify-between gap-2 text-left whitespace-nowrap",
             className,
           )}
         >

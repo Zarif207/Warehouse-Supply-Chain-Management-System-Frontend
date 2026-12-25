@@ -12,6 +12,8 @@
   --color-primary-disabled: #ffd1da;
   --color-primary-ring: rgb(255 56 92 / 12%);
   --color-on-primary: #ffffff;
+  --color-primary-hover: #ff385c;
+  --color-on-primary-disabled: #ffffff;
 
   /* Text */
   --color-ink: #222222;
@@ -43,6 +45,24 @@
   --color-success: #067647;
   --color-success-soft: #ecfdf3;
   --color-success-border: #abefc6;
+
+  /* Form fields. One place for every input, select, date and textarea. */
+  --color-field-border: #dddddd;
+  --color-field-label: #6a6a6a;
+  --radius-field: 8px;
+  --radius-textarea: 8px;
+  --spacing-field: 56px;
+  --spacing-field-x: 12px;
+
+  /* Proposed in docs/ui-design-feedback.md and used only by /demo-ui until approved */
+  --color-primary-soft: #fdecf0;
+  --color-primary-text: #c01240;
+  --color-danger: #b42318;
+  --color-danger-hover: #912018;
+  --color-on-danger: #ffffff;
+  --color-warning: #8a4b00;
+  --color-warning-soft: #fff4e0;
+  --color-info-soft: #eaf1fd;
 
   /* Radius */
   --radius-xs: 4px;
@@ -96,6 +116,9 @@
   --text-micro-label: 12px;
   --text-micro-label--line-height: 1.33;
   --text-micro-label--font-weight: 700;
+  --text-label: 14px;
+  --text-label--line-height: 1.29;
+  --text-label--font-weight: 500;
   --text-badge: 11px;
   --text-badge--line-height: 1.18;
   --text-badge--font-weight: 600;
@@ -107,10 +130,22 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Focus: 2px ink outline, no glow (design system, text-input) */
-:focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 2px;
+@layer base {
+  /* Focus: 2px ink outline, no glow (design system, text-input). In the base layer, so a field
+     that draws its own focus border can switch this off and never shows two. */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  /* Everything that can be clicked shows the hand cursor. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  select:not(:disabled),
+  summary,
+  input:is([type="checkbox"], [type="radio"], [type="submit"], [type="button"]):not(:disabled) {
+    cursor: pointer;
+  }
 }
 
 /* Stock bars fill once on load */

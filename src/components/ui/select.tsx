@@ -79,7 +79,7 @@ export function Select(props: ComponentProps<"select">) {
           aria-invalid={ariaInvalid}
           className={cn(
             fieldStyles,
-            "flex h-14 cursor-pointer items-center justify-between gap-2 text-left",
+            "flex h-field cursor-pointer items-center justify-between gap-2 text-left",
             className,
           )}
         >

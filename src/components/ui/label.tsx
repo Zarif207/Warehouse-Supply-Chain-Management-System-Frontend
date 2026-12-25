@@ -6,7 +6,7 @@ export function Label(props: ComponentProps<typeof LabelPrimitive.Root>) {
   const { className, ...rest } = props;
   return (
     <LabelPrimitive.Root
-      className={cn("text-caption text-muted peer-disabled:cursor-not-allowed", className)}
+      className={cn("text-label text-field-label peer-disabled:cursor-not-allowed", className)}
       {...rest}
     />
   );

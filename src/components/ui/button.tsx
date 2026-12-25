@@ -9,11 +9,17 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "rounded-sm bg-primary text-on-primary active:bg-primary-active disabled:bg-primary-disabled",
+          "rounded-full bg-primary text-on-primary hover:bg-primary-hover active:bg-primary-active disabled:bg-primary-disabled disabled:text-on-primary-disabled",
         secondary:
-          "rounded-sm border border-ink bg-canvas text-ink hover:bg-surface-soft disabled:border-hairline disabled:text-muted-soft disabled:hover:bg-canvas",
+          "rounded-full border border-ink bg-canvas text-ink hover:bg-surface-soft disabled:border-hairline disabled:text-muted-soft disabled:hover:bg-canvas",
+        soft: "rounded-full bg-surface-strong text-ink hover:bg-hairline-soft active:bg-hairline disabled:bg-surface-soft disabled:text-muted-soft",
+        ghost:
+          "rounded-full text-ink hover:bg-surface-strong active:bg-hairline-soft disabled:text-muted-soft disabled:hover:bg-transparent",
+        // Only for an action that cannot be undone. Brand pink always means "go on".
+        danger:
+          "rounded-full bg-danger text-on-danger hover:bg-danger-hover disabled:bg-surface-strong disabled:text-muted-soft",
         tertiary:
-          "rounded-sm text-ink hover:underline disabled:text-muted-soft disabled:no-underline",
+          "rounded-full text-ink hover:underline disabled:text-muted-soft disabled:no-underline",
         pill: "rounded-full bg-primary text-on-primary active:bg-primary-active disabled:bg-primary-disabled",
         icon: "rounded-full bg-surface-strong text-ink hover:bg-hairline-soft disabled:text-muted-soft",
       },

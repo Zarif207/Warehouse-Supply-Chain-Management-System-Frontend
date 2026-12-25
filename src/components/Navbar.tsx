@@ -142,7 +142,7 @@ function TopBar(props: TTopBarProps) {
             </Link>
           ))}
         </nav>
-        <label className="ml-auto flex h-8 items-center gap-2 rounded-full px-2 focus-within:bg-canvas">
+        <label className="ml-auto flex h-8 items-center gap-2 rounded-full px-2 focus-within:bg-canvas focus-within:ring-2 focus-within:ring-ink">
           <Search className="size-4" aria-hidden="true" />
           <input
             type="search"
@@ -157,7 +157,7 @@ function TopBar(props: TTopBarProps) {
             data-menu="language"
             aria-expanded={langOpen}
             onClick={onToggleLang}
-            className="flex min-h-9 items-center gap-1.5 rounded-sm px-2 font-medium"
+            className="flex min-h-9 items-center gap-1.5 rounded-full px-2 font-medium"
           >
             <Globe className="size-4" aria-hidden="true" />
             English

@@ -14,7 +14,7 @@ export function AuthGoogleButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="auth-action flex h-12 w-full items-center justify-center gap-3 rounded-md border border-hairline bg-canvas text-sm font-semibold text-ink transition-colors hover:bg-surface-soft disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-canvas"
+      className="auth-action flex h-12 w-full items-center justify-center gap-3 rounded-full border border-hairline bg-canvas text-sm font-semibold text-ink transition-colors hover:bg-surface-soft disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-canvas"
     >
       <GoogleIcon />
       {label}

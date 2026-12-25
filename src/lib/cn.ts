@@ -17,10 +17,16 @@ const fontSizeTokens = [
   "micro",
   "micro-label",
   "badge",
+  "label",
 ];
 
 const twMerge = extendTailwindMerge({
   extend: {
+    // Named --spacing-* and --radius-* tokens, so `h-12` can still replace `h-field`.
+    theme: {
+      spacing: ["field", "field-x"],
+      radius: ["field", "textarea"],
+    },
     classGroups: {
       "font-size": [{ text: fontSizeTokens }],
     },

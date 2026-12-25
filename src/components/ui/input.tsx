@@ -6,5 +6,5 @@ import { fieldStyles } from "@/components/ui/field-styles";
 export function Input(props: ComponentProps<"input">) {
   const { className, type = "text", ...rest } = props;
   if (type === "date") return <DateInput className={className} {...rest} />;
-  return <input type={type} className={cn(fieldStyles, "h-14", className)} {...rest} />;
+  return <input type={type} className={cn(fieldStyles, "h-field", className)} {...rest} />;
 }

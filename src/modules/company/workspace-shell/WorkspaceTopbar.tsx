@@ -34,7 +34,7 @@ export function WorkspaceTopbar(props: TWorkspaceTopbarProps) {
         <CompanySwitcher companies={companies} />
       </Suspense>
 
-      <label className="hidden h-10 max-w-md flex-1 items-center gap-2 rounded-sm border border-hairline bg-surface-soft px-3 text-muted md:flex">
+      <label className="hidden h-10 max-w-md flex-1 items-center gap-2 rounded-sm border border-hairline bg-surface-soft px-3 text-muted focus-within:border-ink md:flex">
         <Search className="size-4 shrink-0" aria-hidden="true" />
         <input
           type="search"
