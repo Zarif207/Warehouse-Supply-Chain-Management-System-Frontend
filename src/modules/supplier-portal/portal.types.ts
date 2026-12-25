@@ -13,7 +13,7 @@ export const portalOrderSchema = z.object({
   status: z.enum(purchaseOrderStatuses),
   totalAmount: moneySchema,
   requestedDeliveryDate: z.string().nullable(),
-  // F13: one promised date, given when the supplier accepts and changed later with its own call.
+  // One promised date, given when the supplier accepts.
   promisedDeliveryDate: z.string().nullable(),
   declineReason: z.string().nullable(),
   sentAt: z.string().nullable(),
@@ -30,6 +30,7 @@ export const portalOrderSchema = z.object({
   ),
 });
 export type TPortalOrder = z.infer<typeof portalOrderSchema>;
+export type TPortalOrderStatus = TPortalOrder["status"];
 
 // `GET /portal/dashboard`: counts and the amount the company owes this supplier.
 export const portalDashboardSchema = z.object({
@@ -38,3 +39,15 @@ export const portalDashboardSchema = z.object({
   due: moneySchema,
 });
 export type TPortalDashboard = z.infer<typeof portalDashboardSchema>;
+
+// What one question to `GET /portal/purchase-orders` asks for.
+export type TPortalOrderQuery = {
+  status?: TPortalOrderStatus;
+  search?: string;
+  sortOrder?: "asc" | "desc";
+  page: number;
+  limit: number;
+};
+
+export type TPortalAnswer =
+  { kind: "accept"; promisedDeliveryDate: string } | { kind: "decline"; reason: string };

@@ -1,6 +1,7 @@
-// Only routes that exist are listed. Companies and help join when those features start.
+import { House, ReceiptText } from "lucide-react";
+
+// Only screens that are built are listed; "Money owed" (18.6) joins with its screen.
 export const portalNavItems = [
-  { label: "Dashboard", href: "/portal/dashboard" },
-  { label: "Purchase orders", href: "/portal/purchase-orders" },
-  { label: "Payments", href: "/portal/payments" },
+  { label: "Home", short: "Home", href: "/portal/dashboard", icon: House },
+  { label: "Purchase orders", short: "Orders", href: "/portal/purchase-orders", icon: ReceiptText },
 ];

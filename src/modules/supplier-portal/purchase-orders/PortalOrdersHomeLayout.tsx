@@ -1,24 +1,23 @@
 import { Suspense } from "react";
-import { PageHeader } from "@/components/PageHeader";
+import { PageBody } from "@/components/Panel";
 import { Skeleton } from "@/components/ui/skeleton";
+import { OrderRowsSkeleton } from "./sections/PortalOrderRow";
 import { PortalOrdersSection } from "./sections/PortalOrdersSection";
 
 export function PortalOrdersHomeLayout() {
   return (
-    <div className="flex flex-col gap-8">
-      <PageHeader title="Purchase orders" description="Orders the selected company sent to you." />
-      <Suspense fallback={<OrdersSkeleton />}>
+    <PageBody>
+      {/* The chips and the search read the URL. */}
+      <Suspense
+        fallback={
+          <>
+            <Skeleton className="h-40 w-full rounded-md" />
+            <OrderRowsSkeleton />
+          </>
+        }
+      >
         <PortalOrdersSection />
       </Suspense>
-    </div>
-  );
-}
-
-function OrdersSkeleton() {
-  return (
-    <div className="flex flex-col gap-4" aria-hidden="true">
-      <Skeleton className="h-14 w-full" />
-      <Skeleton className="h-96 w-full" />
-    </div>
+    </PageBody>
   );
 }

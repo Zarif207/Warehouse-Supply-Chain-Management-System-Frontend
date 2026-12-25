@@ -1,15 +1,13 @@
+import { PageBody } from "@/components/Panel";
 import { Skeleton } from "@/components/ui/skeleton";
 
+// Every portal page is a head panel and its content below.
 export default function PortalLoading() {
   return (
-    <div className="flex flex-col gap-6">
-      <Skeleton className="h-8 w-48" />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {Array.from({ length: 4 }, (_, index) => (
-          <Skeleton key={index} className="h-28 w-full" />
-        ))}
-      </div>
-      <Skeleton className="h-64 w-full" />
-    </div>
+    <PageBody aria-busy="true" aria-label="Loading">
+      <Skeleton className="h-32 w-full rounded-md" />
+      <Skeleton className="h-28 w-full rounded-md" />
+      <Skeleton className="h-96 w-full rounded-md" />
+    </PageBody>
   );
 }

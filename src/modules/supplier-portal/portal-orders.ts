@@ -1,31 +1,75 @@
+import type { TStatusTone } from "@/components/status/StatusPill";
+import { formatDayMonth } from "@/lib/formatDate";
+import { addMoney, multiplyMoney } from "@/lib/money";
 import type { TPortalOrder } from "./portal.types";
 
-// The supplier must answer an approved order. Nothing else needs an answer.
-export function needsAnswer(order: Pick<TPortalOrder, "status">) {
-  return order.status === "APPROVED";
-}
-
-// Goods are expected and the supplier can still move the date.
-export function canChangeDate(order: Pick<TPortalOrder, "status">) {
-  return order.status === "ACCEPTED" || order.status === "PARTLY_RECEIVED";
-}
-
-// The promised date once the supplier gave one, otherwise the date the company asked for.
-export function getExpectedDate(order: TPortalOrder) {
-  return order.promisedDeliveryDate ?? order.requestedDeliveryDate;
-}
-
-// ISO date to "16 Dec". Fixed to UTC so the server and the browser print the same text.
+// ISO date to "16 Dec", or "no date".
 export function formatOrderDate(iso: string | null) {
-  if (!iso) return "no date";
-  return new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    timeZone: "UTC",
-  });
+  return iso ? formatDayMonth(iso.slice(0, 10)) : "no date";
 }
 
-// Today in Dhaka as yyyy-mm-dd, the earliest date a supplier can promise.
-export function todayInDhaka() {
-  return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" });
+const longDay = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "long",
+  timeZone: "Asia/Dhaka",
+});
+
+// "19 December"
+export function formatLongDay(iso: string) {
+  return longDay.format(new Date(iso));
+}
+
+export function piecesOf(order: TPortalOrder) {
+  return order.items.reduce((sum, line) => sum + line.quantityOrdered, 0);
+}
+
+export function goodOf(order: TPortalOrder) {
+  return order.items.reduce((sum, line) => sum + line.quantityGood, 0);
+}
+
+export function damagedOf(order: TPortalOrder) {
+  return order.items.reduce((sum, line) => sum + line.quantityDamaged, 0);
+}
+
+export function outstandingOf(order: TPortalOrder) {
+  return order.items.reduce((sum, line) => sum + line.quantityOutstanding, 0);
+}
+
+// The company owes only for the good pieces it took.
+export function goodValueOf(order: TPortalOrder) {
+  return addMoney(
+    "0.00",
+    ...order.items.map((line) => multiplyMoney(line.unitBuyingPrice, line.quantityGood)),
+  );
+}
+
+// The order's status in the supplier's own words.
+export function portalPill(order: TPortalOrder): { tone: TStatusTone; label: string } {
+  if (order.status === "APPROVED") return { tone: "moving", label: "Needs your answer" };
+  if (order.status === "ACCEPTED") return { tone: "progress", label: "You said yes" };
+  if (order.status === "PARTLY_RECEIVED") {
+    return { tone: "waiting", label: `${goodOf(order)} of ${piecesOf(order)} taken` };
+  }
+  if (order.status === "RECEIVED") return { tone: "done", label: "All arrived" };
+  if (order.status === "DECLINED") return { tone: "neutral", label: "You said no" };
+  return { tone: "neutral", label: order.status === "CLOSED" ? "Closed" : "Cancelled" };
+}
+
+// The line under the amount: the day that matters for this order now.
+export function portalDayText(order: TPortalOrder, today: string) {
+  const { status, requestedDeliveryDate, promisedDeliveryDate, receipts, sentAt } = order;
+  if (status === "APPROVED") {
+    return requestedDeliveryDate
+      ? `Wanted ${formatLongDay(requestedDeliveryDate)}`
+      : "No day asked";
+  }
+  if (status === "ACCEPTED" || status === "PARTLY_RECEIVED") {
+    if (!promisedDeliveryDate) return "No day promised";
+    if (promisedDeliveryDate === today) return "Bring today";
+    const day = formatLongDay(promisedDeliveryDate);
+    return promisedDeliveryDate < today ? `Was due ${day}` : `Bring on ${day}`;
+  }
+  const arrived = receipts.at(-1)?.receivedAt;
+  if (arrived) return `Came ${formatLongDay(arrived)}`;
+  return sentAt ? formatLongDay(sentAt) : "";
 }
