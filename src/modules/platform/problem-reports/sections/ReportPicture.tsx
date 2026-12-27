@@ -1,67 +1,71 @@
 import { BaseImage } from "@/components/reusable-components/images/BaseImage";
+import { cn } from "@/lib/cn";
 import type { TProblemReport } from "../problem-reports.types";
 
-type TReportPictureProps = { report: TProblemReport };
+type TReportPictureProps = {
+  report: TProblemReport;
+  size?: "card" | "detail";
+};
 
+// Their screenshot, or a drawing of the page they were on, standing on the road. Pink while it
+// waits for an answer.
 export function ReportPicture(props: TReportPictureProps) {
-  const { report } = props;
+  const { report, size = "card" } = props;
+  const isDetail = size === "detail";
   return (
-    <div className="flex flex-col gap-2">
-      <BaseImage
-        src={report.screenshotUrl}
-        alt={
-          report.screenshotUrl ? `Screenshot of ${report.pagePath}` : "Drawing of a browser page"
-        }
-        sizes="(min-width: 1024px) 600px, 100vw"
-        className="aspect-4/3 rounded-md bg-surface-soft sm:aspect-video"
-        imageClassName="object-contain"
-        fallback={<PageDrawing path={report.pagePath} />}
-      />
-      {report.screenshotUrl ? (
-        <a
-          href={report.screenshotUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="text-body-sm text-primary-text underline"
+    <div>
+      <div
+        className={cn(
+          "flex justify-center px-3.5 pt-3.5",
+          isDetail && "px-4.5 pt-4.5",
+          report.status === "OPEN" ? "bg-primary" : "bg-primary-soft",
+        )}
+      >
+        <div
+          className={cn(
+            "flex w-full flex-col overflow-hidden rounded-md bg-canvas shadow-card",
+            isDetail ? "h-55 max-w-97.5" : "h-37.5 max-w-75",
+          )}
         >
-          Open full screenshot
-        </a>
-      ) : (
-        <p className="text-caption-sm text-muted">This is a drawing, not their screen.</p>
-      )}
+          <div className="flex h-9 shrink-0 items-center gap-1.75 border-b border-hairline-soft px-3">
+            <span className="size-2 shrink-0 rounded-full bg-primary" />
+            <span className="size-2 shrink-0 rounded-full bg-hairline" />
+            <span className="size-2 shrink-0 rounded-full bg-hairline" />
+            <span className="ml-2 truncate rounded-sm bg-surface-soft px-2.5 py-0.5 text-micro font-normal text-muted">
+              {report.pagePath}
+            </span>
+          </div>
+          <BaseImage
+            src={report.screenshotUrl}
+            alt={`Screenshot of ${report.pagePath}`}
+            sizes="390px"
+            className="min-h-0 flex-1 bg-canvas"
+            imageClassName="object-contain"
+            fallback={<PageDrawing />}
+          />
+        </div>
+      </div>
+      <div className={cn("road", isDetail ? "h-4.5" : "h-3.5")} aria-hidden="true" />
     </div>
   );
 }
 
-function PageDrawing(props: { path: string }) {
-  const { path } = props;
+function PageDrawing() {
   return (
-    <div className="flex size-full items-center justify-center p-5 sm:p-8">
-      <div className="flex h-full w-full flex-col overflow-hidden rounded-md bg-canvas shadow-card">
-        <div className="flex items-center gap-2 border-b border-hairline-soft p-2">
-          <span className="size-2 rounded-full bg-primary" />
-          <span className="size-2 rounded-full bg-hairline" />
-          <span className="size-2 rounded-full bg-hairline" />
-          <span className="truncate rounded-sm bg-surface-soft px-3 py-1 text-caption-sm text-muted">
-            {path}
-          </span>
-        </div>
-        <div className="flex min-h-0 flex-1 gap-3 p-3">
-          <div className="hidden w-1/4 flex-col gap-2 sm:flex">
-            <span className="h-3 rounded-sm bg-primary-soft" />
-            <span className="h-3 rounded-sm bg-surface-strong" />
-            <span className="h-3 rounded-sm bg-surface-strong" />
-            <span className="h-3 rounded-sm bg-surface-strong" />
-          </div>
-          <div className="flex flex-1 flex-col gap-2">
-            <span className="h-4 w-1/2 rounded-sm bg-hairline" />
-            <span className="min-h-10 flex-1 rounded-sm bg-primary-soft" />
-            <div className="grid grid-cols-3 gap-2">
-              <span className="h-8 rounded-sm bg-surface-soft" />
-              <span className="h-8 rounded-sm bg-surface-soft" />
-              <span className="h-8 rounded-sm bg-surface-soft" />
-            </div>
-          </div>
+    <div className="flex size-full gap-3 p-3" aria-hidden="true">
+      <div className="flex w-1/4 flex-col gap-2">
+        <span className="h-2.75 rounded-xs bg-primary-soft" />
+        <span className="h-2.75 rounded-xs bg-surface-strong" />
+        <span className="h-2.75 rounded-xs bg-surface-strong" />
+        <span className="h-2.75 rounded-xs bg-surface-strong" />
+      </div>
+      <div className="flex flex-1 flex-col gap-2">
+        <span className="h-2.75 w-11/20 rounded-xs bg-surface-strong" />
+        <span className="flex-1 rounded-sm bg-primary-soft" />
+        <div className="grid grid-cols-3 gap-2">
+          <span className="h-7 rounded-xs bg-surface-strong" />
+          <span className="h-7 rounded-xs bg-surface-strong" />
+          <span className="h-7 rounded-xs bg-surface-strong" />
         </div>
       </div>
     </div>

@@ -2,90 +2,90 @@
 
 import { type FormEvent, useState } from "react";
 import { toast } from "sonner";
+import { Avatar } from "@/components/Avatar";
+import { Panel } from "@/components/Panel";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
+import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
+import { SmoothResizeWrapper } from "@/components/reusable-components/layouts/wrapper/smooth-resize/SmoothResizeWrapper";
 import { MultipageModal } from "@/components/reusable-components/modal/multipage-modal/MultipageModal";
 import { useMultipageModalSelector } from "@/components/reusable-components/modal/multipage-modal/provider/MultipageModalContext";
 import {
   MODAL_KEYS,
   successErrorModalPages,
 } from "@/components/reusable-components/modal/multipage-modal/variations/successError";
-import { Panel } from "@/components/Panel";
+import { NoResultFoundWrapper } from "@/components/reusable-components/placeholder/NoResultFoundWrapper";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { formatDate } from "@/lib/formatDate";
-import { useCompanies } from "../../companies/services/companies.service.hooks";
-import { getPlanName } from "../../companies/company-labels";
-import { reportStatusLabels, reportStatusVariants } from "../report-status";
+import { cn } from "@/lib/cn";
+import { formatMoment } from "@/lib/formatDate";
+import { reportStatusLabels, reportStatusPills } from "../report-status";
 import type { TProblemReport } from "../problem-reports.types";
 import { useReportCommand } from "../services/problem-reports.service.hooks";
-import { ReportPicture } from "./ReportPicture";
 
 type TReportConversationProps = { report: TProblemReport };
 
 export function ReportConversation(props: TReportConversationProps) {
   const { report } = props;
-  const companies = useCompanies({ q: report.company.name, status: "all", plan: "all" });
-  const company = companies.data?.pages
-    .flatMap((page) => page.data)
-    .find((record) => record.id === report.company.id);
+  // The report's own words come first, then the answers.
+  const messages = [
+    ...(report.message
+      ? [
+          {
+            id: report.id,
+            author: report.reportedBy,
+            body: report.message,
+            createdAt: report.createdAt,
+          },
+        ]
+      : []),
+    ...report.replies,
+  ];
+
   return (
-    <div className="grid gap-5 lg:grid-cols-[2fr_1fr]">
-      <Panel className="flex flex-col gap-4 p-5 sm:p-6">
-        <h2 className="text-display-sm">Reported screen</h2>
-        {report.message ? <p className="whitespace-pre-wrap">{report.message}</p> : null}
-        <ReportPicture report={report} />
-      </Panel>
-      <Panel className="flex h-fit flex-col gap-3 p-5 sm:p-6">
-        <h2 className="text-display-sm">Report details</h2>
-        <Badge className="w-fit" variant={reportStatusVariants[report.status]}>
+    <Panel className="flex flex-col p-5 shadow-card lg:col-span-5 border-0">
+      <div className="mb-3.5 flex items-center justify-between gap-3">
+        <h2 className="text-lg font-semibold">The talk so far</h2>
+        <Badge className={cn("py-0.5 text-micro font-semibold", reportStatusPills[report.status])}>
           {reportStatusLabels[report.status]}
         </Badge>
-        <dl className="divide-y divide-hairline-soft">
-          {[
-            { label: "Reported by", value: report.reportedBy.name },
-            { label: "Company", value: report.company.name },
-            { label: "Page", value: report.pagePath },
-            { label: "Sent", value: formatDate(report.createdAt) },
-            { label: "Plan", value: company ? getPlanName(company) : "Not available" },
-          ].map((fact) => (
-            <div key={fact.label} className="flex flex-col gap-1 py-3">
-              <dt className="text-body-sm text-muted">{fact.label}</dt>
-              <dd className="break-words text-title-sm">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </Panel>
-      <Panel className="flex flex-col gap-4 p-5 sm:p-6 lg:col-span-2">
-        <h2 className="text-display-sm">The talk so far</h2>
-        {report.replies.length ? (
+      </div>
+      <SmoothResizeWrapper>
+        <NoResultFoundWrapper
+          data={messages}
+          fallback={<p className="text-caption-sm text-muted">No messages yet.</p>}
+        >
           <ul className="flex flex-col gap-3">
-            {report.replies.map((message) => (
-              <li key={message.id} className="rounded-md bg-surface-soft p-4">
-                <p className="text-body-sm text-muted">
-                  {message.author.name} · {formatDate(message.createdAt)}
-                </p>
-                <p className="mt-1 whitespace-pre-wrap">{message.body}</p>
+            {messages.map((message) => (
+              <li key={message.id} className="flex items-start gap-3">
+                <Avatar
+                  name={message.author.name}
+                  className="bg-primary-soft text-micro font-semibold text-primary-text"
+                />
+                <div className="max-w-105 min-w-0 rounded-md rounded-tl-xs bg-surface-soft px-4 py-3">
+                  <p className="text-caption-sm text-muted">
+                    {message.author.name}, {formatMoment(message.createdAt)}
+                  </p>
+                  <p className="text-body-sm break-words whitespace-pre-wrap">{message.body}</p>
+                </div>
               </li>
             ))}
           </ul>
-        ) : (
-          <p className="text-body-sm text-muted">No messages yet.</p>
-        )}
-        <ReportAnswer report={report} />
-      </Panel>
-    </div>
+        </NoResultFoundWrapper>
+      </SmoothResizeWrapper>
+      <ReportAnswer report={report} />
+    </Panel>
   );
 }
 
-export function ReportAnswer(props: TReportConversationProps) {
+function ReportAnswer(props: TReportConversationProps) {
   const { report } = props;
   const { status, reply } = useReportCommand(report.id);
   const [text, setText] = useState("");
   const [error, setError] = useState("");
   const [solving, setSolving] = useState(false);
-  const solved = report.status === "CLOSED";
   const busy = status.isPending || reply.isPending;
+
   function submitReply(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const body = text.trim();
@@ -99,43 +99,66 @@ export function ReportAnswer(props: TReportConversationProps) {
       onError: (failure) => setError(failure.message),
     });
   }
+
+  function startWorking() {
+    setError("");
+    status.mutate("start", {
+      onSuccess: () => toast.success("Report is in progress"),
+      onError: (failure) => setError(failure.message),
+    });
+  }
+
   return (
     <>
-      <form className="flex flex-col gap-3" onSubmit={submitReply}>
-        <Label htmlFor={`report-reply-${report.id}`}>Your answer</Label>
+      <form className="mt-auto pt-4" onSubmit={submitReply}>
+        <Label htmlFor={`report-reply-${report.id}`} className="sr-only">
+          Your answer
+        </Label>
         <Textarea
           id={`report-reply-${report.id}`}
-          rows={4}
           value={text}
-          placeholder="Write what the user should do next"
+          placeholder="e.g. Press Print again after choosing your printer"
+          className="min-h-23 rounded-md px-4 py-3.5 text-body-sm placeholder:text-muted-soft"
           onChange={(event) => setText(event.target.value)}
         />
-        {error ? (
-          <p role="alert" className="text-body-sm text-error-strong">
-            {error}
-          </p>
-        ) : null}
-        <div className="flex flex-wrap justify-end gap-2">
-          {report.status === "OPEN" ? (
+        <SmoothResizeWrapper>
+          <ShowIf condition={Boolean(error)}>
+            <p role="alert" className="pt-2 text-body-sm text-error-strong">
+              {error}
+            </p>
+          </ShowIf>
+        </SmoothResizeWrapper>
+        <div className="mt-3.5 flex flex-wrap justify-end gap-3">
+          <ShowIf condition={report.status === "OPEN"}>
             <BaseButton
+              size="sm"
               variant="secondary"
+              className="border-hairline"
               disabled={busy}
-              onClick={() =>
-                status.mutate("start", {
-                  onSuccess: () => toast.success("Report is in progress"),
-                  onError: (failure) => setError(failure.message),
-                })
-              }
+              isLoading={status.isPending}
+              onClick={startWorking}
             >
               Start working
             </BaseButton>
-          ) : null}
-          {!solved ? (
-            <BaseButton variant="secondary" disabled={busy} onClick={() => setSolving(true)}>
+          </ShowIf>
+          <ShowIf condition={report.status !== "CLOSED"}>
+            <BaseButton
+              size="sm"
+              variant="secondary"
+              className="border-hairline"
+              disabled={busy}
+              onClick={() => setSolving(true)}
+            >
               Mark as solved
             </BaseButton>
-          ) : null}
-          <BaseButton type="submit" disabled={busy || !text.trim()} isLoading={reply.isPending}>
+          </ShowIf>
+          <BaseButton
+            size="sm"
+            type="submit"
+            className="font-semibold"
+            disabled={busy || !text.trim()}
+            isLoading={reply.isPending}
+          >
             Send answer
           </BaseButton>
         </div>

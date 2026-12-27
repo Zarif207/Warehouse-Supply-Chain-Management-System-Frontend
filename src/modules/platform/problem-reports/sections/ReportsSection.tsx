@@ -1,7 +1,6 @@
 "use client";
 
 import { Clock } from "lucide-react";
-import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
@@ -9,47 +8,52 @@ import { InfiniteScrollFooter } from "@/components/InfiniteScrollFooter";
 import { Link } from "@/components/navigation/Link";
 import { Panel } from "@/components/Panel";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
-import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { CustomSuspense } from "@/components/reusable-components/layouts/wrapper/CustomSuspense";
+import { SmoothResizeWrapper } from "@/components/reusable-components/layouts/wrapper/smooth-resize/SmoothResizeWrapper";
 import { NoResultFoundWrapper } from "@/components/reusable-components/placeholder/NoResultFoundWrapper";
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { isMissingRoute } from "@/lib/apiError";
-import { formatDate } from "@/lib/formatDate";
-import { setUrlParam } from "@/lib/urlFilters";
 import { cn } from "@/lib/cn";
-import { reportStatusLabels, reportStatusVariants } from "../report-status";
-import { reportStatuses, type TReportFilters, type TProblemReport } from "../problem-reports.types";
+import { isMissingRoute } from "@/lib/apiError";
+import { formatDayMonth } from "@/lib/formatDate";
+import { setUrlParam } from "@/lib/urlFilters";
+import { reportStatusLabels } from "../report-status";
+import { reportStatuses, type TProblemReport, type TReportStatus } from "../problem-reports.types";
 import { useReports } from "../services/problem-reports.service.hooks";
-import { ReportAnswer } from "./ReportConversation";
 import { ReportPicture } from "./ReportPicture";
 
-function toFilters(searchParams: URLSearchParams): TReportFilters {
-  const status = searchParams.get("status");
-  return { status: reportStatuses.find((item) => item === status) ?? "all" };
-}
+const columns: Record<TReportStatus, { title: string; empty: string }> = {
+  OPEN: { title: "Waiting for you", empty: "Nothing waits for you." },
+  IN_PROGRESS: { title: "In progress", empty: "Nothing is in progress." },
+  ANSWERED: { title: "Answered", empty: "No answered reports." },
+  CLOSED: { title: "Solved", empty: "Nothing solved yet." },
+};
+
+// Solved reports show only through their own filter.
+const boardStatuses: TReportStatus[] = ["OPEN", "IN_PROGRESS", "ANSWERED"];
 
 export function ReportsSection() {
   const searchParams = useSearchParams();
-  const [now] = useState(Date.now);
-  const filters = toFilters(searchParams);
-  const query = useReports(filters);
-  const reports = query.data?.pages.flatMap((page) => page.data) ?? [];
-  const total = query.data?.pages.at(-1)?.meta?.total ?? reports.length;
-  const waiting = reports
-    .filter((report) => report.status === "OPEN")
-    .toSorted((a, b) => a.createdAt.localeCompare(b.createdAt));
-  const oldest = waiting[0];
-  const remaining = reports.filter((report) => report.id !== oldest?.id);
-  const otherOpen = remaining.filter((report) => report.status === "OPEN");
-  const answered = remaining.filter((report) => report.status !== "OPEN");
+  const selected = reportStatuses.find((status) => status === searchParams.get("status"));
+  // One list per state: each column counts and pages on its own, and a filter needs no new read.
+  const queries: Record<TReportStatus, TReportsQuery> = {
+    OPEN: useReports({ status: "OPEN" }),
+    IN_PROGRESS: useReports({ status: "IN_PROGRESS" }),
+    ANSWERED: useReports({ status: "ANSWERED" }),
+    CLOSED: useReports({ status: "CLOSED" }),
+  };
+  const counts = reportStatuses.map((status) => countOf(queries[status]));
+  const total = counts.every((count) => count !== undefined)
+    ? counts.reduce((sum, count) => sum + count, 0)
+    : undefined;
+  const failed = reportStatuses
+    .map((status) => queries[status])
+    .filter((query) => query.isError && !query.data);
+  const failure = failed[0]?.error;
+  const shown = selected ? [selected] : boardStatuses;
 
-  const days = oldest
-    ? Math.max(0, Math.floor((now - new Date(oldest.createdAt).getTime()) / 86400000))
-    : 0;
-  if (isMissingRoute(query.error))
+  if (isMissingRoute(failure)) {
     return (
-      <Panel>
+      <Panel className="border-0 shadow-card">
         <EmptyState
           icon={Clock}
           title="Problem reports are not available yet"
@@ -57,128 +61,164 @@ export function ReportsSection() {
         />
       </Panel>
     );
+  }
+
   return (
-    <div className="flex min-w-0 flex-col gap-5">
-      <Panel className="flex flex-wrap gap-2 p-4">
-        {(["all", ...reportStatuses] as const).map((status) => (
-          <BaseButton
+    <div className="flex min-w-0 flex-col gap-4">
+      <Panel className="flex flex-wrap gap-2 border-0 px-5 py-3.5 shadow-card">
+        <FilterButton status="all" label="All" count={total} isActive={!selected} />
+        {reportStatuses.map((status, index) => (
+          <FilterButton
             key={status}
-            size="sm"
-            variant="secondary"
-            className={cn(
-              filters.status === status && "border-primary-soft bg-primary-soft text-primary-text",
-            )}
-            onClick={() => setUrlParam("status", status, "all")}
-          >
-            {status === "all" ? "All" : reportStatusLabels[status]}
-          </BaseButton>
+            status={status}
+            label={reportStatusLabels[status]}
+            count={counts[index]}
+            isActive={selected === status}
+          />
         ))}
       </Panel>
-      {query.isError ? (
-        <Panel>
-          <ErrorState error={query.error} onRetry={() => query.refetch()} />
+      {failure ? (
+        <Panel className="border-0 shadow-card">
+          <ErrorState error={failure} onRetry={() => failed.forEach((query) => query.refetch())} />
         </Panel>
       ) : (
-        <CustomSuspense isLoading={query.isPending} fallback={<Skeleton className="h-96" />}>
+        <div className={cn("grid gap-4", !selected && "lg:grid-cols-3")}>
+          {shown.map((status) => (
+            <ReportColumn
+              key={status}
+              status={status}
+              query={queries[status]}
+              isWide={Boolean(selected)}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+type TReportsQuery = ReturnType<typeof useReports>;
+
+function countOf(query: TReportsQuery) {
+  const last = query.data?.pages.at(-1);
+  if (!last) return undefined;
+  return last.meta?.total ?? query.data?.pages.flatMap((page) => page.data).length;
+}
+
+type TFilterButtonProps = {
+  status: "all" | TReportStatus;
+  label: string;
+  count?: number;
+  isActive: boolean;
+};
+
+function FilterButton(props: TFilterButtonProps) {
+  const { status, label, count, isActive } = props;
+  return (
+    <BaseButton
+      size="sm"
+      variant="secondary"
+      aria-pressed={isActive}
+      className={cn(
+        "h-8 border-hairline px-3.5 text-caption-sm",
+        isActive &&
+          "border-primary-soft bg-primary-soft font-semibold text-primary-text hover:bg-primary-soft",
+      )}
+      onClick={() => setUrlParam("status", status, "all")}
+    >
+      {label} {count}
+    </BaseButton>
+  );
+}
+
+type TReportColumnProps = {
+  status: TReportStatus;
+  query: TReportsQuery;
+  // Alone on the page: its cards sit side by side.
+  isWide: boolean;
+};
+
+function ReportColumn(props: TReportColumnProps) {
+  const { status, query, isWide } = props;
+  const { title, empty } = columns[status];
+  const reports = query.data?.pages.flatMap((page) => page.data) ?? [];
+  const count = countOf(query);
+  const listClassName = cn("grid content-start gap-3.5", isWide && "md:grid-cols-2 xl:grid-cols-3");
+
+  return (
+    <Panel className="flex flex-col gap-3.5 border-0 p-5 shadow-card lg:min-h-140">
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-lg font-semibold">{title}</h2>
+        <span className="text-caption-sm text-muted">{count}</span>
+      </div>
+      <SmoothResizeWrapper>
+        <CustomSuspense isLoading={query.isPending} fallback={<ReportCardSkeleton />}>
           <NoResultFoundWrapper
             data={reports}
-            fallback={
-              <Panel>
-                <EmptyState title="No problems reported. Good." />
-              </Panel>
-            }
+            fallback={<p className="text-caption-sm text-muted">{empty}</p>}
           >
-            {oldest ? (
-              <Panel className="flex flex-col gap-5 p-5 sm:p-6">
-                <div className="rounded-md bg-primary-soft p-4 text-primary-text">
-                  <h2 className="text-display-lg font-semibold">
-                    {waiting.length === 1
-                      ? "One problem waits for you"
-                      : `${waiting.length} open problems in this list`}
-                  </h2>
-                  <p className="text-body-sm">
-                    Oldest loaded report:{" "}
-                    {days === 0
-                      ? "sent today"
-                      : `has waited ${days} ${days === 1 ? "day" : "days"}`}
-                  </p>
-                </div>
-                <div className="grid gap-5 lg:grid-cols-2">
-                  <ReportPicture report={oldest} />
-                  <div className="flex flex-col gap-3">
-                    <Badge className="w-fit" variant={reportStatusVariants[oldest.status]}>
-                      {reportStatusLabels[oldest.status]}
-                    </Badge>
-                    <h3 className="text-display-sm">
-                      <Link href={`/platform/problem-reports/${oldest.id}`}>{oldest.subject}</Link>
-                    </h3>
-                    <p className="text-body-sm text-muted">
-                      {oldest.reportedBy.name} · {oldest.company.name} ·{" "}
-                      {formatDate(oldest.createdAt)} · {oldest.pagePath}
-                    </p>
-                    {oldest.message ? <p>{oldest.message}</p> : null}
-                    <ReportAnswer report={oldest} />
-                  </div>
-                </div>
-              </Panel>
-            ) : null}
-            {otherOpen.length ? (
-              <Panel className="flex flex-col gap-4 p-5">
-                <h2 className="text-display-sm">Other open reports</h2>
-                <ul className="grid gap-4 md:grid-cols-2">
-                  {otherOpen.map((report) => (
-                    <ReportCard key={report.id} report={report} />
-                  ))}
-                </ul>
-              </Panel>
-            ) : null}
-            {answered.length ? (
-              <Panel className="flex flex-col gap-4 p-5">
-                <h2 className="text-display-sm">Already answered or in progress</h2>
-                <ul className="grid gap-4 md:grid-cols-2">
-                  {answered.map((report) => (
-                    <ReportCard key={report.id} report={report} />
-                  ))}
-                </ul>
-              </Panel>
-            ) : null}
+            <ul className={listClassName}>
+              {reports.map((report) => (
+                <ReportCard key={report.id} report={report} />
+              ))}
+            </ul>
           </NoResultFoundWrapper>
         </CustomSuspense>
-      )}
-      <ShowIf condition={reports.length < total}>
-        <Panel className="p-3">
-          <InfiniteScrollFooter
-            shown={reports.length}
-            total={total}
-            onLoadMore={() => {
-              if (!query.isFetchingNextPage) void query.fetchNextPage();
-            }}
-          />
-        </Panel>
-      </ShowIf>
-    </div>
+      </SmoothResizeWrapper>
+      <InfiniteScrollFooter
+        shown={reports.length}
+        total={count ?? 0}
+        onLoadMore={() => {
+          if (!query.isFetchingNextPage) void query.fetchNextPage();
+        }}
+      />
+    </Panel>
   );
 }
 
 function ReportCard(props: { report: TProblemReport }) {
   const { report } = props;
-  const last = report.replies.at(-1);
+  const isWaiting = report.status === "OPEN";
+  const text = report.message ?? report.replies.at(-1)?.body;
   return (
-    <li className="rounded-md p-4 shadow-card">
-      <Link href={`/platform/problem-reports/${report.id}`} className="flex flex-col gap-3">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="text-title-md">{report.subject}</h3>
-          <Badge variant={reportStatusVariants[report.status]}>
-            {reportStatusLabels[report.status]}
-          </Badge>
-        </div>
-        <p className="text-body-sm text-muted">
-          {report.reportedBy.name} · {report.company.name} · {formatDate(report.createdAt)}
+    <li className="h-fit overflow-hidden rounded-md shadow-card">
+      <ReportPicture report={report} />
+      <div className="px-4 pt-3.5 pb-4">
+        <h3 className="text-title-md break-words">{report.subject}</h3>
+        <p className="text-caption-sm text-muted">
+          {report.reportedBy.name}, {report.company.name}, {formatDayMonth(report.createdAt)}
         </p>
-        {last ? (
-          <p className="line-clamp-2 rounded-sm bg-surface-soft p-3 text-body-sm">{last.body}</p>
-        ) : null}
-      </Link>
+        {text ? <p className="mt-2 line-clamp-3 text-body-sm break-words">{text}</p> : null}
+        <div className="mt-3 flex justify-end">
+          <BaseButton
+            asChild
+            size="sm"
+            variant={isWaiting ? "primary" : "secondary"}
+            className={cn(
+              "h-8 px-3.5 text-caption-sm",
+              isWaiting ? "font-semibold" : "border-hairline",
+            )}
+          >
+            <Link href={`/platform/problem-reports/${report.id}`}>
+              {isWaiting ? "Answer" : "Open report"}
+            </Link>
+          </BaseButton>
+        </div>
+      </div>
     </li>
+  );
+}
+
+export function ReportCardSkeleton() {
+  return (
+    <div className="overflow-hidden rounded-md shadow-card" aria-hidden="true">
+      <Skeleton className="h-44 rounded-none" />
+      <div className="flex flex-col gap-2 p-4">
+        <Skeleton className="h-5 w-3/4" />
+        <Skeleton className="h-4 w-1/2" />
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-8 w-24 self-end rounded-full" />
+      </div>
+    </div>
   );
 }
