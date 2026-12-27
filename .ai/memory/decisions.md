@@ -72,3 +72,4 @@
 - 2026-12-27 | scope:design | Cards take the faint `shadow-card`; inputs and second buttons keep their light border; dividers very light; nothing dark | why: the owner likes the light borders and does not want everything shadowed
 - 2026-12-27 | scope:design | No more UI variation rounds: undrawn screens take the default in design-reference/GOAL.md, and that file is the one long-run prompt | why: the owner will not pick any more screens
 - 2026-12-27 | scope:routing | The platform owner area uses the company dashboard's shell (sidebar, greeting, account menu, phone bottom bar), not a top bar | why: owner asked for one shell with a separate platform dashboard
+- 2026-12-27 | scope:tooling | The live Vercel site (warehouse-frontend-ruby) runs with NEXT_PUBLIC_DEMO_LOGIN=on and the live database holds the six demo accounts and City Traders demo data | why: owner asked to keep the demo credentials in production; the live database had no real users
