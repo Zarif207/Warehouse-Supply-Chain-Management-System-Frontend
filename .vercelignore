@@ -1,0 +1,10 @@
+# Not needed to build or run the app. design-reference/draft stays: the demo-ui shots route reads it.
+design-reference/lab
+design-reference/_backend
+.playwright-mcp
+.agents
+.ai
+.claude
+openspec
+docs
+tsconfig.tsbuildinfo
