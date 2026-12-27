@@ -9,7 +9,7 @@ import { ShellGreeting } from "@/modules/shared/app-shell/ShellGreeting";
 import { SidebarLink } from "@/modules/shared/app-shell/SidebarLink";
 import { useMe } from "@/modules/shared/session/services/session.service.hooks";
 import { PlatformLogOutButton } from "./PlatformLogOutButton";
-import { platformPages } from "./platform-nav";
+import { platformHeadings, platformPages } from "./platform-nav";
 
 type TPlatformShellProps = {
   children: ReactNode;
@@ -28,9 +28,8 @@ export function PlatformShell(props: TPlatformShellProps) {
       </Suspense>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-hairline bg-canvas px-3 sm:px-8">
-          <p className="truncate text-title-md lg:hidden">{ROLE}</p>
           <Suspense fallback={null}>
-            <Greeting />
+            <Heading />
           </Suspense>
           <PlatformLogOutButton className="ml-auto" />
         </header>
@@ -45,12 +44,25 @@ function useOwnerName() {
   return useMe().data?.user.name ?? ROLE;
 }
 
-function Greeting() {
+function Heading() {
   const pathname = usePathname();
   const name = useOwnerName();
-  if (pathname !== "/platform/dashboard") return null;
+  const heading = platformHeadings[pathname];
+  if (heading) {
+    return (
+      <div className="min-w-0">
+        <h1 className="truncate text-display-sm">{heading.title}</h1>
+        <p className="truncate text-caption-sm text-muted max-sm:hidden">{heading.line}</p>
+      </div>
+    );
+  }
 
-  return <ShellGreeting name={name} />;
+  return (
+    <>
+      <p className="truncate text-title-md lg:hidden">{ROLE}</p>
+      {pathname === "/platform/dashboard" ? <ShellGreeting name={name} /> : null}
+    </>
+  );
 }
 
 function Navigation() {
