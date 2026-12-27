@@ -30,7 +30,7 @@ export function StatusChangeDialog(props: TStatusChangeDialogProps) {
     >
       <MultipageModal.Page
         id="confirm"
-        title={`${reopening ? "Open again" : "Suspend"} ${company.name}?`}
+        title={reopening ? `Let ${company.name} in again?` : `Suspend ${company.name}?`}
       >
         <Decision company={company} onCancel={onCancel} />
       </MultipageModal.Page>
@@ -104,7 +104,7 @@ function Decision(props: { company: TCompany; onCancel: () => void }) {
             )
           }
         >
-          {reopen ? "Open again" : "Suspend"}
+          {reopen ? "Let them in again" : "Suspend company"}
         </BaseButton>
       </MultipageModal.Footer>
     </>
