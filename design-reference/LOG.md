@@ -89,6 +89,7 @@ Read this with `blueprint.md` before drawing or building. Update it on every pic
 | Approve and send back always open a window: confirm for approve, reason for send back; from the list too; multi-page modal | Blueprint, "Approve, send back, accept, decline" |
 | No vertical scroll box inside a window; the right side already scrolls | Same place |
 | "Choose the recommended one, the default one, and move on. I don't have to create UI variations anymore" (27 Dec) | No more variation sheets or waiting for picks. An undrawn screen takes the default in `GOAL.md` |
+| "For each screen you will create 2 variations, and you'll go to the next and next" (27 Dec, platform owner screens) | Two versions per screen, sent one by one without waiting; picks arrive in between; `flow/platform-owner.md` keeps count; show all locked screens at the end |
 
 ## Screens: 99 planned
 Numbers are from `docs/planning/spec-planning/index.md`.

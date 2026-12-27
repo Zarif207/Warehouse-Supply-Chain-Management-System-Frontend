@@ -69,6 +69,7 @@ Picture: `assets/receive-delivery.png` (copy its order, not its old black line a
 
 ## How the owner works
 
-- **No more variations (27 Dec):** do not draw versions or wait for a pick. An undrawn screen takes the default in
-  `GOAL.md`. Draw only when the owner asks to see something.
+- **Variations only when asked (27 Dec):** otherwise do not draw versions or wait for a pick; an undrawn screen takes
+  the default in `GOAL.md`. When the owner asks, draw two versions per screen, send each as soon as it is ready, carry
+  on to the next without waiting, count picks in `flow/`, and show all locked screens at the end.
 - **Fold every new correction** into this file and add the owner's words to `LOG.md`.

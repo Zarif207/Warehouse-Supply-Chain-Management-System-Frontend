@@ -59,6 +59,13 @@ Project tokens and taste rules: `brand.md`.
 | 50 | transfers | 1 — A. A good idea first | `reference/transfers-1.png` | `sections/50-transfers.md` | `source/transfers-variants.mjs` |
 | 51 | stock-counts | 1 — A. The difference first | `reference/stock-counts-1.png` | `sections/51-stock-counts.md` | `source/stock-counts-variants.mjs` |
 | 52 | returns | 3 — B. The quarantine shelf | `reference/returns-3.png` | `sections/52-returns.md` | `source/returns-variants.mjs` |
+| 53 | platform-dashboard | 1 — The company street | `reference/platform-dashboard-1.png` | `sections/53-platform-dashboard.md` | `source/platform-dashboard-variants.mjs` |
+| 54 | platform-company-window | 2 — Panel from the right | `reference/platform-company-window-2.png` | `sections/54-platform-company-window.md` | `source/platform-company-window-variants.mjs` |
+| 55 | platform-plans | 2 — One card that compares them | `reference/platform-plans-2.png` | `sections/55-platform-plans.md` | `source/platform-plans-variants.mjs` |
+| 56 | platform-subscriptions | 2 — Calendar with the end day | `reference/platform-subscriptions-2.png` | `sections/56-platform-subscriptions.md` | `source/platform-subscriptions-variants.mjs` |
+| 57 | platform-reports | 2 — One column for each state | `reference/platform-reports-2.png` | `sections/57-platform-reports.md` | `source/platform-reports-variants.mjs` |
+| 58 | platform-report | 2 — Talk on the left | `reference/platform-report-2.png` | `sections/58-platform-report.md` | `source/platform-report-variants.mjs` |
+| 59 | platform-system | 1 — All well across the top | `reference/platform-system-1.png` | `sections/59-platform-system.md` | `source/platform-system-variants.mjs` |
 <!-- /table -->
 
 **Hero: build row 02 only.** Row 01 locked the card family four rounds earlier and row 02 is the same hero

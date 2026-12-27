@@ -570,5 +570,82 @@
     "spec": "sections/52-returns.md",
     "date": "2026-12-26",
     "note": "Owner ticked B; Decide opens the choices window"
+  },
+  {
+    "num": "53",
+    "section": "platform-dashboard",
+    "variant": 1,
+    "name": "The company street",
+    "reference": "reference/platform-dashboard-1.png",
+    "source": "source/platform-dashboard-variants.mjs",
+    "spec": "sections/53-platform-dashboard.md",
+    "date": "2026-12-27",
+    "note": "Owner ticked this one on the sheet, 27 December"
+  },
+  {
+    "num": "54",
+    "section": "platform-company-window",
+    "variant": 2,
+    "name": "Panel from the right",
+    "reference": "reference/platform-company-window-2.png",
+    "source": "source/platform-company-window-variants.mjs",
+    "spec": "sections/54-platform-company-window.md",
+    "date": "2026-12-27",
+    "note": "Owner ticked this one on the sheet, 27 December"
+  },
+  {
+    "num": "55",
+    "section": "platform-plans",
+    "variant": 2,
+    "name": "One card that compares them",
+    "reference": "reference/platform-plans-2.png",
+    "source": "source/platform-plans-variants.mjs",
+    "spec": "sections/55-platform-plans.md",
+    "date": "2026-12-27",
+    "note": "Owner ticked this one on the sheet, 27 December"
+  },
+  {
+    "num": "56",
+    "section": "platform-subscriptions",
+    "variant": 2,
+    "name": "Calendar with the end day",
+    "reference": "reference/platform-subscriptions-2.png",
+    "source": "source/platform-subscriptions-variants.mjs",
+    "spec": "sections/56-platform-subscriptions.md",
+    "date": "2026-12-27",
+    "note": "Owner ticked this one on the sheet, 27 December"
+  },
+  {
+    "num": "57",
+    "section": "platform-reports",
+    "variant": 2,
+    "name": "One column for each state",
+    "reference": "reference/platform-reports-2.png",
+    "source": "source/platform-reports-variants.mjs",
+    "spec": "sections/57-platform-reports.md",
+    "date": "2026-12-27",
+    "note": "Owner ticked this one on the sheet, 27 December"
+  },
+  {
+    "num": "58",
+    "section": "platform-report",
+    "variant": 2,
+    "name": "Talk on the left",
+    "reference": "reference/platform-report-2.png",
+    "source": "source/platform-report-variants.mjs",
+    "spec": "sections/58-platform-report.md",
+    "date": "2026-12-27",
+    "note": "Owner ticked this one on the sheet, 27 December"
+  },
+  {
+    "num": "59",
+    "section": "platform-system",
+    "variant": 1,
+    "name": "All well across the top",
+    "reference": "reference/platform-system-1.png",
+    "source": "source/platform-system-variants.mjs",
+    "spec": "sections/59-platform-system.md",
+    "date": "2026-12-27",
+    "note": "Owner ticked this one on the sheet, 27 December"
   }
 ]
