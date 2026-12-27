@@ -1,5 +1,6 @@
 import { type FormEvent, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
+import { SmoothResizeWrapper } from "@/components/reusable-components/layouts/wrapper/smooth-resize/SmoothResizeWrapper";
 import {
   Dialog,
   DialogContent,
@@ -16,6 +17,8 @@ export type TLimitField = {
   name: string;
   label: string;
   min: number;
+  // A price: up to two decimals. Other fields are whole numbers.
+  isMoney?: boolean;
 };
 
 export type TLimitValues = Record<string, number>;
@@ -29,10 +32,13 @@ type TLimitsDialogProps = {
   onSave: (values: TLimitValues) => void;
   isSaving: boolean;
   onClose: () => void;
+  saveLabel?: string;
+  // Why the server refused the last save.
+  error?: string;
 };
 
 export function LimitsDialog(props: TLimitsDialogProps) {
-  const { open, title, description, fields, values, onSave, isSaving, onClose } = props;
+  const { open, title, description, onClose, ...form } = props;
 
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
@@ -41,29 +47,20 @@ export function LimitsDialog(props: TLimitsDialogProps) {
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
-        <LimitsForm
-          fields={fields}
-          values={values}
-          onSave={onSave}
-          isSaving={isSaving}
-          onCancel={onClose}
-        />
+        <LimitsForm {...form} onCancel={onClose} />
       </DialogContent>
     </Dialog>
   );
 }
 
-type TLimitsFormProps = {
-  fields: TLimitField[];
-  values: TLimitValues;
-  onSave: (values: TLimitValues) => void;
-  isSaving: boolean;
-  onCancel: () => void;
-};
+type TLimitsFormProps = Pick<
+  TLimitsDialogProps,
+  "fields" | "values" | "onSave" | "isSaving" | "saveLabel" | "error"
+> & { onCancel: () => void };
 
 // The form lives inside the dialog content, so it starts fresh every time the dialog opens.
 function LimitsForm(props: TLimitsFormProps) {
-  const { fields, values, onSave, isSaving, onCancel } = props;
+  const { fields, values, onSave, isSaving, saveLabel = "Save", error, onCancel } = props;
   const [draft, setDraft] = useState<Record<string, string>>(() =>
     Object.fromEntries(fields.map((field) => [field.name, String(values[field.name] ?? "")])),
   );
@@ -80,7 +77,7 @@ function LimitsForm(props: TLimitsFormProps) {
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
       {fields.map((field) => {
-        const error = errors[field.name];
+        const fieldError = errors[field.name];
         return (
           <div key={field.name} className="flex flex-col gap-1">
             <Label htmlFor={`limit-${field.name}`}>{field.label}</Label>
@@ -88,26 +85,31 @@ function LimitsForm(props: TLimitsFormProps) {
               placeholder="0"
               id={`limit-${field.name}`}
               type="number"
-              inputMode="numeric"
+              inputMode={field.isMoney ? "decimal" : "numeric"}
               min={field.min}
               value={draft[field.name]}
-              aria-invalid={error ? true : undefined}
-              aria-describedby={error ? `limit-${field.name}-error` : undefined}
+              aria-invalid={fieldError ? true : undefined}
+              aria-describedby={fieldError ? `limit-${field.name}-error` : undefined}
               onChange={(event) =>
                 setDraft((current) => ({ ...current, [field.name]: event.target.value }))
               }
             />
-            <FieldError id={`limit-${field.name}-error`}>{error}</FieldError>
+            <SmoothResizeWrapper>
+              <FieldError id={`limit-${field.name}-error`}>{fieldError}</FieldError>
+            </SmoothResizeWrapper>
           </div>
         );
       })}
+      <SmoothResizeWrapper>
+        <FieldError>{error}</FieldError>
+      </SmoothResizeWrapper>
       <DialogFooter>
-        <Button variant="secondary" onClick={onCancel}>
+        <BaseButton variant="secondary" disabled={isSaving} onClick={onCancel}>
           Cancel
-        </Button>
-        <Button type="submit" disabled={isSaving}>
-          {isSaving ? "Saving…" : "Save"}
-        </Button>
+        </BaseButton>
+        <BaseButton type="submit" isLoading={isSaving}>
+          {saveLabel}
+        </BaseButton>
       </DialogFooter>
     </form>
   );
@@ -118,8 +120,11 @@ function validate(fields: TLimitField[], draft: Record<string, string>) {
   for (const field of fields) {
     const raw = draft[field.name].trim();
     const value = Number(raw);
-    if (raw === "" || !Number.isInteger(value) || value < field.min) {
-      errors[field.name] = `Enter a whole number of at least ${field.min}.`;
+    const isShaped = field.isMoney ? /^\d+(\.\d{1,2})?$/.test(raw) : Number.isInteger(value);
+    if (raw === "" || !isShaped || value < field.min) {
+      errors[field.name] = field.isMoney
+        ? "Enter a price such as 500 or 499.50."
+        : `Enter a whole number of at least ${field.min}.`;
     }
   }
   return errors;

@@ -29,6 +29,8 @@ export function useUpdatePlan() {
   return useMutation({
     mutationFn: (input: { id: string; change: TPlanChange }) =>
       updatePlatformPlan(input.id, input.change),
+    // The limits window shows the failure itself.
+    meta: { showsErrorInPlace: true },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: platformKeys.root }),
   });
 }

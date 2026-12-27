@@ -1,191 +1,136 @@
 "use client";
 
+import { Clock, Tags } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Panel } from "@/components/Panel";
-import { Avatar } from "@/components/Avatar";
-import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { formatMoney } from "@/lib/money";
-import { useCompanies } from "../../companies/services/companies.service.hooks";
-import { usePlatformDashboard } from "../../dashboard/services/platform-dashboard.service.hooks";
+import { EmptyState } from "@/components/EmptyState";
+import { ErrorState } from "@/components/ErrorState";
+import { CustomSuspense } from "@/components/reusable-components/layouts/wrapper/CustomSuspense";
+import { SmoothResizeWrapper } from "@/components/reusable-components/layouts/wrapper/smooth-resize/SmoothResizeWrapper";
+import { NoResultFoundWrapper } from "@/components/reusable-components/placeholder/NoResultFoundWrapper";
+import { Skeleton } from "@/components/ui/skeleton";
+import { isMissingRoute } from "@/lib/apiError";
+import { useAllCompanies } from "../../subscriptions/services/subscriptions.service.hooks";
 import type { TPlatformPlan } from "../plans.types";
-import { useUpdatePlan } from "../services/plans.service.hooks";
+import { usePlatformPlans, useUpdatePlan } from "../services/plans.service.hooks";
+import { LimitsDialog, type TLimitField, type TLimitValues } from "./LimitsDialog";
+import { PlanComparison } from "./PlanComparison";
 
-type TDraft = { plan: TPlatformPlan; monthlyPrice: string; warehouses: string; users: string };
-type TPlansSectionProps = { plans: TPlatformPlan[] };
+const planFields: TLimitField[] = [
+  { name: "monthlyPrice", label: "Price each month (BDT)", min: 0, isMoney: true },
+  { name: "maxWarehouses", label: "Warehouses", min: 1 },
+  { name: "maxUsers", label: "People", min: 1 },
+];
 
-export function PlansSection(props: TPlansSectionProps) {
-  const { plans } = props;
-  const [draft, setDraft] = useState<TDraft | null>(null);
+export function PlansSection() {
+  const plans = usePlatformPlans();
+  const companies = useAllCompanies();
   const update = useUpdatePlan();
-  const dashboard = usePlatformDashboard();
-  const companies = useCompanies({ q: "", status: "all", plan: "all" });
-  const rows = companies.data?.pages.flatMap((page) => page.data) ?? [];
-  const [error, setError] = useState("");
-  // The dashboard counts are the ones the dashboard page shows, so both pages agree.
-  const planCount = (plan: TPlatformPlan) => {
-    const inUse = dashboard.data?.plansInUse;
-    if (plan.code === "STARTER") return inUse?.starter ?? plan.companyCount;
-    if (plan.code === "BUSINESS") return inUse?.business ?? plan.companyCount;
-    return plan.companyCount;
-  };
-  function save() {
-    if (!draft) return;
-    const price = Number(draft.monthlyPrice);
-    const maxWarehouses = Number(draft.warehouses);
-    const maxUsers = Number(draft.users);
-    if (
-      !draft.monthlyPrice.trim() ||
-      !Number.isFinite(price) ||
-      price < 0 ||
-      !Number.isInteger(maxWarehouses) ||
-      maxWarehouses < 1 ||
-      !Number.isInteger(maxUsers) ||
-      maxUsers < 1
-    ) {
-      setError("Enter a valid price and whole limits of at least one.");
-      return;
-    }
-    setError("");
+  const [editing, setEditing] = useState<TPlatformPlan | null>(null);
+  const activePlans = plans.data?.filter((plan) => plan.isActive) ?? [];
+
+  if (isMissingRoute(plans.error)) {
+    return (
+      <EmptyState
+        className="shadow-card"
+        icon={Clock}
+        title="Plans are not available yet"
+        description="Prices and limits will show here once the server supports them."
+      />
+    );
+  }
+
+  if (plans.isError || companies.isError) {
+    return (
+      <ErrorState
+        className="shadow-card"
+        error={plans.error ?? companies.error}
+        onRetry={() => {
+          void plans.refetch();
+          void companies.refetch();
+        }}
+      />
+    );
+  }
+
+  function close() {
+    // Closing mid-save would lose the answer, a failure included.
+    if (update.isPending) return;
+    update.reset();
+    setEditing(null);
+  }
+
+  function save(values: TLimitValues) {
+    if (!editing) return;
+    const change = {
+      monthlyPrice: values.monthlyPrice.toFixed(2),
+      maxWarehouses: values.maxWarehouses,
+      maxUsers: values.maxUsers,
+    };
     update.mutate(
-      { id: draft.plan.id, change: { monthlyPrice: price.toFixed(2), maxWarehouses, maxUsers } },
+      { id: editing.id, change },
       {
         onSuccess: () => {
-          toast.success(`${draft.plan.name} plan saved`);
-          setDraft(null);
+          toast.success(`${editing.name} plan saved`);
+          setEditing(null);
         },
-        onError: (failure) => setError(failure.message),
       },
     );
   }
+
   return (
-    <Panel className="flex flex-col gap-5 p-5 sm:p-6">
-      <div className="grid gap-5 md:grid-cols-2">
-        {plans
-          .filter((plan) => plan.isActive)
-          .map((plan) => {
-            const active = draft?.plan.id === plan.id;
-            const count = planCount(plan);
-            const users = rows.filter((company) => company.plan?.id === plan.id);
-            return (
-              <section key={plan.id} className="flex flex-col gap-4 rounded-md p-5 shadow-card">
-                <header className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-display-lg font-semibold">{plan.name}</h2>
-                  {active ? (
-                    <span className="rounded-full bg-primary-soft px-3 py-2 text-body-sm text-primary-text">
-                      You are changing this
-                    </span>
-                  ) : (
-                    <BaseButton
-                      variant="secondary"
-                      size="sm"
-                      disabled={draft !== null}
-                      onClick={() => {
-                        setError("");
-                        setDraft({
-                          plan,
-                          monthlyPrice: plan.monthlyPrice,
-                          warehouses: String(plan.maxWarehouses),
-                          users: String(plan.maxUsers),
-                        });
-                      }}
-                    >
-                      Change
-                    </BaseButton>
-                  )}
-                </header>
-                <div className="flex flex-col gap-2 border-b border-hairline-soft pb-4">
-                  <Label htmlFor={`price-${plan.id}`}>Price each month (BDT)</Label>
-                  {active && draft ? (
-                    <Input
-                      id={`price-${plan.id}`}
-                      type="number"
-                      min={0}
-                      value={draft.monthlyPrice}
-                      onChange={(event) => setDraft({ ...draft, monthlyPrice: event.target.value })}
-                    />
-                  ) : (
-                    <p className="text-display-sm tabular-nums">{formatMoney(plan.monthlyPrice)}</p>
-                  )}
-                </div>
-                <div className="flex flex-col gap-2 border-b border-hairline-soft pb-4">
-                  <Label htmlFor={`warehouse-${plan.id}`}>Warehouses</Label>
-                  {active && draft ? (
-                    <Input
-                      id={`warehouse-${plan.id}`}
-                      type="number"
-                      min={1}
-                      value={draft.warehouses}
-                      onChange={(event) => setDraft({ ...draft, warehouses: event.target.value })}
-                    />
-                  ) : (
-                    <p className="text-title-md">{plan.maxWarehouses}</p>
-                  )}
-                </div>
-                <div className="flex flex-col gap-2 border-b border-hairline-soft pb-4">
-                  <Label htmlFor={`people-${plan.id}`}>People</Label>
-                  {active && draft ? (
-                    <Input
-                      id={`people-${plan.id}`}
-                      type="number"
-                      min={1}
-                      value={draft.users}
-                      onChange={(event) => setDraft({ ...draft, users: event.target.value })}
-                    />
-                  ) : (
-                    <p className="text-title-md">{plan.maxUsers}</p>
-                  )}
-                  <p className="text-body-sm text-muted">Suppliers do not count as users.</p>
-                </div>
-                <div className="flex flex-col gap-2">
-                  <p className="text-body-sm text-muted">In use by</p>
-                  <p className="text-title-md">
-                    {count === undefined
-                      ? "Not available"
-                      : `${count} ${count === 1 ? "company" : "companies"}`}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {users.slice(0, 10).map((company) => (
-                      <Avatar key={company.id} name={company.name} className="size-9" />
-                    ))}
-                  </div>
-                </div>
-              </section>
-            );
-          })}
+    <SmoothResizeWrapper>
+      <CustomSuspense
+        isLoading={plans.isPending || companies.isPending}
+        fallback={<ComparisonSkeleton />}
+      >
+        <NoResultFoundWrapper
+          data={activePlans}
+          fallback={<EmptyState className="shadow-card" icon={Tags} title="No plan is on sale" />}
+        >
+          <PlanComparison
+            plans={activePlans}
+            companies={companies.companies}
+            onChange={setEditing}
+          />
+        </NoResultFoundWrapper>
+      </CustomSuspense>
+      <LimitsDialog
+        open={editing !== null}
+        title={`Change ${editing?.name ?? "plan"}`}
+        description="New limits apply to every company on this plan."
+        fields={planFields}
+        values={
+          editing
+            ? {
+                monthlyPrice: Number(editing.monthlyPrice),
+                maxWarehouses: editing.maxWarehouses,
+                maxUsers: editing.maxUsers,
+              }
+            : {}
+        }
+        saveLabel={`Save ${editing?.name ?? "plan"}`}
+        error={update.error?.message}
+        onSave={save}
+        isSaving={update.isPending}
+        onClose={close}
+      />
+    </SmoothResizeWrapper>
+  );
+}
+
+// The pink top, the road and the four rows, as they will appear.
+function ComparisonSkeleton() {
+  return (
+    <div className="overflow-hidden rounded-md bg-canvas shadow-card" aria-busy="true">
+      <Skeleton className="h-43 rounded-none" />
+      <div className="road h-5.5" />
+      <div className="flex flex-col gap-3 px-3 pt-4 pb-5 md:px-7">
+        <Skeleton className="h-9" />
+        <Skeleton className="h-16" />
+        <Skeleton className="h-8" />
+        <Skeleton className="h-10" />
       </div>
-      {draft ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-primary-soft p-4">
-          <div>
-            <p className="text-title-sm text-primary-text">You are changing {draft.plan.name}.</p>
-            <p className="text-body-sm text-muted">
-              New limits apply to every company on this plan.
-            </p>
-            {error ? (
-              <p role="alert" className="text-body-sm text-error-strong">
-                {error}
-              </p>
-            ) : null}
-          </div>
-          <div className="flex gap-2">
-            <BaseButton
-              variant="secondary"
-              disabled={update.isPending}
-              onClick={() => {
-                setDraft(null);
-                setError("");
-              }}
-            >
-              Cancel
-            </BaseButton>
-            <BaseButton isLoading={update.isPending} onClick={save}>
-              Save {draft.plan.name}
-            </BaseButton>
-          </div>
-        </div>
-      ) : null}
-    </Panel>
+    </div>
   );
 }
