@@ -2,6 +2,7 @@
 
 import { useParams, usePathname } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
+import { ChatWidget } from "@/modules/company/chat-widget/ChatWidget";
 import { WorkspaceAssistant } from "@/modules/company/ai-assistant/AssistantDrawer";
 import { HelpDrawer } from "@/modules/company/help/sections/HelpDrawer";
 import { useSetupProgress } from "@/modules/company/onboarding/services/setup-progress.service.hooks";
@@ -53,6 +54,7 @@ export function WorkspaceShell(props: TWorkspaceShellProps) {
           <main className="flex-1 px-4 py-5 pb-24 sm:px-8 lg:pb-8 print:p-0">{children}</main>
         </div>
       </div>
+      <ChatWidget />
     </WarehouseScopeProvider>
   );
 }
