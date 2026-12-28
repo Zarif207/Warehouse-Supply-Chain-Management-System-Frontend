@@ -53,6 +53,15 @@ export const shopPaymentSchema = z.object({
 });
 export type TShopPayment = z.infer<typeof shopPaymentSchema>;
 
+// Goods the shop gave back; the credit came off what it owes.
+export const shopReturnSchema = z.object({
+  id: z.string(),
+  returnNumber: z.string(),
+  creditAmount: moneySchema,
+  createdAt: z.string(),
+  salesOrder: z.object({ id: z.string(), soNumber: z.string() }),
+});
+
 // `GET /shops/{id}/payments`, the parts the shop page reads.
 export const shopLedgerSchema = z.object({
   due: moneySchema,
@@ -61,6 +70,7 @@ export const shopLedgerSchema = z.object({
   openingDue: moneySchema,
   bills: z.array(shopBillSchema),
   payments: z.array(shopPaymentSchema),
+  returns: z.array(shopReturnSchema).default([]),
 });
 export type TShopLedger = z.infer<typeof shopLedgerSchema>;
 

@@ -84,6 +84,7 @@ const looks: Record<TShopEvent["kind"], { icon: LucideIcon; tone: string }> = {
   late: { icon: Clock, tone: "bg-error-soft text-error-strong" },
   payment: { icon: Banknote, tone: "bg-success-soft text-success" },
   "taken-back": { icon: Undo2, tone: "bg-surface-strong text-body" },
+  return: { icon: Undo2, tone: "bg-warning-soft text-warning" },
   delivery: { icon: Truck, tone: "bg-info-soft text-info" },
   "old-due": { icon: History, tone: "bg-surface-strong text-body" },
   added: { icon: UserRound, tone: "bg-surface-strong text-body" },
