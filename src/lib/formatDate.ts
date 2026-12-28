@@ -59,6 +59,18 @@ export function formatMoment(isoDateTime: string) {
   return clockFormat.format(new Date(isoDateTime)).replace(" at ", ", ");
 }
 
+// Swedish dates are already year first, the order a spreadsheet sorts and reads.
+const sheetTimeFormat = new Intl.DateTimeFormat("sv-SE", {
+  dateStyle: "short",
+  timeStyle: "short",
+  timeZone: "Asia/Dhaka",
+});
+
+// "2026-12-14 10:05" in Dhaka time, for a downloaded file.
+export function formatSheetTime(isoDateTime: string) {
+  return sheetTimeFormat.format(new Date(isoDateTime));
+}
+
 const timeFormat = new Intl.DateTimeFormat("en-GB", {
   hour: "numeric",
   minute: "2-digit",

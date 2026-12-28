@@ -9,10 +9,12 @@ import { NotFoundState } from "@/components/NotFoundState";
 import { Link } from "@/components/navigation/Link";
 import { PageHeader } from "@/components/PageHeader";
 import { PageBody, Panel } from "@/components/Panel";
+import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError } from "@/lib/apiError";
 import { ShopLedgerView } from "@/modules/company/invoices/ledger/ShopLedgerView";
+import { useCanRecordPayment } from "@/modules/company/invoices/services/invoices.service.hooks";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { CreditTermsModal } from "./sections/CreditTermsModal";
 import { ShopBanner } from "./sections/ShopBanner";
@@ -57,6 +59,7 @@ function ShopContent(props: TShopDetailsHomeLayoutProps) {
   const { role, membership } = useWorkspaceSession();
   const shop = useShop(shopId);
   const ledger = useShopLedger(shopId);
+  const canRecordPayment = useCanRecordPayment(shopId);
   const [isEditing, setEditing] = useState(false);
   const base = `/workspace/${companySlug}`;
   const listHref = `${base}/customers`;
@@ -83,7 +86,7 @@ function ShopContent(props: TShopDetailsHomeLayoutProps) {
   if (!shop.data) return <ShopDetailsSkeleton />;
 
   const { data } = shop;
-  // The owner, a manager and a sales rep sell and take money.
+  // The owner, a manager and a sales rep sell.
   const canSell = role !== "staff" || membership.permissions.isSalesRep;
   const canChange = role !== "staff";
 
@@ -115,12 +118,14 @@ function ShopContent(props: TShopDetailsHomeLayoutProps) {
           />
           {canSell ? (
             <Panel className="flex flex-wrap justify-end gap-3 p-4">
-              <Button asChild variant="secondary">
-                <Link href={`${listHref}/${data.id}/payment`}>
-                  <Banknote />
-                  Record payment
-                </Link>
-              </Button>
+              <ShowIf condition={canRecordPayment}>
+                <Button asChild variant="secondary">
+                  <Link href={`${listHref}/${data.id}/payment`}>
+                    <Banknote />
+                    Record payment
+                  </Link>
+                </Button>
+              </ShowIf>
               <Button asChild>
                 <Link href={`${base}/sales-orders/new?customerId=${data.id}`}>
                   <Plus />

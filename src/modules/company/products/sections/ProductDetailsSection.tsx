@@ -18,7 +18,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { toFieldErrors } from "@/lib/apiError";
-import { formatDate } from "@/lib/formatDate";
+import { formatDate, todayInDhaka } from "@/lib/formatDate";
 import { formatCount } from "@/lib/formatNumber";
 import { formatMoney, multiplyMoney } from "@/lib/money";
 import {
@@ -54,7 +54,7 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
     batchNumber: string;
     blocked: boolean;
   } | null>(null);
-  const [today] = useState(() => new Date().toISOString().slice(0, 10));
+  const [today] = useState(todayInDhaka);
   const update = useUpdateProduct(product.id);
   const base = `/workspace/${companySlug}`;
 
@@ -122,9 +122,11 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
             <Button variant="secondary" asChild>
               <Link href={`${base}/transfers`}>Transfer</Link>
             </Button>
-            <Button asChild>
-              <Link href={`${base}/purchase-orders`}>Create draft PO</Link>
-            </Button>
+            {canManage && (
+              <Button asChild>
+                <Link href={`${base}/purchase-orders`}>Create draft PO</Link>
+              </Button>
+            )}
           </div>
         }
       />
@@ -153,8 +155,9 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
             ["Quarantine", formatCount(quarantined)],
             [
               "Stock value",
+              // Goods in quarantine cannot be sold, so they have no value here or on the dashboard.
               product.buyingPrice
-                ? formatMoney(multiplyMoney(product.buyingPrice, onHand))
+                ? formatMoney(multiplyMoney(product.buyingPrice, onHand - quarantined))
                 : "Not shown",
             ],
           ].map(([label, value]) => (

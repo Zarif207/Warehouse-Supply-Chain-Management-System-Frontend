@@ -1,5 +1,5 @@
 "use client";
-import { SearchX } from "lucide-react";
+import { Package, SearchX } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useDeferredValue, useState } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
@@ -33,6 +33,7 @@ export function InventorySection({ companySlug }: { companySlug: string }) {
   const warehouseId = params.get("warehouse") ?? "all";
   const attention = params.get("attention") === "1";
   const filter = params.get("show") ?? "all";
+  const isFiltered = query !== "" || warehouseId !== "all" || filter !== "all" || attention;
   const search = useDeferredValue(query);
   const everything = useInventory({ query: search, warehouseId, attention: false });
   // Low, expiring and empty lines, also what the chips count.
@@ -124,6 +125,13 @@ export function InventorySection({ companySlug }: { companySlug: string }) {
                 setSelected(inventoryRowKey(row));
                 if (!wide) setDrawer(row);
               }}
+            />
+          ) : !isFiltered ? (
+            // A product shows here with 0 pieces, so an empty list means there are no products.
+            <EmptyState
+              icon={Package}
+              title="No products yet"
+              description="Add your first product to see its stock here."
             />
           ) : (
             <EmptyState
