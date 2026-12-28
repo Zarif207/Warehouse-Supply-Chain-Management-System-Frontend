@@ -5,6 +5,7 @@ import { DataTable, type TColumn } from "@/components/data-table/DataTable";
 import { ErrorState } from "@/components/ErrorState";
 import { Link } from "@/components/navigation/Link";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
+import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { StatusPill } from "@/components/status/StatusPill";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/cn";
@@ -13,6 +14,7 @@ import { formatDate, formatDayMonth, formatMoment } from "@/lib/formatDate";
 import { formatCount } from "@/lib/formatNumber";
 import { packKindOf, toneOf } from "@/lib/packArt";
 import { useProduct } from "@/modules/company/products/services/products.service.hooks";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { movementTitle } from "../inventory-calc";
 import type { TInventoryProduct, TInventoryRow, TStockLocation } from "../inventory.types";
 import { useInventoryProduct, useStockMovements } from "../services/inventory.service.hooks";
@@ -176,6 +178,7 @@ export function InventoryActions({
   row: TInventoryRow;
   supplierId?: string;
 }) {
+  const { role } = useWorkspaceSession();
   const query = new URLSearchParams({
     productId: row.product.id,
     ...(supplierId ? { supplierId } : {}),
@@ -194,9 +197,12 @@ export function InventoryActions({
           See it on the shelves
         </Link>
       </BaseButton>
-      <BaseButton asChild size="sm">
-        <Link href={`${base}/purchase-orders/new?${query}`}>Order product</Link>
-      </BaseButton>
+      {/* Only the owner and managers buy. */}
+      <ShowIf condition={role !== "staff"}>
+        <BaseButton asChild size="sm">
+          <Link href={`${base}/purchase-orders/new?${query}`}>Order product</Link>
+        </BaseButton>
+      </ShowIf>
     </div>
   );
 }

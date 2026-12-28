@@ -7,6 +7,7 @@ import { NotFoundState } from "@/components/NotFoundState";
 import { PageBody, Panel } from "@/components/Panel";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError } from "@/lib/apiError";
+import { useCanRecordPayment } from "@/modules/company/invoices/services/invoices.service.hooks";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { canCancel } from "./sales-order-status";
 import { CancelOrderModal } from "./sections/CancelOrderModal";
@@ -40,6 +41,7 @@ function DetailsContent(props: TSalesOrderDetailsHomeLayoutProps) {
   const { role, membership, me } = useWorkspaceSession();
   const isConfirmStep = useSearchParams().get("step") === "confirm";
   const orderQuery = useSalesOrder(salesOrderId);
+  const canRecordPayment = useCanRecordPayment(orderQuery.data?.shop.id ?? "");
   // Held here, so the outcome is still known when the reload changes what is shown.
   const confirmation = useSalesOrderCommand(salesOrderId);
   const [isConfirming, setConfirming] = useState(isConfirmStep);
@@ -77,7 +79,7 @@ function DetailsContent(props: TSalesOrderDetailsHomeLayoutProps) {
       <OrderJourney
         order={order}
         base={base}
-        canRecordPayment={canManage || membership.permissions.isSalesRep}
+        canRecordPayment={canRecordPayment}
         onCancel={onCancel}
       />
     ) : (
