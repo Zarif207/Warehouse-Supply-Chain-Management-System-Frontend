@@ -68,7 +68,7 @@ export function NeedStrip(props: TNeedStripProps) {
               : ""
         }
         calmNote="Nothing expires soon"
-        href={`${base}/products`}
+        href={`${base}/inventory?show=expiry`}
       />
     </div>
   );
