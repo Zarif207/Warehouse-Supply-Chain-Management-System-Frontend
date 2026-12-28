@@ -1,6 +1,6 @@
 import { type FormEvent, useState } from "react";
 import { TextField } from "@/components/TextField";
-import { Button } from "@/components/ui/button";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import {
   Dialog,
   DialogContent,
@@ -15,7 +15,7 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { formatCount } from "@/lib/formatNumber";
 import { isWholeNumberAtLeast } from "@/lib/validation";
-import { checkGoods, getPieces, toBatchCode } from "../opening-balances-form";
+import { checkGoods, getPieces, toBatchCode, toMoney } from "../opening-balances-form";
 import type {
   TFormErrors,
   TGoodsDraft,
@@ -61,7 +61,7 @@ function GoodsForm(props: TGoodsFormProps) {
     productId: "",
     // A manager of one warehouse does not have to choose it.
     warehouseId: data.warehouses.length === 1 ? data.warehouses[0].id : "",
-    shelf: "",
+    shelfId: "",
     batch: "",
     expiresOn: "",
     quantity: "",
@@ -84,7 +84,7 @@ function GoodsForm(props: TGoodsFormProps) {
       batch: "",
       expiresOn: "",
       // The price from the product page is a start. The old stock may have cost something else.
-      buyingPrice: next ? String(next.buyingPrice) : "",
+      buyingPrice: next?.buyingPrice ?? "",
     }));
   };
 
@@ -92,18 +92,20 @@ function GoodsForm(props: TGoodsFormProps) {
     event.preventDefault();
     const next = checkGoods(draft, data, goods);
     setErrors(next);
-    if (Object.keys(next).length > 0 || !product || !warehouse) return;
+    const shelf = warehouse?.shelves.find((item) => item.id === draft.shelfId);
+    if (Object.keys(next).length > 0 || !product || !warehouse || !shelf) return;
     onSave({
       id: crypto.randomUUID(),
       state: "draft",
       productId: product.id,
       productName: product.name,
       warehouseName: warehouse.name,
-      shelf: draft.shelf,
+      shelfId: shelf.id,
+      shelf: shelf.code,
       batch: product.tracksBatches ? toBatchCode(draft.batch) : "",
       expiresOn: product.tracksBatches ? draft.expiresOn : "",
       quantity: getPieces(draft, product),
-      buyingPrice: Number(draft.buyingPrice),
+      buyingPrice: toMoney(draft.buyingPrice),
     });
   };
 
@@ -128,18 +130,21 @@ function GoodsForm(props: TGoodsFormProps) {
           options={data.warehouses.map((item) => ({ value: item.id, label: item.name }))}
           // Shelves belong to a warehouse, so another warehouse starts without a shelf.
           onChange={(value) =>
-            setDraft((current) => ({ ...current, warehouseId: value, shelf: "" }))
+            setDraft((current) => ({ ...current, warehouseId: value, shelfId: "" }))
           }
         />
         <SelectField
           id="goods-shelf"
           label="Shelf"
-          value={draft.shelf}
-          error={errors.shelf}
+          value={draft.shelfId}
+          error={errors.shelfId}
           disabled={!warehouse}
           placeholder={warehouse ? "Choose a shelf" : "Choose a warehouse first"}
-          options={(warehouse?.shelves ?? []).map((shelf) => ({ value: shelf, label: shelf }))}
-          onChange={(value) => setField("shelf", value)}
+          options={(warehouse?.shelves ?? []).map((shelf) => ({
+            value: shelf.id,
+            label: shelf.code,
+          }))}
+          onChange={(value) => setField("shelfId", value)}
         />
       </div>
       {product?.tracksBatches && (
@@ -166,7 +171,7 @@ function GoodsForm(props: TGoodsFormProps) {
             <FieldError id="goods-expiry-error">{errors.expiresOn}</FieldError>
             {draft.expiresOn && draft.expiresOn < data.today && !errors.expiresOn && (
               <p className="text-body-sm text-error-strong" role="status">
-                These goods have expired. They go to quarantine and cannot be sold.
+                These goods have expired and cannot be sold.
               </p>
             )}
           </div>
@@ -213,10 +218,10 @@ function GoodsForm(props: TGoodsFormProps) {
         />
       </div>
       <DialogFooter>
-        <Button variant="secondary" onClick={onCancel}>
+        <BaseButton variant="secondary" onClick={onCancel}>
           Cancel
-        </Button>
-        <Button type="submit">Add to the list</Button>
+        </BaseButton>
+        <BaseButton type="submit">Add to the list</BaseButton>
       </DialogFooter>
     </form>
   );

@@ -1,6 +1,6 @@
 import { Wallet } from "lucide-react";
 import { NoResultFoundWrapper } from "@/components/reusable-components/placeholder/NoResultFoundWrapper";
-import { formatBdt } from "@/lib/formatNumber";
+import { formatMoney } from "@/lib/money";
 import type { TOpeningDue } from "../opening-balances.types";
 import { EntryState } from "./EntryState";
 
@@ -30,7 +30,7 @@ export function DueList(props: TDueListProps) {
           <li key={due.id} className="flex flex-col gap-2 py-3">
             <div className="flex items-start justify-between gap-3">
               <span className="min-w-0 text-title-sm break-words">{due.partyName}</span>
-              <span className="shrink-0 text-title-sm tabular-nums">{formatBdt(due.amount)}</span>
+              <span className="shrink-0 text-title-sm tabular-nums">{formatMoney(due.amount)}</span>
             </div>
             <EntryState state={due.state} name={due.partyName} onRemove={() => onRemove(due.id)} />
           </li>

@@ -2,7 +2,8 @@ import { Boxes } from "lucide-react";
 import { NoResultFoundWrapper } from "@/components/reusable-components/placeholder/NoResultFoundWrapper";
 import { Badge } from "@/components/ui/badge";
 import { formatDate } from "@/lib/formatDate";
-import { formatBdt, formatCount } from "@/lib/formatNumber";
+import { formatCount } from "@/lib/formatNumber";
+import { formatMoney, multiplyMoney } from "@/lib/money";
 import { isExpired } from "../opening-balances-form";
 import type { TOpeningGoods } from "../opening-balances.types";
 import { EntryState } from "./EntryState";
@@ -39,16 +40,16 @@ export function GoodsList(props: TGoodsListProps) {
               </div>
               <div className="flex shrink-0 flex-col items-end text-body-sm text-muted">
                 <span className="text-title-sm text-ink tabular-nums">
-                  {formatBdt(item.quantity * item.buyingPrice)}
+                  {formatMoney(multiplyMoney(item.buyingPrice, item.quantity))}
                 </span>
                 <span>
-                  {formatCount(item.quantity)} × BDT {formatCount(item.buyingPrice)}
+                  {formatCount(item.quantity)} × {formatMoney(item.buyingPrice)}
                 </span>
               </div>
             </div>
             {isExpired(item, today) && (
               <Badge variant="error" className="w-fit">
-                Expired · goes to quarantine
+                Expired · cannot be sold
               </Badge>
             )}
             <EntryState

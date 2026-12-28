@@ -5,10 +5,16 @@ import { useState, type ReactNode } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { Panel } from "@/components/Panel";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
-import { formatBdt } from "@/lib/formatNumber";
+import { formatMoney } from "@/lib/money";
 import { WarehouseArt } from "@/modules/company/dashboard/art/WarehouseArt";
 import { countDrafts, getDueTotal, getGoodsValue } from "../opening-balances-form";
-import type { TOpeningData, TOpeningDue, TOpeningGoods } from "../opening-balances.types";
+import type {
+  TOpeningData,
+  TOpeningDue,
+  TOpeningGoods,
+  TSaveCallbacks,
+} from "../opening-balances.types";
+import { useSaveOpening } from "../services/opening-balances.service.hooks";
 import { ConfirmOpeningDialog } from "./ConfirmOpeningDialog";
 import { DueFormDialog } from "./DueFormDialog";
 import { DueList } from "./DueList";
@@ -32,11 +38,28 @@ export function OpeningBalancesSection(props: TOpeningBalancesSectionProps) {
     (party) => !supplierDues.some((due) => due.partyId === party.id),
   );
   const isShops = adding === "shops";
-  const saveAll = () => {
+  const save = useSaveOpening();
+  const markSaved = () => {
     setGoods((current) => current.map((item) => ({ ...item, state: "opening" })));
     setShopDues((current) => current.map((item) => ({ ...item, state: "opening" })));
     setSupplierDues((current) => current.map((item) => ({ ...item, state: "opening" })));
   };
+  // One request with every draft. The rows turn into "Opening" only when the server saved them.
+  const saveDrafts = (callbacks: TSaveCallbacks) =>
+    save.mutate(
+      {
+        goods: goods.filter((item) => item.state === "draft"),
+        shopDues: shopDues.filter((item) => item.state === "draft"),
+        supplierDues: supplierDues.filter((item) => item.state === "draft"),
+      },
+      {
+        onSuccess: (result) => {
+          markSaved();
+          callbacks.onSuccess(result);
+        },
+        onError: callbacks.onError,
+      },
+    );
   const lists = [
     { key: "goods", title: "Goods", total: getGoodsValue(goods, data.today), count: goods.length },
     { key: "shops", title: "Shops owe us", total: getDueTotal(shopDues), count: shopDues.length },
@@ -64,7 +87,7 @@ export function OpeningBalancesSection(props: TOpeningBalancesSectionProps) {
             {lists.map((list) => (
               <div key={list.key}>
                 <dt className="text-title-sm">{list.title}</dt>
-                <dd className="text-display-lg">{formatBdt(list.total)}</dd>
+                <dd className="text-display-lg">{formatMoney(list.total)}</dd>
                 <dd className="text-body-sm">
                   {list.count} {list.count === 1 ? "entry" : "entries"}
                 </dd>
@@ -74,11 +97,6 @@ export function OpeningBalancesSection(props: TOpeningBalancesSectionProps) {
           <WarehouseArt name={companyName} goods={[]} className="w-24 sm:w-36" />
         </div>
         <div className="road h-4" />
-      </Panel>
-      <Panel className="p-4">
-        <p className="text-body-sm text-muted">
-          Demo only: entries stay in this page and do not change warehouse stock or balances.
-        </p>
       </Panel>
       <div className="grid gap-4 lg:grid-cols-3">
         <ListCard title="Goods" addLabel="Add goods" onAdd={() => setAdding("goods")}>
@@ -139,7 +157,8 @@ export function OpeningBalancesSection(props: TOpeningBalancesSectionProps) {
       <ConfirmOpeningDialog
         open={confirming}
         count={draftCount}
-        onConfirm={saveAll}
+        isSaving={save.isPending}
+        onSave={saveDrafts}
         onClose={() => setConfirming(false)}
       />
     </div>
