@@ -111,3 +111,12 @@ export async function updateProduct(productId: string, values: TProductFormValue
   }
   await apiClient(`/products/${productId}`, { method: "PATCH", body: toBody(values) });
 }
+
+// Only the owner may do this. An inactive product leaves new orders; old records stay.
+export async function setProductActive(productId: string, isActive: boolean): Promise<void> {
+  if (env.apiMocks) {
+    await loadMockCommand("products.update");
+    return;
+  }
+  await apiClient(`/products/${productId}`, { method: "PATCH", body: { isActive } });
+}

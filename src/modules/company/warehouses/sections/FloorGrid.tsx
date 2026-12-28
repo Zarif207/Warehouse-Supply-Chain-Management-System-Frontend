@@ -46,8 +46,10 @@ export function FloorGrid(props: TFloorGridProps) {
               return (
                 <div key={key} className="flex w-24 shrink-0 flex-col gap-1.5">
                   <ShowIf condition={titledRows.has(gridY)}>
-                    <span className="h-5 truncate text-caption font-semibold">
-                      {rack && titled.has(rack.ref) ? zoneNames.get(rack.zoneRef) : ""}
+                    <span className="flex h-10 items-end">
+                      <span className="line-clamp-2 text-caption font-semibold">
+                        {rack && titled.has(rack.ref) ? zoneNames.get(rack.zoneRef) : ""}
+                      </span>
                     </span>
                   </ShowIf>
                   {rack ? (
@@ -66,7 +68,7 @@ export function FloorGrid(props: TFloorGridProps) {
                       aria-label={`Put a rack in column ${gridX + 1}, row ${gridY + 1}`}
                       onClick={() => onPlace(gridX, gridY)}
                       className={cn(
-                        "flex h-44 w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-sm border border-dashed border-border-strong text-muted-soft hover:border-ink hover:text-ink",
+                        "flex h-44 w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-sm border border-dashed border-hairline text-muted-soft hover:border-primary hover:text-ink",
                         key === startCell && "border-primary bg-primary-soft text-primary-text",
                       )}
                     >
@@ -106,22 +108,25 @@ function RackBlock(props: TRackBlockProps) {
       aria-label={`Rack ${rack.code}, ${zoneName}, ${rack.shelves} shelves${rack.isNew ? ", new" : ""}`}
       onClick={() => onSelect(rack.ref)}
       className={cn(
-        "flex h-44 w-full flex-col items-center justify-center gap-1 rounded-sm border-2 p-2",
+        "flex h-44 w-full flex-col items-center justify-center gap-1 rounded-sm border p-2",
         rack.isNew
           ? "border-primary bg-primary-soft text-primary-text"
-          : "border-ink bg-ink text-on-primary",
-        isSelected && !rack.isNew && "ring-2 ring-primary ring-offset-2",
-        isSelected && rack.isNew && "ring-2 ring-primary-ring ring-offset-2",
+          : "border-hairline bg-canvas text-ink",
+        isSelected && !rack.isNew && "ring-1 ring-primary ring-offset-2",
+        isSelected && rack.isNew && "ring-1 ring-primary-ring ring-offset-2",
         isReadOnly ? "cursor-default" : "cursor-pointer",
       )}
     >
       <span className="max-w-full truncate text-title-sm font-semibold">{rack.code}</span>
-      <span className={cn("text-caption-sm", !rack.isNew && "text-hairline")}>
+      <span className={cn("text-caption-sm", !rack.isNew && "text-muted")}>
         {rack.isNew ? `New, ${rack.shelves}` : `${rack.shelves} shelves`}
       </span>
       <span className="mt-2 flex w-full flex-col items-center gap-1" aria-hidden="true">
         {Array.from({ length: lines }, (_, index) => (
-          <span key={index} className="h-1 w-12 rounded-full bg-current opacity-30" />
+          <span
+            key={index}
+            className="h-3 w-12 rounded-sm bg-surface-strong border-b border-hairline"
+          />
         ))}
       </span>
     </button>

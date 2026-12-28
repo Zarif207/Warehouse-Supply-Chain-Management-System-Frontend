@@ -12,13 +12,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { formatDate } from "@/lib/formatDate";
-import {
-  useApproveCountLine,
-  useRecountCountLine,
-  useSaveCountLines,
-  useSubmitStockCount,
-} from "../services/stock-counts.service.hooks";
+import { useSaveCountLines, useSubmitStockCount } from "../services/stock-counts.service.hooks";
 import {
   countStatusLabels,
   getCountSummary,
@@ -40,6 +36,7 @@ type TCountSheetProps = {
   count: TStockCount;
   canManage: boolean;
   onError: (message: string) => void;
+  onReview: (request: import("./CountReview").TReviewRequest) => void;
 };
 
 type TDraft = { counted: string; reason: TCountReason | ""; note: string };
@@ -54,16 +51,18 @@ function toDraft(line: TCountLine): TDraft {
 
 export function CountSheet(props: TCountSheetProps) {
   const { count, canManage, onError } = props;
+  const { role, membership } = useWorkspaceSession();
   const save = useSaveCountLines(count.id);
   const submit = useSubmitStockCount(count.id);
-  const approve = useApproveCountLine(count.id);
-  const recount = useRecountCountLine(count.id);
   const [drafts, setDrafts] = useState<Record<string, TDraft>>(() =>
     Object.fromEntries(count.items.map((line) => [line.id, toDraft(line)])),
   );
   const summary = getCountSummary(count);
   // The server leaves the system's figure out for staff, so a blind sheet has no such column.
-  const blind = count.items.every((line) => line.systemQtyAtStart === undefined);
+  const blind =
+    !canManage ||
+    (count.assignedTo.id === membership.id && count.status === "OPEN") ||
+    count.items.every((line) => line.systemQtyAtStart === undefined);
   const isReview = count.status === "SUBMITTED" || count.status === "PARTLY_APPROVED";
 
   const setDraft = (lineId: string, changes: Partial<TDraft>) =>
@@ -118,32 +117,14 @@ export function CountSheet(props: TCountSheetProps) {
       onError: (error) => onError(error.message),
     });
 
-  const handleApprove = (line: TCountLine) => {
-    const reason = drafts[line.id].reason;
-    if (!reason) {
-      onError("Choose the reason for the correction first.");
-      return;
-    }
-    approve.mutate(
-      { lineId: line.id, reason },
-      {
-        onSuccess: () =>
-          toast.success("Correction approved", {
-            description: `${line.product.name} on ${line.shelf.code}`,
-          }),
-        onError: (error) => onError(error.message),
-      },
-    );
-  };
-
-  const handleRecount = (line: TCountLine) =>
-    recount.mutate(line.id, {
-      onSuccess: () =>
-        toast.success("Recount asked", { description: `${line.shelf.code} will be counted again` }),
-      onError: (error) => onError(error.message),
+  const handleApprove = (line: TCountLine) =>
+    props.onReview({
+      count,
+      line: { ...line, reason: drafts[line.id].reason || null },
+      kind: "approve",
     });
-
-  const busy = save.isPending || submit.isPending || approve.isPending || recount.isPending;
+  const handleRecount = (line: TCountLine) => props.onReview({ count, line, kind: "recount" });
+  const busy = save.isPending || submit.isPending;
 
   return (
     <section
@@ -206,7 +187,11 @@ export function CountSheet(props: TCountSheetProps) {
           {count.items.map((line) => {
             const draft = drafts[line.id];
             const editable = isLineEditable(count, line);
-            const reviewable = canManage && isReview && line.lineStatus === "PENDING_APPROVAL";
+            const own =
+              role !== "owner" &&
+              (count.assignedTo.id === membership.id || line.countedBy?.id === membership.id);
+            const reviewable =
+              canManage && !own && isReview && line.lineStatus === "PENDING_APPROVAL";
             const showReason =
               editable &&
               (line.lineStatus === "NEEDS_REASON" ||
@@ -225,6 +210,7 @@ export function CountSheet(props: TCountSheetProps) {
                 <TableCell className="text-right">
                   {editable ? (
                     <Input
+                      placeholder="0"
                       aria-label={`Counted ${line.product.name} on ${line.shelf.code}`}
                       className="ml-auto w-24 text-right"
                       inputMode="numeric"
@@ -232,7 +218,7 @@ export function CountSheet(props: TCountSheetProps) {
                       onChange={(event) => setDraft(line.id, { counted: event.target.value })}
                     />
                   ) : (
-                    <span className="tabular-nums">{line.countedQty ?? "—"}</span>
+                    <span className="tabular-nums">{line.countedQty ?? "Not counted"}</span>
                   )}
                 </TableCell>
                 {!blind && (
@@ -292,7 +278,7 @@ export function CountSheet(props: TCountSheetProps) {
                       )}
                     </span>
                   ) : (
-                    "—"
+                    "None"
                   )}
                 </TableCell>
               </TableRow>

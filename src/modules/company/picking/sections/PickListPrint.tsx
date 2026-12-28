@@ -22,7 +22,7 @@ export function PickListPrint(props: TPickListPrintProps) {
       </h2>
       <table className="mt-4 w-full text-left text-body-sm">
         <thead>
-          <tr className="border-b border-ink">
+          <tr className="border-b border-hairline">
             <th className="py-2">Shelf</th>
             <th>Product</th>
             <th>Batch</th>

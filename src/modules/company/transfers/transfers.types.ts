@@ -11,7 +11,7 @@ export const transferStatuses = [
 ] as const;
 export type TTransferStatus = (typeof transferStatuses)[number];
 
-const warehouseRefSchema = z.object({ id: z.string(), name: z.string(), code: z.string() });
+export const warehouseRefSchema = z.object({ id: z.string(), name: z.string(), code: z.string() });
 const productRefSchema = z.object({ id: z.string(), name: z.string(), sku: z.string() });
 const batchRefSchema = z.object({
   id: z.string(),
@@ -57,6 +57,8 @@ export const transferSchema = z.object({
   items: z.array(transferItemSchema),
 });
 export type TTransfer = z.infer<typeof transferSchema>;
+
+export type TTransferDestination = z.infer<typeof warehouseRefSchema>;
 
 // One row of `GET /transfers/suggestions`: a batch that sells faster in another warehouse.
 export const transferSuggestionSchema = z.object({

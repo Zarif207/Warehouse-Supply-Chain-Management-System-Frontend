@@ -9,7 +9,7 @@ type TApprovalLimitsSectionProps = {
   employeesHref: string;
 };
 
-// Read only: each limit belongs to one manager and is changed in one place, the Employees page.
+// Read only: each limit belongs to one manager and is changed in one place, the Team page.
 export function ApprovalLimitsSection(props: TApprovalLimitsSectionProps) {
   const { managers, employeesHref } = props;
 
@@ -25,7 +25,7 @@ export function ApprovalLimitsSection(props: TApprovalLimitsSectionProps) {
             </CardDescription>
           </div>
           <Button asChild variant="secondary" size="sm">
-            <Link href={employeesHref}>Change in Employees</Link>
+            <Link href={employeesHref}>Change in Team</Link>
           </Button>
         </CardHeader>
         <CardContent>

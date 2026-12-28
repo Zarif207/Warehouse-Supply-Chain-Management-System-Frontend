@@ -5,7 +5,7 @@ import { useState } from "react";
 import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { SmoothResizeWrapper } from "@/components/reusable-components/layouts/wrapper/smooth-resize/SmoothResizeWrapper";
 import { cn } from "@/lib/cn";
-import { SidebarLink, WaitingBadge } from "./SidebarLink";
+import { SidebarLink, WaitingBadge } from "@/modules/shared/app-shell/SidebarLink";
 import type { TNavArea } from "./workspace-nav";
 
 type TSidebarGroupProps = {

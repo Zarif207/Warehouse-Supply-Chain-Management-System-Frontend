@@ -22,7 +22,7 @@ export function Glasses(props: TGlassesProps) {
   const largest = Math.max(...bills.map((bill) => Number(billOpen(bill))));
 
   return (
-    <ul className="flex items-end gap-4 overflow-x-auto p-1">
+    <ul className="flex flex-wrap items-end justify-center gap-3 p-1">
       {bills.map((bill, index) => {
         const open = billOpen(bill);
         const part = parts[bill.id] ?? "0.00";
@@ -50,8 +50,10 @@ export function Glasses(props: TGlassesProps) {
               <span className="flex h-44 w-full items-end">
                 <span
                   className={cn(
-                    "relative flex w-full overflow-hidden rounded-t-xs rounded-b-md border-2",
-                    isStart ? "border-ink" : "border-border-strong group-hover:border-muted",
+                    "relative flex w-full overflow-hidden rounded-md shadow-card",
+                    isStart
+                      ? "bg-surface-soft ring-1 ring-primary/30"
+                      : "bg-surface-soft group-hover:bg-primary-soft",
                   )}
                   // The smallest glass still holds its words.
                   style={{ height: `${40 + (Number(open) / largest) * 60}%` }}

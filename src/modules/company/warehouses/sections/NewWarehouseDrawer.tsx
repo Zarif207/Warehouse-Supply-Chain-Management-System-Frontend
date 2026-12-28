@@ -10,6 +10,7 @@ import { Drawer, useDrawerSelector } from "@/components/reusable-components/over
 import { TimeLine } from "@/components/TimeLine";
 import { Button } from "@/components/ui/button";
 import { useCreateWarehouse } from "../services/warehouses.service.hooks";
+import { WarehouseArt } from "@/modules/company/dashboard/art/WarehouseArt";
 import type { TWarehouse, TWarehouseFormValues } from "../warehouses.types";
 
 type TNewWarehouseDrawerProps = { isOpen: boolean; onClose: () => void; base: string };
@@ -60,8 +61,19 @@ function NewWarehouseForm(props: { onCreated: (warehouse: TWarehouse) => void })
   return (
     <form onSubmit={submit} noValidate className="flex flex-1 flex-col">
       <Drawer.Body>
+        <div className="overflow-hidden rounded-md bg-primary text-on-primary">
+          <div className="flex items-end justify-between gap-3 px-5 pt-5">
+            <div className="pb-3">
+              <p className="text-title-md">{form.values.name || "New warehouse"}</p>
+              <p className="text-body-sm">{form.values.city}</p>
+            </div>
+            <WarehouseArt name={form.values.name || "Warehouse"} goods={[]} className="w-28" />
+          </div>
+          <div className="road h-4" />
+        </div>
         <FormError message={form.formError} />
         <TextField
+          placeholder="Dhaka Main"
           label="Name"
           value={form.values.name}
           error={form.errors.name}
@@ -69,6 +81,7 @@ function NewWarehouseForm(props: { onCreated: (warehouse: TWarehouse) => void })
           autoComplete="off"
         />
         <TextField
+          placeholder="DHK"
           label="Code"
           hint="Short, on every label. Cannot repeat."
           value={form.values.code}
@@ -78,12 +91,14 @@ function NewWarehouseForm(props: { onCreated: (warehouse: TWarehouse) => void })
           autoCapitalize="characters"
         />
         <TextField
+          placeholder="Dhaka"
           label="City"
           value={form.values.city}
           error={form.errors.city}
           onChange={(value) => form.set("city", value)}
         />
         <TextField
+          placeholder="Plot 4, Tongi Industrial Area"
           label="Address"
           icon={MapPin}
           value={form.values.address}

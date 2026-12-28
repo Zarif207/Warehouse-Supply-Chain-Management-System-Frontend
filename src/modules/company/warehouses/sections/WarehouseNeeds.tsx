@@ -27,18 +27,21 @@ export function WarehouseNeeds(props: TWarehouseNeedsProps) {
       tone: "bg-warning-soft text-warning",
       value: shelves.filter((shelf) => shelf.state === "EXPIRING").length,
       text: "shelves expire soon",
+      link: { label: "See batches", href: `${base}/batches` },
     },
     {
       icon: ShieldAlert,
       tone: "bg-luxe-soft text-luxe",
       value: special("QUARANTINE"),
       text: "damaged pieces in Q-01",
+      link: { label: "Decide", href: `${base}/returns` },
     },
     {
       icon: Rows3,
       tone: "bg-surface-strong text-ink",
       value: shelves.filter((shelf) => shelf.state === "EMPTY").length,
       text: "shelves are empty",
+      link: { label: "See the map", href: `${base}/warehouses/${map.warehouse.id}/map` },
     },
   ];
 

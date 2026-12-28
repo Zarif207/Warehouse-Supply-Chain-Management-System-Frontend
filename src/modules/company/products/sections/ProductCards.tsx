@@ -1,4 +1,5 @@
 import { PackArt } from "@/components/art/PackArt";
+import { Link } from "@/components/navigation/Link";
 import { Panel } from "@/components/Panel";
 import { StatusPill } from "@/components/status/StatusPill";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -11,20 +12,20 @@ import type { TProduct } from "../products.types";
 
 const grid = "grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5";
 
-export function ProductCards(props: { products: TProduct[] }) {
-  const { products } = props;
+export function ProductCards(props: { products: TProduct[]; base: string }) {
+  const { products, base } = props;
   return (
     <ul className={grid}>
       {products.map((product) => (
         <li key={product.id}>
-          <ProductCard product={product} />
+          <ProductCard product={product} href={`${base}/products/${product.id}`} />
         </li>
       ))}
     </ul>
   );
 }
 
-function ProductCard(props: { product: TProduct }) {
+function ProductCard(props: { product: TProduct; href: string }) {
   const { product } = props;
   const tone = toneOf(product.name);
 
@@ -41,7 +42,12 @@ function ProductCard(props: { product: TProduct }) {
       </div>
       <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
         <div className="flex flex-col">
-          <span className="text-title-sm font-semibold break-words">{product.name}</span>
+          <Link
+            href={props.href}
+            className="text-title-sm font-semibold break-words after:absolute after:inset-0 after:rounded-md"
+          >
+            {product.name}
+          </Link>
           <span className="text-caption-sm text-muted">
             {product.sku}, {product.cartonSize} in a carton
           </span>

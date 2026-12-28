@@ -1,7 +1,8 @@
-import { House, ReceiptText } from "lucide-react";
+import { House, ReceiptText, Wallet } from "lucide-react";
 
-// Only screens that are built are listed; "Money owed" (18.6) joins with its screen.
+// Only screens that are built are listed.
 export const portalNavItems = [
   { label: "Home", short: "Home", href: "/portal/dashboard", icon: House },
   { label: "Purchase orders", short: "Orders", href: "/portal/purchase-orders", icon: ReceiptText },
+  { label: "Money owed", short: "Money", href: "/portal/payments", icon: Wallet },
 ];

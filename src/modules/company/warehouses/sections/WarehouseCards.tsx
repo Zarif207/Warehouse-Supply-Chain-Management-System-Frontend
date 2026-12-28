@@ -1,4 +1,4 @@
-import { Plus, Warehouse } from "lucide-react";
+import { Map as MapIcon, Plus } from "lucide-react";
 import { Avatar } from "@/components/Avatar";
 import { Link } from "@/components/navigation/Link";
 import { Panel } from "@/components/Panel";
@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatCount } from "@/lib/formatNumber";
 import { formatMoney } from "@/lib/money";
+import { WarehouseArt } from "@/modules/company/dashboard/art/WarehouseArt";
 import type { TWarehouse } from "../warehouses.types";
 
 type TWarehouseCardsProps = {
@@ -33,7 +34,7 @@ export function WarehouseCards(props: TWarehouseCardsProps) {
         <button
           type="button"
           onClick={onAdd}
-          className="flex w-full cursor-pointer items-center gap-4 rounded-md border border-dashed border-border-strong p-5 text-left hover:bg-canvas sm:p-7"
+          className="flex w-full cursor-pointer items-center gap-4 rounded-md border border-dashed border-hairline p-5 text-left hover:bg-canvas sm:p-7"
         >
           <span className="flex size-13 shrink-0 items-center justify-center rounded-md bg-canvas">
             <Plus className="size-5" aria-hidden="true" />
@@ -55,19 +56,21 @@ function WarehouseCard(props: { warehouse: TWarehouse; base: string }) {
 
   return (
     <Panel className="flex h-full flex-col gap-5 p-5 sm:p-8">
-      <div className="flex items-start gap-4">
-        <span className="flex size-14 shrink-0 items-center justify-center rounded-md bg-ink text-on-primary">
-          <Warehouse className="size-6" aria-hidden="true" />
-        </span>
-        <div className="flex min-w-0 flex-1 flex-col pt-0.5">
-          <h2 className="text-display-lg font-bold break-words">{warehouse.name}</h2>
-          <p className="text-body-sm break-words text-muted">
-            {warehouse.address ?? warehouse.city}
-          </p>
+      <div className="overflow-hidden rounded-md bg-primary text-on-primary">
+        <div className="flex items-end justify-between gap-4 px-5 pt-5">
+          <div className="min-w-0 pb-3">
+            <h2 className="text-display-lg break-words">{warehouse.name}</h2>
+            <p className="text-body-sm">
+              {warehouse.address ?? warehouse.city ?? "No address recorded"}
+            </p>
+            <p className="text-caption">
+              {warehouse.code}
+              {warehouse.isActive ? "" : " · Inactive"}
+            </p>
+          </div>
+          <WarehouseArt name={warehouse.name} goods={[]} className="w-32 sm:w-44" />
         </div>
-        <span className="rounded-sm bg-surface-strong px-3 py-1.5 text-caption">
-          {warehouse.code}
-        </span>
+        <div className="road h-4" />
       </div>
 
       <div className="flex flex-col gap-3">
@@ -106,9 +109,17 @@ function WarehouseCard(props: { warehouse: TWarehouse; base: string }) {
         </div>
       </div>
 
-      <Button asChild className="w-full sm:w-fit">
-        <Link href={`${base}/warehouses/${warehouse.id}`}>Open</Link>
-      </Button>
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <Button asChild>
+          <Link href={`${base}/warehouses/${warehouse.id}`}>Open</Link>
+        </Button>
+        <Button asChild variant="secondary">
+          <Link href={`${base}/warehouses/${warehouse.id}/map`}>
+            <MapIcon aria-hidden="true" />
+            See the map
+          </Link>
+        </Button>
+      </div>
     </Panel>
   );
 }

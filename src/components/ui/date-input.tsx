@@ -194,8 +194,8 @@ export function Calendar(props: TCalendarProps) {
               className={cn(
                 "size-10 rounded-full text-body-sm hover:bg-surface-strong disabled:cursor-not-allowed disabled:text-muted-soft disabled:hover:bg-transparent",
                 date === today && "border border-border-strong",
-                date === marked && "ring-2 ring-ink",
-                date === selected && "bg-ink text-canvas hover:bg-ink",
+                date === marked && "ring-2 ring-primary/30",
+                date === selected && "bg-primary text-on-primary hover:bg-primary",
               )}
             >
               {Number(date.slice(8))}

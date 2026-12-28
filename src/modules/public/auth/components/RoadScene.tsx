@@ -230,7 +230,7 @@ function Warehouse(props: TWarehouseProps) {
         y={top + 60}
         textAnchor="middle"
         fontSize={fittingSize(name, width, fontSize)}
-        className="fill-ink font-bold tracking-tight"
+        className="fill-ink font-bold tracking-tight max-lg:hidden"
       >
         {shorten(name)}
       </text>

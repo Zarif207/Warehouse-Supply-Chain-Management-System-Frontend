@@ -1,167 +1,191 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import { useState } from "react";
-import { toast } from "sonner";
+import { Plus } from "lucide-react";
+import { useState, type ReactNode } from "react";
 import { PageHeader } from "@/components/PageHeader";
-import { StatCard } from "@/components/StatCard";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { cn } from "@/lib/cn";
-import { formatBdt } from "@/lib/formatNumber";
-import { setUrlParam } from "@/lib/urlFilters";
-import {
-  countDrafts,
-  getDueTotal,
-  getGoodsValue,
-  openingTabs,
-  toOpeningTab,
-} from "../opening-balances-form";
-import type { TOpeningData, TOpeningDue, TOpeningGoods } from "../opening-balances.types";
+import { Panel } from "@/components/Panel";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
+import { formatMoney } from "@/lib/money";
+import { WarehouseArt } from "@/modules/company/dashboard/art/WarehouseArt";
+import { countDrafts, getDueTotal, getGoodsValue } from "../opening-balances-form";
+import type {
+  TOpeningData,
+  TOpeningDue,
+  TOpeningGoods,
+  TSaveCallbacks,
+} from "../opening-balances.types";
+import { useSaveOpening } from "../services/opening-balances.service.hooks";
 import { ConfirmOpeningDialog } from "./ConfirmOpeningDialog";
 import { DueFormDialog } from "./DueFormDialog";
-import { DueTable } from "./DueTable";
+import { DueList } from "./DueList";
 import { GoodsFormDialog } from "./GoodsFormDialog";
-import { GoodsTable } from "./GoodsTable";
+import { GoodsList } from "./GoodsList";
 
-type TOpeningBalancesSectionProps = {
-  data: TOpeningData;
-};
+type TList = "goods" | "shops" | "suppliers";
 
-// The user fills three lists and then saves them together as "Opening". Saved rows are locked: later
-// changes go through receiving, sales, returns, transfers and stock counts.
+type TOpeningBalancesSectionProps = { companyName: string; data: TOpeningData };
+
 export function OpeningBalancesSection(props: TOpeningBalancesSectionProps) {
-  const { data } = props;
-  const tab = toOpeningTab(useSearchParams().get("tab"));
+  const { companyName, data } = props;
   const [goods, setGoods] = useState<TOpeningGoods[]>([]);
   const [shopDues, setShopDues] = useState<TOpeningDue[]>([]);
   const [supplierDues, setSupplierDues] = useState<TOpeningDue[]>([]);
-  const [isAdding, setIsAdding] = useState(false);
-  const [isConfirming, setIsConfirming] = useState(false);
-
+  const [adding, setAdding] = useState<TList | null>(null);
+  const [confirming, setConfirming] = useState(false);
   const draftCount = countDrafts([...goods, ...shopDues, ...supplierDues]);
-  const isShops = tab === "shops";
-  const dues = isShops ? shopDues : supplierDues;
-  const setDues = isShops ? setShopDues : setSupplierDues;
-  const parties = (isShops ? data.shops : data.suppliers).filter(
-    (party) => !dues.some((due) => due.partyId === party.id),
+  const shops = data.shops.filter((party) => !shopDues.some((due) => due.partyId === party.id));
+  const suppliers = data.suppliers.filter(
+    (party) => !supplierDues.some((due) => due.partyId === party.id),
   );
-  const partyLabel = isShops ? "shop" : "supplier";
-  const counts = { goods: goods.length, shops: shopDues.length, suppliers: supplierDues.length };
-
-  const saveAll = () => {
+  const isShops = adding === "shops";
+  const save = useSaveOpening();
+  const markSaved = () => {
     setGoods((current) => current.map((item) => ({ ...item, state: "opening" })));
     setShopDues((current) => current.map((item) => ({ ...item, state: "opening" })));
     setSupplierDues((current) => current.map((item) => ({ ...item, state: "opening" })));
-    setIsConfirming(false);
-    toast.success(`${draftCount} ${draftCount === 1 ? "entry" : "entries"} saved as Opening.`);
   };
-
-  const addButton = (
-    <Button
-      variant="secondary"
-      size="sm"
-      disabled={tab !== "goods" && parties.length === 0}
-      onClick={() => setIsAdding(true)}
-    >
-      {tab === "goods" ? "Add goods" : `Add ${partyLabel}`}
-    </Button>
-  );
-
+  // One request with every draft. The rows turn into "Opening" only when the server saved them.
+  const saveDrafts = (callbacks: TSaveCallbacks) =>
+    save.mutate(
+      {
+        goods: goods.filter((item) => item.state === "draft"),
+        shopDues: shopDues.filter((item) => item.state === "draft"),
+        supplierDues: supplierDues.filter((item) => item.state === "draft"),
+      },
+      {
+        onSuccess: (result) => {
+          markSaved();
+          callbacks.onSuccess(result);
+        },
+        onError: callbacks.onError,
+      },
+    );
+  const lists = [
+    { key: "goods", title: "Goods", total: getGoodsValue(goods, data.today), count: goods.length },
+    { key: "shops", title: "Shops owe us", total: getDueTotal(shopDues), count: shopDues.length },
+    {
+      key: "suppliers",
+      title: "We owe suppliers",
+      total: getDueTotal(supplierDues),
+      count: supplierDues.length,
+    },
+  ];
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4">
       <PageHeader
         title="Opening stock and dues"
-        description="What you already had before you started here. It is saved as Opening, apart from new purchases and sales."
+        description="What you already had before you started here."
         actions={
-          <Button disabled={draftCount === 0} onClick={() => setIsConfirming(true)}>
-            Save as Opening{draftCount > 0 && ` (${draftCount})`}
-          </Button>
+          <BaseButton disabled={!draftCount} onClick={() => setConfirming(true)}>
+            Save as Opening{draftCount ? ` (${draftCount})` : ""}
+          </BaseButton>
         }
       />
-
-      <div className="grid gap-4 sm:grid-cols-3">
-        <StatCard
-          label="Goods"
-          value={formatBdt(getGoodsValue(goods, data.today))}
-          hint="At buying price, without expired goods"
-        />
-        <StatCard
-          label="Shops owe us"
-          value={formatBdt(getDueTotal(shopDues))}
-          hint={`${shopDues.length} ${shopDues.length === 1 ? "shop" : "shops"}`}
-        />
-        <StatCard
-          label="We owe suppliers"
-          value={formatBdt(getDueTotal(supplierDues))}
-          hint={`${supplierDues.length} ${supplierDues.length === 1 ? "supplier" : "suppliers"}`}
-        />
-      </div>
-
-      <Card>
-        <div className="flex flex-col gap-3 border-b border-hairline p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div role="group" aria-label="Choose a list" className="flex flex-wrap gap-2">
-            {openingTabs.map((item) => (
-              <button
-                key={item.value}
-                type="button"
-                aria-pressed={item.value === tab}
-                onClick={() => setUrlParam("tab", item.value, "goods")}
-                className={cn(
-                  "min-h-10 rounded-full border px-4 text-caption",
-                  item.value === tab
-                    ? "border-ink bg-ink text-canvas"
-                    : "border-hairline bg-canvas text-ink hover:border-ink",
-                )}
-              >
-                {item.label} · {counts[item.value]}
-              </button>
+      <Panel className="overflow-hidden bg-primary text-on-primary">
+        <div className="flex items-end justify-between gap-4 px-5 pt-5">
+          <dl className="grid flex-1 gap-4 pb-4 sm:grid-cols-3">
+            {lists.map((list) => (
+              <div key={list.key}>
+                <dt className="text-title-sm">{list.title}</dt>
+                <dd className="text-display-lg">{formatMoney(list.total)}</dd>
+                <dd className="text-body-sm">
+                  {list.count} {list.count === 1 ? "entry" : "entries"}
+                </dd>
+              </div>
             ))}
-          </div>
-          <div className="shrink-0">{addButton}</div>
+          </dl>
+          <WarehouseArt name={companyName} goods={[]} className="w-24 sm:w-36" />
         </div>
-
-        {tab === "goods" ? (
-          <GoodsTable
+        <div className="road h-4" />
+      </Panel>
+      <div className="grid gap-4 lg:grid-cols-3">
+        <ListCard title="Goods" addLabel="Add goods" onAdd={() => setAdding("goods")}>
+          <GoodsList
             goods={goods}
             today={data.today}
             onRemove={(id) => setGoods((current) => current.filter((item) => item.id !== id))}
           />
-        ) : (
-          <DueTable
-            dues={dues}
-            partyLabel={partyLabel}
-            onRemove={(id) => setDues((current) => current.filter((item) => item.id !== id))}
+        </ListCard>
+        <ListCard
+          title="Shops owe us"
+          addLabel="Add shop"
+          isAddDisabled={!shops.length}
+          onAdd={() => setAdding("shops")}
+        >
+          <DueList
+            dues={shopDues}
+            partyLabel="shop"
+            onRemove={(id) => setShopDues((current) => current.filter((item) => item.id !== id))}
           />
-        )}
-      </Card>
-
+        </ListCard>
+        <ListCard
+          title="We owe suppliers"
+          addLabel="Add supplier"
+          isAddDisabled={!suppliers.length}
+          onAdd={() => setAdding("suppliers")}
+        >
+          <DueList
+            dues={supplierDues}
+            partyLabel="supplier"
+            onRemove={(id) =>
+              setSupplierDues((current) => current.filter((item) => item.id !== id))
+            }
+          />
+        </ListCard>
+      </div>
       <GoodsFormDialog
-        open={isAdding && tab === "goods"}
+        open={adding === "goods"}
         data={data}
         goods={goods}
         onSave={(item) => {
           setGoods((current) => [...current, item]);
-          setIsAdding(false);
+          setAdding(null);
         }}
-        onClose={() => setIsAdding(false)}
+        onClose={() => setAdding(null)}
       />
       <DueFormDialog
-        open={isAdding && tab !== "goods"}
-        partyLabel={partyLabel}
-        parties={parties}
+        open={adding === "shops" || adding === "suppliers"}
+        partyLabel={isShops ? "shop" : "supplier"}
+        parties={isShops ? shops : suppliers}
         onSave={(due) => {
+          const setDues = isShops ? setShopDues : setSupplierDues;
           setDues((current) => [...current, due]);
-          setIsAdding(false);
+          setAdding(null);
         }}
-        onClose={() => setIsAdding(false)}
+        onClose={() => setAdding(null)}
       />
       <ConfirmOpeningDialog
-        open={isConfirming}
+        open={confirming}
         count={draftCount}
-        onConfirm={saveAll}
-        onClose={() => setIsConfirming(false)}
+        isSaving={save.isPending}
+        onSave={saveDrafts}
+        onClose={() => setConfirming(false)}
       />
     </div>
+  );
+}
+
+type TListCardProps = {
+  title: string;
+  addLabel: string;
+  isAddDisabled?: boolean;
+  onAdd: () => void;
+  children: ReactNode;
+};
+
+// One list in one card: the name on top, the rows, and the add button at the foot.
+function ListCard(props: TListCardProps) {
+  const { title, addLabel, isAddDisabled = false, onAdd, children } = props;
+  return (
+    <Panel className="flex flex-col">
+      <h2 className="p-4 pb-2 text-title-md">{title}</h2>
+      <div className="flex-1 px-4">{children}</div>
+      <div className="border-t border-hairline-soft p-3">
+        <BaseButton variant="secondary" size="sm" disabled={isAddDisabled} onClick={onAdd}>
+          <Plus aria-hidden="true" />
+          {addLabel}
+        </BaseButton>
+      </div>
+    </Panel>
   );
 }

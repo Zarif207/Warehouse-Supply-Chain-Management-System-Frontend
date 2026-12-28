@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { Link } from "@/components/navigation/Link";
 import { Panel } from "@/components/Panel";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
-import { Button } from "@/components/ui/button";
 import { formatWeekday } from "@/lib/formatDate";
 import { formatCount } from "@/lib/formatNumber";
 import { formatMoney } from "@/lib/money";
@@ -34,7 +33,7 @@ export function NextStep(props: TNextStepProps) {
       {choices.map((choice) => (
         <div
           key={choice.title}
-          className="flex flex-col gap-3 rounded-md border border-hairline p-5"
+          className="flex flex-col gap-3 border-b border-hairline-soft pb-4 last:border-0 last:pb-0"
         >
           <div>
             <h3 className="text-title-sm font-semibold">{choice.title}</h3>
@@ -52,12 +51,12 @@ function choicesFor(props: TNextStepProps): TChoice[] {
   const supplier = order.supplier.name;
   const totals = getOrderTotals(order);
   const call = phone ? (
-    <Button asChild variant="secondary">
+    <BaseButton asChild variant="secondary">
       <a href={callHref(phone)}>
         <Phone aria-hidden="true" />
         Call {person}
       </a>
-    </Button>
+    </BaseButton>
   ) : null;
   const cancel: TChoice = {
     title: "Stop the order",
@@ -69,9 +68,9 @@ function choicesFor(props: TNextStepProps): TChoice[] {
     ),
   };
   const open = (href: string, label: string) => (
-    <Button asChild variant="secondary">
+    <BaseButton asChild variant="secondary">
       <Link href={href}>{label}</Link>
-    </Button>
+    </BaseButton>
   );
 
   switch (order.status) {
@@ -79,7 +78,7 @@ function choicesFor(props: TNextStepProps): TChoice[] {
       return [
         {
           title: `Ask ${supplier}`,
-          text: "Call them and write their answer down, or wait for their answer in the portal.",
+          text: "Call them and write their answer down.",
           action: <BaseButton onClick={onAnswer}>Record the supplier&apos;s answer</BaseButton>,
         },
         cancel,

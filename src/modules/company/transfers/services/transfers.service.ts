@@ -5,9 +5,11 @@ import { loadMockCommand, loadMockRecords } from "@/lib/mockAdapter";
 import type { TApiResult, TOffsetMeta } from "@/types/api/envelope";
 import {
   transferSchema,
+  warehouseRefSchema,
   transferSuggestionSchema,
   type TReceiveInput,
   type TTransfer,
+  type TTransferDestination,
   type TTransferFormValues,
   type TTransferSuggestion,
 } from "../transfers.types";
@@ -37,6 +39,20 @@ export async function getTransferSuggestions(signal?: AbortSignal): Promise<TTra
       query: { page: 1, limit: 20 },
       signal,
       schema: z.array(transferSuggestionSchema),
+    })
+  ).data;
+}
+
+// Any active warehouse of the company can receive a transfer, even one a manager does not run.
+export async function getTransferDestinations(
+  signal?: AbortSignal,
+): Promise<TTransferDestination[]> {
+  if (env.apiMocks)
+    return (await loadMockRecords<TTransferDestination>("warehouses", { limit: 100 })).data;
+  return (
+    await apiClient<TTransferDestination[]>("/transfers/destinations", {
+      signal,
+      schema: z.array(warehouseRefSchema),
     })
   ).data;
 }

@@ -28,6 +28,7 @@ type TDataTableProps<TRow> = {
   rowLabel?: (row: TRow) => string;
   // The row whose drawer is open stays marked.
   activeKey?: string | null;
+  rowClassName?: (row: TRow) => string | undefined;
   caption: string;
 };
 
@@ -77,7 +78,8 @@ function Table<TRow>(props: TDataTableProps<TRow>) {
                 className={cn(
                   "border-b border-hairline-soft last:border-b-0",
                   open.isClickable && "cursor-pointer hover:bg-surface-soft",
-                  activeKey === key && "bg-surface-strong",
+                  activeKey === key && "bg-primary-soft",
+                  props.rowClassName?.(row),
                 )}
               >
                 {columns.map((column, index) => (
@@ -113,9 +115,7 @@ function Cards<TRow>(props: TDataTableProps<TRow>) {
   const title = columns.find((column) => column.phone === "title") ?? columns[0];
   const status = columns.find((column) => column.phone === "status");
   const amount = columns.find((column) => column.phone === "amount");
-  const facts = columns.filter(
-    (column) => column !== title && (column.phone ?? "fact") === "fact",
-  );
+  const facts = columns.filter((column) => column !== title && (column.phone ?? "fact") === "fact");
 
   return (
     <ul aria-label={caption} className="md:hidden">
@@ -128,7 +128,8 @@ function Cards<TRow>(props: TDataTableProps<TRow>) {
             className={cn(
               "flex flex-col gap-2 border-b border-hairline-soft px-4 py-4 tabular-nums last:border-b-0",
               open.isClickable && "cursor-pointer active:bg-surface-soft",
-              activeKey === key && "bg-surface-strong",
+              activeKey === key && "bg-primary-soft",
+              props.rowClassName?.(row),
             )}
           >
             <div className="flex items-start justify-between gap-3">
@@ -148,9 +149,7 @@ function Cards<TRow>(props: TDataTableProps<TRow>) {
                   </div>
                 ))}
               </dl>
-              {amount ? (
-                <div className="shrink-0 text-title-md">{amount.cell(row)}</div>
-              ) : null}
+              {amount ? <div className="shrink-0 text-title-md">{amount.cell(row)}</div> : null}
             </div>
           </li>
         );
@@ -160,11 +159,7 @@ function Cards<TRow>(props: TDataTableProps<TRow>) {
 }
 
 // The first cell holds the real link or button, so the keyboard reaches every row.
-function RowTarget<TRow>(props: {
-  row: TRow;
-  table: TDataTableProps<TRow>;
-  children: ReactNode;
-}) {
+function RowTarget<TRow>(props: { row: TRow; table: TDataTableProps<TRow>; children: ReactNode }) {
   const { row, table, children } = props;
   const { rowHref, onRowClick, rowLabel } = table;
 

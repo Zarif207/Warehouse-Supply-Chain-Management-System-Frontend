@@ -1,100 +1,77 @@
-import { AutoLoadMore } from "@/components/AutoLoadMore";
-import { ListState } from "@/components/data-table/ListState";
-import { SearchField } from "@/components/data-table/SearchField";
-import { useListParams } from "@/components/data-table/useListParams";
-import { EmptyState } from "@/components/EmptyState";
 import { Link } from "@/components/navigation/Link";
-import { Panel } from "@/components/Panel";
 import { Skeleton } from "@/components/ui/skeleton";
-import { cn } from "@/lib/cn";
-import { formatDayMonth } from "@/lib/formatDate";
-import { formatMoney } from "@/lib/money";
-import { dhakaDay } from "../money";
-import { useInvoices } from "../services/invoices.service.hooks";
-
-type TInvoiceListProps = {
-  base: string;
-  openedId: string;
-};
-
-// The other invoices, beside the opened one. A phone shows only the opened invoice.
+import { formatWeekday } from "@/lib/formatDate";
+import { addMoney, formatMoney } from "@/lib/money";
+import type { TInvoiceRow } from "../invoices.types";
+import { dhakaDay, plural } from "../money";
+type TInvoiceListProps = { base: string; invoices: TInvoiceRow[] };
 export function InvoiceList(props: TInvoiceListProps) {
-  const { base, openedId } = props;
-  const list = useListParams([]);
-  const query = useInvoices(list.search);
-  const rows = query.data?.pages.flatMap((page) => page.data).filter((row) => row.isCurrent) ?? [];
-  // The search word stays when another invoice is opened.
-  const suffix = list.search ? `?search=${encodeURIComponent(list.search)}` : "";
-
+  const { base, invoices } = props;
+  const groups = new Map<string, TInvoiceRow[]>();
+  for (const invoice of [...invoices].sort((a, b) => b.createdAt.localeCompare(a.createdAt))) {
+    const day = dhakaDay(invoice.createdAt);
+    groups.set(day, [...(groups.get(day) ?? []), invoice]);
+  }
   return (
-    <Panel
-      data-print="skip"
-      aria-label="Invoices"
-      className="hidden w-72 shrink-0 flex-col lg:flex 2xl:w-80"
-    >
-      <div className="border-b border-hairline p-3">
-        <SearchField
-          value={list.search}
-          onSearch={(value) => list.set("search", value)}
-          placeholder="Invoice, order or shop"
-        />
-      </div>
-      <div className="max-h-192 overflow-y-auto">
-        <ListState
-          query={{
-            isPending: query.isPending,
-            error: query.data ? null : query.error,
-            refetch: query.refetch,
-          }}
-          rows={rows}
-          isFiltered={list.isFiltered}
-          onClearFilters={list.clear}
-          deniedHref={`${base}/invoices`}
-          skeleton={<InvoiceListSkeleton />}
-          empty={<EmptyState title="No invoices yet" />}
-        >
-          <ul>
+    <div className="flex flex-col">
+      {[...groups].map(([day, rows]) => (
+        <section key={day}>
+          <div className="flex flex-wrap items-baseline gap-3 border-t border-hairline-soft px-5 py-4">
+            <h2 className="text-title-sm font-semibold">{formatWeekday(day)}</h2>
+            <p className="text-body-sm text-muted">
+              {plural(rows.length, "invoice")},{" "}
+              {formatMoney(addMoney("0", ...rows.map((row) => row.totalAmount)))}
+            </p>
+          </div>
+          <ul className="divide-y divide-hairline-soft">
             {rows.map((row) => (
-              <li key={row.id} className="border-b border-hairline-soft last:border-b-0">
+              <li key={row.id}>
                 <Link
-                  href={`${base}/invoices/${row.id}${suffix}`}
-                  aria-current={row.id === openedId ? "page" : undefined}
-                  className={cn(
-                    "flex items-center justify-between gap-3 border-l-4 border-transparent px-4 py-3 hover:bg-surface-soft",
-                    row.id === openedId && "border-ink bg-surface-strong hover:bg-surface-strong",
-                  )}
+                  href={`${base}/invoices/${row.id}`}
+                  className="grid grid-cols-2 items-center gap-3 px-5 py-5 hover:bg-surface-soft sm:grid-cols-5"
                 >
-                  <span className="flex min-w-0 flex-col">
-                    <span className="truncate text-title-sm">{row.shopName}</span>
-                    <span className="text-caption-sm text-muted">
-                      {row.invoiceNumber}, {formatDayMonth(dhakaDay(row.createdAt))}
+                  <span className="flex items-center gap-3">
+                    <Paper />
+                    <span>
+                      <span className="block font-semibold">{row.invoiceNumber}</span>
+                      <span className="text-caption-sm text-muted">{row.salesOrder.soNumber}</span>
                     </span>
                   </span>
-                  <span className="shrink-0 text-body-sm font-semibold tabular-nums">
-                    {formatMoney(row.totalAmount)}
+                  <span className="min-w-0 font-semibold sm:col-span-2">{row.shopName}</span>
+                  <span className="text-body-sm text-muted">
+                    {plural(row.lineCount, "product")}
                   </span>
+                  <strong className="text-right text-title-md">
+                    {formatMoney(row.totalAmount)}
+                  </strong>
                 </Link>
               </li>
             ))}
           </ul>
-          <AutoLoadMore
-            hasMore={query.hasNextPage}
-            isLoading={query.isFetchingNextPage}
-            isFailed={query.isFetchNextPageError}
-            onLoad={query.fetchNextPage}
-            skeleton={<InvoiceListSkeleton />}
-          />
-        </ListState>
-      </div>
-    </Panel>
+        </section>
+      ))}
+    </div>
   );
 }
-
-function InvoiceListSkeleton() {
+// A small drawn invoice.
+function Paper() {
   return (
-    <div className="flex flex-col gap-3 p-4" aria-busy="true" aria-label="Loading invoices">
-      {Array.from({ length: 5 }, (_, index) => (
-        <Skeleton key={index} className="h-10 w-full" />
+    <span
+      aria-hidden="true"
+      className="flex h-11 w-9 shrink-0 flex-col gap-1.5 rounded-sm px-1.5 py-2 shadow-card"
+    >
+      <span className="h-1 w-3/5 rounded-full bg-primary/30" />
+      <span className="h-1 rounded-full bg-surface-strong" />
+      <span className="h-1 rounded-full bg-surface-strong" />
+    </span>
+  );
+}
+export function InvoiceListSkeleton(props: { count?: number }) {
+  const { count = 5 } = props;
+  return (
+    <div className="flex flex-col gap-4 p-5" aria-busy="true" aria-label="Loading invoices">
+      {Array.from({ length: count }, (_, index) => (
+        <Skeleton key={index} className="h-20 w-full rounded-md" />
       ))}
     </div>
   );

@@ -13,6 +13,8 @@ export const problemReportSchema = z.object({
   id: z.string(),
   reportedBy: personSchema,
   subject: z.string(),
+  message: z.string().optional(),
+  screenshotUrl: z.string().nullable().optional(),
   // Page of the workspace where the user pressed Help, such as "/receiving".
   pagePath: z.string(),
   status: z.enum(reportStatuses),

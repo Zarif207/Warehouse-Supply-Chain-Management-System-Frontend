@@ -1,12 +1,12 @@
 import type { TMe } from "@/types/session/me.types";
 
 // Where a signed-in user lands: owners and managers on their dashboard (an owner sees the setup
-// checklist there until it is finished), staff on arrivals and suppliers on their portal. A person with nothing yet creates a company.
+// checklist there until it is finished), staff on their home and suppliers on their portal. A person with nothing yet creates a company.
 export function getHomeRoute(me: TMe): string {
   const active =
     me.memberships.find((item) => item.company.id === me.activeCompanyId) ?? me.memberships[0];
   if (active) {
-    const start = { OWNER: "dashboard", MANAGER: "dashboard", STAFF: "receiving" };
+    const start = { OWNER: "dashboard", MANAGER: "dashboard", STAFF: "dashboard" };
     return `/workspace/${active.company.slug}/${start[active.role]}`;
   }
   if (me.supplierCompanies.length > 0) return "/portal/dashboard";

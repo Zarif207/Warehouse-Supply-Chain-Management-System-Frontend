@@ -250,6 +250,7 @@ function PurchaseOrderForm(props: TPurchaseOrderFormProps) {
             <div className="flex flex-col gap-1">
               <Label htmlFor={`po-qty-${item.key}`}>Quantity</Label>
               <Input
+                placeholder="0"
                 id={`po-qty-${item.key}`}
                 inputMode="numeric"
                 value={item.quantity}
@@ -259,6 +260,7 @@ function PurchaseOrderForm(props: TPurchaseOrderFormProps) {
             <div className="flex flex-col gap-1">
               <Label htmlFor={`po-cost-${item.key}`}>Unit cost (BDT)</Label>
               <Input
+                placeholder="0"
                 id={`po-cost-${item.key}`}
                 inputMode="decimal"
                 value={getUnitCost(item)}

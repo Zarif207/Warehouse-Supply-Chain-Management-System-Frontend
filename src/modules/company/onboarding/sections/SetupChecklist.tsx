@@ -86,7 +86,10 @@ export function SetupChecklist(props: TSetupChecklistProps) {
       {isLoading ? (
         <ul aria-busy="true" aria-label="Loading your steps">
           {rows.map((row) => (
-            <li key={row.step} className="flex min-h-24 items-center gap-4 border-t border-hairline-soft">
+            <li
+              key={row.step}
+              className="flex min-h-24 items-center gap-4 border-t border-hairline-soft"
+            >
               <Skeleton className="size-9 rounded-full" />
               <Skeleton className="h-10 flex-1" />
             </li>
@@ -109,9 +112,9 @@ export function SetupChecklist(props: TSetupChecklistProps) {
                   <span
                     className={cn(
                       "flex size-9 shrink-0 items-center justify-center rounded-full text-label",
-                      isDone && "bg-ink text-canvas",
+                      isDone && "bg-success-soft text-success",
                       row.step === next && "bg-primary text-on-primary",
-                      !isDone && row.step !== next && "border border-border-strong text-muted",
+                      !isDone && row.step !== next && "bg-surface-soft text-muted",
                     )}
                     aria-hidden="true"
                   >

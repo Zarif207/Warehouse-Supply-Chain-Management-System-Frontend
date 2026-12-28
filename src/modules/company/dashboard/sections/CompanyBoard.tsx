@@ -3,11 +3,13 @@ import { PackArt } from "@/components/art/PackArt";
 import { ShopArt } from "@/components/art/ShopArt";
 import { Link } from "@/components/navigation/Link";
 import { Panel } from "@/components/Panel";
+import { env } from "@/configs/env_config";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { cn } from "@/lib/cn";
 import { formatWeekday, greetingInDhaka, todayInDhaka } from "@/lib/formatDate";
 import { packKindOf, toneOf } from "@/lib/packArt";
 import type { TDashboardBoard, TManagementDashboard } from "../dashboard.types";
+import { ManagerPanels } from "./ManagerPanels";
 import { MoneyStreet } from "./MoneyStreet";
 import { NeedStrip } from "./NeedStrip";
 import { OrderColumns } from "./OrderColumns";
@@ -22,12 +24,13 @@ type TCompanyBoardProps = {
   base: string;
   // Another warehouse was picked and its figures are on their way.
   isUpdating: boolean;
+  isManager?: boolean;
 };
 
 // Every panel is laid out by the width of the board, not of the window: the menu beside it takes a
 // different width on each screen.
 export function CompanyBoard(props: TCompanyBoardProps) {
-  const { figures, board, firstName, base, isUpdating } = props;
+  const { figures, board, firstName, base, isUpdating, isManager = false } = props;
 
   return (
     <div className="@container">
@@ -36,7 +39,7 @@ export function CompanyBoard(props: TCompanyBoardProps) {
         className={cn("flex flex-col gap-6 transition-opacity", isUpdating && "opacity-60")}
       >
         {/* On wider screens the top bar holds the greeting and the button. */}
-        <div className="flex flex-col gap-4 md:hidden">
+        <Panel className="flex flex-col gap-4 p-4 lg:hidden">
           <div>
             <h1 className="text-board">
               {greetingInDhaka()}, {firstName}
@@ -49,12 +52,20 @@ export function CompanyBoard(props: TCompanyBoardProps) {
               New purchase order
             </Link>
           </BaseButton>
-        </div>
+        </Panel>
 
+        {isManager && env.apiMocks ? (
+          <Panel className="p-4 text-body-sm text-muted">
+            Dashboard figures come from the manager demo. Shared board details are sample
+            company-wide records and may not match the selected warehouse.
+          </Panel>
+        ) : null}
         <Panel className="overflow-hidden">
           <MoneyStreet figures={figures} board={board} base={base} />
           <NeedStrip figures={figures} board={board} base={base} />
         </Panel>
+
+        {isManager ? <ManagerPanels figures={figures} board={board} base={base} /> : null}
 
         <div className="grid gap-6 @2xl:grid-cols-2 @5xl:grid-cols-3">
           <StockByProduct
@@ -115,9 +126,9 @@ export function CompanyBoard(props: TCompanyBoardProps) {
           <ShopOrders
             orders={board.openShopOrders}
             base={base}
-            className="@max-5xl:order-last @5xl:col-span-2"
+            className={cn("@max-5xl:order-last", isManager ? "@5xl:col-span-3" : "@5xl:col-span-2")}
           />
-          <WaitingList waiting={board.waiting} base={base} />
+          {!isManager ? <WaitingList waiting={board.waiting} base={base} /> : null}
         </div>
       </div>
     </div>

@@ -2,7 +2,10 @@
 
 import { ChevronRight, Send } from "lucide-react";
 import { useState } from "react";
-import { toast } from "sonner";
+import {
+  MODAL_KEYS,
+  successErrorModalPages,
+} from "@/components/reusable-components/modal/multipage-modal/variations/successError";
 import { Avatar } from "@/components/Avatar";
 import { FormError } from "@/components/form/FormField";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
@@ -34,6 +37,7 @@ export function SendOrderModal(props: TSendOrderModalProps) {
       <MultipageModal.Page id="ask" title={`Send ${order.poNumber}`}>
         <AskPage order={order} />
       </MultipageModal.Page>
+      {successErrorModalPages()}
     </MultipageModal>
   );
 }
@@ -41,7 +45,7 @@ export function SendOrderModal(props: TSendOrderModalProps) {
 // One short question that says who decides (10.3).
 function AskPage(props: { order: TPurchaseOrderDetail }) {
   const { order } = props;
-  const { close } = useMultipageModalSelector();
+  const { close, goTo } = useMultipageModalSelector();
   const { role, membership, userName } = useWorkspaceSession();
   const send = useSendOrder(order.id);
   const [error, setError] = useState("");
@@ -58,12 +62,14 @@ function AskPage(props: { order: TPurchaseOrderDetail }) {
     setError("");
     try {
       await send.mutateAsync({ approves });
-      toast.success(
-        approves
-          ? `${order.poNumber} is with ${order.supplier.name}.`
-          : `${order.poNumber} waits for the owner.`,
-      );
-      close();
+      goTo(MODAL_KEYS.success, {
+        title: approves ? `${order.poNumber} approved` : `${order.poNumber} sent for approval`,
+        message: approves
+          ? order.supplier.usesPortal === true
+            ? `${order.supplier.name} sees it in their portal.`
+            : `Call ${order.supplier.name}${order.supplier.phone ? ` at ${order.supplier.phone}` : ""} and record their answer.`
+          : "The owner decides before it goes to the supplier.",
+      });
     } catch (failure) {
       setError(isApiError(failure) ? failure.message : "Nothing was sent. Please try again.");
     }
@@ -71,8 +77,8 @@ function AskPage(props: { order: TPurchaseOrderDetail }) {
 
   const why = approves
     ? role === "owner"
-      ? "You approve it now, and they see it."
-      : "It is within your limit, so it goes straight to them."
+      ? "You approve it now."
+      : "It is within your limit, so you can approve it now."
     : canApprovePo && approvalLimitAmount
       ? `The total is above your limit of ${formatMoney(approvalLimitAmount)}, so the owner decides.`
       : "Only the owner approves your orders.";
@@ -112,6 +118,12 @@ function AskPage(props: { order: TPurchaseOrderDetail }) {
             <span className="text-display-xl tabular-nums">{formatMoney(order.totalAmount)}</span>
           </p>
         </div>
+        <ShowIf condition={approves && order.supplier.usesPortal !== true}>
+          <p className="text-body-sm text-muted">
+            After this, call {order.supplier.name}
+            {order.supplier.phone ? ` at ${order.supplier.phone}` : ""} and record their answer.
+          </p>
+        </ShowIf>
         <ShowIf condition={!approves}>
           <p className="text-body-sm text-muted">
             You cannot change it while it waits. The owner can send it back.
@@ -123,7 +135,11 @@ function AskPage(props: { order: TPurchaseOrderDetail }) {
         <BaseButton variant="secondary" onClick={close}>
           Not yet
         </BaseButton>
-        <BaseButton onClick={confirm} isLoading={send.isPending}>
+        <BaseButton
+          onClick={confirm}
+          isLoading={send.isPending}
+          disabled={order.status !== "DRAFT"}
+        >
           <Send aria-hidden="true" />
           {approves ? "Approve and send" : "Send to the owner"}
         </BaseButton>

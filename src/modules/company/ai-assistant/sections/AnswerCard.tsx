@@ -1,5 +1,4 @@
 import { Link } from "@/components/navigation/Link";
-import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { formatDate } from "@/lib/formatDate";
 import { presetLinks } from "../assistant-labels";
@@ -27,40 +26,45 @@ export function AnswerCard(props: TAnswerCardProps) {
   });
 
   return (
-    <Card className="flex flex-col gap-3 p-5">
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <h3 className="text-title-sm">{entry.question}</h3>
-        <Badge variant="outline">{entry.kind === "PRESET" ? "Ready-made" : "Typed"}</Badge>
-      </div>
-      {entry.status === "ANSWERED" ? (
-        <p className="text-body-md">{entry.answer}</p>
-      ) : (
-        <p role="status" className="text-body-sm text-error-strong">
-          {failureText[entry.status]}
+    <div className="flex flex-col gap-2">
+      <h3 className="max-w-sm self-end rounded-lg bg-primary-soft px-4 py-3 text-body-md text-ink">
+        {entry.question}
+      </h3>
+      <Card className="flex flex-col gap-3 p-4">
+        {entry.status === "ANSWERED" ? (
+          <p className="text-body-md">{entry.answer}</p>
+        ) : (
+          <p role="status" className="text-body-sm text-error-strong">
+            {failureText[entry.status]}
+          </p>
+        )}
+        {entry.citations && entry.citations.length > 0 && (
+          <ul className="flex flex-col gap-2">
+            {entry.citations.map((citation) => (
+              <li
+                key={`${citation.documentName}-${citation.excerpt}`}
+                className="rounded-sm bg-surface-soft p-3 text-body-sm"
+              >
+                <span className="text-title-sm">{citation.documentName}</span>
+                <span className="block text-muted">&ldquo;{citation.excerpt}&rdquo;</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className="text-caption-sm text-muted">
+          {entry.member.name} · {formatDate(entry.createdAt.slice(0, 10))} · data as of {time}
+          {entry.kind === "PRESET" && " · answered without AI"}
         </p>
-      )}
-      {entry.citations && entry.citations.length > 0 && (
-        <ul className="flex flex-col gap-2">
-          {entry.citations.map((citation) => (
-            <li
-              key={`${citation.documentName}-${citation.excerpt}`}
-              className="rounded-sm bg-surface-soft p-3 text-body-sm"
-            >
-              <span className="text-title-sm">{citation.documentName}</span>
-              <span className="block text-muted">&ldquo;{citation.excerpt}&rdquo;</span>
-            </li>
-          ))}
-        </ul>
-      )}
-      <p className="text-caption-sm text-muted">
-        {entry.member.name} · {formatDate(entry.createdAt.slice(0, 10))} · data as of {time}
-        {entry.kind === "PRESET" && " · answered without AI"}
-      </p>
-      {link && entry.status === "ANSWERED" && (
-        <Link href={`${base}/${link.segment}`} prefetch={false} className="text-body-sm underline">
-          {link.label}
-        </Link>
-      )}
-    </Card>
+        {link && entry.status === "ANSWERED" && (
+          <Link
+            href={`${base}/${link.segment}`}
+            prefetch={false}
+            className="text-body-sm underline"
+          >
+            {link.label}
+          </Link>
+        )}
+      </Card>
+    </div>
   );
 }

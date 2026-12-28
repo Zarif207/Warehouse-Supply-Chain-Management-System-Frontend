@@ -6,12 +6,16 @@ import { ListState } from "@/components/data-table/ListState";
 import { Pagination } from "@/components/data-table/Pagination";
 import { ListToolbar } from "@/components/data-table/ListToolbar";
 import { UnderlineTabs } from "@/components/data-table/UnderlineTabs";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
+import { Avatar } from "@/components/Avatar";
+import { cn } from "@/lib/cn";
+import { toneOf } from "@/lib/packArt";
 import type { useListParams } from "@/components/data-table/useListParams";
 import { EmptyState } from "@/components/EmptyState";
 import { Link } from "@/components/navigation/Link";
 import { Panel } from "@/components/Panel";
 import { StatusPill } from "@/components/status/StatusPill";
-import { Button } from "@/components/ui/button";
+
 import { formatCount } from "@/lib/formatNumber";
 import { formatDayMonth } from "@/lib/formatDate";
 import { compareMoney, formatMoney } from "@/lib/money";
@@ -30,6 +34,8 @@ import {
   type TPurchaseOrderStatus,
 } from "../purchase-orders.types";
 import { useOrderPage, useOrdersByStatus } from "../services/purchase-orders.service.hooks";
+
+import { OrderDecisionButtons, type TDecisionSelection } from "./OrderDecisionModal";
 
 const PAGE_SIZE = 20;
 // A tab of several statuses is put together here, from at most this many of each.
@@ -57,6 +63,7 @@ const tabGroups: { key: string; label: string; statuses: readonly TPurchaseOrder
 
 type TOrderListProps = {
   base: string;
+  onDecision: (selection: TDecisionSelection) => void;
   list: ReturnType<typeof useListParams<"view" | "tab" | "supplier" | "sort">>;
 };
 
@@ -106,16 +113,38 @@ export function OrderList(props: TOrderListProps) {
   const isFiltered = list.search !== "" || supplierId !== "" || Boolean(group);
 
   return (
-    <>
-      <Panel className="px-4 sm:px-6">
+    <Panel className="overflow-hidden border-0 shadow-card md:grid md:grid-cols-5">
+      <div className="px-4 md:hidden">
         <UnderlineTabs
           label="Which orders"
           tabs={tabs}
           value={group?.key ?? ""}
           onChange={(value) => list.set("tab", value)}
         />
-      </Panel>
-      <Panel className="overflow-hidden">
+      </div>
+      <aside
+        className="hidden flex-col gap-1 border-r border-hairline-soft p-3 md:col-span-1 md:flex"
+        aria-label="Which orders"
+      >
+        {tabs.map((tab) => (
+          <BaseButton
+            key={tab.value}
+            variant="ghost"
+            size="sm"
+            aria-pressed={(group?.key ?? "") === tab.value}
+            onClick={() => list.set("tab", tab.value)}
+            className={cn(
+              "w-full justify-between rounded-md",
+              (group?.key ?? "") === tab.value &&
+                "bg-primary-soft text-primary-text hover:bg-primary-soft",
+            )}
+          >
+            {tab.label}
+            <span className="text-muted tabular-nums">{tab.count}</span>
+          </BaseButton>
+        ))}
+      </aside>
+      <div className="min-w-0 md:col-span-4">
         <ListToolbar
           search={{
             value: list.search,
@@ -158,9 +187,9 @@ export function OrderList(props: TOrderListProps) {
               title="No orders yet"
               description="Order your first goods."
               action={
-                <Button asChild>
+                <BaseButton asChild>
                   <Link href={`${base}/purchase-orders/new`}>New purchase order</Link>
-                </Button>
+                </BaseButton>
               }
             />
           }
@@ -168,7 +197,19 @@ export function OrderList(props: TOrderListProps) {
           <DataTable
             caption="Purchase orders"
             rows={rows}
-            columns={columns}
+            columns={[
+              ...columns,
+              {
+                key: "decision",
+                header: "",
+                cell: (order) => (
+                  <OrderDecisionButtons order={order} onDecision={props.onDecision} />
+                ),
+              },
+            ]}
+            rowClassName={(order) =>
+              order.status === "WAITING_FOR_APPROVAL" ? "bg-primary-soft" : undefined
+            }
             getKey={(order) => order.id}
             rowHref={(order) => `${base}/purchase-orders/${order.id}`}
           />
@@ -179,14 +220,35 @@ export function OrderList(props: TOrderListProps) {
             </p>
           ) : null}
         </ListState>
-      </Panel>
-    </>
+      </div>
+    </Panel>
   );
 }
 
 const columns: TColumn<TPurchaseOrderRow>[] = [
   { key: "order", header: "Order", phone: "title", cell: (order) => order.poNumber },
-  { key: "supplier", header: "Supplier", cell: (order) => order.supplier.name },
+  {
+    key: "supplier",
+    header: "Supplier",
+    cell: (order) => {
+      const tone = toneOf(order.supplier.name);
+      return (
+        <span className="flex items-center gap-2">
+          <Avatar name={order.supplier.name} className={cn("size-8", tone.ground, tone.art)} />
+          {order.supplier.name}
+        </span>
+      );
+    },
+  },
+  {
+    key: "goods",
+    header: "Goods",
+    cell: (order) => (
+      <span className="text-muted">
+        {order.lineCount} {order.lineCount === 1 ? "product" : "products"}
+      </span>
+    ),
+  },
   {
     key: "status",
     header: "Status",

@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { compareMoney, formatMoney } from "@/lib/money";
 
@@ -32,7 +32,7 @@ export function WarehouseComparison(props: TWarehouseComparisonProps) {
               </p>
               <div className="h-2 rounded-full bg-surface-strong" aria-hidden="true">
                 <div
-                  className="h-full rounded-full bg-ink"
+                  className="h-full rounded-full bg-primary"
                   style={{ width: `${(Number(item.stockValue) / Number(most)) * 100}%` }}
                 />
               </div>
@@ -40,14 +40,14 @@ export function WarehouseComparison(props: TWarehouseComparisonProps) {
             </li>
           ))}
         </ul>
-        <Button
+        <BaseButton
           variant="secondary"
           size="sm"
           className="mt-auto print:hidden"
           onClick={onOpenLosses}
         >
           Open loss report
-        </Button>
+        </BaseButton>
       </CardContent>
     </Card>
   );

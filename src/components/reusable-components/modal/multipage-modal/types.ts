@@ -43,5 +43,7 @@ export type TMultipageModalPageProps = {
   hideHeader?: boolean;
   // The work is done: Back, Escape and a click outside never return to the submitted step.
   isFinal?: boolean;
+  // For pages whose own footer goes back: the header arrow is left out, Escape still goes back.
+  hidesBack?: boolean;
   children: ReactNode;
 };

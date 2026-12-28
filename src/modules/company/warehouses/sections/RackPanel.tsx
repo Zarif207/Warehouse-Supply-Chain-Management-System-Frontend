@@ -23,6 +23,7 @@ export function NewRackFields(props: TNewRackFieldsProps) {
   return (
     <>
       <TextField
+        placeholder="A"
         label="Rack code"
         value={rack.code}
         error={codeError}

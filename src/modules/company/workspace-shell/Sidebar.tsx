@@ -6,7 +6,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { useWaitingCounts } from "@/modules/company/dashboard/services/dashboard.service.hooks";
 import { CompanyList } from "./CompanyList";
 import { SidebarGroup } from "./SidebarGroup";
-import { SidebarLink } from "./SidebarLink";
+import { SidebarLink } from "@/modules/shared/app-shell/SidebarLink";
 import { UserMenu } from "./UserMenu";
 import type { TNavArea } from "./workspace-nav";
 import { useWorkspaceSession } from "./WorkspaceSessionProvider";

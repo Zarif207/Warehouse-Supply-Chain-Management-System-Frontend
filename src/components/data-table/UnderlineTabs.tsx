@@ -14,7 +14,7 @@ export function UnderlineTabs(props: TUnderlineTabsProps) {
   const { tabs, value, onChange, label } = props;
 
   return (
-    <div role="group" aria-label={label} className="scrollbar-none flex gap-6 overflow-x-auto">
+    <div role="group" aria-label={label} className="scrollbar-none flex gap-2 overflow-x-auto py-2">
       {tabs.map((tab) => {
         const isOn = tab.value === value;
         return (
@@ -24,10 +24,10 @@ export function UnderlineTabs(props: TUnderlineTabsProps) {
             aria-pressed={isOn}
             onClick={() => onChange(tab.value)}
             className={cn(
-              "flex h-12 shrink-0 cursor-pointer items-center gap-2 border-b-2 text-body-sm whitespace-nowrap transition-colors",
+              "flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full px-3 text-body-sm whitespace-nowrap transition-colors",
               isOn
-                ? "border-ink font-semibold text-ink"
-                : "border-transparent text-muted hover:text-ink",
+                ? "bg-primary-soft font-semibold text-primary-text"
+                : "text-muted hover:bg-surface-soft hover:text-ink",
             )}
           >
             {tab.label}

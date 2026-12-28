@@ -1,14 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { formatMoney } from "@/lib/money";
 import { toPlanUsage } from "@/modules/company/workspace-shell/plan-usage";
 import type { TPlan, TSubscription } from "../../settings.types";
-import { useChangePlan } from "../services/subscription.service.hooks";
 import { describeLimits, getPlanBlocker } from "../subscription-status";
 import { ChangePlanDialog } from "./ChangePlanDialog";
 import { PlanStatusCard } from "./PlanStatusCard";
@@ -21,29 +19,15 @@ type TSubscriptionSectionProps = {
 export function SubscriptionSection(props: TSubscriptionSectionProps) {
   const { subscription, plans } = props;
   const [choosing, setChoosing] = useState<TPlan | null>(null);
-  const change = useChangePlan();
   const { usage } = subscription;
-
-  const handleConfirm = (plan: TPlan) => {
-    // The backend sets the new renewal date when the test payment is confirmed.
-    change.mutate(plan.id, {
-      onSuccess: () => {
-        setChoosing(null);
-        toast.success(`${plan.name} plan is active`, {
-          description: "Test mode: no real money was charged.",
-        });
-      },
-      onError: (error) => {
-        setChoosing(null);
-        toast.error(error.message);
-      },
-    });
-  };
 
   return (
     <div className="flex flex-col gap-8">
       <PlanStatusCard subscription={subscription} usage={toPlanUsage(subscription)} />
-      <section aria-labelledby="plans-heading" className="flex flex-col gap-5">
+      <section
+        aria-labelledby="plans-heading"
+        className="flex flex-col gap-5 rounded-md bg-canvas p-4 shadow-card"
+      >
         <h2 id="plans-heading" className="text-title-md">
           Plans
         </h2>
@@ -90,12 +74,7 @@ export function SubscriptionSection(props: TSubscriptionSectionProps) {
             })}
         </ul>
       </section>
-      <ChangePlanDialog
-        plan={choosing}
-        isSaving={change.isPending}
-        onConfirm={handleConfirm}
-        onClose={() => setChoosing(null)}
-      />
+      <ChangePlanDialog plan={choosing} onClose={() => setChoosing(null)} />
     </div>
   );
 }

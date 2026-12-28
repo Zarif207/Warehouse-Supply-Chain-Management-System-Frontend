@@ -1,5 +1,5 @@
 import { todayInDhaka } from "@/lib/formatDate";
-import type { TProductStock } from "./sales-orders.types";
+import type { TProductStock, TSalesOrderItem } from "./sales-orders.types";
 
 // One shelf and batch with goods that can still be sold.
 export type TFreeShelf = {
@@ -12,8 +12,21 @@ export type TFreeShelf = {
   held: number;
 };
 
-// Which pieces a confirmation would hold: the batch that expires first goes first (PRD, Sales
-// orders). The server decides; this only shows what to expect.
+// The server's answer of what would be held, laid over the free shelves, held ones first.
+export function holdAsPlanned(
+  shelves: TFreeShelf[],
+  planned: NonNullable<TSalesOrderItem["planned"]>,
+): TFreeShelf[] {
+  const held = new Map(
+    planned.map((hold) => [`${hold.shelf.id}:${hold.batch?.id ?? ""}`, hold.quantity]),
+  );
+  return shelves
+    .map((shelf) => ({ ...shelf, held: held.get(shelf.id) ?? 0 }))
+    .sort((a, b) => Number(b.held > 0) - Number(a.held > 0));
+}
+
+// The free shelves, with an estimate of the hold when the server sends none: the batch that expires
+// first goes first (PRD, Sales orders).
 export function shelvesToHold(
   stock: TProductStock,
   warehouseId: string,

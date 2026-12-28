@@ -1,6 +1,6 @@
 "use client";
 
-import { Keyboard, PackageCheck } from "lucide-react";
+import { Check, Keyboard, PackageCheck, X } from "lucide-react";
 import { useState } from "react";
 import { FilterChips } from "@/components/data-table/FilterChips";
 import { FieldRow, FormError, TextField } from "@/components/form/FormField";
@@ -24,17 +24,18 @@ type TPackBoardProps = {
   order: TPickOrder;
   pickHref: string;
   isPacking: boolean;
+  isPacked?: boolean;
   errorMessage: string;
   onPack: (lines: { salesOrderItemId: string; scanned: number }[]) => void;
 };
 
 type TLastScan = { id: number; text: string; time: string; isRight: boolean };
 
-
 export function PackBoard(props: TPackBoardProps) {
-  const { packing, order, pickHref, isPacking, errorMessage, onPack } = props;
+  const { packing, order, pickHref, isPacking, isPacked, errorMessage, onPack } = props;
   const [counted, setCounted] = useState<Record<string, number>>({});
   const [scans, setScans] = useState<TLastScan[]>([]);
+  const [wrong, setWrong] = useState(0);
   const [tab, setTab] = useState("all");
   const [isTyping, setTyping] = useState(false);
 
@@ -42,14 +43,15 @@ export function PackBoard(props: TPackBoardProps) {
   const inBox = packing.lines.reduce((sum, line) => sum + (counted[line.salesOrderItemId] ?? 0), 0);
   const notPicked = packing.lines.filter((line) => line.picked < line.quantity);
   const isComplete = total > 0 && inBox === total;
-  const wrong = scans.filter((scan) => !scan.isRight).length;
   const last = scans[0];
   const visible =
     tab === "all" ? packing.lines : packing.lines.filter((line) => line.salesOrderItemId === tab);
 
   const note = (text: string, isRight: boolean) => {
-    if (!isRight) beep();
-    else navigator.vibrate?.(60);
+    if (!isRight) {
+      beep();
+      setWrong((count) => count + 1);
+    } else navigator.vibrate?.(60);
     setScans((list) => [
       { id: (list[0]?.id ?? 0) + 1, text, time: formatClock(new Date().toISOString()), isRight },
       ...list.slice(0, 4),
@@ -57,6 +59,7 @@ export function PackBoard(props: TPackBoardProps) {
   };
 
   const scan = (code: string) => {
+    if (isPacked || isPacking) return;
     const line = packing.lines.find((item) => matchesCode(item.product, code));
     if (!line) {
       note(`${code} is not in this order`, false);
@@ -73,9 +76,9 @@ export function PackBoard(props: TPackBoardProps) {
 
   return (
     <>
-      <div className="grid items-start gap-5 lg:grid-cols-5">
-        <div className="order-2 flex min-w-0 flex-col gap-3 lg:order-1 lg:col-span-3">
-          <Panel className="flex flex-col gap-4 p-4 sm:p-5">
+      <div className="grid items-stretch gap-4 lg:grid-cols-5">
+        <div className="order-2 flex min-w-0 flex-col lg:order-1 lg:col-span-3">
+          <Panel className="flex min-h-96 flex-1 flex-col gap-4 p-4 sm:p-6">
             <ShowIf condition={packing.lines.length > 1}>
               <FilterChips
                 label="Products"
@@ -92,6 +95,7 @@ export function PackBoard(props: TPackBoardProps) {
               />
             </ShowIf>
             <ScanField
+              inlineCamera
               label="Barcode of the piece"
               error={last && !last.isRight ? last.text : undefined}
               onCode={scan}
@@ -110,6 +114,7 @@ export function PackBoard(props: TPackBoardProps) {
                 <FieldRow>
                   {visible.map((line) => (
                     <TextField
+                      placeholder="0"
                       key={line.salesOrderItemId}
                       label={line.product.name}
                       unitAfter={`of ${line.quantity}`}
@@ -129,21 +134,20 @@ export function PackBoard(props: TPackBoardProps) {
                 </FieldRow>
               </ShowIf>
             </SmoothResizeWrapper>
-          </Panel>
-          <Panel className="p-4 sm:p-5">
             <PackSquares lines={visible} counted={counted} />
           </Panel>
         </div>
 
-        <div className="order-1 flex min-w-0 flex-col gap-3 lg:order-2 lg:col-span-2">
+        {/* On a phone only the count comes before the scan field; the rest follows it. */}
+        <div className="contents lg:order-2 lg:col-span-2 lg:flex lg:min-w-0 lg:flex-col lg:gap-3">
           <div
             role="status"
             className={cn(
-              "flex items-center justify-between gap-4 rounded-md px-6 py-5 lg:flex-col lg:py-10 lg:text-center",
+              "order-1 flex items-center justify-between gap-4 rounded-md px-6 py-5 lg:order-0 lg:flex-col lg:py-10 lg:text-center",
               isComplete ? "bg-success text-canvas" : "border border-hairline bg-canvas",
             )}
           >
-            <span className="text-display-xl font-bold tabular-nums">{inBox}</span>
+            <span className="text-display-xl font-semibold tabular-nums">{inBox}</span>
             <span className="flex flex-col items-end lg:items-center">
               <span className="text-title-md font-semibold">of {total} in the box</span>
               <span className={cn("text-body-sm", isComplete ? "text-canvas" : "text-muted")}>
@@ -151,22 +155,35 @@ export function PackBoard(props: TPackBoardProps) {
               </span>
             </span>
           </div>
-          <ShowIf condition={scans.length > 0}>
-            <Panel className="flex flex-col gap-1 p-4">
-              <h2 className="text-title-sm font-semibold">Last scans</h2>
-              <ul className="flex flex-col">
-                {scans.map((item) => (
-                  <li key={item.id} className="flex justify-between gap-3 py-1 text-body-sm">
-                    <span className={cn("min-w-0 truncate", !item.isRight && "text-error-strong")}>
-                      {item.text}
-                    </span>
-                    <span className="shrink-0 text-muted tabular-nums">{item.time}</span>
-                  </li>
-                ))}
-              </ul>
-            </Panel>
-          </ShowIf>
-          <ShopBox order={order} />
+          <Panel className="order-3 flex flex-col gap-1 p-4 lg:order-0">
+            <h2 className="text-title-sm font-semibold">Last scans</h2>
+            <ul className="flex flex-col">
+              {scans.length === 0 ? (
+                <li className="py-2 text-body-sm text-muted">No scans yet</li>
+              ) : null}
+              {scans.map((item) => (
+                <li key={item.id} className="flex justify-between gap-3 py-1 text-body-sm">
+                  <span className={cn("min-w-0 truncate", !item.isRight && "text-error-strong")}>
+                    {item.text}
+                  </span>
+                  <span className="flex shrink-0 items-center gap-2 text-muted tabular-nums">
+                    {item.time}
+                    {item.isRight ? (
+                      <Check className="size-4 text-success" />
+                    ) : (
+                      <X className="size-4 text-error-strong" />
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Panel>
+          <div className="order-3 min-w-0 lg:order-0">
+            <ShopBox
+              order={order}
+              goods={packing.lines.map((line) => ({ name: line.product.name, category: null }))}
+            />
+          </div>
         </div>
       </div>
 
@@ -195,7 +212,7 @@ export function PackBoard(props: TPackBoardProps) {
           <BaseButton
             size="lg"
             isLoading={isPacking}
-            disabled={!isComplete || notPicked.length > 0}
+            disabled={isPacked || !isComplete || notPicked.length > 0}
             onClick={() =>
               onPack(
                 packing.lines.map((line) => ({

@@ -11,7 +11,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { ReactNode } from "react";
-import { Avatar } from "@/components/Avatar";
+import { ShopArt } from "@/components/art/ShopArt";
+import { formatCount } from "@/lib/formatNumber";
 import { Link } from "@/components/navigation/Link";
 import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { StatusPill } from "@/components/status/StatusPill";
@@ -55,29 +56,15 @@ export function OrderList(props: TOrderListProps) {
   const { base, orders, today, children } = props;
 
   return (
-    <div className="flex flex-col gap-3 xl:gap-0 xl:overflow-hidden xl:rounded-md xl:border xl:border-hairline xl:bg-canvas">
-      <div
-        aria-hidden="true"
-        className="hidden grid-cols-12 items-center gap-3 px-6 py-4 text-caption-sm text-muted xl:grid"
-      >
-        <span className="col-span-3">Shop</span>
-        <span className="col-span-7 grid grid-cols-7 text-center">
-          {orderStops.map((stop) => (
-            <span key={stop}>{stop}</span>
-          ))}
-        </span>
-        <span className="col-span-2 text-right">Amount</span>
-      </div>
-      <ul className="grid gap-3 md:grid-cols-2 xl:block">
+    <div className="flex flex-col gap-3">
+      <ul className="grid gap-3 px-4 pb-4 md:grid-cols-2 xl:grid-cols-3">
         {orders.map((order) => (
-          <li key={order.id} className="xl:border-t xl:border-hairline-soft">
+          <li key={order.id}>
             <OrderRow base={base} order={order} today={today} />
           </li>
         ))}
       </ul>
-      <div className="rounded-md border border-hairline bg-canvas *:border-t-0 xl:rounded-none xl:border-0 xl:*:border-t">
-        {children}
-      </div>
+      <div className="border-t border-hairline-soft">{children}</div>
     </div>
   );
 }
@@ -94,59 +81,50 @@ function OrderRow(props: { base: string; order: TSalesOrderRow; today: string })
     <Link
       href={`${base}/sales-orders/${order.id}`}
       className={cn(
-        "flex h-full flex-col gap-3 rounded-md border border-hairline p-4 transition-colors hover:border-ink",
-        "xl:grid xl:grid-cols-12 xl:items-center xl:rounded-none xl:border-0 xl:px-6 xl:py-3 xl:hover:bg-surface-soft",
-        isWaiting ? "bg-primary-soft/40" : "bg-canvas",
+        "flex h-full min-h-52 flex-col justify-between gap-4 rounded-md p-4 shadow-card hover:bg-surface-soft",
+        isWaiting ? "bg-primary-soft" : "bg-canvas",
       )}
     >
-      <span className="flex min-w-0 items-center gap-3 xl:col-span-3">
-        <Avatar name={order.shop.name} className={cn("size-11", tone.ground, tone.art)} />
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-title-sm font-semibold">{order.shop.name}</span>
-          <span className="block truncate text-body-sm text-muted">
+      <div className="flex min-w-0 items-start gap-3">
+        <ShopArt
+          awning={tone.art}
+          goods={order.products?.map((product) => ({ name: product.name, category: null }))}
+          className="w-24 sm:w-28"
+        />
+        <div className="min-w-0 flex-1">
+          <h2 className="text-title-sm font-semibold">{order.shop.name}</h2>
+          <p className="text-caption-sm text-muted">
             {[order.soNumber, order.area].filter(Boolean).join(", ")}
-          </span>
-        </span>
-        <span className="text-title-md tabular-nums xl:hidden">{amount}</span>
-      </span>
-
-      <span className="hidden xl:col-span-7 xl:block">
-        <OrderStops order={order} stop={progress.stop} isEnded={progress.isEnded} />
-      </span>
-
-      <span className="flex items-center justify-between gap-3 xl:col-span-2 xl:flex-col xl:items-end xl:gap-0">
-        <span className="hidden text-title-sm font-semibold tabular-nums xl:block">{amount}</span>
-        <span className="text-body-sm xl:hidden">
-          {progress.isEnded ? (
-            <StatusPill tone={salesOrderTones[order.status]}>
-              {salesOrderStatusLabels[order.status]}
-            </StatusPill>
-          ) : (
-            `Step ${progress.stop + 1} of ${orderStops.length}, ${orderStops[progress.stop]}`
-          )}
-        </span>
-        <span
-          className={cn(
-            "text-caption-sm",
-            when?.isLate ? "font-semibold text-error-strong" : "text-muted",
-          )}
-        >
-          {when?.text}
-        </span>
-      </span>
-
-      <span className="grid grid-cols-7 gap-1 xl:hidden" aria-hidden="true">
-        {orderStops.map((stop, index) => (
+          </p>
+          <p className="mt-2 text-title-md font-semibold">{amount}</p>
+        </div>
+      </div>
+      <div className="flex items-center justify-between gap-2 text-caption-sm">
+        <span className="text-muted">{formatCount(order.pieces)} pieces</span>
+        {when?.text === "Paid" || when?.text === "To pay" ? (
+          <StatusPill tone={when.text === "Paid" ? "done" : "waiting"}>{when.text}</StatusPill>
+        ) : (
           <span
-            key={stop}
             className={cn(
-              "h-1.5 rounded-full",
-              index > progress.stop && "bg-hairline-soft",
-              index <= progress.stop && (isWaiting ? "bg-primary" : "bg-ink"),
+              when?.isLate ? "font-semibold text-error-strong" : "text-muted",
+              isWaiting && when?.text === "Today" && "font-semibold text-warning",
             )}
-          />
-        ))}
-      </span>
+          >
+            {when?.text === "Today" ? "Wanted today" : when?.text}
+          </span>
+        )}
+      </div>
+      <div>
+        <OrderStops order={order} stop={progress.stop} isEnded={progress.isEnded} />
+        <div className="flex justify-between text-caption-sm">
+          <span className="font-semibold">
+            {progress.isEnded ? salesOrderStatusLabels[order.status] : orderStops[progress.stop]}
+          </span>
+          <span className="text-muted">
+            Step {progress.stop + 1} of {orderStops.length}
+          </span>
+        </div>
+      </div>
     </Link>
   );
 }
@@ -172,7 +150,7 @@ function OrderStops(props: { order: TSalesOrderRow; stop: number; isEnded: boole
             <span
               className={cn(
                 "absolute left-0 h-0.5 w-1/2",
-                index <= stop ? "bg-ink" : "bg-hairline-soft",
+                index <= stop ? "bg-primary/50" : "bg-hairline-soft",
               )}
             />
           </ShowIf>
@@ -180,7 +158,7 @@ function OrderStops(props: { order: TSalesOrderRow; stop: number; isEnded: boole
             <span
               className={cn(
                 "absolute right-0 h-0.5 w-1/2",
-                index < stop ? "bg-ink" : "bg-hairline-soft",
+                index < stop ? "bg-primary/50" : "bg-hairline-soft",
               )}
             />
           </ShowIf>
@@ -188,7 +166,7 @@ function OrderStops(props: { order: TSalesOrderRow; stop: number; isEnded: boole
             <span
               className={cn(
                 "relative flex size-8 items-center justify-center rounded-full text-canvas",
-                order.status === "PENDING" ? "bg-primary" : "bg-ink",
+                order.status === "PENDING" ? "bg-primary" : "bg-primary/70",
               )}
             >
               <Icon className="size-4" />
@@ -197,7 +175,7 @@ function OrderStops(props: { order: TSalesOrderRow; stop: number; isEnded: boole
             <span
               className={cn(
                 "relative rounded-full",
-                index < stop ? "size-2.5 bg-ink" : "size-2.5 border-2 border-hairline bg-canvas",
+                index < stop ? "size-2.5 bg-primary/50" : "size-2.5 bg-hairline",
               )}
             />
           )}
@@ -206,7 +184,7 @@ function OrderStops(props: { order: TSalesOrderRow; stop: number; isEnded: boole
       <ShowIf condition={isEnded}>
         <span aria-hidden="true" className={cn("flex h-8 items-center", spans[7 - stop])}>
           <ShowIf condition={stop > 0}>
-            <span className="h-0.5 w-6 bg-ink" />
+            <span className="h-0.5 w-6 bg-primary/50" />
           </ShowIf>
           <StatusPill tone={salesOrderTones[order.status]}>
             {salesOrderStatusLabels[order.status]}

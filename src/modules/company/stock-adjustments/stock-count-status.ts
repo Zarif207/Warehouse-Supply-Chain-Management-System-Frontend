@@ -43,7 +43,9 @@ export const scopeLabels: Record<TCountScopeType, string> = {
 
 export function getScopeLabel(count: TStockCount) {
   if (count.scopeType === "WAREHOUSE" || !count.scopeCode) return "Whole warehouse";
-  return `${count.scopeType === "SHELF" ? "Shelf" : count.scopeType === "RACK" ? "Rack" : "Zone"} ${count.scopeCode}`;
+  const kind = count.scopeType === "SHELF" ? "Shelf" : count.scopeType === "RACK" ? "Rack" : "Zone";
+  // A zone can already be called "Zone B".
+  return count.scopeCode.startsWith(`${kind} `) ? count.scopeCode : `${kind} ${count.scopeCode}`;
 }
 
 // A line can be counted while the count is open, and again when a manager asks for a recount.
@@ -65,7 +67,7 @@ export function getCountSummary(count: TStockCount) {
 
 // The server adds a difference only for the reviewer; a blind line has none.
 export function getDifferenceLabel(line: TCountLine) {
-  if (line.difference === undefined || line.difference === null) return "—";
+  if (line.difference === undefined || line.difference === null) return "Not counted";
   if (line.difference > 0) return `+${line.difference}`;
   return line.difference < 0 ? `−${Math.abs(line.difference)}` : "0";
 }

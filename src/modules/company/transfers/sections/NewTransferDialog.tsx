@@ -1,14 +1,13 @@
 import { Plus, Trash2 } from "lucide-react";
 import { type FormEvent, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { MultipageModal } from "@/components/reusable-components/modal/multipage-modal/MultipageModal";
+import { useMultipageModalSelector } from "@/components/reusable-components/modal/multipage-modal/provider/MultipageModalContext";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+  MODAL_KEYS,
+  successErrorModalPages,
+} from "@/components/reusable-components/modal/multipage-modal/variations/successError";
+import { useCreateTransfer, useTransferDestinations } from "../services/transfers.service.hooks";
 import { FieldError } from "@/components/ui/field-error";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -22,38 +21,51 @@ import {
 import { useWarehouses } from "@/modules/company/warehouses/services/warehouses.service.hooks";
 import type { TTransferFormValues } from "../transfers.types";
 
-type TNewTransferDialogProps = {
-  open: boolean;
-  saving: boolean;
-  serverError: string;
-  onSave: (values: TTransferFormValues) => void;
-  onClose: () => void;
-};
-
-export function NewTransferDialog(props: TNewTransferDialogProps) {
-  const { open, saving, serverError, onSave, onClose } = props;
-
+type TNewTransferDialogProps = { open: boolean; onClose: () => void };
+export function NewTransferDialog({ open, onClose }: TNewTransferDialogProps) {
   return (
-    <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
-      <DialogContent className="max-w-2xl">
-        <DialogHeader>
-          <DialogTitle>New transfer</DialogTitle>
-          <DialogDescription>
-            The transfer starts as a draft. Only available goods can be moved: quarantine, reserved
-            pieces and goods in transit are not offered.
-          </DialogDescription>
-        </DialogHeader>
-        <NewTransferForm
-          saving={saving}
-          serverError={serverError}
-          onSave={onSave}
-          onCancel={onClose}
-        />
-      </DialogContent>
-    </Dialog>
+    <MultipageModal open={open} onOpenChange={(next) => !next && onClose()} initialPageId="new">
+      <MultipageModal.Page
+        id="new"
+        size="lg"
+        title="New transfer"
+        description="Only goods that are free to move are offered"
+      >
+        <CreateForm />
+      </MultipageModal.Page>
+      {successErrorModalPages()}
+    </MultipageModal>
   );
 }
-
+function CreateForm() {
+  const mutation = useCreateTransfer();
+  const { goTo, requestClose } = useMultipageModalSelector();
+  const [error, setError] = useState("");
+  return (
+    <NewTransferForm
+      saving={mutation.isPending}
+      serverError={error}
+      onCancel={requestClose}
+      onSave={(values) =>
+        mutation.mutate(values, {
+          onSuccess: () =>
+            goTo(MODAL_KEYS.success, {
+              title: "Draft saved",
+              message: "Nothing has left the warehouse yet.",
+              artwork: (
+                <div className="w-full rounded-md p-4 shadow-card">
+                  <p>{values.lines.length} product lines</p>
+                  <p>{values.lines.reduce((sum, l) => sum + l.quantitySent, 0)} pieces</p>
+                  <p>Next step: Send it</p>
+                </div>
+              ),
+            }),
+          onError: (e) => setError(e.message),
+        })
+      }
+    />
+  );
+}
 // `available` is what the chosen batch can give, read when the batch is picked.
 type TLineDraft = {
   key: number;
@@ -65,7 +77,10 @@ type TLineDraft = {
 
 type TErrors = { fromWarehouse?: string; toWarehouse?: string; lines?: string };
 
-type TNewTransferFormProps = Pick<TNewTransferDialogProps, "saving" | "serverError" | "onSave"> & {
+type TNewTransferFormProps = {
+  saving: boolean;
+  serverError: string;
+  onSave: (values: TTransferFormValues) => void;
   onCancel: () => void;
 };
 
@@ -82,6 +97,7 @@ function NewTransferForm(props: TNewTransferFormProps) {
   const { saving, serverError, onSave, onCancel } = props;
   const warehousesQuery = useWarehouses();
   const warehouses = warehousesQuery.data ?? [];
+  const destinations = useTransferDestinations().data ?? [];
   const [fromWarehouse, setFromWarehouse] = useState("");
   const [toWarehouse, setToWarehouse] = useState("");
   const [lines, setLines] = useState<TLineDraft[]>([emptyLine(1)]);
@@ -115,86 +131,87 @@ function NewTransferForm(props: TNewTransferFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="flex flex-col gap-1">
-          <Label htmlFor="transfer-from">From</Label>
-          <Select
-            id="transfer-from"
-            value={fromWarehouse}
-            aria-invalid={errors.fromWarehouse ? true : undefined}
-            onChange={(event) => changeFrom(event.target.value)}
-          >
-            <option value="">Choose a warehouse</option>
-            {warehouses.map((warehouse) => (
-              <option key={warehouse.id} value={warehouse.id}>
-                {warehouse.name}
-              </option>
-            ))}
-          </Select>
-          <FieldError>{errors.fromWarehouse}</FieldError>
-        </div>
-        <div className="flex flex-col gap-1">
-          <Label htmlFor="transfer-to">To</Label>
-          <Select
-            id="transfer-to"
-            value={toWarehouse}
-            aria-invalid={errors.toWarehouse ? true : undefined}
-            onChange={(event) => setToWarehouse(event.target.value)}
-          >
-            <option value="">Choose a warehouse</option>
-            {warehouses
-              .filter((warehouse) => warehouse.id !== fromWarehouse)
-              .map((warehouse) => (
+    <form onSubmit={handleSubmit} noValidate>
+      <MultipageModal.Body>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="flex flex-col gap-1">
+            <Label htmlFor="transfer-from">From</Label>
+            <Select
+              id="transfer-from"
+              value={fromWarehouse}
+              aria-invalid={errors.fromWarehouse ? true : undefined}
+              onChange={(event) => changeFrom(event.target.value)}
+            >
+              <option value="">Choose a warehouse</option>
+              {warehouses.map((warehouse) => (
                 <option key={warehouse.id} value={warehouse.id}>
                   {warehouse.name}
                 </option>
               ))}
-          </Select>
-          <FieldError>{errors.toWarehouse}</FieldError>
+            </Select>
+            <FieldError>{errors.fromWarehouse}</FieldError>
+          </div>
+          <div className="flex flex-col gap-1">
+            <Label htmlFor="transfer-to">To</Label>
+            <Select
+              id="transfer-to"
+              value={toWarehouse}
+              aria-invalid={errors.toWarehouse ? true : undefined}
+              onChange={(event) => setToWarehouse(event.target.value)}
+            >
+              <option value="">Choose a warehouse</option>
+              {destinations
+                .filter((warehouse) => warehouse.id !== fromWarehouse)
+                .map((warehouse) => (
+                  <option key={warehouse.id} value={warehouse.id}>
+                    {warehouse.name}
+                  </option>
+                ))}
+            </Select>
+            <FieldError>{errors.toWarehouse}</FieldError>
+          </div>
         </div>
-      </div>
 
-      <fieldset className="flex flex-col gap-3">
-        <legend className="text-title-sm">Products</legend>
-        {fromWarehouse ? (
-          <StockLines
-            key={fromWarehouse}
-            warehouseId={fromWarehouse}
-            lines={lines}
-            canRemove={lines.length > 1}
-            onChange={setLine}
-            onRemove={(key) => setLines((current) => current.filter((row) => row.key !== key))}
-          />
-        ) : (
-          <p className="text-body-sm text-muted">Choose the warehouse the goods leave first.</p>
-        )}
-        <FieldError>{errors.lines ?? serverError}</FieldError>
-        <Button
-          variant="secondary"
-          size="sm"
-          className="w-fit"
-          disabled={!fromWarehouse}
-          onClick={() =>
-            setLines((current) => [
-              ...current,
-              emptyLine(Math.max(...current.map((row) => row.key)) + 1),
-            ])
-          }
-        >
-          <Plus aria-hidden="true" />
-          Add product
-        </Button>
-      </fieldset>
-
-      <DialogFooter>
+        <fieldset className="flex flex-col gap-3">
+          <legend className="text-title-sm">Products</legend>
+          {fromWarehouse ? (
+            <StockLines
+              key={fromWarehouse}
+              warehouseId={fromWarehouse}
+              lines={lines}
+              canRemove={lines.length > 1}
+              onChange={setLine}
+              onRemove={(key) => setLines((current) => current.filter((row) => row.key !== key))}
+            />
+          ) : (
+            <p className="text-body-sm text-muted">Choose the warehouse the goods leave first.</p>
+          )}
+          <FieldError>{errors.lines ?? serverError}</FieldError>
+          <Button
+            variant="secondary"
+            size="sm"
+            className="w-fit"
+            disabled={!fromWarehouse}
+            onClick={() =>
+              setLines((current) => [
+                ...current,
+                emptyLine(Math.max(...current.map((row) => row.key)) + 1),
+              ])
+            }
+          >
+            <Plus aria-hidden="true" />
+            Add product
+          </Button>
+        </fieldset>
+      </MultipageModal.Body>
+      <MultipageModal.Footer>
         <Button variant="secondary" onClick={onCancel}>
           Cancel
         </Button>
         <Button type="submit" disabled={saving}>
           Save draft
         </Button>
-      </DialogFooter>
+      </MultipageModal.Footer>
     </form>
   );
 }
@@ -236,7 +253,7 @@ function StockLines(props: TStockLinesProps) {
       {lines.map((item, index) => (
         <div
           key={item.key}
-          className="grid gap-3 rounded-md border border-hairline p-3 sm:grid-cols-[2fr_2fr_1fr_auto] sm:items-end"
+          className="grid gap-3 rounded-md shadow-card p-3 sm:grid-cols-[2fr_2fr_1fr_auto] sm:items-end"
         >
           <div className="flex flex-col gap-1">
             <Label htmlFor={`transfer-product-${item.key}`}>Product {index + 1}</Label>
@@ -279,6 +296,7 @@ function StockLines(props: TStockLinesProps) {
           <div className="flex flex-col gap-1">
             <Label htmlFor={`transfer-qty-${item.key}`}>Pieces</Label>
             <Input
+              placeholder="0"
               id={`transfer-qty-${item.key}`}
               inputMode="numeric"
               value={item.quantity}
@@ -318,7 +336,8 @@ function BatchSelect(props: TBatchSelectProps) {
   for (const location of productQuery.data?.warehouses.find(
     (entry) => entry.warehouse.id === warehouseId,
   )?.locations ?? []) {
-    if (!location.batch || location.batch.status !== "ACTIVE") continue;
+    if (!location.batch || location.batch.status !== "ACTIVE" || location.shelf.type !== "SHELF")
+      continue;
     const pieces = location.onHand - location.reserved;
     const known = batches.get(location.batch.id);
     batches.set(location.batch.id, {
@@ -343,11 +362,13 @@ function BatchSelect(props: TBatchSelectProps) {
             ? "No batch to move"
             : "Choose a batch"}
       </option>
-      {[...batches].map(([batchId, batch]) => (
-        <option key={batchId} value={batchId}>
-          {batch.label} · {formatCount(batch.available)} available
-        </option>
-      ))}
+      {[...batches]
+        .filter(([, batch]) => batch.available > 0)
+        .map(([batchId, batch]) => (
+          <option key={batchId} value={batchId}>
+            {batch.label} · {formatCount(batch.available)} available
+          </option>
+        ))}
     </Select>
   );
 }

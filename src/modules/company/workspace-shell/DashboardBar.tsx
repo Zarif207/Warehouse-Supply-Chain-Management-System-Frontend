@@ -4,12 +4,11 @@ import { Plus } from "lucide-react";
 import { useParams, usePathname } from "next/navigation";
 import { Link } from "@/components/navigation/Link";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
-import { formatWeekday, greetingInDhaka, todayInDhaka } from "@/lib/formatDate";
 import { useSetupProgress } from "@/modules/company/onboarding/services/setup-progress.service.hooks";
+import { ShellGreeting } from "@/modules/shared/app-shell/ShellGreeting";
 import { useWorkspaceSession } from "./WorkspaceSessionProvider";
 
-// The dashboard has no title panel: its greeting and main action stand in the top bar. An owner who
-// is still setting up sees the checklist on the same address, which has its own title.
+// The dashboard's greeting and main action stand in the top bar. An owner who is still setting up sees the checklist on the same address, which has its own title.
 function useIsDashboard() {
   const { companySlug } = useParams<{ companySlug: string }>();
   const pathname = usePathname();
@@ -23,14 +22,7 @@ export function Greeting() {
   const { userName } = useWorkspaceSession();
   if (!useIsDashboard()) return null;
 
-  return (
-    <div className="hidden min-w-0 lg:block">
-      <h1 className="truncate text-fact">
-        {greetingInDhaka()}, {userName.split(" ")[0]}
-      </h1>
-      <p className="truncate text-body-sm text-muted">{formatWeekday(todayInDhaka())}</p>
-    </div>
-  );
+  return <ShellGreeting name={userName} />;
 }
 
 export function NewOrderButton() {

@@ -22,7 +22,9 @@ export function filterActivity(
   return entries
     .filter((entry) => {
       if (!isInDay(entry.at, filters.day, today)) return false;
-      if (filters.person && entry.personName !== filters.person) return false;
+      if (filters.person && !filters.person.split("|").includes(entry.personName)) return false;
+      if (filters.category && !filters.category.split("|").includes(entry.category ?? ""))
+        return false;
       if (filters.warehouse && getWarehouseLabel(entry) !== filters.warehouse) return false;
       const text = `${entry.personName} ${entry.action} ${entry.detail}`.toLowerCase();
       return text.includes(search);

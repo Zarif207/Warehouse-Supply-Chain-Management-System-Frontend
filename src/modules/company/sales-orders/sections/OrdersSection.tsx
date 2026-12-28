@@ -9,7 +9,7 @@ import { useListParams } from "@/components/data-table/useListParams";
 import { EmptyState } from "@/components/EmptyState";
 import { Link } from "@/components/navigation/Link";
 import { Panel } from "@/components/Panel";
-import { Button } from "@/components/ui/button";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { Skeleton } from "@/components/ui/skeleton";
 import { todayInDhaka } from "@/lib/formatDate";
 import { useWarehouseScope } from "@/modules/company/workspace-shell/warehouse-scope";
@@ -52,8 +52,8 @@ export function OrdersSection(props: TOrdersSectionProps) {
   const orders = query.data?.data ?? [];
 
   return (
-    <>
-      <Panel className="flex flex-col gap-3 px-4 py-4 sm:px-6 xl:flex-row xl:items-center xl:justify-between">
+    <Panel className="overflow-hidden">
+      <div className="flex flex-col gap-3 px-4 py-4 sm:px-6 xl:flex-row xl:items-center xl:justify-between">
         <div className="min-w-0">
           <FilterChips
             chips={chips}
@@ -68,7 +68,7 @@ export function OrdersSection(props: TOrdersSectionProps) {
           placeholder="Order number or shop"
           className="xl:w-72 xl:shrink-0"
         />
-      </Panel>
+      </div>
 
       <ListState
         query={query}
@@ -76,7 +76,6 @@ export function OrdersSection(props: TOrdersSectionProps) {
         isFiltered={list.isFiltered}
         onClearFilters={list.clear}
         deniedHref={`${base}/dashboard`}
-        isFramed
         skeleton={<OrdersSkeleton />}
         empty={
           <EmptyState
@@ -85,12 +84,12 @@ export function OrdersSection(props: TOrdersSectionProps) {
             description="Visit a shop and take the first one."
             action={
               canEnter ? (
-                <Button asChild>
+                <BaseButton asChild>
                   <Link href={`${base}/sales-orders/new`}>
                     <Plus aria-hidden="true" />
                     New order
                   </Link>
-                </Button>
+                </BaseButton>
               ) : undefined
             }
           />
@@ -105,16 +104,20 @@ export function OrdersSection(props: TOrdersSectionProps) {
           />
         </OrderList>
       </ListState>
-    </>
+    </Panel>
   );
 }
 
 function OrdersSkeleton() {
   return (
-    <Panel className="flex flex-col gap-3 p-4" aria-busy="true" aria-label="Loading orders">
+    <div
+      className="grid gap-3 p-4 md:grid-cols-2 xl:grid-cols-3"
+      aria-busy="true"
+      aria-label="Loading orders"
+    >
       {Array.from({ length: 10 }, (_, index) => (
-        <Skeleton key={index} className="h-14 w-full" />
+        <Skeleton key={index} className="h-52 w-full" />
       ))}
-    </Panel>
+    </div>
   );
 }

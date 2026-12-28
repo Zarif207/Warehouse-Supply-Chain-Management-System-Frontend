@@ -26,8 +26,8 @@ export function WarehouseSelect() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <BaseButton variant="secondary" size="sm" className="max-w-56">
-          <Warehouse aria-hidden="true" />
+        <BaseButton variant="secondary" size="sm" className="max-w-36 max-sm:px-3 sm:max-w-56">
+          <Warehouse aria-hidden="true" className="max-sm:hidden" />
           <span className="truncate">{chosen?.name ?? "All warehouses"}</span>
           <ChevronDown aria-hidden="true" />
         </BaseButton>

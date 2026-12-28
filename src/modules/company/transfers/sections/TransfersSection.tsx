@@ -1,263 +1,316 @@
 "use client";
-
-import { ArrowLeftRight, Plus } from "lucide-react";
 import { useState } from "react";
-import { toast } from "sonner";
+import { ArrowLeftRight } from "lucide-react";
 import { AccessDenied } from "@/components/AccessDenied";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
 import { InfiniteScrollFooter } from "@/components/InfiniteScrollFooter";
 import { PageHeader } from "@/components/PageHeader";
-import { Button } from "@/components/ui/button";
+import { Panel } from "@/components/Panel";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
+import { MultipageModal } from "@/components/reusable-components/modal/multipage-modal/MultipageModal";
+import { useMultipageModalSelector } from "@/components/reusable-components/modal/multipage-modal/provider/MultipageModalContext";
+import {
+  MODAL_KEYS,
+  successErrorModalPages,
+} from "@/components/reusable-components/modal/multipage-modal/variations/successError";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ProductTile } from "@/components/art/ProductTile";
+import { TruckMark } from "@/components/art/TruckMark";
+import { FormError } from "@/components/form/FormField";
 import { isApiError } from "@/lib/apiError";
-import { formatCount } from "@/lib/formatNumber";
+import { formatDate } from "@/lib/formatDate";
+import { getSentTotal } from "../transfers-calc";
 import {
   useCreateTransfer,
-  useReceiveTransfer,
   useTransferCommand,
   useTransferSuggestions,
   useTransfers,
 } from "../services/transfers.service.hooks";
-import type { TReceiveInput, TTransfer, TTransferFormValues } from "../transfers.types";
+import type { TTransfer, TTransferSuggestion } from "../transfers.types";
 import { NewTransferDialog } from "./NewTransferDialog";
 import { ReceiveTransferDialog } from "./ReceiveTransferDialog";
 import { TransferDetailsPanel } from "./TransferDetailsPanel";
 import { TransferSuggestion } from "./TransferSuggestion";
 import { TransfersTable } from "./TransfersTable";
+import { TransferStatusBadge } from "./TransferStatusBadge";
 
-const HEADER = {
-  title: "Transfers",
-  description:
-    "Move stock between warehouses. Pieces in transit belong to neither warehouse until they are received.",
-};
-
-type TTransfersSectionProps = {
+const HEADER = { title: "Transfers", description: "Stock moving between your warehouses" };
+export function TransfersSection({
+  companySlug,
+  canManage,
+}: {
   companySlug: string;
   canManage: boolean;
-};
-
-export function TransfersSection(props: TTransfersSectionProps) {
-  const { companySlug, canManage } = props;
-  const transfersQuery = useTransfers();
-  const suggestionsQuery = useTransferSuggestions(canManage);
-  const create = useCreateTransfer();
+}) {
+  const query = useTransfers();
+  const suggestions = useTransferSuggestions(canManage);
+  const [isNewOpen, setNewOpen] = useState(false);
+  const [showSuggestion, setShowSuggestion] = useState(true);
+  const [accepted, setAccepted] = useState<TTransferSuggestion>();
+  const [receiving, setReceiving] = useState<TTransfer>();
+  const [command, setCommand] = useState<{ transfer: TTransfer; kind: "send" | "cancel" }>();
   const [selectedId, setSelectedId] = useState("");
-  const [isNewOpen, setIsNewOpen] = useState(false);
-  const [receiving, setReceiving] = useState<TTransfer | null>(null);
-  const [isSuggestionOpen, setIsSuggestionOpen] = useState(true);
-  const [createError, setCreateError] = useState("");
-
-  if (transfersQuery.isPending) {
+  const [showAll, setShowAll] = useState(false);
+  if (query.isPending)
     return (
-      <div className="flex flex-col gap-6" aria-busy="true">
+      <div className="flex flex-col gap-5">
         <PageHeader {...HEADER} />
         <Skeleton className="h-48 w-full" />
-        <Skeleton className="h-72 w-full" />
+        <Skeleton className="h-96 w-full" />
       </div>
     );
-  }
-  if (transfersQuery.isError) {
-    const error = transfersQuery.error;
-    if (isApiError(error) && error.kind === "forbidden") {
-      return <AccessDenied backHref={`/workspace/${companySlug}/dashboard`} />;
-    }
-    return <ErrorState message={error.message} onRetry={() => transfersQuery.refetch()} />;
-  }
-
-  const pages = transfersQuery.data.pages;
-  const transfers = pages.flatMap((page) => page.data);
-  const total = pages[pages.length - 1].meta?.total ?? transfers.length;
-  const selected =
-    transfers.find((item) => item.id === selectedId) ??
-    transfers.find((item) => item.status === "RECEIVED_WITH_DIFFERENCE") ??
-    transfers[0];
-  const suggestion = suggestionsQuery.data?.[0];
-
-  const handleSave = (values: TTransferFormValues) => {
-    create.mutate(values, {
-      onSuccess: () => {
-        toast.success("Draft saved", {
-          description: `${values.lines.length} ${values.lines.length === 1 ? "product" : "products"} ready to send`,
-        });
-        setIsNewOpen(false);
-        setIsSuggestionOpen(values.source !== "SUGGESTION" && isSuggestionOpen);
-        setCreateError("");
-      },
-      onError: (error) => setCreateError(error.message),
-    });
-  };
-
-  const handleCreateFromSuggestion = () => {
-    if (!suggestion) return;
-    handleSave({
-      fromWarehouseId: suggestion.fromWarehouse.id,
-      toWarehouseId: suggestion.toWarehouse.id,
-      source: "SUGGESTION",
-      lines: [
-        {
-          productId: suggestion.product.id,
-          batchId: suggestion.batch.id,
-          quantitySent: suggestion.suggestedQuantity,
-        },
-      ],
-    });
-  };
-
+  if (query.isError && !query.data)
+    return (
+      <Panel>
+        {isApiError(query.error) && query.error.kind === "forbidden" ? (
+          <AccessDenied backHref={`/workspace/${companySlug}/dashboard`} />
+        ) : (
+          <ErrorState error={query.error} onRetry={() => query.refetch()} />
+        )}
+      </Panel>
+    );
+  const transfers = query.data?.pages.flatMap((p) => p.data) ?? [];
+  const total = query.data?.pages[0]?.meta?.total ?? transfers.length;
+  const inTransit = transfers.filter((t) => t.status === "IN_TRANSIT");
+  const drafts = transfers.filter((t) => t.status === "DRAFT");
+  const before = transfers.filter((t) => t.status !== "IN_TRANSIT" && t.status !== "DRAFT");
+  const selected = transfers.find((t) => t.id === selectedId);
+  const suggestion = suggestions.data?.[0];
+  const card = (transfer: TTransfer) => (
+    <TransferDetailsPanel
+      key={transfer.id}
+      transfer={transfer}
+      canManage={canManage}
+      busy={false}
+      onSend={(t) => setCommand({ transfer: t, kind: "send" })}
+      onCancel={(t) => setCommand({ transfer: t, kind: "cancel" })}
+      onReceive={setReceiving}
+    />
+  );
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4">
       <PageHeader
         {...HEADER}
         actions={
-          canManage && (
-            <Button
-              onClick={() => {
-                setCreateError("");
-                setIsNewOpen(true);
-              }}
-            >
-              <Plus aria-hidden="true" />
+          canManage ? (
+            <BaseButton variant="secondary" onClick={() => setNewOpen(true)}>
               New transfer
-            </Button>
-          )
+            </BaseButton>
+          ) : undefined
         }
       />
-
-      {selected ? (
-        <SelectedTransfer
-          key={selected.id}
-          transfer={selected}
-          canManage={canManage}
-          onReceive={setReceiving}
+      {showSuggestion && suggestion ? (
+        <TransferSuggestion
+          suggestion={suggestion}
+          onDismiss={() => setShowSuggestion(false)}
+          onCreate={() => setAccepted(suggestion)}
         />
-      ) : (
-        <div className="rounded-md border border-hairline bg-canvas">
-          <EmptyState
-            icon={ArrowLeftRight}
-            title="No transfers yet"
-            description="Create a draft to move stock to another warehouse."
-          />
-        </div>
-      )}
-
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[2fr_1fr]">
-        <section className="flex min-w-0 flex-col gap-3" aria-labelledby="all-transfers-heading">
-          <h2 id="all-transfers-heading" className="text-title-md">
-            All transfers
-          </h2>
-          <div className="rounded-md border border-hairline bg-canvas">
-            <TransfersTable
-              transfers={transfers}
-              selectedId={selected?.id ?? ""}
-              onSelect={setSelectedId}
-            />
+      ) : null}
+      <div className="grid items-stretch gap-4 xl:grid-cols-3">
+        <Panel className="flex flex-col gap-4 p-4">
+          <h2 className="text-title-md">On the way</h2>
+          {inTransit.length ? inTransit.map(card) : <EmptyState title="Nothing on the way" />}
+        </Panel>
+        <Panel className="flex flex-col gap-4 p-4">
+          <h2 className="text-title-md">Not sent yet</h2>
+          {drafts.length ? drafts.map(card) : <EmptyState title="No drafts waiting" />}
+        </Panel>
+        <Panel className="flex flex-col gap-3 p-4">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-title-md">Before</h2>
+            <BaseButton variant="secondary" size="sm" onClick={() => setShowAll((prev) => !prev)}>
+              {showAll ? "Hide table" : `See all ${total}`}
+            </BaseButton>
           </div>
+          {before.length ? (
+            before.slice(0, 5).map((t) => (
+              <button
+                type="button"
+                key={t.id}
+                onClick={() => {
+                  setSelectedId(t.id);
+                  setShowAll(true);
+                }}
+                className="flex items-center justify-between gap-2 rounded-md px-3 py-3 text-left shadow-card hover:bg-surface-soft"
+              >
+                <div>
+                  <p className="font-semibold">{t.transferNumber}</p>
+                  <p className="text-caption-sm text-muted">
+                    {t.fromWarehouse.name} to {t.toWarehouse.name}
+                  </p>
+                  <p className="text-caption-sm text-muted">
+                    {formatDate(t.createdAt.slice(0, 10))}, {getSentTotal(t)} pieces
+                  </p>
+                </div>
+                <TransferStatusBadge status={t.status} isSuggested={t.source === "SUGGESTION"} />
+              </button>
+            ))
+          ) : (
+            <EmptyState icon={ArrowLeftRight} title="No earlier transfers" />
+          )}
+        </Panel>
+      </div>
+      {showAll ? (
+        <Panel className="overflow-hidden">
+          <h2 className="p-4 text-title-md">All transfers</h2>
+          <TransfersTable transfers={transfers} selectedId={selectedId} onSelect={setSelectedId} />
+          {selected ? <div className="p-4">{card(selected)}</div> : null}
           <InfiniteScrollFooter
             shown={transfers.length}
             total={total}
             onLoadMore={() => {
-              if (!transfersQuery.isFetchingNextPage) void transfersQuery.fetchNextPage();
+              if (query.hasNextPage && !query.isFetchingNextPage) void query.fetchNextPage();
             }}
           />
-        </section>
-        {isSuggestionOpen && suggestion && (
-          <TransferSuggestion
-            title={`Move ${suggestion.product.name} to ${suggestion.toWarehouse.name}`}
-            reason={`Batch ${suggestion.batch.batchNumber}${suggestion.batch.expiryDate ? ` expires on ${suggestion.batch.expiryDate}` : ""}. It sells about ${suggestion.dailySalesTo} a day in ${suggestion.toWarehouse.name} and ${suggestion.dailySalesFrom} a day in ${suggestion.fromWarehouse.name}, which has ${formatCount(suggestion.available)} available.`}
-            saved={suggestion.suggestedQuantity}
-            canManage={canManage}
-            saving={create.isPending}
-            onCreate={handleCreateFromSuggestion}
-            onDismiss={() => setIsSuggestionOpen(false)}
-          />
-        )}
-      </div>
-
-      <NewTransferDialog
-        open={isNewOpen}
-        saving={create.isPending}
-        serverError={createError}
-        onSave={handleSave}
-        onClose={() => setIsNewOpen(false)}
-      />
-      {receiving && (
-        <ReceiveContainer
+        </Panel>
+      ) : null}
+      <NewTransferDialog open={isNewOpen} onClose={() => setNewOpen(false)} />
+      {receiving ? (
+        <ReceiveTransferDialog
           key={receiving.id}
           transfer={receiving}
-          onClose={() => setReceiving(null)}
+          onClose={() => setReceiving(undefined)}
         />
-      )}
+      ) : null}
+      {command ? (
+        <MultipageModal
+          open
+          onOpenChange={(open) => !open && setCommand(undefined)}
+          initialPageId="confirm"
+        >
+          <MultipageModal.Page
+            id="confirm"
+            title={`${command.kind === "send" ? "Send" : "Cancel"} ${command.transfer.transferNumber}?`}
+          >
+            <TransferCommand {...command} />
+          </MultipageModal.Page>
+          {successErrorModalPages()}
+        </MultipageModal>
+      ) : null}
+      {accepted ? (
+        <MultipageModal
+          open
+          onOpenChange={(open) => {
+            if (!open) setAccepted(undefined);
+          }}
+          initialPageId="confirm"
+        >
+          <MultipageModal.Page id="confirm" title="Make this transfer?">
+            <SuggestionQuestion suggestion={accepted} onSaved={() => setShowSuggestion(false)} />
+          </MultipageModal.Page>
+          {successErrorModalPages()}
+        </MultipageModal>
+      ) : null}
     </div>
   );
 }
-
-type TSelectedTransferProps = {
-  transfer: TTransfer;
-  canManage: boolean;
-  onReceive: (transfer: TTransfer) => void;
-};
-
-// Keyed by the transfer, so the send and cancel mutations belong to the transfer on screen.
-function SelectedTransfer(props: TSelectedTransferProps) {
-  const { transfer, canManage, onReceive } = props;
-  const command = useTransferCommand(transfer.id);
-
-  const run = (command_: "send" | "cancel", message: string, description: string) =>
-    command.mutate(command_, {
-      onSuccess: () => toast.success(message, { description }),
-      onError: (error) => toast.error(error.message),
-    });
-
+function TransferCommand({ transfer, kind }: { transfer: TTransfer; kind: "send" | "cancel" }) {
+  const { goTo, requestClose } = useMultipageModalSelector();
+  const mutation = useTransferCommand(transfer.id);
+  const [error, setError] = useState("");
   return (
-    <TransferDetailsPanel
-      transfer={transfer}
-      canManage={canManage}
-      busy={command.isPending}
-      onSend={(item) =>
-        run(
-          "send",
-          "Marked as in transit",
-          `${item.transferNumber} · the pieces now belong to neither warehouse`,
-        )
-      }
-      onCancel={(item) => run("cancel", "Transfer cancelled", item.transferNumber)}
-      onReceive={onReceive}
-    />
+    <>
+      <MultipageModal.Body>
+        <div className="flex flex-col gap-3 rounded-md bg-primary p-5 text-on-primary">
+          <p className="text-display-md">{getSentTotal(transfer)} pieces</p>
+          <TruckMark first="fill-canvas" second="fill-ink" wheel="stroke-ink" className="w-28" />
+          <p>
+            {transfer.fromWarehouse.name} to {transfer.toWarehouse.name}
+          </p>
+        </div>
+        <p className="text-body-sm">
+          {kind === "send"
+            ? "Stock will leave the first warehouse and remain in transit until counted at the destination."
+            : "Cancel the draft? No goods have left."}
+        </p>
+        <FormError message={error} />
+      </MultipageModal.Body>
+      <MultipageModal.Footer>
+        <BaseButton variant="secondary" onClick={requestClose}>
+          Go back
+        </BaseButton>
+        <BaseButton
+          isLoading={mutation.isPending}
+          onClick={() =>
+            mutation.mutate(kind, {
+              onSuccess: () =>
+                goTo(MODAL_KEYS.success, {
+                  title: kind === "send" ? "Marked as on the way" : "Transfer cancelled",
+                  message: transfer.transferNumber,
+                }),
+              onError: (e) => setError(e.message),
+            })
+          }
+        >
+          {kind === "send" ? "Send it" : "Cancel transfer"}
+        </BaseButton>
+      </MultipageModal.Footer>
+    </>
   );
 }
-
-type TReceiveContainerProps = {
-  transfer: TTransfer;
-  onClose: () => void;
-};
-
-// The receive mutation needs the transfer id, so it lives with the dialog that knows it.
-function ReceiveContainer(props: TReceiveContainerProps) {
-  const { transfer, onClose } = props;
-  const receive = useReceiveTransfer(transfer.id);
-  const [serverError, setServerError] = useState("");
-
-  const handleSave = (item: TTransfer, input: TReceiveInput) => {
-    receive.mutate(input, {
-      onSuccess: () => {
-        const good = input.lines.reduce((sum, line) => sum + line.quantityGood, 0);
-        const differs = good < item.items.reduce((sum, line) => sum + line.quantitySent, 0);
-        toast.success(differs ? "Received with a difference" : "Transfer received", {
-          description: `${item.transferNumber}: ${formatCount(good)} added to ${item.toWarehouse.name}${differs ? ", the owner is told" : ""}`,
-        });
-        onClose();
-      },
-      onError: (error) => setServerError(error.message),
-    });
-  };
-
+function SuggestionQuestion({
+  suggestion,
+  onSaved,
+}: {
+  suggestion: TTransferSuggestion;
+  onSaved: () => void;
+}) {
+  const { goTo, requestClose } = useMultipageModalSelector();
+  const mutation = useCreateTransfer();
+  const [error, setError] = useState("");
   return (
-    <ReceiveTransferDialog
-      transfer={transfer}
-      saving={receive.isPending}
-      serverError={serverError}
-      onSave={handleSave}
-      onClose={onClose}
-    />
+    <>
+      <MultipageModal.Body>
+        <div className="flex items-center gap-3">
+          <ProductTile name={suggestion.product.name} />
+          <div>
+            <p className="font-semibold">{suggestion.product.name}</p>
+            <p>
+              {suggestion.suggestedQuantity} pieces, {suggestion.fromWarehouse.name} to{" "}
+              {suggestion.toWarehouse.name}
+            </p>
+          </div>
+        </div>
+        <p className="text-body-sm text-muted">This saves a draft only.</p>
+        <FormError message={error} />
+      </MultipageModal.Body>
+      <MultipageModal.Footer>
+        <BaseButton variant="secondary" onClick={requestClose}>
+          Cancel
+        </BaseButton>
+        <BaseButton
+          isLoading={mutation.isPending}
+          onClick={() =>
+            mutation.mutate(
+              {
+                fromWarehouseId: suggestion.fromWarehouse.id,
+                toWarehouseId: suggestion.toWarehouse.id,
+                source: "SUGGESTION",
+                lines: [
+                  {
+                    productId: suggestion.product.id,
+                    batchId: suggestion.batch.id,
+                    quantitySent: suggestion.suggestedQuantity,
+                  },
+                ],
+              },
+              {
+                onSuccess: () => {
+                  onSaved();
+                  goTo(MODAL_KEYS.success, {
+                    title: "Draft saved",
+                    message: "Nothing has left the warehouse yet.",
+                  });
+                },
+                onError: (e) => setError(e.message),
+              },
+            )
+          }
+        >
+          Save draft
+        </BaseButton>
+      </MultipageModal.Footer>
+    </>
   );
 }

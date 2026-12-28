@@ -5,9 +5,12 @@ import { AccessDenied } from "@/components/AccessDenied";
 import { ErrorState } from "@/components/ErrorState";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
+import { env } from "@/configs/env_config";
 import { isApiError } from "@/lib/apiError";
+import { useWarehouseScope } from "@/modules/company/workspace-shell/warehouse-scope";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { ReportsSection } from "./sections/ReportsSection";
+import { ReportsHighlights } from "./sections/ReportsHighlights";
 import { useReports } from "./services/reports.service.hooks";
 
 type TReportsHomeLayoutProps = {
@@ -28,19 +31,40 @@ function ReportsContent(props: TReportsHomeLayoutProps) {
   const { params } = props;
   const { companySlug } = use(params);
   const { role } = useWorkspaceSession();
+  const { warehouseId } = useWarehouseScope();
   const base = `/workspace/${companySlug}`;
   // Owner and managers read reports; staff do not. The backend enforces this too.
   const isStaff = role === "staff";
-  const reportsQuery = useReports(!isStaff);
+  const showReports = !isStaff && (!env.apiMocks || (role === "owner" && !warehouseId));
+  const reportsQuery = useReports(showReports);
 
   if (isStaff) return <AccessDenied backHref={`${base}/dashboard`} />;
+  if (!showReports)
+    return (
+      <div className="flex flex-col gap-5">
+        <PageHeader
+          title="Reports"
+          description="Sample data · your warehouse figures. Other report samples are company-wide and are not shown."
+        />
+        <ReportsHighlights />
+      </div>
+    );
   if (reportsQuery.isPending) return <ReportsSkeleton />;
   if (reportsQuery.isError) {
     const error = reportsQuery.error;
     if (isApiError(error) && error.kind === "forbidden") {
       return <AccessDenied backHref={`${base}/dashboard`} />;
     }
-    return <ErrorState message={error.message} onRetry={() => reportsQuery.refetch()} />;
+    return (
+      <div className="flex flex-col gap-5">
+        <PageHeader
+          title="Reports"
+          description="Stock flow and sales. Additional report details unavailable."
+        />
+        <ReportsHighlights />
+        <ErrorState message={error.message} onRetry={() => reportsQuery.refetch()} />
+      </div>
+    );
   }
 
   return <ReportsSection data={reportsQuery.data} base={base} />;

@@ -16,7 +16,6 @@ import { countOf } from "@/modules/company/picking/picking-progress";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { failureLabel } from "./dispatch-status";
 import type { TDelivery, TDeliveryOrder } from "./dispatch.types";
-import { AssignModal, type TAssignTarget } from "./sections/AssignModal";
 import { DeliveredModal, type TDelivered } from "./sections/DeliveredModal";
 import { LoadFailed } from "./sections/LoadFailed";
 import { NotDeliveredDrawer } from "./sections/NotDeliveredDrawer";
@@ -53,7 +52,7 @@ function CompleteContent(props: TCompleteDeliveryHomeLayoutProps) {
   const order = useDeliveryOrder(isAllowed ? found.salesOrder.id : null);
   // The drawer and the dialog live here, so that reading the delivery again does not remove them.
   const [isFailing, setFailing] = useState(false);
-  const [assigning, setAssigning] = useState<TAssignTarget | null>(null);
+  const [retrying, setRetrying] = useState<TDelivery | null>(null);
   const [result, setResult] = useState<TDelivered | null>(null);
   const error = delivery.error ?? order.error;
   const back = `/workspace/${companySlug}/dispatch`;
@@ -105,12 +104,7 @@ function CompleteContent(props: TCompleteDeliveryHomeLayoutProps) {
               companySlug={companySlug}
               onNotDelivered={() => setFailing(true)}
               onDelivered={setResult}
-              onTryAgain={() =>
-                setAssigning({
-                  salesOrderId: found.salesOrder.id,
-                  retryDeliveryId: found.id,
-                })
-              }
+              onTryAgain={() => setRetrying(found)}
             />
           )}
         </CustomSuspense>
@@ -120,7 +114,12 @@ function CompleteContent(props: TCompleteDeliveryHomeLayoutProps) {
         open={isFailing}
         onClose={() => setFailing(false)}
       />
-      <AssignModal target={assigning} onClose={() => setAssigning(null)} />
+      <NotDeliveredDrawer
+        delivery={retrying}
+        retryOnly
+        open={retrying !== null}
+        onClose={() => setRetrying(null)}
+      />
       <DeliveredModal result={result} companySlug={companySlug} onClose={() => setResult(null)} />
     </>
   );

@@ -5,7 +5,9 @@ import { useSearchParams } from "next/navigation";
 import { useRef } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { StatCard } from "@/components/StatCard";
-import { Button } from "@/components/ui/button";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
+import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
+import { env } from "@/configs/env_config";
 import { formatCount } from "@/lib/formatNumber";
 import { formatMoney } from "@/lib/money";
 import { setUrlParam } from "@/lib/urlFilters";
@@ -20,6 +22,7 @@ import {
 import type { TReports } from "../reports.types";
 import { ReportLibrary } from "./ReportLibrary";
 import { WarehouseComparison } from "./WarehouseComparison";
+import { ReportsHighlights } from "./ReportsHighlights";
 
 type TReportsSectionProps = {
   data: TReports;
@@ -72,20 +75,26 @@ export function ReportsSection(props: TReportsSectionProps) {
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Reports"
-        description="Stock value, shop dues and losses, as they stood on the day shown in each report."
+        description={
+          env.apiMocks
+            ? "Sample data · stock value, shop dues and losses."
+            : "Stock value, shop dues and losses, as they stood on the day shown in each report."
+        }
         actions={
           <div className="flex flex-wrap items-center gap-3 print:hidden">
-            <Button variant="secondary" onClick={downloadCsv}>
+            <BaseButton variant="secondary" onClick={downloadCsv}>
               <Download aria-hidden="true" />
               Download CSV
-            </Button>
-            <Button onClick={() => window.print()}>
+            </BaseButton>
+            <BaseButton onClick={() => window.print()}>
               <Printer aria-hidden="true" />
               Print or save as PDF
-            </Button>
+            </BaseButton>
           </div>
         }
       />
+
+      <ReportsHighlights />
 
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <li>
@@ -121,9 +130,11 @@ export function ReportsSection(props: TReportsSectionProps) {
         </li>
       </ul>
 
-      {canCompare && (
+      <ShowIf condition={canCompare}>
         <WarehouseComparison warehouses={warehouses} onOpenLosses={() => openReport("losses")} />
-      )}
+      </ShowIf>
+
+      <LossChart data={data} />
 
       <ReportLibrary
         openReportRef={openReportRef}
@@ -132,5 +143,48 @@ export function ReportsSection(props: TReportsSectionProps) {
         onSelect={openReport}
       />
     </div>
+  );
+}
+
+function LossChart(props: { data: TReports }) {
+  const { data } = props;
+  const reasons = [
+    { key: "DISPOSED", label: "Disposed" },
+    { key: "COUNT_DIFFERENCE", label: "Count correction" },
+  ].map(({ key, label }) => {
+    const items = data.losses.filter((loss) => loss.kind === key);
+    return {
+      key,
+      label,
+      pieces: items.reduce((sum, item) => sum + item.quantity, 0),
+      value: sumMoney(items.map((item) => item.value)),
+    };
+  });
+  const peak = Math.max(1, ...reasons.map((reason) => Math.abs(reason.pieces)));
+  return (
+    <section className="rounded-md bg-canvas p-6 shadow-card">
+      <h2 className="text-board">Lost goods</h2>
+      <p className="mb-4 text-caption-sm text-muted">
+        Disposals and count corrections in the current report.
+      </p>
+      <ul className="flex flex-col gap-5">
+        {reasons.map((reason) => (
+          <li key={reason.key} className="flex flex-col gap-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <span className="font-semibold">{reason.label}</span>
+              <span className="text-body-sm tabular-nums">
+                {formatCount(reason.pieces)} pieces · {formatMoney(reason.value)}
+              </span>
+            </div>
+            <div className="h-3 rounded-full bg-surface-soft" aria-hidden="true">
+              <div
+                className="h-full rounded-full bg-primary"
+                style={{ width: `${(Math.abs(reason.pieces) / peak) * 100}%` }}
+              />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

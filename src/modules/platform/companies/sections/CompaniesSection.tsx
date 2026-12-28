@@ -12,11 +12,13 @@ import { CustomSuspense } from "@/components/reusable-components/layouts/wrapper
 import { NoResultFoundWrapper } from "@/components/reusable-components/placeholder/NoResultFoundWrapper";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
+import { cn } from "@/lib/cn";
 import { clearUrlParams, setUrlParam } from "@/lib/urlFilters";
 import type { TPlatformPlan } from "../../plans/plans.types";
 import { companyStatuses, type TCompany, type TCompanyFilters } from "../companies.types";
-import { useCompanies, useCompanyCommand } from "../services/companies.service.hooks";
+import { useCompanies } from "../services/companies.service.hooks";
 import { CompanyCards, CompanyCardsSkeleton } from "./CompanyCards";
+import { CompanyDetailDrawer } from "./CompanyDetailDrawer";
 import { StatusChangeDialog } from "./StatusChangeDialog";
 
 type TCompaniesSectionProps = {
@@ -30,8 +32,8 @@ const defaultPlanOptions = [
   { code: "BUSINESS", name: "Business" },
 ];
 
-// Suspended companies have their own list, so suspending one takes it off the first screen.
-const defaultStatus = "ACTIVE";
+// Start with all company statuses.
+const defaultStatus = "all";
 
 function toFilters(searchParams: URLSearchParams): TCompanyFilters {
   const status = searchParams.get("status");
@@ -47,15 +49,17 @@ export function CompaniesSection(props: TCompaniesSectionProps) {
   const searchParams = useSearchParams();
   const filters = toFilters(searchParams);
   const companiesQuery = useCompanies(filters);
-  const command = useCompanyCommand();
   const [asked, setAsked] = useState<TCompany | null>(null);
 
   const companies = companiesQuery.data?.pages.flatMap((page) => page.data) ?? [];
   const total = companiesQuery.data?.pages.at(-1)?.meta?.total ?? companies.length;
+  const selectedId = searchParams.get("company");
+  const selected = companies.find((company) => company.id === selectedId);
+  const closeDetail = () => setUrlParam("company", "");
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      <div className="flex flex-col gap-3 sm:flex-row">
+      <Panel className="flex flex-col gap-3 p-4 sm:flex-row">
         <div className="relative flex-1">
           <Search
             className="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-muted"
@@ -70,16 +74,21 @@ export function CompaniesSection(props: TCompaniesSectionProps) {
             onChange={(event) => setUrlParam("q", event.target.value)}
           />
         </div>
-        <div className="sm:w-48">
-          <Select
-            aria-label="Filter by status"
-            value={filters.status}
-            onChange={(event) => setUrlParam("status", event.target.value, defaultStatus)}
-          >
-            <option value="ACTIVE">Active</option>
-            <option value="SUSPENDED">Suspended</option>
-            <option value="all">All statuses</option>
-          </Select>
+        <div className="flex flex-wrap gap-1">
+          {(["all", "ACTIVE", "SUSPENDED"] as const).map((status) => (
+            <BaseButton
+              key={status}
+              size="sm"
+              variant="secondary"
+              className={cn(
+                filters.status === status &&
+                  "border-primary-soft bg-primary-soft text-primary-text",
+              )}
+              onClick={() => setUrlParam("status", status, defaultStatus)}
+            >
+              {status === "all" ? "All" : status === "ACTIVE" ? "Active" : "Suspended"}
+            </BaseButton>
+          ))}
         </div>
         <div className="sm:w-48">
           <Select
@@ -96,8 +105,12 @@ export function CompaniesSection(props: TCompaniesSectionProps) {
             ))}
           </Select>
         </div>
-      </div>
+      </Panel>
 
+      <Panel className="flex flex-wrap gap-4 px-4 py-3 text-body-sm text-muted">
+        <span>Pink marks: warehouse or person in use</span>
+        <span>Hollow marks: still free</span>
+      </Panel>
       {companiesQuery.isError ? (
         <Panel>
           <ErrorState error={companiesQuery.error} onRetry={() => companiesQuery.refetch()} />
@@ -120,7 +133,11 @@ export function CompaniesSection(props: TCompaniesSectionProps) {
               </Panel>
             }
           >
-            <CompanyCards companies={companies} plans={plans} onChangeStatus={setAsked} />
+            <CompanyCards
+              companies={companies}
+              plans={plans}
+              onOpen={(company) => setUrlParam("company", company.id)}
+            />
           </NoResultFoundWrapper>
         </CustomSuspense>
       )}
@@ -131,17 +148,15 @@ export function CompaniesSection(props: TCompaniesSectionProps) {
           if (!companiesQuery.isFetchingNextPage) void companiesQuery.fetchNextPage();
         }}
       />
-      <StatusChangeDialog
-        company={asked}
-        onCancel={() => setAsked(null)}
-        onConfirm={(company) => {
-          setAsked(null);
-          command.mutate({
-            company,
-            command: company.status === "SUSPENDED" ? "reactivate" : "suspend",
-          });
+      <CompanyDetailDrawer
+        company={selected}
+        onClose={closeDetail}
+        onChangeStatus={(company) => {
+          closeDetail();
+          setAsked(company);
         }}
       />
+      <StatusChangeDialog company={asked} onCancel={() => setAsked(null)} />
     </div>
   );
 }

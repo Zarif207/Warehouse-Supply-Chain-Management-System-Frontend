@@ -9,10 +9,7 @@ export function ScannerHomeLayout() {
 
   return (
     <div className="flex flex-col gap-8">
-      <PageHeader
-        title="Scan"
-        description="Scan or type a barcode to open the product. Scans for receiving and counting are kept on this phone until they are sent."
-      />
+      <PageHeader title="Scan" description="Find a product by its barcode or product code" />
       <ScannerSection
         companyId={activeCompany.id}
         base={`/workspace/${activeCompany.slug}`}

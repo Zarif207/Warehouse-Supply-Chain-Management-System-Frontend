@@ -3,7 +3,6 @@
 import { useSearchParams } from "next/navigation";
 import { Suspense, use } from "react";
 import { PageBody } from "@/components/Panel";
-import { InvoiceList } from "./sections/InvoiceList";
 import { OpenedInvoice, OpenedInvoiceSkeleton } from "./sections/OpenedInvoice";
 import { PrintSheetStyle } from "./sections/PrintSheetStyle";
 
@@ -34,7 +33,6 @@ function InvoiceContent(props: TInvoiceDetailsHomeLayoutProps) {
   return (
     <div className="flex items-start gap-5">
       <PrintSheetStyle />
-      <InvoiceList base={base} openedId={invoiceId} />
       <div className="flex min-w-0 flex-1 flex-col gap-5">
         <OpenedInvoice
           key={invoiceId}

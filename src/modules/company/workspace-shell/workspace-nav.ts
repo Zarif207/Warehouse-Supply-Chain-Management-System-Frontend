@@ -1,14 +1,19 @@
 import {
+  ArrowLeftRight,
   Building2,
+  ChartNoAxesCombined,
   ClipboardList,
   FileText,
   House,
   LayoutDashboard,
   LayoutList,
+  History,
   type LucideIcon,
   Package,
   PackageCheck,
   Rows3,
+  RotateCcw,
+  ScanLine,
   ShoppingCart,
   Store,
   Truck,
@@ -44,7 +49,10 @@ const workspaceAreas: TNavArea[] = [
     key: "home",
     label: "Home",
     icon: House,
-    pages: [{ label: "Dashboard", segment: "dashboard", icon: LayoutDashboard, roles: MANAGEMENT }],
+    pages: [
+      { label: "Dashboard", segment: "dashboard", icon: LayoutDashboard, roles: ALL },
+      { label: "My tasks", segment: "my-tasks", icon: ClipboardList, roles: ALL },
+    ],
   },
   {
     key: "buying",
@@ -59,6 +67,12 @@ const workspaceAreas: TNavArea[] = [
       },
       { label: "Arrivals", segment: "receiving", icon: PackageCheck, roles: ALL },
       { label: "Put on a shelf", segment: "receiving/putaway", icon: Rows3, roles: ALL },
+      {
+        label: "Reorder planner",
+        segment: "reorder-planner",
+        icon: ChartNoAxesCombined,
+        roles: MANAGEMENT,
+      },
       { label: "Suppliers", segment: "suppliers", icon: Truck, roles: MANAGEMENT },
     ],
   },
@@ -78,7 +92,20 @@ const workspaceAreas: TNavArea[] = [
     key: "stock",
     label: "Stock",
     icon: Package,
-    pages: [{ label: "Products", segment: "products", icon: Package, roles: ALL }],
+    pages: [
+      { label: "Products", segment: "products", icon: Package, roles: ALL },
+      { label: "Inventory", segment: "inventory", icon: Rows3, roles: MANAGEMENT },
+      {
+        label: "Stock movements",
+        segment: "inventory/movements",
+        icon: History,
+        roles: MANAGEMENT,
+      },
+      { label: "Batches", segment: "batches", icon: Package, roles: MANAGEMENT },
+      { label: "Transfers", segment: "transfers", icon: ArrowLeftRight, roles: ALL },
+      { label: "Stock counts", segment: "stock-adjustments", icon: ClipboardList, roles: ALL },
+      { label: "Returns", segment: "returns", icon: RotateCcw, roles: MANAGEMENT },
+    ],
   },
   {
     key: "company",
@@ -140,9 +167,9 @@ export function getPhoneItems(role: TWorkspaceRole, areas: TNavArea[]): TPhoneIt
       segments: [segment],
     });
     return [
-      staffItem("Receive", "receiving", PackageCheck),
-      staffItem("Shelves", "receiving/putaway", Rows3),
-      staffItem("Pick", "picking", ClipboardList),
+      staffItem("Home", "dashboard", LayoutDashboard),
+      staffItem("Tasks", "my-tasks", ClipboardList),
+      staffItem("Scan", "scan", ScanLine),
       staffItem("Deliver", "dispatch", Truck),
     ];
   }
@@ -157,7 +184,12 @@ export function getPhoneItems(role: TWorkspaceRole, areas: TNavArea[]): TPhoneIt
     }));
 }
 
-// Where each role lands. Staff start with their work, because their dashboard is not built yet.
+// Each role lands on its own dashboard at the shared address.
 export function getStartSegment(role: TWorkspaceRole) {
-  return role === "staff" ? "receiving" : "dashboard";
+  const starts: Record<TWorkspaceRole, string> = {
+    owner: "dashboard",
+    manager: "dashboard",
+    staff: "dashboard",
+  };
+  return starts[role];
 }

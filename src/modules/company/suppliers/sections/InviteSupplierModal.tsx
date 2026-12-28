@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, Mail, X } from "lucide-react";
+import { WarehouseArt } from "@/modules/company/dashboard/art/WarehouseArt";
 import { TextField } from "@/components/form/FormField";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { MultipageModal } from "@/components/reusable-components/modal/multipage-modal/MultipageModal";
@@ -86,9 +87,24 @@ function AskPage(props: { supplier: TSupplierDetail }) {
 
   return (
     <>
+      <div className="bg-primary text-on-primary">
+        <div className="flex items-end justify-between gap-3 px-5 pt-4">
+          <div className="pb-3">
+            <p className="text-title-md">{name}</p>
+            <p className="text-body-sm">Invite to the supplier portal</p>
+          </div>
+          <WarehouseArt
+            name={name}
+            goods={supplier.products.map((product) => ({ name: product.name, category: null }))}
+            className="w-24"
+          />
+        </div>
+        <div className="road h-4" />
+      </div>
       <MultipageModal.Body>
         {email ? (
           <TextField
+            placeholder="name@company.com"
             label="Email"
             icon={Mail}
             hint="The invitation works only for this address"

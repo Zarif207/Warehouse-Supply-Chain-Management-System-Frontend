@@ -1,6 +1,8 @@
+import { ShopArt } from "@/components/art/ShopArt";
 import { cn } from "@/lib/cn";
 import { formatMoney } from "@/lib/money";
-import { stopKindLabels, stopKindTones, type TStop } from "../dispatch-stops";
+import { toneOf } from "@/lib/packArt";
+import { stopKindTones, stopLabel, type TStop } from "../dispatch-stops";
 
 type TStopRowsProps = {
   stops: TStop[];
@@ -22,21 +24,25 @@ export function StopRows(props: TStopRowsProps) {
             onClick={() => onSelect(stop.key)}
             className={cn(
               "flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left hover:bg-surface-soft",
-              stop.key === selectedKey && "bg-surface-soft",
+              stop.key === selectedKey && "bg-primary-soft",
             )}
           >
             <StopNumber stop={stop} number={numbers.get(stop.key) ?? 0} />
+            <ShopArt awning={toneOf(stop.shopName).art} className="w-16 max-sm:hidden" />
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="truncate text-title-sm font-semibold">{stop.shopName}</span>
               <span className="truncate text-body-sm text-muted">
                 {stop.area ?? "No area"},{" "}
                 {stop.delivery?.assignedTo && stop.kind !== "waiting"
                   ? stop.delivery.assignedTo.name
-                  : stopKindLabels[stop.kind].toLowerCase()}
+                  : stopLabel(stop).toLowerCase()}
               </span>
             </span>
             <span className="shrink-0 text-body-sm font-semibold tabular-nums">
               {formatMoney(stop.totalAmount)}
+              <span className="block text-caption-sm font-normal text-muted">
+                {stopLabel(stop)}
+              </span>
             </span>
           </button>
         </li>
@@ -54,7 +60,7 @@ export function StopNumber(props: { stop: TStop; number: number }) {
         stopKindTones[stop.kind],
       )}
     >
-      <span className="sr-only">{stopKindLabels[stop.kind]} </span>
+      <span className="sr-only">{stopLabel(stop)} </span>
       {number}
     </span>
   );

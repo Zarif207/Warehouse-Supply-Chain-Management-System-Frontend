@@ -24,17 +24,24 @@ export function InviteLink(props: TInviteLinkProps) {
 
   return (
     <MultipageModal.Body className="items-center py-8 text-center">
-      <span className="flex size-18 items-center justify-center rounded-full bg-success-soft text-success">
+      <span
+        className={`flex size-18 items-center justify-center rounded-full ${invited ? "bg-success-soft text-success" : "bg-surface-soft text-muted"}`}
+      >
         <Check className="size-8" aria-hidden="true" />
       </span>
       <div className="flex flex-col gap-1">
         <h2 className="text-display-xl text-balance">
-          {person ? `${person.name} is invited` : "Invitation"}
+          {isMakingLink
+            ? "Making a new invitation"
+            : invited && person
+              ? `${person.name} is invited`
+              : "Invitation"}
         </h2>
         {invited || isMakingLink ? (
           <p className="text-body-md text-pretty text-muted">
-            An email is on its way to {person?.email}. If it does not arrive, send this link
-            yourself.
+            {isMakingLink
+              ? "Waiting for a new link."
+              : `An email is on its way to ${person?.email}. If it does not arrive, send this link yourself.`}
           </p>
         ) : (
           <p className="text-body-md text-muted">The link was shown once.</p>
@@ -49,7 +56,9 @@ export function InviteLink(props: TInviteLinkProps) {
           message={`Join ${companyName} on StockFlow: ${invited.inviteUrl}`}
           note={
             <>
-              {invited.invitation ? `Works until ${formatDate(invited.invitation.expiresAt)}. ` : ""}
+              {invited.invitation
+                ? `Works until ${formatDate(invited.invitation.expiresAt)}. `
+                : ""}
               The link shows only once; you can make a new one at any time.
             </>
           }

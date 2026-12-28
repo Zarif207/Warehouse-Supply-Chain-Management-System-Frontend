@@ -2,10 +2,10 @@ import { addMoney, multiplyMoney } from "@/lib/money";
 import type { TReceiveDraft, TTransfer, TTransferItem, TTransferStatus } from "./transfers.types";
 
 export const transferStatusLabels: Record<TTransferStatus, string> = {
-  DRAFT: "Draft",
-  IN_TRANSIT: "In transit",
-  RECEIVED: "Received",
-  RECEIVED_WITH_DIFFERENCE: "Received with a difference",
+  DRAFT: "Not sent",
+  IN_TRANSIT: "On the way",
+  RECEIVED: "Arrived",
+  RECEIVED_WITH_DIFFERENCE: "With a difference",
   CANCELLED: "Cancelled",
 };
 

@@ -81,6 +81,7 @@ function PackOrderContent(props: TPackOrderHomeLayoutProps) {
             packing={packing.data}
             order={order.data}
             isPacking={pack.isPending}
+            isPacked={packed !== null}
             errorMessage={pack.error?.message ?? ""}
             onPack={(lines) =>
               pack.mutate({ salesOrderId, lines }, { onSuccess: (result) => setPacked(result) })
@@ -92,6 +93,8 @@ function PackOrderContent(props: TPackOrderHomeLayoutProps) {
         order={packed}
         companySlug={companySlug}
         canAssign={role !== "staff"}
+        pieces={pieces}
+        lines={packing.data?.lines ?? []}
         onClose={() => setPacked(null)}
       />
     </>
@@ -103,19 +106,20 @@ type TPackOrderBodyProps = {
   packing: TPacking | undefined;
   order: TPickOrder | undefined;
   isPacking: boolean;
+  isPacked: boolean;
   errorMessage: string;
   onPack: (lines: { salesOrderItemId: string; scanned: number }[]) => void;
 };
 
 function PackOrderBody(props: TPackOrderBodyProps) {
-  const { companySlug, packing, order, isPacking, errorMessage, onPack } = props;
+  const { companySlug, packing, order, isPacking, isPacked, errorMessage, onPack } = props;
   if (!packing || !order) return null;
 
   const base = `/workspace/${companySlug}`;
   const pickHref = `${base}/picking/${order.id}`;
   const invoice = order.invoices.find((item) => item.isCurrent);
 
-  if (order.status !== "PICKING" && order.status !== "CONFIRMED") {
+  if (!isPacked && order.status !== "PICKING" && order.status !== "CONFIRMED") {
     return (
       <Panel>
         <EmptyState
@@ -165,6 +169,7 @@ function PackOrderBody(props: TPackOrderBodyProps) {
       order={order}
       pickHref={pickHref}
       isPacking={isPacking}
+      isPacked={isPacked}
       errorMessage={errorMessage}
       onPack={onPack}
     />

@@ -51,6 +51,10 @@ export const salesOrderRowSchema = z.object({
   lineCount: z.number(),
   pieces: z.number(),
   area: z.string().nullish(),
+  // Absent from a server that does not send the lines with the list yet.
+  products: z
+    .array(z.object({ id: z.string(), name: z.string(), sku: z.string(), quantity: z.number() }))
+    .optional(),
 });
 export type TSalesOrderRow = z.infer<typeof salesOrderRowSchema>;
 
@@ -78,6 +82,8 @@ export const salesOrderItemSchema = z.object({
   available: z.number(),
   quantityShort: z.number(),
   reservations: z.array(reservationSchema),
+  // Pending only: what confirming now would hold.
+  planned: z.array(reservationSchema.pick({ shelf: true, batch: true, quantity: true })).optional(),
 });
 export type TSalesOrderItem = z.infer<typeof salesOrderItemSchema>;
 

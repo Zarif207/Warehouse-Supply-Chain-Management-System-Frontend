@@ -1,11 +1,9 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
 import { ErrorState } from "@/components/ErrorState";
-import { Link } from "@/components/navigation/Link";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError } from "@/lib/apiError";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
@@ -49,18 +47,7 @@ function DetailsContent(props: TBatchDetailsHomeLayoutProps) {
     body = <BatchDetailsSection journey={journeyQuery.data} base={base} />;
   }
 
-  return (
-    <div className="flex flex-col gap-6">
-      <Link
-        href={`${base}/batches`}
-        className="flex w-fit items-center gap-1 text-body-sm text-muted hover:text-ink"
-      >
-        <ArrowLeft className="size-4" aria-hidden="true" />
-        Batches
-      </Link>
-      {body}
-    </div>
-  );
+  return <div className="flex flex-col gap-6">{body}</div>;
 }
 
 function DetailsSkeleton() {

@@ -2,8 +2,10 @@
 
 import { type FormEvent, useState } from "react";
 import { toast } from "sonner";
-import { PageHeader } from "@/components/PageHeader";
-import { Button } from "@/components/ui/button";
+import { ChevronRight, Send } from "lucide-react";
+import { env } from "@/configs/env_config";
+import { NoResultFoundWrapper } from "@/components/reusable-components/placeholder/NoResultFoundWrapper";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { Input } from "@/components/ui/input";
 import { getPresetLabel } from "../assistant-labels";
 import { maxQuestionLength, type TAssistant, type TAssistantEntry } from "../assistant.types";
@@ -37,7 +39,11 @@ export function AssistantSection(props: TAssistantSectionProps) {
 
   const handlePreset = (preset: string) =>
     askPreset.mutate(preset, {
-      onSuccess: (entry) => setFresh((current) => [{ entry, presetKey: preset }, ...current]),
+      onSuccess: (entry) =>
+        setFresh((current) => [
+          { entry, presetKey: env.apiMocks ? undefined : preset },
+          ...current.filter((item) => item.entry.id !== entry.id),
+        ]),
       onError: (failure) => toast.error(failure.message),
     });
 
@@ -55,7 +61,7 @@ export function AssistantSection(props: TAssistantSectionProps) {
     setError(undefined);
     askQuestion.mutate(text, {
       onSuccess: (entry) => {
-        setFresh((current) => [{ entry }, ...current]);
+        setFresh((current) => [{ entry }, ...current.filter((item) => item.entry.id !== entry.id)]);
         setQuestion("");
       },
       onError: (failure) => toast.error(failure.message),
@@ -63,40 +69,54 @@ export function AssistantSection(props: TAssistantSectionProps) {
   };
 
   return (
-    <div className="flex flex-col gap-8">
-      <PageHeader
-        title="Ask your warehouse"
-        description="Ask about your stock in plain words. It only uses data you are allowed to see, and says so when it cannot find an answer."
-      />
+    <div className="flex flex-col gap-6">
+      <p className="text-body-sm text-muted">
+        {env.apiMocks
+          ? "Sample answers from the demo dataset; responses are fixed examples, not live answers, and questions are not saved."
+          : "Answers use the data available to your account. The assistant does not make changes to your stock."}
+      </p>
 
       <section aria-labelledby="ask-heading" className="flex flex-col gap-4">
         <h2 id="ask-heading" className="text-title-md">
           Ready-made questions · no limit
         </h2>
-        <ul className="flex flex-wrap gap-3">
+        <ul className="flex flex-col gap-2">
           {assistant.presets.map((preset) => (
             <li key={preset}>
-              <Button variant="secondary" disabled={isBusy} onClick={() => handlePreset(preset)}>
-                {getPresetLabel(preset)}
-              </Button>
+              <BaseButton
+                variant="secondary"
+                size="sm"
+                className="w-full justify-between"
+                isLoading={askPreset.isPending && askPreset.variables === preset}
+                disabled={isBusy}
+                onClick={() => handlePreset(preset)}
+              >
+                {getPresetLabel(preset)} <ChevronRight aria-hidden="true" />
+              </BaseButton>
             </li>
           ))}
         </ul>
 
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-2">
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="flex items-center gap-2">
             <Input
               aria-label="Your question"
               aria-invalid={error ? true : undefined}
-              placeholder="Type a question about your stock, shops or suppliers"
+              placeholder="Ask a question"
               value={question}
               maxLength={maxQuestionLength}
               disabled={left === 0}
               onChange={(event) => setQuestion(event.target.value)}
             />
-            <Button type="submit" disabled={isBusy || left === 0}>
-              {askQuestion.isPending ? "Asking…" : "Ask"}
-            </Button>
+            <BaseButton
+              type="submit"
+              size="icon"
+              aria-label="Send question"
+              isLoading={askQuestion.isPending}
+              disabled={isBusy || left === 0}
+            >
+              <Send aria-hidden="true" />
+            </BaseButton>
           </div>
           {error && (
             <p role="alert" className="text-body-sm text-error-strong">
@@ -110,14 +130,16 @@ export function AssistantSection(props: TAssistantSectionProps) {
           </p>
         </form>
       </section>
-
       <section aria-labelledby="history-heading" className="flex flex-col gap-4">
         <h2 id="history-heading" className="text-title-md">
           Recent questions
         </h2>
-        {shown.length === 0 ? (
-          <p className="text-body-sm text-muted">No question yet. Start with a ready-made one.</p>
-        ) : (
+        <NoResultFoundWrapper
+          data={shown}
+          fallback={
+            <p className="text-body-sm text-muted">No question yet. Start with a ready-made one.</p>
+          }
+        >
           <ul className="flex flex-col gap-4">
             {shown.map(({ entry, presetKey }) => (
               <li key={entry.id}>
@@ -125,7 +147,7 @@ export function AssistantSection(props: TAssistantSectionProps) {
               </li>
             ))}
           </ul>
-        )}
+        </NoResultFoundWrapper>
       </section>
     </div>
   );

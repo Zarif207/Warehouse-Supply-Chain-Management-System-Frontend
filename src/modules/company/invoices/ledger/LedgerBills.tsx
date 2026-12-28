@@ -15,6 +15,7 @@ import {
   dhakaDay,
   isPositive,
   payByLine,
+  methodLabels,
   paymentsForOrder,
 } from "../money";
 
@@ -47,7 +48,7 @@ export function LedgerBills(props: TLedgerBillsProps) {
             {open.map((bill) => {
               const due = payByLine(bill, today);
               return (
-                <li key={bill.id} className="rounded-md border border-hairline p-4">
+                <li key={bill.id} className="rounded-md p-4 shadow-card">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <BillLink base={base} bill={bill} />
@@ -66,6 +67,9 @@ export function LedgerBills(props: TLedgerBillsProps) {
                     </div>
                   </div>
                   <PaymentsBar bill={bill} payments={payments} onOpenPayment={onOpenPayment} />
+                  <p className="mt-3 text-caption-sm text-muted">
+                    Press a payment to see how it came in.
+                  </p>
                 </li>
               );
             })}
@@ -134,21 +138,21 @@ function PaymentsBar(props: {
   const open = billOpen(bill);
 
   return (
-    <div className="mt-3 flex gap-0.5 overflow-x-auto rounded-md text-caption-sm font-semibold whitespace-nowrap tabular-nums">
+    <div className="mt-3 flex gap-0.5 overflow-x-auto rounded-md text-caption-sm font-semibold tabular-nums sm:whitespace-nowrap">
       {paymentsOf(bill, payments).map(({ payment, amount }) => (
         <button
           key={payment.id}
           type="button"
           onClick={() => onOpenPayment(payment)}
-          className="h-11 min-w-32 basis-0 cursor-pointer bg-success-soft px-3 text-success hover:underline"
+          className="min-h-11 min-w-32 basis-0 cursor-pointer bg-success-soft px-3 py-2 text-success hover:underline"
           style={{ flexGrow: Number(amount) }}
         >
-          {formatDayMonth(payment.paidOn)}, {formatMoney(amount)}
+          {formatDayMonth(payment.paidOn)}, {formatMoney(amount)}, {methodLabels[payment.method]}
         </button>
       ))}
       <ShowIf condition={isPositive(open)}>
         <span
-          className="flex h-11 min-w-32 basis-0 items-center justify-center bg-warning-soft px-3 text-warning"
+          className="flex min-h-11 min-w-32 basis-0 items-center justify-center bg-warning-soft px-3 py-2 text-warning"
           style={{ flexGrow: Number(open) }}
         >
           {formatMoney(open)} open

@@ -1,11 +1,9 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
 import { ErrorState } from "@/components/ErrorState";
-import { Link } from "@/components/navigation/Link";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError } from "@/lib/apiError";
 import {
@@ -56,30 +54,21 @@ function DetailsContent(props: TProductDetailsHomeLayoutProps) {
   if (!productQuery.data || !stockQuery.data) return <DetailsSkeleton />;
 
   return (
-    <div className="flex flex-col gap-6">
-      <Link
-        href={`${base}/products`}
-        className="flex w-fit items-center gap-1 text-body-sm text-muted hover:text-ink"
-      >
-        <ArrowLeft className="size-4" aria-hidden="true" />
-        Products
-      </Link>
-      <ProductDetailsSection
-        product={productQuery.data}
-        stock={stockQuery.data}
-        recentMovements={(movementsQuery.data?.pages[0]?.data ?? []).slice(0, 5)}
-        companySlug={companySlug}
-        canManage={role !== "staff"}
-      />
-    </div>
+    <ProductDetailsSection
+      product={productQuery.data}
+      stock={stockQuery.data}
+      movements={movementsQuery.data?.pages[0]?.data ?? []}
+      companySlug={companySlug}
+      canManage={role !== "staff"}
+      canDeactivate={role === "owner"}
+    />
   );
 }
 
 function DetailsSkeleton() {
   return (
     <div className="flex flex-col gap-6" aria-hidden="true">
-      <Skeleton className="h-6 w-32" />
-      <Skeleton className="h-20 w-full" />
+      <Skeleton className="h-32 w-full" />
       <Skeleton className="h-28 w-full" />
       <Skeleton className="h-72 w-full" />
     </div>

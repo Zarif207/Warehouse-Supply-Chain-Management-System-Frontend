@@ -1,5 +1,6 @@
 import type { TStatusTone } from "@/components/status/StatusPill";
 import { formatDayMonth } from "@/lib/formatDate";
+import { formatCount } from "@/lib/formatNumber";
 import { addMoney, multiplyMoney } from "@/lib/money";
 import type { TPortalOrder } from "./portal.types";
 
@@ -13,6 +14,13 @@ const longDay = new Intl.DateTimeFormat("en-GB", {
   month: "long",
   timeZone: "Asia/Dhaka",
 });
+
+const dayName = new Intl.DateTimeFormat("en-GB", { weekday: "long", timeZone: "UTC" });
+
+// "Saturday"
+export function formatDayName(iso: string) {
+  return dayName.format(new Date(iso));
+}
 
 // "19 December"
 export function formatLongDay(iso: string) {
@@ -35,6 +43,13 @@ export function outstandingOf(order: TPortalOrder) {
   return order.items.reduce((sum, line) => sum + line.quantityOutstanding, 0);
 }
 
+// What is still to come, named when it is one product: "6 Mango juice 250 ml" or "40 pieces".
+export function openGoods(order: TPortalOrder) {
+  const open = order.items.filter((line) => line.quantityOutstanding > 0);
+  const name = open.length === 1 ? open[0].product.name : "pieces";
+  return `${formatCount(outstandingOf(order))} ${name}`;
+}
+
 // The company owes only for the good pieces it took.
 export function goodValueOf(order: TPortalOrder) {
   return addMoney(
@@ -48,7 +63,8 @@ export function portalPill(order: TPortalOrder): { tone: TStatusTone; label: str
   if (order.status === "APPROVED") return { tone: "moving", label: "Needs your answer" };
   if (order.status === "ACCEPTED") return { tone: "progress", label: "You said yes" };
   if (order.status === "PARTLY_RECEIVED") {
-    return { tone: "waiting", label: `${goodOf(order)} of ${piecesOf(order)} taken` };
+    const label = `${formatCount(goodOf(order))} of ${formatCount(piecesOf(order))} taken`;
+    return { tone: "waiting", label };
   }
   if (order.status === "RECEIVED") return { tone: "done", label: "All arrived" };
   if (order.status === "DECLINED") return { tone: "neutral", label: "You said no" };

@@ -13,6 +13,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { WarehouseArt } from "@/modules/company/dashboard/art/WarehouseArt";
 import { type TCompanyDetailsErrors, trimDetails, validateDetails } from "../settings-form";
 import { useUpdateCompanySettings } from "../services/settings.service.hooks";
 import type { TCompanyDetails, TCompanySettings } from "../settings.types";
@@ -77,7 +78,18 @@ export function CompanyDetailsSection(props: TCompanyDetailsSectionProps) {
             <CardDescription>Printed on every invoice your shops receive.</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
+            <div className="overflow-hidden rounded-md bg-primary text-on-primary">
+              <div className="flex items-end justify-between gap-3 px-5 pt-4">
+                <div className="pb-3">
+                  <p className="text-title-md">{draft.name || "Company"}</p>
+                  <p className="text-body-sm">{draft.city}</p>
+                </div>
+                <WarehouseArt name={draft.name || "Company"} goods={[]} className="w-24" />
+              </div>
+              <div className="road h-4" />
+            </div>
             <TextField
+              labelLeft
               idPrefix="company"
               name="name"
               placeholder="City Traders"
@@ -86,8 +98,9 @@ export function CompanyDetailsSection(props: TCompanyDetailsSectionProps) {
               error={errors.name}
               onChange={setField}
             />
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="flex flex-col gap-4">
               <TextField
+                labelLeft
                 idPrefix="company"
                 name="address"
                 placeholder="House 24, Road 7, Mirpur"
@@ -97,6 +110,7 @@ export function CompanyDetailsSection(props: TCompanyDetailsSectionProps) {
                 onChange={setField}
               />
               <TextField
+                labelLeft
                 idPrefix="company"
                 name="city"
                 placeholder="Dhaka"
@@ -106,6 +120,7 @@ export function CompanyDetailsSection(props: TCompanyDetailsSectionProps) {
                 onChange={setField}
               />
               <TextField
+                labelLeft
                 idPrefix="company"
                 name="phone"
                 placeholder="01700000001"
@@ -116,6 +131,7 @@ export function CompanyDetailsSection(props: TCompanyDetailsSectionProps) {
                 onChange={setField}
               />
               <TextField
+                labelLeft
                 idPrefix="company"
                 name="email"
                 placeholder="accounts@example.com"

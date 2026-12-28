@@ -1,33 +1,64 @@
 "use client";
 
+import { MapPin } from "lucide-react";
+import { useState } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
+import { TruckMark } from "@/components/art/TruckMark";
+import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
+import { Link } from "@/components/navigation/Link";
 import { PageBody, Panel } from "@/components/Panel";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
+import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
+import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError } from "@/lib/apiError";
+import { formatMoney } from "@/lib/money";
+import { formatWeekday, todayInDhaka } from "@/lib/formatDate";
 import { usePortalCompany } from "../portal-company";
-import { usePortalDashboard, usePortalOrders } from "../services/portal.service.hooks";
-import { OpenOrder, OpenOrderSkeleton } from "./sections/OpenOrder";
-import { OtherOrders, OtherOrdersSkeleton } from "./sections/OtherOrders";
-import { PortalStats, PortalStatsSkeleton } from "./sections/PortalStats";
+import { PackBox } from "../PackBox";
+import type { TPortalOrder } from "../portal.types";
+import { usePortalDashboard, usePortalOrderGroup } from "../services/portal.service.hooks";
+import {
+  PortalAnswerModal,
+  type TPortalAnswerChoice,
+} from "../purchase-orders/sections/PortalAnswerModal";
+import { DayColumn } from "./sections/DayColumn";
+import { PortalSummary } from "./sections/PortalSummary";
 
-// How many orders the side panel shows.
-const OTHERS = 4;
+const openStatuses = ["APPROVED", "ACCEPTED", "PARTLY_RECEIVED"] as const;
+const DISPLAY_LIMIT = 12;
 
 export function PortalDashboardHomeLayout() {
   const { me, company } = usePortalCompany();
   const dashboard = usePortalDashboard();
-  // The order that waits longest, and the newest ones; asked together.
-  const waiting = usePortalOrders({ status: "APPROVED", sortOrder: "asc", page: 1, limit: 1 });
-  const recent = usePortalOrders({ page: 1, limit: OTHERS + 1 });
-  const open = waiting.data?.data[0];
-  const others = (recent.data?.data ?? []).filter((order) => order.id !== open?.id);
-  const hasNone = recent.data?.data.length === 0 && waiting.data?.data.length === 0;
-  const failed = waiting.error ?? recent.error;
-
-  const isForbidden = [dashboard.error, failed].some(
-    (error) => isApiError(error) && error.kind === "forbidden",
+  const groups = usePortalOrderGroup(openStatuses, "");
+  const pending = groups.some((group) => group.isPending);
+  const error = groups.find((group) => group.error)?.error ?? dashboard.error;
+  const orders = groups.flatMap((group) => group.data?.data ?? []);
+  const total = groups.reduce((sum, group) => sum + (group.data?.meta?.total ?? 0), 0);
+  const [selection, setSelection] = useState<{
+    order: TPortalOrder;
+    choice: TPortalAnswerChoice;
+  } | null>(null);
+  const counts = dashboard.data;
+  const today = todayInDhaka();
+  const takenGoods = [
+    ...new Set(
+      orders.flatMap((order) =>
+        order.items.filter((line) => line.quantityGood > 0).map((line) => line.product.name),
+      ),
+    ),
+  ];
+  const places = new Set(
+    orders.map(({ deliverTo }) => [deliverTo.name, deliverTo.address].filter(Boolean).join(", ")),
   );
-  if (isForbidden) {
+  const onlyPlace = places.size === 1 ? [...places][0] : "";
+  const dayOf = (order: TPortalOrder) =>
+    order.status === "APPROVED" ? order.requestedDeliveryDate : order.promisedDeliveryDate;
+  const shown = [...orders]
+    .sort((a, b) => (dayOf(a) ?? "9999").localeCompare(dayOf(b) ?? "9999"))
+    .slice(0, DISPLAY_LIMIT);
+  if (isApiError(error) && error.kind === "forbidden")
     return (
       <PageBody>
         <Panel>
@@ -35,61 +66,108 @@ export function PortalDashboardHomeLayout() {
         </Panel>
       </PageBody>
     );
-  }
-
   return (
     <PageBody>
-      <Panel className="px-4 py-6 sm:px-8">
-        <h1 className="text-display-xl text-balance">
+      <Panel className="px-5 py-4">
+        <h1 className="text-display-md">
           {greeting()}, {me.user.name.split(" ")[0]}
         </h1>
-        <p className="text-body-sm text-muted">{company.name}</p>
+        <p className="text-body-sm text-muted">
+          {company.name}, {formatWeekday(today)}
+        </p>
       </Panel>
-
-      {dashboard.error ? (
+      {error ? (
         <Panel>
-          <ErrorState error={dashboard.error} onRetry={() => dashboard.refetch()} />
+          <ErrorState
+            error={error}
+            onRetry={() => {
+              dashboard.refetch();
+              groups.forEach((group) => group.refetch());
+            }}
+          />
         </Panel>
-      ) : dashboard.data ? (
-        <PortalStats
-          dashboard={dashboard.data}
-          companyName={company.name}
-          oldestSentAt={open?.sentAt ?? null}
-          orders={recent.data?.data ?? []}
-        />
+      ) : !counts || pending ? (
+        <Skeleton className="h-72" />
       ) : (
-        <PortalStatsSkeleton />
-      )}
-
-      <div className="grid items-start gap-5 xl:grid-cols-3">
-        <div className="min-w-0 xl:col-span-2">
-          {failed ? (
-            <Panel>
-              <ErrorState
-                error={failed}
-                onRetry={() => {
-                  waiting.refetch();
-                  recent.refetch();
-                }}
+        <>
+          <Panel className="overflow-hidden">
+            <div className="bg-primary text-on-primary">
+              <div className="flex items-end justify-between gap-3 p-6 sm:p-8">
+                <div>
+                  <p className="font-semibold">{company.name} owes you</p>
+                  <p className="flex flex-wrap items-baseline gap-2">
+                    <span className="text-4xl font-semibold sm:text-5xl">
+                      {formatMoney(counts.due)}
+                    </span>
+                    <span>for the good pieces they took</span>
+                  </p>
+                </div>
+                <div className="hidden items-end gap-4 md:flex">
+                  <TruckMark
+                    first="fill-canvas"
+                    second="fill-ink"
+                    wheel="stroke-ink"
+                    className="w-44"
+                  />
+                  <PackBox names={takenGoods} className="hidden xl:grid" />
+                </div>
+              </div>
+              <div className="road h-4" />
+            </div>
+            <PortalSummary counts={counts} orders={orders} today={today} />
+          </Panel>
+          <Panel className="flex flex-col gap-4 p-5">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h2 className="text-display-md">Your days with {company.name}</h2>
+                <p className="text-body-sm text-muted">
+                  {total} {total === 1 ? "order is" : "orders are"} open
+                </p>
+              </div>
+              <ShowIf condition={onlyPlace !== ""}>
+                <p className="flex items-center gap-2 text-body-sm text-muted">
+                  <MapPin className="size-4 shrink-0" aria-hidden="true" />
+                  All to {onlyPlace}
+                </p>
+              </ShowIf>
+            </div>
+            {shown.length === 0 ? (
+              <EmptyState
+                title="Nothing is open"
+                description="New orders from the company will appear here."
               />
-            </Panel>
-          ) : waiting.isPending || recent.isPending ? (
-            <OpenOrderSkeleton />
-          ) : (
-            <OpenOrder order={open} companyName={company.name} hasNone={hasNone} />
-          )}
-        </div>
-        {failed || hasNone ? null : recent.isPending ? (
-          <OtherOrdersSkeleton />
-        ) : (
-          <OtherOrders orders={others.slice(0, OTHERS)} />
-        )}
-      </div>
+            ) : (
+              <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                {shown.map((order, index) => (
+                  <DayColumn
+                    key={order.id}
+                    order={order}
+                    today={today}
+                    isFirst={index === 0}
+                    onAnswer={(choice) => setSelection({ order, choice })}
+                  />
+                ))}
+              </div>
+            )}
+            {total > shown.length ? (
+              <BaseButton variant="secondary" asChild className="self-end">
+                <Link href="/portal/purchase-orders">See all orders</Link>
+              </BaseButton>
+            ) : null}
+          </Panel>
+        </>
+      )}
+      {selection ? (
+        <PortalAnswerModal
+          order={selection.order}
+          choice={selection.choice}
+          companyName={company.name}
+          onClose={() => setSelection(null)}
+        />
+      ) : null}
     </PageBody>
   );
 }
-
-// By the clock of Dhaka, where the warehouses are.
 function greeting() {
   const hour = Number(
     new Intl.DateTimeFormat("en-GB", {
@@ -98,6 +176,5 @@ function greeting() {
       timeZone: "Asia/Dhaka",
     }).format(new Date()),
   );
-  if (hour < 12) return "Good morning";
-  return hour < 17 ? "Good afternoon" : "Good evening";
+  return hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
 }

@@ -1,11 +1,9 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
 import { notFound, useSearchParams } from "next/navigation";
 import { Suspense, use } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
 import { ErrorState } from "@/components/ErrorState";
-import { Link } from "@/components/navigation/Link";
 import { PageHeader } from "@/components/PageHeader";
 import { PageBody, Panel } from "@/components/Panel";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -64,19 +62,14 @@ function MapContent(props: TWarehouseMapHomeLayoutProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3">
-        <Link
-          href={`${base}/warehouses/${warehouse.id}`}
-          className="flex w-fit items-center gap-1 text-body-sm text-muted hover:text-ink"
-        >
-          <ArrowLeft className="size-4" aria-hidden="true" />
-          {warehouse.name} structure
-        </Link>
-        <PageHeader
-          title={`Warehouse map · ${warehouse.name}`}
-          description="Click a shelf to see what is on it, or search a product to find its shelves."
-        />
-      </div>
+      <PageHeader
+        crumbs={[
+          { label: "Warehouses", href: `${base}/warehouses` },
+          { label: warehouse.name, href: `${base}/warehouses/${warehouse.id}` },
+        ]}
+        title={`Map of ${warehouse.name}`}
+        description="Click a shelf to see what is on it, or search a product to find its shelves."
+      />
       <WarehouseMapSection map={mapQuery.data} base={base} />
     </div>
   );

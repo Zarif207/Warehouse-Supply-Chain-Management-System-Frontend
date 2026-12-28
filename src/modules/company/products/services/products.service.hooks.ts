@@ -16,6 +16,7 @@ import {
   getCategories,
   getProduct,
   getProducts,
+  setProductActive,
   updateProduct,
 } from "./products.service";
 
@@ -90,5 +91,14 @@ export function useUpdateProduct(productId: string) {
   return useMutation({
     mutationFn: (values: TProductFormValues) => updateProduct(productId, values),
     onSuccess: refresh,
+  });
+}
+
+export function useSetProductActive(productId: string) {
+  const refresh = useRefreshProducts();
+  return useMutation({
+    mutationFn: (isActive: boolean) => setProductActive(productId, isActive),
+    onSuccess: refresh,
+    meta: { showsErrorInPlace: true },
   });
 }

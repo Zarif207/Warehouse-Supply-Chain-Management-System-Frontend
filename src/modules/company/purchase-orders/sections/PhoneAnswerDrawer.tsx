@@ -4,13 +4,14 @@ import { Phone } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Avatar } from "@/components/Avatar";
+import { ChoiceCard } from "@/components/form/ChoiceCard";
+import { Panel } from "@/components/Panel";
+import { ProductMark } from "./OrderLines";
 import { FormError } from "@/components/form/FormField";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { SmoothResizeWrapper } from "@/components/reusable-components/layouts/wrapper/smooth-resize/SmoothResizeWrapper";
 import { Drawer, useDrawerSelector } from "@/components/reusable-components/overlays/drawer/Drawer";
-import { SegmentedControl } from "@/components/SegmentedControl";
-import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/date-input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -41,11 +42,6 @@ export function PhoneAnswerDrawer(props: TPhoneAnswerDrawerProps) {
     </Drawer>
   );
 }
-
-const answers = [
-  { value: "yes", label: "Yes" },
-  { value: "no", label: "No" },
-] as const;
 
 function CallSheet(props: { order: TPurchaseOrderDetail }) {
   const { order } = props;
@@ -95,20 +91,20 @@ function CallSheet(props: { order: TPurchaseOrderDetail }) {
   return (
     <>
       <Drawer.Body>
-        <div className="flex flex-col gap-4 rounded-lg bg-ink p-5 text-canvas">
+        <div className="flex flex-col gap-4 rounded-lg bg-primary p-5 text-on-primary">
           <div className="flex items-center gap-3">
-            <Avatar name={person} className="size-12 bg-canvas text-ink" />
+            <Avatar name={person} className="size-12 bg-canvas text-primary-text" />
             <div className="min-w-0 flex-1">
               <p className="truncate text-title-md">{person}</p>
               <p className="truncate text-body-sm">{order.supplier.name}</p>
             </div>
             {phone ? (
-              <Button asChild>
+              <BaseButton asChild variant="secondary" className="bg-canvas text-primary-text">
                 <a href={callHref(phone)}>
                   <Phone aria-hidden="true" />
                   Call
                 </a>
-              </Button>
+              </BaseButton>
             ) : null}
           </div>
           <p className="text-display-xl break-all tabular-nums">{phone ?? "No phone number"}</p>
@@ -117,22 +113,43 @@ function CallSheet(props: { order: TPurchaseOrderDetail }) {
           </ShowIf>
         </div>
 
-        <h3 className="text-title-md">Ask these two things</h3>
-        <div className="flex items-start gap-3">
-          <QuestionNumber value={1} />
-          <p className="min-w-0 flex-1 pt-1 text-body-md">{question}</p>
-          <SegmentedControl
-            label="Their answer"
-            options={[...answers]}
-            value={answer}
-            onChange={setAnswer}
+        <Panel className="flex flex-col gap-3 p-4">
+          <h3 className="font-semibold">{question}</h3>
+          {order.items.map((line) => (
+            <div key={line.id} className="flex items-center justify-between gap-3">
+              <ProductMark
+                name={line.product.name}
+                label={`${formatCount(line.quantityOrdered)} ${line.product.name}`}
+                detail={line.product.sku}
+              />
+              <span className="shrink-0 text-body-sm text-muted">
+                {formatMoney(line.unitBuyingPrice)} each
+              </span>
+            </div>
+          ))}
+        </Panel>
+        <div className="grid grid-cols-2 gap-3">
+          <ChoiceCard
+            type="radio"
+            name="supplier-answer"
+            isChosen={answer === "yes"}
+            onChoose={() => setAnswer("yes")}
+            title="Yes"
+            description="They can deliver"
+          />
+          <ChoiceCard
+            type="radio"
+            name="supplier-answer"
+            isChosen={answer === "no"}
+            onChoose={() => setAnswer("no")}
+            title="No"
+            description="They cannot"
           />
         </div>
         <SmoothResizeWrapper>
           <ShowIf condition={answer === "yes"}>
             <div className="flex flex-col gap-4">
               <div className="flex items-start gap-3">
-                <QuestionNumber value={2} />
                 <p className="pt-1 text-body-md">On which day?</p>
               </div>
               <div className="mx-auto w-full max-w-sm">
@@ -155,7 +172,9 @@ function CallSheet(props: { order: TPurchaseOrderDetail }) {
                 Why not?
               </Label>
               <Textarea
+                placeholder="Not enough stock this week"
                 id="phone-reason"
+                rows={4}
                 value={reason}
                 maxLength={500}
                 onChange={(event) => setReason(event.target.value)}
@@ -174,14 +193,5 @@ function CallSheet(props: { order: TPurchaseOrderDetail }) {
         </BaseButton>
       </Drawer.Footer>
     </>
-  );
-}
-
-function QuestionNumber(props: { value: number }) {
-  const { value } = props;
-  return (
-    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-strong text-caption font-semibold">
-      {value}
-    </span>
   );
 }

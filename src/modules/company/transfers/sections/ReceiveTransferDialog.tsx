@@ -1,58 +1,88 @@
 import { type FormEvent, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { MultipageModal } from "@/components/reusable-components/modal/multipage-modal/MultipageModal";
+import { useMultipageModalSelector } from "@/components/reusable-components/modal/multipage-modal/provider/MultipageModalContext";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+  MODAL_KEYS,
+  successErrorModalPages,
+} from "@/components/reusable-components/modal/multipage-modal/variations/successError";
+import { ProductTile } from "@/components/art/ProductTile";
+import { TruckMark } from "@/components/art/TruckMark";
+import { useReceiveTransfer } from "../services/transfers.service.hooks";
 import { FieldError } from "@/components/ui/field-error";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { checkReceiveDraft, emptyReceiveDraft, getMissing, toCount } from "../transfers-calc";
 import type { TReceiveDraft, TReceiveInput, TTransfer } from "../transfers.types";
 
-type TReceiveTransferDialogProps = {
-  // The transfer being received, or null when the dialog is closed.
-  transfer: TTransfer | null;
-  saving: boolean;
-  serverError: string;
-  onSave: (transfer: TTransfer, input: TReceiveInput) => void;
+export function ReceiveTransferDialog({
+  transfer,
+  onClose,
+}: {
+  transfer: TTransfer;
   onClose: () => void;
-};
-
-export function ReceiveTransferDialog(props: TReceiveTransferDialogProps) {
-  const { transfer, saving, serverError, onSave, onClose } = props;
-
+}) {
   return (
-    <Dialog open={transfer !== null} onOpenChange={(next) => !next && onClose()}>
-      <DialogContent className="max-w-2xl">
-        {transfer && (
-          <>
-            <DialogHeader>
-              <DialogTitle>Receive {transfer.transferNumber}</DialogTitle>
-              <DialogDescription>
-                Count the goods at {transfer.toWarehouse.name}. Good pieces are added to the
-                warehouse and damaged pieces go to quarantine. Pieces you do not count are missing:
-                a difference both managers see.
-              </DialogDescription>
-            </DialogHeader>
-            <ReceiveForm
-              transfer={transfer}
-              saving={saving}
-              serverError={serverError}
-              onSave={onSave}
-              onCancel={onClose}
-            />
-          </>
-        )}
-      </DialogContent>
-    </Dialog>
+    <MultipageModal open onOpenChange={(next) => !next && onClose()} initialPageId="receive">
+      <MultipageModal.Page
+        id="receive"
+        size="lg"
+        title={`Receive ${transfer.transferNumber}`}
+        description={`Count the goods at ${transfer.toWarehouse.name}`}
+      >
+        <ReceiveContainer transfer={transfer} />
+      </MultipageModal.Page>
+      {successErrorModalPages()}
+    </MultipageModal>
   );
 }
-
+function ReceiveContainer({ transfer }: { transfer: TTransfer }) {
+  const mutation = useReceiveTransfer(transfer.id);
+  const { goTo, requestClose } = useMultipageModalSelector();
+  const [error, setError] = useState("");
+  return (
+    <ReceiveForm
+      transfer={transfer}
+      saving={mutation.isPending}
+      serverError={error}
+      onCancel={requestClose}
+      onSave={(_, input) =>
+        mutation.mutate(input, {
+          onSuccess: () => {
+            const good = input.lines.reduce((n, l) => n + l.quantityGood, 0);
+            const damaged = input.lines.reduce((n, l) => n + l.quantityDamaged, 0);
+            const missing = transfer.items.reduce((n, l) => n + l.quantitySent, 0) - good - damaged;
+            goTo(MODAL_KEYS.success, {
+              title: `${transfer.transferNumber} has arrived`,
+              message:
+                damaged || missing
+                  ? "Received with a difference."
+                  : "Everything arrived, no difference to report.",
+              artwork: (
+                <div className="w-full rounded-md p-4 text-left shadow-card">
+                  {[
+                    [`Added to ${transfer.toWarehouse.name}`, good],
+                    ["Damaged, to quarantine", damaged],
+                    ["Missing", missing],
+                  ].map(([label, value]) => (
+                    <div
+                      key={label}
+                      className="flex justify-between gap-3 border-b border-hairline-soft py-3"
+                    >
+                      <span>{label}</span>
+                      <strong>{value}</strong>
+                    </div>
+                  ))}
+                </div>
+              ),
+            });
+          },
+          onError: (e) => setError(e.message),
+        })
+      }
+    />
+  );
+}
 type TReceiveFormProps = {
   transfer: TTransfer;
   saving: boolean;
@@ -95,62 +125,77 @@ function ReceiveForm(props: TReceiveFormProps) {
   }, 0);
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-      {transfer.items.map((item) => {
-        const draft = drafts[item.id];
-        const idBase = `receive-${item.id}`;
-        return (
-          <fieldset
-            key={item.id}
-            className="flex flex-col gap-3 rounded-md border border-hairline p-3"
-          >
-            <legend className="px-1 text-title-sm">
-              {item.product.name} · {item.quantitySent} sent
-            </legend>
-            <div className="grid gap-3 sm:grid-cols-3">
-              <Count
-                id={`${idBase}-good`}
-                label="Good"
-                value={draft.good}
-                onChange={(v) => setField(item.id, "good", v)}
-              />
-              <Count
-                id={`${idBase}-damaged`}
-                label="Damaged"
-                value={draft.damaged}
-                onChange={(v) => setField(item.id, "damaged", v)}
-              />
-              <div className="flex flex-col gap-1">
-                <Label htmlFor={`${idBase}-missing`}>Missing</Label>
-                <Input
-                  id={`${idBase}-missing`}
-                  value={Math.max(getMissing(item, draft), 0)}
-                  readOnly
-                  aria-describedby={`${idBase}-hint`}
+    <form onSubmit={handleSubmit} noValidate>
+      <div className="bg-primary text-on-primary">
+        <div className="flex items-end justify-between gap-3 px-6 pt-5">
+          <div>
+            <p className="font-semibold">Counted good</p>
+            <p className="text-display-xl">
+              {Object.values(drafts).reduce((sum, d) => sum + Math.max(0, toCount(d.good)), 0)}{" "}
+              <span className="text-body-sm">
+                of {transfer.items.reduce((sum, l) => sum + l.quantitySent, 0)} sent
+              </span>
+            </p>
+          </div>
+          <TruckMark first="fill-canvas" second="fill-ink" wheel="stroke-ink" className="w-28" />
+        </div>
+        <div className="road h-4" />
+      </div>
+      <MultipageModal.Body>
+        {transfer.items.map((item) => {
+          const draft = drafts[item.id];
+          const idBase = `receive-${item.id}`;
+          return (
+            <fieldset key={item.id} className="flex flex-col gap-3 rounded-md p-3 shadow-card">
+              <legend className="flex items-center gap-2 px-1 text-title-sm">
+                <ProductTile name={item.product.name} className="size-10" />
+                {item.product.name} · {item.quantitySent} sent
+              </legend>
+              <div className="grid gap-3 sm:grid-cols-3">
+                <Count
+                  id={`${idBase}-good`}
+                  label="Good"
+                  value={draft.good}
+                  onChange={(v) => setField(item.id, "good", v)}
                 />
-                <span id={`${idBase}-hint`} className="text-body-sm text-muted">
-                  Sent minus good and damaged
-                </span>
+                <Count
+                  id={`${idBase}-damaged`}
+                  label="Damaged"
+                  value={draft.damaged}
+                  onChange={(v) => setField(item.id, "damaged", v)}
+                />
+                <div className="flex flex-col gap-1">
+                  <Label htmlFor={`${idBase}-missing`}>Missing</Label>
+                  <Input
+                    id={`${idBase}-missing`}
+                    value={Math.max(getMissing(item, draft), 0)}
+                    readOnly
+                    aria-describedby={`${idBase}-hint`}
+                  />
+                  <span id={`${idBase}-hint`} className="text-body-sm text-muted">
+                    Sent minus good and damaged
+                  </span>
+                </div>
               </div>
-            </div>
-            <FieldError>{errors[item.id]}</FieldError>
-          </fieldset>
-        );
-      })}
-      <p className="text-body-sm text-muted" aria-live="polite">
-        {difference === 0
-          ? "Everything arrived: the transfer will be Received."
-          : `${difference} pieces differ: the transfer will be Received with a difference and the owner is told.`}
-      </p>
-      <FieldError>{serverError}</FieldError>
-      <DialogFooter>
+              <FieldError>{errors[item.id]}</FieldError>
+            </fieldset>
+          );
+        })}
+        <p className="text-body-sm text-muted" aria-live="polite">
+          {difference === 0
+            ? "Everything arrived: the transfer will be Received."
+            : `${difference} pieces differ: the transfer will be Received with a difference and the owner is told.`}
+        </p>
+        <FieldError>{serverError}</FieldError>
+      </MultipageModal.Body>
+      <MultipageModal.Footer>
         <Button variant="secondary" onClick={onCancel}>
           Cancel
         </Button>
         <Button type="submit" disabled={saving}>
           Confirm receipt
         </Button>
-      </DialogFooter>
+      </MultipageModal.Footer>
     </form>
   );
 }
@@ -164,6 +209,7 @@ function Count(props: TCountProps) {
     <div className="flex flex-col gap-1">
       <Label htmlFor={id}>{label}</Label>
       <Input
+        placeholder="0"
         id={id}
         inputMode="numeric"
         value={value}

@@ -15,7 +15,6 @@ import {
   getPortalDashboard,
   getPortalOrder,
   getPortalOrders,
-  getPortalPayables,
 } from "./portal.service";
 
 const PAGE_SIZE = 20;
@@ -77,14 +76,6 @@ export function usePortalDashboard() {
   return useQuery({
     queryKey: keys.custom("portal-dashboard"),
     queryFn: ({ signal }) => getPortalDashboard(signal),
-  });
-}
-
-export function usePortalPayables() {
-  const { keys } = usePortalCompany();
-  return useQuery({
-    queryKey: keys.custom("portal-payables"),
-    queryFn: ({ signal }) => getPortalPayables(signal),
   });
 }
 

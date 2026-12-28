@@ -28,13 +28,13 @@ export function ShareLink(props: TShareLinkProps) {
 
   return (
     <div className="flex w-full flex-col gap-4">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:rounded-full sm:border sm:border-ink sm:py-1.5 sm:pr-1.5 sm:pl-5">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:rounded-full sm:border sm:border-hairline sm:py-1.5 sm:pr-1.5 sm:pl-5">
         <input
           aria-label="Invitation link"
           readOnly
           value={url}
           onFocus={(event) => event.target.select()}
-          className="h-12 min-w-0 flex-1 truncate rounded-full border border-ink px-5 text-body-sm sm:h-10 sm:border-0 sm:px-0"
+          className="h-12 w-full min-w-0 truncate rounded-full border border-hairline px-5 text-body-sm sm:h-10 sm:flex-1 sm:border-0 sm:px-0"
         />
         <BaseButton className="sm:h-11" onClick={copy}>
           {isCopied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}

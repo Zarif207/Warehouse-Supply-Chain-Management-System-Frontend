@@ -86,7 +86,7 @@ function NewShopForm(props: { base: string }) {
       },
       onError: (error) => {
         if (isApiError(error) && error.kind === "conflict") {
-          form.setErrors({ phone: "A shop with this phone number already exists." });
+          form.setErrors({ phone: "This phone number already belongs to another shop." });
           return;
         }
         form.fail(error);
@@ -98,9 +98,9 @@ function NewShopForm(props: { base: string }) {
 
   return (
     <form noValidate onSubmit={submit} className="flex flex-1 flex-col">
-      <Drawer.Body>
-        <div className="flex justify-center rounded-lg bg-info-soft px-4 py-4">
-          <div className="w-52 sm:w-72">
+      <Drawer.Body className="gap-2 py-3">
+        <div className="flex justify-center rounded-lg bg-info-soft px-4 py-1">
+          <div className="w-52 sm:w-36">
             <ShopFront
               name={values.name.trim() || "Shop name"}
               sub={values.address.trim() || values.area.trim() || undefined}
@@ -109,6 +109,7 @@ function NewShopForm(props: { base: string }) {
         </div>
         <TextField
           label="Shop name"
+          placeholder="Name on the shop sign"
           value={values.name}
           maxLength={120}
           error={errors.name}
@@ -117,6 +118,7 @@ function NewShopForm(props: { base: string }) {
         <FieldRow>
           <TextField
             label="Contact person"
+            placeholder="Who you speak to"
             isOptional
             icon={UserRound}
             value={values.contactPerson}
@@ -126,6 +128,7 @@ function NewShopForm(props: { base: string }) {
           />
           <TextField
             label="Phone"
+            placeholder="01XXXXXXXXX"
             icon={Phone}
             type="tel"
             inputMode="tel"
@@ -137,6 +140,7 @@ function NewShopForm(props: { base: string }) {
         <FieldRow>
           <TextField
             label="Area"
+            placeholder="Part of town"
             isOptional
             value={values.area}
             maxLength={80}
@@ -145,6 +149,7 @@ function NewShopForm(props: { base: string }) {
           />
           <TextField
             label="Address"
+            placeholder="Road and number"
             isOptional
             icon={MapPin}
             value={values.address}
@@ -153,38 +158,41 @@ function NewShopForm(props: { base: string }) {
             onChange={(value) => set("address", value)}
           />
         </FieldRow>
-        <TextField
-          label="Email"
-          isOptional
-          icon={Mail}
-          type="email"
-          value={values.email}
-          error={errors.email}
-          onChange={(value) => set("email", value)}
-        />
-        <FormField label="Home warehouse" error={errors.homeWarehouseId}>
-          {(field) =>
-            warehouses.isPending ? (
-              <Skeleton className="h-field rounded-full" />
-            ) : (
-              <Select
-                {...field}
-                value={homeWarehouseId}
-                onChange={(event) => {
-                  set("homeWarehouseId", event.target.value);
-                  set("sellerId", "");
-                }}
-              >
-                <option value="">Choose a warehouse</option>
-                {choices.map((warehouse) => (
-                  <option key={warehouse.id} value={warehouse.id}>
-                    {warehouse.name} ({warehouse.code})
-                  </option>
-                ))}
-              </Select>
-            )
-          }
-        </FormField>
+        <FieldRow>
+          <TextField
+            label="Email"
+            placeholder="name@example.com"
+            isOptional
+            icon={Mail}
+            type="email"
+            value={values.email}
+            error={errors.email}
+            onChange={(value) => set("email", value)}
+          />
+          <FormField label="Home warehouse" error={errors.homeWarehouseId}>
+            {(field) =>
+              warehouses.isPending ? (
+                <Skeleton className="h-field rounded-full" />
+              ) : (
+                <Select
+                  {...field}
+                  value={homeWarehouseId}
+                  onChange={(event) => {
+                    set("homeWarehouseId", event.target.value);
+                    set("sellerId", "");
+                  }}
+                >
+                  <option value="">Choose a warehouse</option>
+                  {choices.map((warehouse) => (
+                    <option key={warehouse.id} value={warehouse.id}>
+                      {warehouse.name} ({warehouse.code})
+                    </option>
+                  ))}
+                </Select>
+              )
+            }
+          </FormField>
+        </FieldRow>
         <ShowIf condition={Boolean(warehouses.error)}>
           <LoadFailedLine
             message="The warehouses did not load."

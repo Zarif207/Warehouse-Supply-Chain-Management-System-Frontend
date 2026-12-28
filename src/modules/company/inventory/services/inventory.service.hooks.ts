@@ -32,6 +32,8 @@ export function useInventoryProduct(productId: string) {
   return useQuery({
     queryKey: keys.custom("inventory", "product", productId),
     queryFn: ({ signal }) => getInventoryProduct(productId, signal),
+    // The map asks only after a product is picked.
+    enabled: Boolean(productId),
   });
 }
 

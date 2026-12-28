@@ -11,6 +11,7 @@ import { SmoothResizeWrapper } from "@/components/reusable-components/layouts/wr
 import { Drawer, useDrawerSelector } from "@/components/reusable-components/overlays/drawer/Drawer";
 import { isApiError } from "@/lib/apiError";
 import { cn } from "@/lib/cn";
+import { WarehouseArt } from "@/modules/company/dashboard/art/WarehouseArt";
 import { useCreateSupplier } from "../services/suppliers.service.hooks";
 import type { TSupplierFormValues } from "../suppliers.types";
 
@@ -96,8 +97,19 @@ function NewSupplierForm(props: { onAddAnother: () => void }) {
   return (
     <form onSubmit={submit} noValidate className="flex flex-1 flex-col">
       <Drawer.Body>
+        <div className="overflow-hidden rounded-md bg-primary text-on-primary">
+          <div className="flex items-end justify-between gap-3 px-5 pt-5">
+            <div className="pb-3">
+              <p className="text-title-md">{form.values.name || "New supplier"}</p>
+              <p className="text-body-sm">{form.values.city}</p>
+            </div>
+            <WarehouseArt name={form.values.name || "Supplier"} goods={[]} className="w-28" />
+          </div>
+          <div className="road h-4" />
+        </div>
         <FormError message={form.formError} />
         <TextField
+          placeholder="Padma Packaging"
           label="Company name"
           value={form.values.name}
           error={form.errors.name}
@@ -106,6 +118,7 @@ function NewSupplierForm(props: { onAddAnother: () => void }) {
           autoFocus
         />
         <TextField
+          placeholder="01712345678"
           label="Phone"
           icon={Phone}
           type="tel"
@@ -136,6 +149,7 @@ function NewSupplierForm(props: { onAddAnother: () => void }) {
               <div className="flex flex-col gap-5 px-5 pb-5">
                 <FieldRow>
                   <TextField
+                    placeholder="Abdul Karim"
                     label="Contact person"
                     isOptional
                     icon={UserRound}
@@ -145,6 +159,7 @@ function NewSupplierForm(props: { onAddAnother: () => void }) {
                     autoComplete="off"
                   />
                   <TextField
+                    placeholder="Dhaka"
                     label="City"
                     isOptional
                     value={form.values.city}
@@ -153,6 +168,7 @@ function NewSupplierForm(props: { onAddAnother: () => void }) {
                   />
                 </FieldRow>
                 <TextField
+                  placeholder="12 Station Road, Tejgaon"
                   label="Address"
                   isOptional
                   value={form.values.address}
@@ -160,6 +176,7 @@ function NewSupplierForm(props: { onAddAnother: () => void }) {
                   onChange={(value) => form.set("address", value)}
                 />
                 <TextField
+                  placeholder="sales@company.com"
                   label="Email"
                   isOptional
                   icon={Mail}
@@ -172,6 +189,7 @@ function NewSupplierForm(props: { onAddAnother: () => void }) {
                 />
                 <FieldRow>
                   <TextField
+                    placeholder="3"
                     label="Delivers in"
                     isOptional
                     unitAfter="days"
@@ -181,6 +199,7 @@ function NewSupplierForm(props: { onAddAnother: () => void }) {
                     onChange={(value) => form.set("leadTimeDays", value)}
                   />
                   <TextField
+                    placeholder="30"
                     label="We pay within"
                     isOptional
                     unitAfter="days"

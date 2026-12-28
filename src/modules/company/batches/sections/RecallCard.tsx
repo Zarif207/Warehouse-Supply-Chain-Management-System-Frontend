@@ -1,98 +1,143 @@
-import { type FormEvent, useState } from "react";
-import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
-import { FieldError } from "@/components/ui/field-error";
+"use client";
+import { useState } from "react";
+import { ShopArt } from "@/components/art/ShopArt";
+import { FormError } from "@/components/form/FormField";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
+import { MultipageModal } from "@/components/reusable-components/modal/multipage-modal/MultipageModal";
+import { useMultipageModalSelector } from "@/components/reusable-components/modal/multipage-modal/provider/MultipageModalContext";
+import {
+  MODAL_KEYS,
+  successErrorModalPages,
+} from "@/components/reusable-components/modal/multipage-modal/variations/successError";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { ShelfArt } from "@/modules/company/inventory/sections/StockOverview";
 import { useSendRecall } from "../services/batches.service.hooks";
-import type { TBatch, TRecallResult, TRecipient } from "../batches.types";
+import type { TBatch, TRecipient } from "../batches.types";
 
-type TRecallCardProps = {
-  batch: TBatch;
-  recipients: TRecipient[];
-};
-
-// The recall goes to every shop that received the batch, and only after the batch is blocked.
-export function RecallCard(props: TRecallCardProps) {
-  const { batch, recipients } = props;
-  const sendRecall = useSendRecall(batch.id);
+type TProps = { batch: TBatch; recipients: TRecipient[]; onClose: () => void };
+export function RecallCard(props: TProps) {
+  return (
+    <MultipageModal open onOpenChange={(open) => !open && props.onClose()} initialPageId="review">
+      <MultipageModal.Page
+        id="review"
+        title="Recall email"
+        description="Check it, then send"
+        size="lg"
+      >
+        <RecallReview {...props} />
+      </MultipageModal.Page>
+      {successErrorModalPages()}
+    </MultipageModal>
+  );
+}
+function RecallReview({ batch, recipients }: TProps) {
+  const shops = [...new Map(recipients.map((item) => [item.shop.id, item.shop])).values()];
+  const emails = shops.filter((shop) => shop.email);
+  const kept = recipients.reduce((sum, item) => sum + item.quantityKept, 0);
+  const { goTo, requestClose } = useMultipageModalSelector();
+  const mutation = useSendRecall(batch.id);
   const [message, setMessage] = useState(
     `Please stop selling ${batch.product.name}, batch ${batch.batchNumber}, and keep it aside. Our staff will collect it and adjust your bill.`,
   );
   const [error, setError] = useState("");
-  const [result, setResult] = useState<TRecallResult | null>(null);
-
-  const noEmail = recipients.filter((item) => !item.shop.email).length;
-  const withEmail = recipients.length - noEmail;
-  const isBlocked = batch.status === "BLOCKED";
-
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const send = () => {
     if (!message.trim()) {
       setError("Write the message the shops will read.");
       return;
     }
-    setError("");
-    sendRecall.mutate(message.trim(), {
-      onSuccess: (data) => {
-        setResult(data);
-        toast.success("Recall sent", { description: `${data.emailed.length} shops emailed` });
-      },
-      onError: (failure) => toast.error(failure.message),
+    mutation.mutate(message.trim(), {
+      onSuccess: (result) =>
+        goTo(MODAL_KEYS.success, {
+          title: "Recall sent",
+          message: `${result.emailed.length} ${result.emailed.length === 1 ? "shop" : "shops"} emailed. Goods that come back go to quarantine first.`,
+          artwork: (
+            <div className="flex w-full flex-col gap-2 rounded-md bg-surface-soft p-4 text-left">
+              {result.emailed.map((shop) => (
+                <p key={shop.id}>{shop.name} has the email</p>
+              ))}
+              {result.callByPhone.map((shop) => (
+                <p key={shop.id}>
+                  {shop.name}:{" "}
+                  {shop.phone ? (
+                    <a className="underline" href={`tel:${shop.phone}`}>
+                      Call {shop.phone}
+                    </a>
+                  ) : (
+                    "No phone saved"
+                  )}
+                </p>
+              ))}
+            </div>
+          ),
+        }),
+      onError: (e) => setError(e.message),
     });
   };
-
   return (
-    <section
-      aria-labelledby="recall-heading"
-      className="flex flex-col gap-3 rounded-md border border-hairline bg-canvas p-6"
-    >
-      <h2 id="recall-heading" className="text-title-md">
-        Recall email
-      </h2>
-      {!isBlocked ? (
-        <p className="text-body-sm text-muted">
-          Block the batch first. Then StockFlow lists every shop that received it and sends the
-          email you check here.
-        </p>
-      ) : recipients.length === 0 ? (
-        <p className="text-body-sm text-muted">No shop received this batch.</p>
-      ) : (
-        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3">
-          <p className="text-body-sm text-muted">
-            To: {withEmail} {withEmail === 1 ? "shop" : "shops"}
-            {noEmail > 0 && ` · ${noEmail} without an email`}
-          </p>
-          <div className="flex flex-col gap-1">
+    <>
+      <MultipageModal.Body>
+        <div className="grid gap-4 sm:grid-cols-5">
+          <div className="flex flex-col gap-3 rounded-md bg-primary p-4 text-on-primary sm:col-span-2">
+            <p className="font-semibold">To bring back</p>
+            <p className="text-display-xl">{kept}</p>
+            <p className="text-body-sm">
+              pieces from {shops.length} {shops.length === 1 ? "shop" : "shops"}
+            </p>
+            <ShopArt
+              awning="text-primary-soft"
+              goods={[{ name: batch.product.name, category: null }]}
+              className="mx-auto mt-auto w-32"
+            />
+            <ShelfArt name={batch.product.name} count={kept} label={batch.batchNumber} />
+          </div>
+          <div className="flex flex-col gap-3 sm:col-span-3">
+            <p className="text-body-sm">
+              <span className="text-muted">To: </span>
+              {emails.map((shop) => `${shop.name}, ${shop.email}`).join("; ") ||
+                "No email addresses"}
+            </p>
+            {shops
+              .filter((shop) => !shop.email)
+              .map((shop) => (
+                <p key={shop.id} className="text-body-sm">
+                  {shop.name}:{" "}
+                  {shop.phone ? (
+                    <a className="underline" href={`tel:${shop.phone}`}>
+                      Call {shop.phone}
+                    </a>
+                  ) : (
+                    "No phone saved"
+                  )}
+                </p>
+              ))}
             <Label htmlFor="recall-message">Message</Label>
             <Textarea
+              placeholder="Tell the shops what to do with this batch"
               id="recall-message"
+              rows={5}
               value={message}
-              rows={4}
-              aria-invalid={error ? true : undefined}
-              onChange={(event) => setMessage(event.target.value)}
+              onChange={(e) => setMessage(e.target.value)}
             />
-            <FieldError>{error}</FieldError>
+            <p className="text-caption-sm text-muted">
+              Goods that come back go to quarantine first.
+            </p>
+            <FormError message={error} />
           </div>
-          <Button type="submit" className="w-fit" disabled={sendRecall.isPending}>
-            Send recall to {withEmail} {withEmail === 1 ? "shop" : "shops"}
-          </Button>
-        </form>
-      )}
-      {result && (
-        <div className="flex flex-col gap-1 text-body-sm" role="status">
-          <span>Emailed: {result.emailed.map((shop) => shop.name).join(", ") || "nobody"}.</span>
-          {result.callByPhone.length > 0 && (
-            <span>
-              Call:{" "}
-              {result.callByPhone
-                .map((shop) => `${shop.name} on ${shop.phone ?? "no phone saved"}`)
-                .join(", ")}
-              . Goods that come back go to quarantine first.
-            </span>
-          )}
         </div>
-      )}
-    </section>
+      </MultipageModal.Body>
+      <MultipageModal.Footer>
+        <BaseButton variant="secondary" onClick={requestClose} disabled={mutation.isPending}>
+          Cancel
+        </BaseButton>
+        <BaseButton
+          onClick={send}
+          isLoading={mutation.isPending}
+          disabled={batch.status !== "BLOCKED" || !emails.length}
+        >
+          Send recall to {emails.length} {emails.length === 1 ? "shop" : "shops"}
+        </BaseButton>
+      </MultipageModal.Footer>
+    </>
   );
 }

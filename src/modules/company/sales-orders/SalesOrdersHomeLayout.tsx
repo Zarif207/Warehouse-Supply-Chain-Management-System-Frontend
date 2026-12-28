@@ -5,7 +5,8 @@ import { Suspense, use } from "react";
 import { Link } from "@/components/navigation/Link";
 import { PageHeader } from "@/components/PageHeader";
 import { PageBody } from "@/components/Panel";
-import { Button } from "@/components/ui/button";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
+import { formatWeekday, todayInDhaka } from "@/lib/formatDate";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { OrdersSection } from "./sections/OrdersSection";
@@ -29,7 +30,7 @@ export function SalesOrdersHomeLayout(props: TSalesOrdersHomeLayoutProps) {
 function SalesOrdersContent(props: TSalesOrdersHomeLayoutProps) {
   const { params } = props;
   const { companySlug } = use(params);
-  const { role, membership } = useWorkspaceSession();
+  const { role, membership, activeCompany } = useWorkspaceSession();
   const base = `/workspace/${companySlug}`;
   // Staff enter orders only with the "Take sales orders" permission (PRD, Roles).
   const canEnter = role !== "staff" || membership.permissions.isSalesRep;
@@ -38,14 +39,15 @@ function SalesOrdersContent(props: TSalesOrdersHomeLayoutProps) {
     <>
       <PageHeader
         title="Sales orders"
+        description={`${activeCompany.name}, ${formatWeekday(todayInDhaka())}`}
         actions={
           canEnter ? (
-            <Button asChild>
+            <BaseButton asChild>
               <Link href={`${base}/sales-orders/new`}>
                 <Plus aria-hidden="true" />
                 New order
               </Link>
-            </Button>
+            </BaseButton>
           ) : undefined
         }
       />

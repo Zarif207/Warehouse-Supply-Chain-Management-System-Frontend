@@ -79,6 +79,7 @@ export function DeliveryDrawer(props: TDeliveryDrawerProps) {
                 onChange={(type) => onDiscount({ ...discount, type })}
               />
               <TextField
+                placeholder="0"
                 label="Discount on the order"
                 isOptional
                 inputMode="decimal"

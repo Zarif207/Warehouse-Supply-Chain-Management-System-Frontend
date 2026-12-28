@@ -2,14 +2,12 @@
 
 import { useSearchParams } from "next/navigation";
 import { Suspense, use, useState } from "react";
-import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
-import { Link } from "@/components/navigation/Link";
 import { NotFoundState } from "@/components/NotFoundState";
 import { PageBody, Panel } from "@/components/Panel";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError } from "@/lib/apiError";
+import { useCanRecordPayment } from "@/modules/company/invoices/services/invoices.service.hooks";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { canCancel } from "./sales-order-status";
 import { CancelOrderModal } from "./sections/CancelOrderModal";
@@ -43,8 +41,10 @@ function DetailsContent(props: TSalesOrderDetailsHomeLayoutProps) {
   const { role, membership, me } = useWorkspaceSession();
   const isConfirmStep = useSearchParams().get("step") === "confirm";
   const orderQuery = useSalesOrder(salesOrderId);
+  const canRecordPayment = useCanRecordPayment(orderQuery.data?.shop.id ?? "");
   // Held here, so the outcome is still known when the reload changes what is shown.
   const confirmation = useSalesOrderCommand(salesOrderId);
+  const [isConfirming, setConfirming] = useState(isConfirmStep);
   const [isCancelling, setCancelling] = useState(false);
   const listHref = `${base}/sales-orders`;
 
@@ -74,50 +74,36 @@ function DetailsContent(props: TSalesOrderDetailsHomeLayoutProps) {
   const mayCancel =
     canCancel(order.status) && (canManage || (order.status === "PENDING" && isMine));
   const onCancel = mayCancel ? () => setCancelling(true) : undefined;
-  const isStale =
-    isConfirmStep &&
-    canManage &&
-    order.status !== "PENDING" &&
-    !confirmation.isPending &&
-    !confirmation.isSuccess;
-
-  const view = isStale ? (
-    <Panel>
-      <EmptyState
-        title={
-          order.status === "CANCELLED"
-            ? "This order was cancelled"
-            : "This order is already confirmed"
-        }
-        action={
-          <Button asChild variant="secondary">
-            <Link href={`${listHref}/${order.id}`}>Open {order.soNumber}</Link>
-          </Button>
-        }
+  const view =
+    order.status !== "PENDING" ? (
+      <OrderJourney
+        order={order}
+        base={base}
+        canRecordPayment={canRecordPayment}
+        onCancel={onCancel}
       />
-    </Panel>
-  ) : order.status !== "PENDING" ? (
-    <OrderJourney
-      order={order}
-      base={base}
-      canRecordPayment={canManage || membership.permissions.isSalesRep}
-      onCancel={onCancel}
-    />
-  ) : isConfirmStep && canManage ? (
-    <ConfirmOrder order={order} base={base} confirmation={confirmation} onCancel={onCancel} />
-  ) : (
-    <PendingOrder
-      order={order}
-      base={base}
-      canConfirm={canManage}
-      isMine={isMine}
-      onCancel={onCancel}
-    />
-  );
-
+    ) : (
+      <PendingOrder
+        order={order}
+        base={base}
+        canConfirm={canManage}
+        isMine={isMine}
+        onCancel={onCancel}
+        onConfirm={() => setConfirming(true)}
+      />
+    );
   return (
     <>
       {view}
+      {canManage && isConfirming ? (
+        <ConfirmOrder
+          order={order}
+          base={base}
+          confirmation={confirmation}
+          isOpen
+          onClose={() => setConfirming(false)}
+        />
+      ) : null}
       <CancelOrderModal order={order} isOpen={isCancelling} onClose={() => setCancelling(false)} />
     </>
   );

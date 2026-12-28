@@ -13,6 +13,8 @@ import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { StatusPill } from "@/components/status/StatusPill";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { WarehouseArt } from "@/modules/company/dashboard/art/WarehouseArt";
+import { formatMoney } from "@/lib/money";
 import { isApiError } from "@/lib/apiError";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { dayOfMoment, ordersDrawn, sentOrders, toPromise } from "./order-promises";
@@ -121,6 +123,26 @@ function SupplierContent(props: TSupplierDetailsHomeLayoutProps) {
           </>
         }
       />
+      <Panel className="overflow-hidden">
+        <div className="bg-primary text-on-primary">
+          <div className="flex flex-wrap items-end justify-between gap-4 px-5 pt-5">
+            <div className="pb-3">
+              <p className="font-semibold">We owe</p>
+              <p className="text-display-xl">{formatMoney(data.due)}</p>
+              <p className="text-body-sm">
+                {data.openPurchaseOrders} open purchase{" "}
+                {data.openPurchaseOrders === 1 ? "order" : "orders"}
+              </p>
+            </div>
+            <WarehouseArt
+              name={data.name}
+              goods={data.products.map((product) => ({ name: product.name, category: null }))}
+              className="w-40"
+            />
+          </div>
+          <div className="road h-4" />
+        </div>
+      </Panel>
       <SupplierHistory supplier={data} orders={orders} />
       <SupplierProducts products={data.products} />
       <InviteSupplierModal

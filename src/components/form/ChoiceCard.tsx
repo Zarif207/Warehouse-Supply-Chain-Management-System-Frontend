@@ -22,9 +22,11 @@ export function ChoiceCard(props: TChoiceCardProps) {
   return (
     <label
       className={cn(
-        "flex cursor-pointer gap-3 rounded-md border p-4 has-focus-visible:ring-2 has-focus-visible:ring-ink",
+        "flex cursor-pointer gap-3 rounded-md border p-4 has-focus-visible:ring-2 has-focus-visible:ring-primary/30",
         description ? "items-start" : "items-center",
-        isChosen ? "border-ink ring-1 ring-ink" : "border-hairline hover:border-border-strong",
+        isChosen
+          ? "border-transparent bg-primary-soft"
+          : "border-transparent bg-surface-soft hover:bg-surface-strong",
       )}
     >
       <input
@@ -37,9 +39,9 @@ export function ChoiceCard(props: TChoiceCardProps) {
       <span
         aria-hidden="true"
         className={cn(
-          "flex size-5.5 shrink-0 items-center justify-center border-2",
+          "flex size-5.5 shrink-0 items-center justify-center border",
           type === "radio" ? "rounded-full" : "rounded-xs",
-          isChosen ? "border-ink bg-ink text-on-primary" : "border-border-strong",
+          isChosen ? "border-primary bg-primary text-on-primary" : "border-hairline bg-canvas",
         )}
       >
         <ShowIf condition={isChosen}>

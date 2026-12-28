@@ -28,6 +28,7 @@ export function QuantityStepper(props: TQuantityStepperProps) {
         <Minus className="size-6" aria-hidden="true" />
       </button>
       <input
+        placeholder="0"
         inputMode="numeric"
         aria-label={label}
         value={value}

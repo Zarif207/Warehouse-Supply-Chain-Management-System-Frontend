@@ -1,7 +1,8 @@
 "use client";
 
-import { Banknote, Printer, ZoomIn } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { Banknote, Printer } from "lucide-react";
+import { useState } from "react";
+import { ShopArt } from "@/components/art/ShopArt";
 import { AccessDenied } from "@/components/AccessDenied";
 import { ErrorState } from "@/components/ErrorState";
 import { Link } from "@/components/navigation/Link";
@@ -10,7 +11,6 @@ import { PageHeader } from "@/components/PageHeader";
 import { Panel } from "@/components/Panel";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
-import { MultipageModal } from "@/components/reusable-components/modal/multipage-modal/MultipageModal";
 import { StatusPill } from "@/components/status/StatusPill";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError } from "@/lib/apiError";
@@ -75,6 +75,7 @@ function InvoiceView(props: { base: string; invoice: TInvoiceDetail; startPaying
   const currentId = order?.invoices.find((item) => item.isCurrent)?.id;
   const canRecord =
     mayRecord &&
+    invoice.isCurrent &&
     order !== undefined &&
     isDelivered(order.status) &&
     isPositive(openAmount(order.totalAmount, order.amountPaid));
@@ -133,26 +134,38 @@ function InvoiceView(props: { base: string; invoice: TInvoiceDetail; startPaying
       </ShowIf>
 
       <div className="grid items-start gap-5 xl:grid-cols-5">
-        <div className="flex min-w-0 flex-col gap-5 xl:col-span-3">
+        <Panel data-print="sheet" className="min-w-0 self-stretch overflow-hidden xl:col-span-3">
+          {paper}
+        </Panel>
+        <div data-print="skip" className="flex min-w-0 flex-col gap-4 xl:col-span-2">
           {order ? (
             <>
-              <StillToPay invoice={invoice} order={order} />
-              <MoneyHistory
-                invoice={invoice}
-                order={order}
-                payments={account.data?.payments}
-                error={account.data ? null : account.error}
-                onRetry={() => account.refetch()}
-              />
+              <Panel className="overflow-hidden">
+                <StillToPay invoice={invoice} order={order} />
+                <MoneyHistory
+                  invoice={invoice}
+                  order={order}
+                  payments={account.data?.payments}
+                  error={account.data ? null : account.error}
+                  onRetry={() => account.refetch()}
+                />
+              </Panel>
               <ShowIf condition={canRecord}>
-                <Panel className="hidden flex-wrap items-center justify-between gap-4 p-5 sm:p-6 lg:flex">
-                  <div>
+                <Panel className="flex flex-col items-center gap-3 p-6">
+                  <ShopArt
+                    awning="text-primary"
+                    goods={invoice.items
+                      .slice(0, 3)
+                      .map((item) => ({ name: item.productName, category: null }))}
+                    className="mt-4 w-36"
+                  />
+                  <div className="text-center">
                     <p className="text-title-md">Did {payer} pay?</p>
                     <p className="text-body-sm text-muted">
-                      Write it down here, then this invoice closes itself
+                      {[order.shop.contactPerson, invoice.shopPhone].filter(Boolean).join(", ")}
                     </p>
                   </div>
-                  {recordButton}
+                  <div className="mt-6 self-end">{recordButton}</div>
                 </Panel>
               </ShowIf>
             </>
@@ -168,57 +181,17 @@ function InvoiceView(props: { base: string; invoice: TInvoiceDetail; startPaying
             <MoneySkeleton />
           )}
         </div>
-
-        <div className="flex min-w-0 flex-col gap-3 xl:col-span-2">
-          <Panel data-print="sheet" className="overflow-hidden">
-            {paper}
-          </Panel>
-          <FullSizePaper invoice={invoice}>{paper}</FullSizePaper>
-        </div>
       </div>
-
-      <ShowIf condition={canRecord}>
-        <Panel
-          data-print="skip"
-          className="sticky bottom-16 z-10 flex p-3 shadow-float *:flex-1 lg:hidden"
-        >
-          {recordButton}
-        </Panel>
-      </ShowIf>
 
       {order ? (
         <RecordPaymentModal
           shopId={order.shop.id}
           salesOrderId={order.id}
-          isOpen={isPaying}
+          description={`${invoice.salesOrder.soNumber}, invoice ${invoice.invoiceNumber}`}
+          isOpen={isPaying && invoice.isCurrent}
           onClose={() => setPaying(false)}
         />
       ) : null}
-    </>
-  );
-}
-
-function FullSizePaper(props: { invoice: TInvoiceDetail; children: ReactNode }) {
-  const { invoice, children } = props;
-  const [isOpen, setOpen] = useState(false);
-
-  return (
-    <>
-      <BaseButton
-        variant="ghost"
-        size="sm"
-        className="self-center"
-        data-print="skip"
-        onClick={() => setOpen(true)}
-      >
-        <ZoomIn aria-hidden="true" />
-        Open in full size
-      </BaseButton>
-      <MultipageModal open={isOpen} onOpenChange={setOpen} initialPageId="paper">
-        <MultipageModal.Page id="paper" title={`Invoice ${invoice.invoiceNumber}`} size="lg">
-          <MultipageModal.Body className="px-1 py-2 sm:px-4">{children}</MultipageModal.Body>
-        </MultipageModal.Page>
-      </MultipageModal>
     </>
   );
 }

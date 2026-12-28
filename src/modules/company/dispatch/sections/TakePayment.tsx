@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { ShopArt } from "@/components/art/ShopArt";
 import { FormError } from "@/components/form/FormField";
 import { Panel } from "@/components/Panel";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
@@ -39,7 +40,10 @@ export function TakePayment(props: TTakePaymentProps) {
 
   const typed = amount.replaceAll(",", "");
   const paid = AMOUNT.test(typed) ? typed : "0";
-  const due = subtractMoney(order.totalAmount, order.amountPaid);
+  const due =
+    compareMoney(order.totalAmount, order.amountPaid) > 0
+      ? subtractMoney(order.totalAmount, order.amountPaid)
+      : "0";
   const stillOwed = compareMoney(due, paid) > 0 ? subtractMoney(due, paid) : "0.00";
   const over = compareMoney(paid, due) > 0 ? subtractMoney(paid, due) : null;
   const today = todayInDhaka();
@@ -102,69 +106,77 @@ export function TakePayment(props: TTakePaymentProps) {
         payment,
         idempotencyKey: attempt.current.key,
       });
-      onDelivered({ message, invoiceId });
+      onDelivered({
+        message,
+        invoiceId,
+        invoiceNumber:
+          order.invoices.find((item) => item.isCurrent)?.invoiceNumber ?? order.soNumber,
+        shopName: order.shop.name,
+        totalAmount: order.totalAmount,
+        owed: stillOwed,
+      });
     } catch {
       // The message is shown above the buttons.
     }
   };
 
   return (
-    <>
-      <div className="grid items-start gap-5 lg:grid-cols-5">
-        <div className="min-w-0 lg:col-span-3">
-          <InvoicePaper
-            order={order}
-            companyName={activeCompany.name}
-            today={today}
-            method={method}
-            amount={amount}
-            amountError={amountError}
-            amountRef={amountRef}
-            onAmount={change}
-            stillOwed={stillOwed}
-            payUntil={payUntil}
-          />
+    <div className="grid items-stretch gap-4 lg:grid-cols-2">
+      <InvoicePaper
+        order={order}
+        companyName={activeCompany.name}
+        today={today}
+        method={method}
+        paid={paid}
+        stillOwed={stillOwed}
+        payUntil={payUntil}
+      />
+      <Panel className="flex min-w-0 flex-col overflow-hidden">
+        <div className="bg-primary text-on-primary">
+          <div className="flex items-end justify-between gap-3 px-6 pt-5">
+            <div className="pb-5">
+              <p className="font-semibold">
+                {delivery.assignedTo?.name ?? "Delivery"} takes payment from{" "}
+                {order.shop.contactPerson ?? order.shop.name}
+              </p>
+              <p className="text-display-xl">
+                {formatMoney(due)} <span className="text-title-sm">to collect</span>
+              </p>
+            </div>
+            <ShopArt
+              className="hidden w-24 sm:block"
+              awning="text-primary-soft"
+              goods={order.items.map((item) => ({ name: item.product.name, category: null }))}
+            />
+          </div>
+          <div className="road h-4" />
         </div>
-        <div className="min-w-0 lg:col-span-2">
-          <PaymentChoice
-            payer={order.shop.contactPerson ?? order.shop.name}
-            method={method}
-            onMethod={setMethod}
-            reference={reference}
-            onReference={setReference}
-            quick={quick}
-            onQuick={choose}
-            due={due}
-            paid={paid}
-          />
-        </div>
-      </div>
-
-      <Panel className="sticky bottom-0 z-10 flex flex-col gap-3 p-3 shadow-float sm:px-5">
-        <FormError message={complete.error?.message ?? ""} />
-        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <p className="hidden flex-wrap gap-x-5 text-body-sm text-muted sm:flex">
-            <span>
-              Paid now <strong className="text-ink">{formatMoney(paid)}</strong>
-            </span>
-            <span>
-              Still owed <strong className="text-ink">{formatMoney(stillOwed)}</strong>
-            </span>
-            <ShowIf condition={owes}>
-              <span>until {formatDate(payUntil)}</span>
-            </ShowIf>
-            {over ? <span>{formatMoney(over)} goes to older bills</span> : null}
-          </p>
-          <div className="flex flex-col gap-2 sm:flex-row sm:justify-end">
-            <BaseButton
-              variant="secondary"
-              size="lg"
-              className="max-sm:h-10 max-sm:border-0 max-sm:bg-transparent"
-              onClick={onNotDelivered}
-            >
+        <PaymentChoice
+          method={method}
+          onMethod={setMethod}
+          reference={reference}
+          onReference={setReference}
+          quick={quick}
+          onQuick={choose}
+          due={due}
+          paid={paid}
+          amount={amount}
+          onAmount={change}
+          amountRef={amountRef}
+          amountError={amountError}
+        />
+        <div className="mt-auto flex flex-col gap-2 border-t border-hairline-soft p-5">
+          <FormError message={complete.error?.message ?? ""} />
+          <ShowIf condition={!!over}>
+            <p className="text-body-sm text-muted">
+              {over ? formatMoney(over) : ""} goes to older bills
+            </p>
+          </ShowIf>
+          <div className="flex flex-wrap justify-end gap-3">
+            <BaseButton variant="secondary" disabled={complete.isPending} onClick={onNotDelivered}>
               Not delivered
             </BaseButton>
-            <BaseButton size="lg" isLoading={complete.isPending} onClick={() => void deliver()}>
+            <BaseButton isLoading={complete.isPending} onClick={() => void deliver()}>
               {takes
                 ? `Delivered, ${formatMoney(paid)} paid`
                 : amount
@@ -174,6 +186,6 @@ export function TakePayment(props: TTakePaymentProps) {
           </div>
         </div>
       </Panel>
-    </>
+    </div>
   );
 }

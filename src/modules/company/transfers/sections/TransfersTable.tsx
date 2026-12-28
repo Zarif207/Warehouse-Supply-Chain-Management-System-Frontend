@@ -54,7 +54,7 @@ export function TransfersTable(props: TTransfersTableProps) {
             <TableCell>{getItemsLabel(transfer)}</TableCell>
             <TableCell className="text-right tabular-nums whitespace-nowrap">
               {formatCount(getSentTotal(transfer))} ·{" "}
-              {isDone(transfer) ? formatCount(getGoodTotal(transfer)) : "—"}
+              {isDone(transfer) ? formatCount(getGoodTotal(transfer)) : "Not yet"}
             </TableCell>
             <TableCell>
               <TransferStatusBadge

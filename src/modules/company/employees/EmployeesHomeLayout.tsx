@@ -14,6 +14,7 @@ import { setUrlParams } from "@/lib/urlFilters";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { isApiError } from "@/lib/apiError";
 import type { TInvitedMember, TMember } from "./employees.types";
+import { MemberAccessDrawer } from "./sections/MemberAccessDrawer";
 import { MemberList, MemberListSkeleton } from "./sections/MemberList";
 import { MemberProfile, MemberProfileSkeleton } from "./sections/MemberProfile";
 import { TeamModal, type TTeamModal } from "./sections/TeamModal";
@@ -45,6 +46,7 @@ function TeamContent(props: TEmployeesHomeLayoutProps) {
   const list = useListParams(["member"]);
   const members = useMembers({ q: list.search, role: "all", status: "all" }, role !== "staff");
   const resend = useResendInvitation();
+  const [accessMember, setAccessMember] = useState<TMember | null>(null);
   const [invited, setInvited] = useState<TInvitedMember | null>(null);
   const [modal, setModal] = useState<TTeamModal>(null);
   // Screen 6.2 sends the owner here with the role and warehouse already chosen.
@@ -145,6 +147,7 @@ function TeamContent(props: TEmployeesHomeLayoutProps) {
               <MemberProfile
                 member={shown}
                 onBack={() => list.set("member", "")}
+                onAccess={isOwner ? () => setAccessMember(shown) : undefined}
                 onSendNewLink={isOwner && shown.invitation ? () => sendNewLink(shown) : undefined}
               />
             ) : (
@@ -153,6 +156,9 @@ function TeamContent(props: TEmployeesHomeLayoutProps) {
           </Panel>
         </ShowIf>
       </div>
+      {accessMember && (
+        <MemberAccessDrawer member={accessMember} onClose={() => setAccessMember(null)} />
+      )}
       <TeamModal
         modal={modal ?? linkedModal}
         base={base}

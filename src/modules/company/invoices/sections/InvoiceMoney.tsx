@@ -1,5 +1,5 @@
 import { Banknote, Check, Clock, FileText, type LucideIcon } from "lucide-react";
-import { Panel } from "@/components/Panel";
+import { TruckMark } from "@/components/art/TruckMark";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { CustomSuspense } from "@/components/reusable-components/layouts/wrapper/CustomSuspense";
@@ -38,10 +38,10 @@ export function StillToPay(props: TStillToPayProps) {
 
   if (reason) {
     return (
-      <Panel className="flex flex-col gap-1 p-5 sm:p-6">
+      <div className="flex flex-col gap-1 p-5 sm:p-6">
         <p className="text-display-md">Nothing to pay</p>
         <p className="text-body-sm text-muted">{reason}</p>
-      </Panel>
+      </div>
     );
   }
 
@@ -50,37 +50,32 @@ export function StillToPay(props: TStillToPayProps) {
   const due = dueText(invoice, order, open);
 
   return (
-    <Panel className="flex flex-col gap-5 p-5 sm:p-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="text-body-sm text-muted">Still to pay</p>
-          <p className="text-display-xl tabular-nums">{formatMoney(open)}</p>
+    <div>
+      <div className="bg-primary text-on-primary">
+        <div className="flex flex-wrap items-end justify-between gap-3 px-5 pt-6">
+          <div>
+            <p className="font-semibold">{order.shop.name} still owes</p>
+            <p className="text-display-xl tabular-nums">{formatMoney(open)}</p>
+          </div>
+          <TruckMark first="fill-canvas" second="fill-ink" wheel="stroke-ink" className="w-28" />
         </div>
-        <div className="ml-auto text-right">
-          <p className="text-body-sm text-muted">{due.top}</p>
-          <p className={cn("text-title-md", due.isLate && "text-error-strong")}>{due.bottom}</p>
+        <div className="road h-4" />
+      </div>
+      <div className="flex flex-col gap-3 px-5 pt-4">
+        <div
+          role="img"
+          aria-label={`${formatMoney(paid)} paid, ${formatMoney(open)} open`}
+          className="flex h-3 overflow-hidden rounded-full bg-warning-soft"
+        >
+          <span className="bg-success" style={{ flexGrow: Math.max(0, Number(paid)) }} />
+          <span className="bg-warning-soft" style={{ flexGrow: Math.max(0, Number(open)) }} />
+        </div>
+        <div className="flex flex-wrap justify-between gap-2 text-body-sm">
+          <p className="text-muted">{due.top}</p>
+          <p className={cn("font-semibold", due.isLate && "text-error-strong")}>{due.bottom}</p>
         </div>
       </div>
-      <div className="flex overflow-hidden rounded-md border border-ink text-body-sm font-semibold tabular-nums">
-        <ShowIf condition={isPositive(paid)}>
-          <span
-            className="flex h-12 min-w-28 basis-0 items-center justify-center bg-ink px-3 whitespace-nowrap text-canvas"
-            // Each part is as wide as its share of the total.
-            style={{ flexGrow: Number(paid) }}
-          >
-            {formatMoney(paid)} paid
-          </span>
-        </ShowIf>
-        <ShowIf condition={isPositive(open)}>
-          <span
-            className="flex h-12 min-w-28 basis-0 items-center justify-center px-3 whitespace-nowrap"
-            style={{ flexGrow: Number(open) }}
-          >
-            {formatMoney(open)} open
-          </span>
-        </ShowIf>
-      </div>
-    </Panel>
+    </div>
   );
 }
 
@@ -119,10 +114,8 @@ export function MoneyHistory(props: TMoneyHistoryProps) {
   const isDenied = isApiError(error) && (error.kind === "forbidden" || error.kind === "not-found");
 
   return (
-    <Panel className="p-5 sm:p-6">
-      <h2 className="border-b border-hairline pb-4 text-display-sm">
-        What happened with the money
-      </h2>
+    <div className="p-5">
+      <h2 className="pb-2 text-title-md">What happened with the money</h2>
       <ul className="divide-y divide-hairline">
         <HistoryRow
           icon={FileText}
@@ -202,7 +195,7 @@ export function MoneyHistory(props: TMoneyHistoryProps) {
           )}
         </ShowIf>
       </ul>
-    </Panel>
+    </div>
   );
 }
 

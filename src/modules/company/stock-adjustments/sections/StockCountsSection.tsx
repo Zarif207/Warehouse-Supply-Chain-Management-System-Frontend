@@ -2,7 +2,8 @@
 
 import { ClipboardCheck, Plus } from "lucide-react";
 import { useState } from "react";
-import { toast } from "sonner";
+import { Panel } from "@/components/Panel";
+import { getScopeLabel } from "../stock-count-status";
 import { AccessDenied } from "@/components/AccessDenied";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
@@ -11,14 +12,12 @@ import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError } from "@/lib/apiError";
-import { useStartStockCount, useStockCounts } from "../services/stock-counts.service.hooks";
-import { stockCountsDescription } from "../stock-count-status";
-import type { TStartCountValues } from "../stock-counts.types";
+import { useStockCounts } from "../services/stock-counts.service.hooks";
 import { CountPanel } from "./CountPanel";
 import { StartCountDialog } from "./StartCountDialog";
 import { StockCountsTable } from "./StockCountsTable";
 
-const HEADER = { title: "Stock counts", description: stockCountsDescription };
+const HEADER = { title: "Stock counts", description: "Count shelves, then approve what differs" };
 
 type TStockCountsSectionProps = {
   companySlug: string;
@@ -28,10 +27,8 @@ type TStockCountsSectionProps = {
 export function StockCountsSection(props: TStockCountsSectionProps) {
   const { companySlug, canManage } = props;
   const countsQuery = useStockCounts();
-  const start = useStartStockCount();
   const [selectedId, setSelectedId] = useState("");
   const [isStartOpen, setIsStartOpen] = useState(false);
-  const [startError, setStartError] = useState("");
 
   if (countsQuery.isPending) {
     return (
@@ -56,19 +53,11 @@ export function StockCountsSection(props: TStockCountsSectionProps) {
   // Work waiting for someone comes first: an open count, then one waiting for approval.
   const selected =
     counts.find((item) => item.id === selectedId) ??
+    (canManage
+      ? counts.find((item) => item.status === "SUBMITTED" || item.status === "PARTLY_APPROVED")
+      : undefined) ??
     counts.find((item) => item.status === "OPEN") ??
     counts[0];
-
-  const handleStart = (values: TStartCountValues) => {
-    start.mutate(values, {
-      onSuccess: () => {
-        toast.success("Count started", { description: "The counter sees it in their list." });
-        setIsStartOpen(false);
-        setStartError("");
-      },
-      onError: (error) => setStartError(error.message),
-    });
-  };
 
   return (
     <div className="flex flex-col gap-6">
@@ -78,7 +67,6 @@ export function StockCountsSection(props: TStockCountsSectionProps) {
           canManage && (
             <Button
               onClick={() => {
-                setStartError("");
                 setIsStartOpen(true);
               }}
             >
@@ -90,7 +78,47 @@ export function StockCountsSection(props: TStockCountsSectionProps) {
       />
 
       {selected ? (
-        <CountPanel key={selected.id} countId={selected.id} canManage={canManage} />
+        <CountPanel key={selected.id} countId={selected.id} canManage={canManage}>
+          <Panel className="flex flex-col gap-3 p-4">
+            <h2 className="text-title-md">Being counted now</h2>
+            {counts
+              .filter((item) => item.status === "OPEN")
+              .map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setSelectedId(item.id)}
+                  className="rounded-md p-3 text-left shadow-card"
+                >
+                  <p className="font-semibold">
+                    {item.countNumber}, {getScopeLabel(item)}
+                  </p>
+                  <p className="text-caption-sm text-muted">
+                    {item.warehouse.name}, {item.assignedTo.name}
+                  </p>
+                  {item.items.length ? (
+                    <>
+                      <p className="text-caption-sm text-muted">
+                        {item.items.filter((l) => l.countedQty !== null).length} of{" "}
+                        {item.items.length} counted
+                      </p>
+                      <div className="mt-2 h-2 overflow-hidden rounded-full bg-surface-strong">
+                        <div
+                          className="h-full bg-primary"
+                          style={{
+                            width: `${(item.items.filter((l) => l.countedQty !== null).length / item.items.length) * 100}%`,
+                          }}
+                        />
+                      </div>
+                    </>
+                  ) : null}
+                </button>
+              ))}
+            <p className="text-caption-sm text-muted">
+              The counter does not see the expected number.
+            </p>
+          </Panel>
+        </CountPanel>
       ) : (
         <div className="rounded-md border border-hairline bg-canvas">
           <EmptyState
@@ -106,17 +134,15 @@ export function StockCountsSection(props: TStockCountsSectionProps) {
       )}
 
       {counts.length > 0 && (
-        <section className="flex min-w-0 flex-col gap-3" aria-labelledby="all-counts-heading">
-          <h2 id="all-counts-heading" className="text-title-md">
+        <Panel aria-labelledby="all-counts-heading">
+          <h2 id="all-counts-heading" className="px-4 pt-4 pb-2 text-title-md">
             All counts
           </h2>
-          <div className="rounded-md border border-hairline bg-canvas">
-            <StockCountsTable
-              counts={counts}
-              selectedId={selected?.id ?? ""}
-              onSelect={setSelectedId}
-            />
-          </div>
+          <StockCountsTable
+            counts={counts}
+            selectedId={selected?.id ?? ""}
+            onSelect={setSelectedId}
+          />
           <InfiniteScrollFooter
             shown={counts.length}
             total={total}
@@ -124,16 +150,10 @@ export function StockCountsSection(props: TStockCountsSectionProps) {
               if (!countsQuery.isFetchingNextPage) void countsQuery.fetchNextPage();
             }}
           />
-        </section>
+        </Panel>
       )}
 
-      <StartCountDialog
-        open={isStartOpen}
-        saving={start.isPending}
-        serverError={startError}
-        onSave={handleStart}
-        onClose={() => setIsStartOpen(false)}
-      />
+      <StartCountDialog open={isStartOpen} onClose={() => setIsStartOpen(false)} />
     </div>
   );
 }

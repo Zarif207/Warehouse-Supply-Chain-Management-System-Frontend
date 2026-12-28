@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { Check } from "lucide-react";
 import { Avatar } from "@/components/Avatar";
+import { ShopArt } from "@/components/art/ShopArt";
 import { SearchField } from "@/components/data-table/SearchField";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
@@ -34,15 +36,26 @@ export function ShopDrawer(props: TShopDrawerProps) {
   );
 }
 
-function ShopList(props: Pick<TShopDrawerProps, "chosenId" | "onChoose">) {
-  const { chosenId, onChoose } = props;
+export function ShopList(
+  props: Pick<TShopDrawerProps, "chosenId" | "onChoose"> & { isGrid?: boolean },
+) {
+  const { chosenId, onChoose, isGrid = false } = props;
   const [term, setTerm] = useState("");
   const shops = useShopChoices(term);
   const open = (shops.data ?? []).filter((shop) => shop.isActive);
 
+  const Frame = isGrid ? "div" : Drawer.Body;
   return (
-    <Drawer.Body>
-      <SearchField value={term} onSearch={setTerm} placeholder="Shop name or phone" />
+    <Frame>
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
+        {isGrid ? <h2 className="text-title-md">Your shops</h2> : null}
+        <SearchField
+          value={term}
+          onSearch={setTerm}
+          placeholder="Shop name or phone"
+          className={isGrid ? "sm:w-72" : "w-full"}
+        />
+      </div>
       {shops.error ? (
         <ErrorState error={shops.error} onRetry={() => shops.refetch()} />
       ) : (
@@ -65,7 +78,9 @@ function ShopList(props: Pick<TShopDrawerProps, "chosenId" | "onChoose">) {
               />
             }
           >
-            <ul className="flex flex-col gap-2">
+            <ul
+              className={cn("gap-3", isGrid ? "grid grid-cols-2 lg:grid-cols-4" : "flex flex-col")}
+            >
               {open.map((shop) => (
                 <li key={shop.id}>
                   <button
@@ -73,26 +88,40 @@ function ShopList(props: Pick<TShopDrawerProps, "chosenId" | "onChoose">) {
                     aria-pressed={shop.id === chosenId}
                     onClick={() => onChoose(shop.id)}
                     className={cn(
-                      "flex w-full cursor-pointer items-center gap-3 rounded-md border p-3 text-left hover:border-ink",
-                      shop.id === chosenId ? "border-ink ring-1 ring-ink" : "border-hairline",
+                      "flex w-full cursor-pointer items-center gap-3 rounded-md p-3 shadow-card hover:bg-surface-soft",
+                      isGrid
+                        ? cn("h-full flex-col p-5 text-center", toneOf(shop.name).ground)
+                        : "text-left",
+                      shop.id === chosenId && "bg-primary-soft text-primary-text",
                     )}
                   >
-                    <Avatar
-                      name={shop.name}
-                      className={cn("size-11", toneOf(shop.name).ground, toneOf(shop.name).art)}
-                    />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-title-sm font-semibold">
+                    {isGrid ? (
+                      <ShopArt awning={toneOf(shop.name).art} className="w-full max-w-52" />
+                    ) : (
+                      <Avatar
+                        name={shop.name}
+                        className={cn(toneOf(shop.name).ground, toneOf(shop.name).art)}
+                      />
+                    )}
+                    <span className="w-full min-w-0 flex-1">
+                      <span
+                        className={cn("block text-title-sm font-semibold", !isGrid && "truncate")}
+                      >
                         {shop.name}
                       </span>
-                      <span className="block truncate text-body-sm text-muted">
+                      <span className={cn("block text-body-sm text-muted", !isGrid && "truncate")}>
                         {[shop.area, shop.phone].filter(Boolean).join(", ")}
                       </span>
                     </span>
-                    <ShowIf condition={compareMoney(shop.due, "0") > 0}>
+                    <ShowIf condition={isGrid || compareMoney(shop.due, "0") > 0}>
                       <span className="text-caption-sm text-muted tabular-nums">
-                        Owes {formatMoney(shop.due)}
+                        {compareMoney(shop.due, "0") > 0
+                          ? `Owes ${formatMoney(shop.due)}`
+                          : "Owes nothing"}
                       </span>
+                    </ShowIf>
+                    <ShowIf condition={!isGrid && shop.id === chosenId}>
+                      <Check className="size-4 text-primary" />
                     </ShowIf>
                   </button>
                 </li>
@@ -101,6 +130,6 @@ function ShopList(props: Pick<TShopDrawerProps, "chosenId" | "onChoose">) {
           </NoResultFoundWrapper>
         </CustomSuspense>
       )}
-    </Drawer.Body>
+    </Frame>
   );
 }

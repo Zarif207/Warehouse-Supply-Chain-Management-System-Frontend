@@ -226,6 +226,7 @@ export function PutAwayDrawer(props: TPutAwayDrawerProps) {
                           <Minus aria-hidden="true" />
                         </BaseButton>
                         <Input
+                          placeholder="0"
                           id={quantityId}
                           inputMode="numeric"
                           className="min-w-0 flex-1 text-center tabular-nums"

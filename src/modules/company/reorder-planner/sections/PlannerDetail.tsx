@@ -127,6 +127,7 @@ export function PlannerDetail(props: TPlannerDetailProps) {
           <div className="flex flex-col gap-1">
             <Label htmlFor="planner-quantity">Quantity for the draft order</Label>
             <Input
+              placeholder="0"
               id="planner-quantity"
               type="number"
               min={1}

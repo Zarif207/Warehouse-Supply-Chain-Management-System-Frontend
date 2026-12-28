@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 export function Table(props: ComponentProps<"table">) {
   const { className, ...rest } = props;
   return (
-    <div className="relative w-full overflow-x-auto">
+    <div className="relative w-full overflow-x-auto rounded-md bg-canvas">
       <table className={cn("w-full text-left text-body-sm", className)} {...rest} />
     </div>
   );
@@ -12,7 +12,7 @@ export function Table(props: ComponentProps<"table">) {
 
 export function TableHeader(props: ComponentProps<"thead">) {
   const { className, ...rest } = props;
-  return <thead className={cn("border-b border-hairline", className)} {...rest} />;
+  return <thead className={cn("border-b border-hairline-soft", className)} {...rest} />;
 }
 
 export function TableBody(props: ComponentProps<"tbody">) {

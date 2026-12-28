@@ -11,7 +11,7 @@ import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { CustomSuspense } from "@/components/reusable-components/layouts/wrapper/CustomSuspense";
 import { Drawer } from "@/components/reusable-components/overlays/drawer/Drawer";
 import { NoResultFoundWrapper } from "@/components/reusable-components/placeholder/NoResultFoundWrapper";
-import { Button } from "@/components/ui/button";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/cn";
 import { toneOf } from "@/lib/packArt";
@@ -66,9 +66,9 @@ function SupplierList(props: Pick<TSupplierDrawerProps, "chosenId" | "onChoose">
                 title={needle ? "Nothing matches" : "No suppliers yet"}
                 description={needle ? "Try another word." : "Add the first one to order goods."}
                 action={
-                  <Button asChild variant="secondary">
+                  <BaseButton asChild variant="secondary">
                     <Link href={`/workspace/${activeCompany.slug}/suppliers`}>Open suppliers</Link>
-                  </Button>
+                  </BaseButton>
                 }
               />
             }
@@ -81,10 +81,10 @@ function SupplierList(props: Pick<TSupplierDrawerProps, "chosenId" | "onChoose">
                     aria-pressed={supplier.id === chosenId}
                     onClick={() => onChoose(supplier.id)}
                     className={cn(
-                      "flex w-full cursor-pointer items-center gap-3 rounded-md border p-4 text-left",
+                      "flex w-full cursor-pointer items-center gap-3 rounded-md p-4 text-left shadow-card",
                       supplier.id === chosenId
-                        ? "border-ink ring-1 ring-ink"
-                        : "border-hairline hover:border-ink",
+                        ? "bg-primary-soft text-primary-text"
+                        : "bg-canvas hover:bg-surface-soft",
                     )}
                   >
                     <Avatar

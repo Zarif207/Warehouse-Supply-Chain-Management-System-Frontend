@@ -34,6 +34,7 @@ export const tasksSchema = z.object({
   receiving: z.array(receivingTaskSchema),
   picking: z.array(salesOrderRowSchema),
   deliveries: z.array(deliverySchema),
-  counts: z.array(countTaskSchema),
+  // Older task responses do not yet return stock-count jobs.
+  counts: z.array(countTaskSchema).default([]),
 });
 export type TTasks = z.infer<typeof tasksSchema>;

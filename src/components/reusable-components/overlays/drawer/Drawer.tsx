@@ -42,7 +42,8 @@ import { cn } from "@/lib/cn";
 //   </Drawer>
 //
 // As with the modal, a component that returns Pages hides them; call it as a function.
-type TDrawerProps = TMultipageModalOptions & { children: ReactNode };
+// `className` changes the panel itself, such as a narrower one.
+type TDrawerProps = TMultipageModalOptions & { children: ReactNode; className?: string };
 type TDrawerPageProps = { id: string; title: string; description?: string; children: ReactNode };
 
 const DrawerContext = createContext<TMultipageModalControls | null>(null);
@@ -54,7 +55,7 @@ export function useDrawerSelector() {
 }
 
 function Root(props: TDrawerProps) {
-  const { children, ...options } = props;
+  const { children, className, ...options } = props;
   const controls = useMultipageModal(options);
   const shown = useExitSnapshot(controls);
   const returnFocus = useReturnFocus();
@@ -95,7 +96,10 @@ function Root(props: TDrawerProps) {
                 }}
               >
                 <m.div
-                  className="fixed inset-y-0 right-0 z-50 flex w-full max-w-xl flex-col bg-canvas text-ink shadow-float outline-none"
+                  className={cn(
+                    "fixed inset-y-0 right-0 z-50 flex w-full max-w-xl flex-col bg-canvas text-ink shadow-float outline-none",
+                    className,
+                  )}
                   variants={drawerPanelVariants}
                   initial="hidden"
                   animate="visible"

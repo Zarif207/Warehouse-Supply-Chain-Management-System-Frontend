@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { Link } from "@/components/navigation/Link";
 import { cn } from "@/lib/cn";
-import { WaitingBadge } from "@/modules/company/workspace-shell/SidebarLink";
+import { WaitingBadge } from "@/modules/shared/app-shell/SidebarLink";
 import { usePortalDashboard } from "../services/portal.service.hooks";
 import { portalNavItems } from "./portal-nav";
 

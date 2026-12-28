@@ -14,7 +14,7 @@ export function getPresetLabel(preset: string) {
 
 // Where to check the numbers behind an answer.
 export const presetLinks: Record<string, { label: string; segment: string }> = {
-  SHORTAGES: { label: "Check the reorder planner", segment: "purchase-orders" },
+  SHORTAGES: { label: "Check the reorder planner", segment: "reorder-planner" },
   OVERDUE_DUES: { label: "Check the dues", segment: "customers" },
-  EXPIRING_STOCK: { label: "Check the batch list", segment: "inventory" },
+  EXPIRING_STOCK: { label: "Check the batch list", segment: "batches" },
 };

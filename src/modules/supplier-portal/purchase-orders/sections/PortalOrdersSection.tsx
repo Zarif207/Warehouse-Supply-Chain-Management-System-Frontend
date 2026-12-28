@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import { PortalAnswerModal, type TPortalAnswerChoice } from "./PortalAnswerModal";
 import { AutoLoadMore } from "@/components/AutoLoadMore";
 import { FilterChips } from "@/components/data-table/FilterChips";
 import { ListState } from "@/components/data-table/ListState";
@@ -10,7 +12,7 @@ import { Panel } from "@/components/Panel";
 import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { todayInDhaka } from "@/lib/formatDate";
 import { usePortalCompany } from "../../portal-company";
-import type { TPortalOrderStatus } from "../../portal.types";
+import type { TPortalOrderStatus, TPortalOrder } from "../../portal.types";
 import {
   usePortalDashboard,
   usePortalOrderGroup,
@@ -28,6 +30,10 @@ const noStatuses: readonly TPortalOrderStatus[] = [];
 
 export function PortalOrdersSection() {
   const { company } = usePortalCompany();
+  const [selection, setSelection] = useState<{
+    order: TPortalOrder;
+    choice: TPortalAnswerChoice;
+  } | null>(null);
   const { values, search, set, clear } = useListParams(["show"]);
   const show = values.show;
   const statuses = groups[show] ?? noStatuses;
@@ -102,7 +108,12 @@ export function PortalOrdersSection() {
       >
         <ul className="flex flex-col gap-4">
           {rows.map((order) => (
-            <PortalOrderRow key={order.id} order={order} today={today} />
+            <PortalOrderRow
+              key={order.id}
+              order={order}
+              today={today}
+              onAnswer={(choice) => setSelection({ order, choice })}
+            />
           ))}
         </ul>
         <ShowIf condition={isCut}>
@@ -120,6 +131,14 @@ export function PortalOrdersSection() {
           />
         </ShowIf>
       </ListState>
+      {selection ? (
+        <PortalAnswerModal
+          order={selection.order}
+          choice={selection.choice}
+          companyName={company.name}
+          onClose={() => setSelection(null)}
+        />
+      ) : null}
     </>
   );
 }

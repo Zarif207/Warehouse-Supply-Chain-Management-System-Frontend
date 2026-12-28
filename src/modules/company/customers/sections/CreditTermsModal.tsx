@@ -1,7 +1,12 @@
 "use client";
 
 import type { FormEvent } from "react";
-import { toast } from "sonner";
+import { ShopFront, shopAwning } from "../art/ShopFront";
+import {
+  MODAL_KEYS,
+  successErrorModalPages,
+} from "@/components/reusable-components/modal/multipage-modal/variations/successError";
+import { formatMoney } from "@/lib/money";
 import { FilterChips } from "@/components/data-table/FilterChips";
 import { FormError, TextField } from "@/components/form/FormField";
 import { useDirtyGuard, useDraft } from "@/components/form/useDraft";
@@ -24,14 +29,21 @@ export function CreditTermsModal(props: TCreditTermsModalProps) {
 
   return (
     <MultipageModal open={isOpen} onOpenChange={(open) => !open && onClose()} initialPageId="terms">
-      <MultipageModal.Page id="terms" title={`Credit for ${shop.name}`} size="lg">
+      <MultipageModal.Page
+        id="terms"
+        title={`Credit for ${shop.name}`}
+        description={[shop.contactPerson, shop.area].filter(Boolean).join(", ")}
+        size="xl"
+      >
         <CreditTermsForm shop={shop} />
       </MultipageModal.Page>
+      {successErrorModalPages()}
     </MultipageModal>
   );
 }
 
 const MONEY = /^\d{1,10}(\.\d{1,2})?$/;
+const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const dayChips = [7, 15, 30].map((days) => ({ value: String(days), label: `${days} days` }));
 const limitChips = ["0", "5000", "15000", "30000"].map((value) => ({
   value,
@@ -49,7 +61,7 @@ function CreditTermsForm(props: { shop: TShop }) {
   const modal = useMultipageModalSelector();
   const update = useUpdateCreditTerms(shop.id);
   const form = useDraft({
-    creditLimit: shop.creditLimit.replace(/\.00$/, ""),
+    creditLimit: formatAmount(shop.creditLimit),
     paymentTermsDays: String(shop.paymentTermsDays),
   });
   useDirtyGuard(form.isDirty, modal.setDirty);
@@ -79,9 +91,12 @@ function CreditTermsForm(props: { shop: TShop }) {
     }
 
     update.mutate(body, {
-      onSuccess: () => {
-        toast.success("Credit terms saved.");
-        modal.close();
+      onSuccess: (saved) => {
+        modal.setDirty(false);
+        modal.goTo(MODAL_KEYS.success, {
+          title: "Credit terms saved",
+          message: `${saved.name} can owe up to ${formatMoney(saved.creditLimit)} and has ${saved.paymentTermsDays} days to pay.`,
+        });
       },
       onError: (error) => {
         if (isApiError(error) && error.kind === "validation") {
@@ -98,20 +113,30 @@ function CreditTermsForm(props: { shop: TShop }) {
 
   return (
     <form noValidate onSubmit={submit}>
-      <MultipageModal.Body>
-        <div className="flex flex-col gap-6">
-          {/* On a phone the limit comes first (9.4). */}
+      <div className="bg-primary text-on-primary">
+        <div className="flex items-end justify-between gap-4 px-8 pt-3">
+          <div className="pb-3">
+            <p className="font-semibold">{shop.name} can owe up to</p>
+            <p className="text-display-xl">
+              {limit === null ? "Enter a limit" : formatMoney(limit)}
+            </p>
+            <p className="font-semibold">
+              {days === null ? "Enter days to pay" : `and has ${days} days to pay`}
+            </p>
+          </div>
+          <div className="hidden w-40 rounded-t-md bg-canvas p-2 sm:block">
+            <ShopFront name={shop.name} awning={shopAwning(shop.name)} />
+          </div>
+        </div>
+        <div className="road h-4" />
+      </div>
+      <MultipageModal.Body className="gap-3 py-4">
+        <div className="grid gap-4 md:grid-cols-2">
           <section
-            className="order-2 flex flex-col gap-4 border-t border-hairline-soft pt-6 sm:order-1 sm:border-t-0 sm:pt-0"
+            className="flex flex-col gap-3 rounded-md p-4 shadow-card"
             aria-label="Days to pay"
           >
-            <h3 className="text-display-sm">
-              {days === null
-                ? "Days to pay"
-                : days === 0
-                  ? "Pay on delivery"
-                  : `Pay within ${days} days`}
-            </h3>
+            <h3 className="text-title-md">Days to pay</h3>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <FilterChips
                 chips={dayChips}
@@ -120,6 +145,7 @@ function CreditTermsForm(props: { shop: TShop }) {
                 label="Common numbers of days"
               />
               <TextField
+                placeholder="15"
                 label="Days"
                 unitAfter="days"
                 inputMode="numeric"
@@ -130,31 +156,32 @@ function CreditTermsForm(props: { shop: TShop }) {
                 onChange={(value) => form.set("paymentTermsDays", value.replace(/\D/g, ""))}
               />
             </div>
-            {days === null ? null : <PayCalendar days={days} shopName={shop.name} />}
+            {days === null ? null : <PayCalendar days={days} />}
           </section>
+          {/* On a phone the limit comes first (9.4). */}
           <section
-            className="order-1 flex flex-col gap-4 border-hairline-soft sm:order-2 sm:border-t sm:pt-6"
+            className="flex flex-col gap-4 rounded-md p-4 shadow-card max-md:order-first"
             aria-label="Credit limit"
           >
-            <h3 className="text-display-sm">
-              {limit === null ? "Credit limit" : `Up to BDT ${formatAmount(limit)}`}
-            </h3>
+            <h3 className="text-title-md">Credit limit</h3>
             <TextField
-              label="Credit limit"
+              placeholder="50000"
+              label="Limit"
               unit="BDT"
               inputMode="decimal"
               value={form.values.creditLimit}
               error={form.errors.creditLimit}
               onChange={(value) => form.set("creditLimit", value)}
+              onBlur={() => limit !== null && form.set("creditLimit", formatAmount(limit))}
             />
             <FilterChips
               chips={limitChips}
               value={limit ?? ""}
-              onChange={(value) => form.set("creditLimit", value)}
+              onChange={(value) => form.set("creditLimit", formatAmount(value))}
               label="Common limits"
             />
             {limit === null ? null : <LimitBar due={shop.due} limit={limit} />}
-            <p className="text-body-sm text-muted">
+            <p className="rounded-sm bg-surface-soft px-4 py-3 text-body-sm text-muted">
               An order above the limit is still possible, but you have to write a reason.
             </p>
           </section>
@@ -177,31 +204,41 @@ function CreditTermsForm(props: { shop: TShop }) {
 }
 
 // From the day the goods arrive to the last day to pay. Today stands for the day of delivery.
-function PayCalendar(props: { days: number; shopName: string }) {
-  const { days, shopName } = props;
+function PayCalendar(props: { days: number }) {
+  const { days } = props;
   const today = todayInDhaka();
   const last = addDays(today, days);
+  // Empty places before today, so each day stands under its weekday.
+  const lead = new Date(`${today}T00:00:00Z`).getUTCDay();
   // Whole weeks, with a few late days after the last one.
-  const cells = Math.ceil((days + 6) / 14) * 14;
+  const cells = Math.ceil((lead + days + 6) / 14) * 14 - lead;
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-2">
       <p className="text-body-sm text-muted">
         Example: goods delivered today, {formatDayMonth(today)}.
       </p>
       {days > longestDrawn ? null : (
-        <ol aria-hidden="true" className="grid grid-cols-7 gap-1 sm:grid-cols-14">
+        <ol aria-hidden="true" className="grid grid-cols-7 gap-1">
+          {weekdays.map((weekday) => (
+            <li key={weekday} className="text-center text-caption-sm text-muted">
+              {weekday}
+            </li>
+          ))}
+          {Array.from({ length: lead }, (_, index) => (
+            <li key={index} />
+          ))}
           {Array.from({ length: cells }, (_, index) => {
             const day = addDays(today, index);
             return (
               <li
                 key={day}
                 className={cn(
-                  "flex h-11 flex-col items-center justify-center rounded-xs text-caption-sm tabular-nums",
+                  "flex h-9 flex-col items-center justify-center rounded-xs text-caption-sm tabular-nums",
                   index === days
                     ? "bg-primary font-semibold text-on-primary"
                     : index === 0
-                      ? "bg-ink font-semibold text-canvas"
+                      ? "bg-canvas font-semibold text-ink shadow-card"
                       : index < days
                         ? "bg-primary-soft text-ink"
                         : "bg-surface-strong text-muted",
@@ -227,7 +264,7 @@ function PayCalendar(props: { days: number; shopName: string }) {
         </div>
         <div className="text-right">
           <dt className="font-semibold">Late</dt>
-          <dd className="text-muted">{shopName} shows in red</dd>
+          <dd className="text-muted">Shows in red</dd>
         </div>
       </dl>
     </div>
@@ -242,24 +279,27 @@ function LimitBar(props: { due: string; limit: string }) {
   const isOver = compareMoney(left, "0") < 0;
 
   return (
-    <div className="flex h-12 overflow-hidden rounded-sm border border-ink text-body-sm font-semibold tabular-nums">
-      {share > 0 ? (
-        <span
-          className={cn(
-            "flex min-w-fit items-center justify-center px-3 text-canvas",
-            isOver ? "bg-error-strong" : "bg-ink",
-          )}
-          style={{ width: `${share}%` }}
-        >
-          {formatAmount(due)}
-          {isOver ? " owed, over the limit" : null}
-        </span>
-      ) : null}
-      {isOver ? null : (
-        <span className="flex flex-1 items-center justify-center px-3 whitespace-nowrap">
-          {formatAmount(left)} left
-        </span>
-      )}
+    <div className="flex flex-col gap-3">
+      <div className="grid grid-cols-5 gap-2" aria-label={`${share}% of credit limit used`}>
+        {Array.from({ length: 10 }, (_, index) => (
+          <span key={index} className="relative h-12 overflow-hidden rounded-sm bg-primary-soft">
+            <span
+              className={cn(
+                "absolute inset-x-0 bottom-0",
+                isOver ? "bg-error-strong" : "bg-primary",
+              )}
+              style={{ height: `${Math.max(0, Math.min(100, (share - index * 10) * 10))}%` }}
+            />
+          </span>
+        ))}
+      </div>
+      <p className="text-body-sm text-muted">
+        {formatAmount(due)} owed,{" "}
+        {isOver
+          ? `${formatAmount(subtractMoney(due, limit))} over limit`
+          : `${formatAmount(left)} left`}
+        . Each box is {formatMoney((Number(limit) / 10).toFixed(2))}.
+      </p>
     </div>
   );
 }

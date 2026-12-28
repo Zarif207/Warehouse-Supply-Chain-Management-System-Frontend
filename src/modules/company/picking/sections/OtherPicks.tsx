@@ -1,51 +1,68 @@
-import { ChevronRight, LoaderCircle } from "lucide-react";
-import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
+import { ShopArt } from "@/components/art/ShopArt";
+import { Panel } from "@/components/Panel";
+import { cn } from "@/lib/cn";
+import { toneOf } from "@/lib/packArt";
 import { countOf, type TPickChoice } from "../picking-progress";
-import type { useOpenPick } from "./useOpenPick";
-import { ProgressRing } from "./ProgressRing";
+import type { TPickLine } from "../picking.types";
 
-type TOtherPicksProps = { choices: TPickChoice[]; opener: ReturnType<typeof useOpenPick> };
+type TOtherPicksProps = {
+  choices: TPickChoice[];
+  lines: TPickLine[];
+  selectedId: string;
+  onChoose: (id: string) => void;
+};
 
-// On a phone the cards read as one list of rows.
 export function OtherPicks(props: TOtherPicksProps) {
-  const { choices, opener } = props;
-
+  const { choices, lines, selectedId, onChoose } = props;
+  const pieces = choices.reduce((sum, choice) => sum + choice.task.pieces, 0);
   return (
-    <section className="flex flex-col gap-3">
-      <h2 className="rounded-md border border-hairline bg-canvas px-4 py-3 text-title-md font-semibold sm:px-6">
-        Or choose another one
-      </h2>
-      <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-        {choices.map(({ task, progress }) => (
-          <li key={task.id} className="min-w-0">
-            <button
-              type="button"
-              onClick={() => opener.open(task)}
-              {...opener.intent(task)}
-              className="flex w-full cursor-pointer items-center gap-4 rounded-md border border-hairline bg-canvas p-4 text-left transition-colors hover:border-ink"
-            >
-              <ProgressRing
-                percent={progress.percent}
-                label={`${progress.percent} percent picked`}
-                text={progress.donePieces > 0 ? String(progress.percent) : undefined}
-                textClassName="text-display-sm"
-              />
-              <span className="flex min-w-0 flex-1 flex-col">
-                <span className="truncate text-title-sm font-semibold">{task.shop.name}</span>
-                <span className="truncate text-body-sm text-muted">
-                  {task.soNumber}, {countOf(task.pieces, "piece")}
-                </span>
-              </span>
-              <ShowIf condition={opener.startingId === task.id}>
-                <LoaderCircle className="size-5 shrink-0 animate-spin" aria-hidden="true" />
-              </ShowIf>
-              <ShowIf condition={opener.startingId !== task.id}>
-                <ChevronRight className="size-5 shrink-0 text-muted" aria-hidden="true" />
-              </ShowIf>
-            </button>
-          </li>
-        ))}
+    <Panel className="flex flex-col gap-3 p-4 lg:col-span-1">
+      <div>
+        <h2 className="text-title-md">What do you pick next?</h2>
+        <p className="text-caption-sm text-muted">
+          {countOf(choices.length, "order")}, {countOf(pieces, "piece")}
+        </p>
+      </div>
+      <ul className="flex flex-col gap-3">
+        {choices.map(({ task }) => {
+          const goods = [
+            ...new Set(
+              lines
+                .filter((line) => line.salesOrder.id === task.id)
+                .map((line) => line.product.name),
+            ),
+          ].map((name) => ({ name, category: null }));
+          return (
+            <li key={task.id}>
+              <button
+                type="button"
+                aria-pressed={selectedId === task.id}
+                onClick={() => onChoose(task.id)}
+                className={cn(
+                  "flex w-full cursor-pointer items-center gap-3 rounded-md p-3 text-left shadow-card",
+                  selectedId === task.id ? "bg-primary-soft" : "bg-canvas hover:bg-surface-soft",
+                )}
+              >
+                <ShopArt className="w-16" awning={toneOf(task.shop.name).art} goods={goods} />
+                <div className="min-w-0">
+                  <p className="font-semibold">{task.shop.name}</p>
+                  <p className="text-caption-sm text-muted">
+                    {[task.soNumber, task.area].filter(Boolean).join(", ")}
+                  </p>
+                  <p className="text-body-sm font-semibold">{countOf(task.pieces, "piece")}</p>
+                  <p className="text-caption-sm text-muted">
+                    {task.status === "PICKING" ? "Picking" : "Confirmed"}
+                  </p>
+                </div>
+              </button>
+            </li>
+          );
+        })}
       </ul>
-    </section>
+      <p className="mt-auto flex justify-between gap-2 border-t border-hairline-soft pt-3 text-body-sm">
+        <span className="text-muted">All waiting</span>
+        <strong>{countOf(pieces, "piece")}</strong>
+      </p>
+    </Panel>
   );
 }

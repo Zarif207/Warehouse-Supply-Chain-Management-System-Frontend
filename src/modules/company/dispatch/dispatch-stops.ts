@@ -14,7 +14,7 @@ export const stopKindLabels: Record<TStopKind, string> = {
 export const stopKindTones: Record<TStopKind, string> = {
   road: "bg-info",
   ready: "bg-success",
-  waiting: "bg-warning",
+  waiting: "bg-primary",
   picking: "bg-muted",
 };
 
@@ -69,6 +69,18 @@ export function isOpenDelivery(delivery: TDelivery) {
   return delivery.status === "ASSIGNED" || delivery.status === "OUT";
 }
 
+// A batch of a packed order was blocked: the order is picked again and must not leave yet.
+export function isPickedAgain(delivery: TDelivery) {
+  return delivery.status === "ASSIGNED" && delivery.orderStatus === "PICKING";
+}
+
+// "Being picked" for an order that was never packed, "Being picked again" when it was.
+export function stopLabel(stop: TStop) {
+  return stop.kind === "picking" && stop.delivery
+    ? "Being picked again"
+    : stopKindLabels[stop.kind];
+}
+
 export function buildStops(
   deliveries: TDelivery[],
   packed: TDispatchOrder[],
@@ -86,10 +98,13 @@ export function buildStops(
   }
   return [
     ...open.filter((item) => item.status === "OUT").map((item) => fromDelivery(item, "road")),
-    ...open.filter((item) => item.status === "ASSIGNED").map((item) => fromDelivery(item, "ready")),
+    ...open
+      .filter((item) => item.status === "ASSIGNED" && !isPickedAgain(item))
+      .map((item) => fromDelivery(item, "ready")),
+    ...open.filter(isPickedAgain).map((item) => fromDelivery(item, "picking")),
     ...[...failed.values()].map((item) => fromDelivery(item, "waiting")),
     ...packed.filter((item) => !taken.has(item.id)).map((item) => fromOrder(item, "waiting")),
-    ...picking.map((item) => fromOrder(item, "picking")),
+    ...picking.filter((item) => !taken.has(item.id)).map((item) => fromOrder(item, "picking")),
   ];
 }
 

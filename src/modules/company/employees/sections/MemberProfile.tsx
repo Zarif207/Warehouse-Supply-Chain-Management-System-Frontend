@@ -23,10 +23,11 @@ type TMemberProfileProps = {
   onBack: () => void;
   // Only the owner, for a person who has not joined.
   onSendNewLink?: () => void;
+  onAccess?: () => void;
 };
 
 export function MemberProfile(props: TMemberProfileProps) {
-  const { member, onBack, onSendNewLink } = props;
+  const { member, onBack, onSendNewLink, onAccess } = props;
   const pill = memberPill(member) ?? { label: "Active", tone: "done" as const };
   const since = member.status === "INVITED" ? "invited" : "joined";
 
@@ -36,7 +37,7 @@ export function MemberProfile(props: TMemberProfileProps) {
         <ArrowLeft aria-hidden="true" />
         Team
       </BaseButton>
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-4 rounded-md bg-primary-soft p-4 sm:flex-row sm:items-center">
         <Avatar name={member.name} className="size-18 text-display-sm" />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <div className="flex flex-wrap items-center gap-3">
@@ -67,6 +68,13 @@ export function MemberProfile(props: TMemberProfileProps) {
         <Fact label="Approves purchase orders">{approvalLabel(member)}</Fact>
       </dl>
 
+      <div className="flex flex-wrap justify-end">
+        {onAccess && (
+          <BaseButton variant="secondary" onClick={onAccess}>
+            Member access
+          </BaseButton>
+        )}
+      </div>
       <div className="flex flex-col gap-4 border-t border-hairline-soft pt-6">
         <h3 className="text-title-md">What {member.name.split(" ")[0]} can do</h3>
         <ul className="grid gap-3 sm:grid-cols-2">

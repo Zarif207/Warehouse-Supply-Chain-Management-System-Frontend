@@ -26,6 +26,7 @@ export function BatchFields(props: TBatchFieldsProps) {
     <div className="flex flex-col gap-3">
       <FieldRow>
         <TextField
+          placeholder="MJ-2412"
           label="Batch number on the carton"
           value={part.batch}
           maxLength={40}

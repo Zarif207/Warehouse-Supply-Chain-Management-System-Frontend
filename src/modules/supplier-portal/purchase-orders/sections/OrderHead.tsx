@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Link } from "@/components/navigation/Link";
 import { Panel } from "@/components/Panel";
 import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
+import { cn } from "@/lib/cn";
 import { formatWeekday } from "@/lib/formatDate";
 import { formatMoney } from "@/lib/money";
 import { CompanyMark } from "../../CompanyMark";
@@ -15,11 +16,12 @@ type TOrderHeadProps = {
   // The question, or what the answer was.
   title: string;
   children?: ReactNode;
+  className?: string;
 };
 
 // Who asks, what for, and by when: the top of an order's page (18.4).
 export function OrderHead(props: TOrderHeadProps) {
-  const { order, companyName, title, children } = props;
+  const { order, companyName, title, children, className } = props;
   const { poNumber, totalAmount, requestedDeliveryDate, deliverTo, notes, items } = order;
   const price = items.length === 1 ? ` (${formatMoney(items[0].unitBuyingPrice)} a piece)` : "";
   const wanted = requestedDeliveryDate
@@ -27,7 +29,7 @@ export function OrderHead(props: TOrderHeadProps) {
     : "No day asked.";
 
   return (
-    <Panel className="flex flex-col gap-5 px-4 py-6 sm:px-8">
+    <Panel className={cn("flex flex-col gap-5 px-4 py-6 sm:px-8", className)}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-caption-sm text-muted">
         <Link href="/portal/purchase-orders" className="underline-offset-4 hover:underline">
           Purchase orders

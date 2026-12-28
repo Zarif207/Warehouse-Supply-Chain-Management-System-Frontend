@@ -2,6 +2,9 @@
 
 import { Banknote, Printer } from "lucide-react";
 import { useState } from "react";
+import { ShopArt } from "@/components/art/ShopArt";
+import { TruckMark } from "@/components/art/TruckMark";
+import { formatMoney } from "@/lib/money";
 import { AccessDenied } from "@/components/AccessDenied";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
@@ -15,7 +18,7 @@ import { NoResultFoundWrapper } from "@/components/reusable-components/placehold
 import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError } from "@/lib/apiError";
 import type { TShopPayment } from "../invoices.types";
-import { isPositive } from "../money";
+import { billOpen, isPositive, plural } from "../money";
 import { RecordPaymentModal } from "../payment/RecordPaymentModal";
 import { PrintSheetStyle } from "../sections/PrintSheetStyle";
 import {
@@ -66,8 +69,9 @@ export function ShopLedgerView(props: TShopLedgerViewProps) {
     );
   }
 
-  const recordButton = (
-    <BaseButton onClick={() => setPaying(true)}>
+  // Below `lg` the button stays at the foot of the page, so the header does not repeat it.
+  const recordButton = (className?: string) => (
+    <BaseButton className={className} onClick={() => setPaying(true)}>
       <Banknote aria-hidden="true" />
       Record payment
     </BaseButton>
@@ -93,11 +97,42 @@ export function ShopLedgerView(props: TShopLedgerViewProps) {
               <Printer aria-hidden="true" />
               Print statement
             </BaseButton>
-            <ShowIf condition={canRecord}>{recordButton}</ShowIf>
+            <ShowIf condition={canRecord && isPositive(account.due)}>
+              {recordButton("max-lg:hidden")}
+            </ShowIf>
           </>
         }
       />
 
+      <Panel className="overflow-hidden" data-print="skip">
+        <div className="bg-primary text-on-primary">
+          <div className="flex flex-wrap items-end justify-between gap-5 px-6 pt-6">
+            <div className="pb-4">
+              <p className="font-semibold">{account.shop.name} owes now</p>
+              <p className="text-display-xl">
+                {formatMoney(account.due)}{" "}
+                <span className="text-body-sm">
+                  on{" "}
+                  {plural(
+                    account.bills.filter((bill) => isPositive(billOpen(bill))).length,
+                    "order",
+                  )}
+                </span>
+              </p>
+            </div>
+            <div className="flex items-end gap-4">
+              <TruckMark
+                first="fill-canvas"
+                second="fill-ink"
+                wheel="stroke-ink"
+                className="w-28"
+              />
+              <ShopArt awning="text-primary-soft" className="w-24" />
+            </div>
+          </div>
+          <div className="road h-4" />
+        </div>
+      </Panel>
       <NoResultFoundWrapper
         data={[
           ...account.bills,
@@ -143,12 +178,13 @@ export function ShopLedgerView(props: TShopLedgerViewProps) {
           data-print="skip"
           className="sticky bottom-16 z-10 flex p-3 shadow-float *:flex-1 lg:hidden"
         >
-          {recordButton}
+          {recordButton()}
         </Panel>
       </ShowIf>
 
       <PaymentDrawer
         base={base}
+        shopName={account.shop.name}
         payment={payment}
         isOpen={isPaymentOpen}
         onClose={() => setPaymentOpen(false)}

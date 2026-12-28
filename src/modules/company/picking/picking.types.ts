@@ -11,7 +11,7 @@ export const pickLineSchema = z.object({
     sku: z.string(),
     barcode: z.string().nullable(),
   }),
-  batch: z.object({ batchNumber: z.string() }).nullable(),
+  batch: z.object({ batchNumber: z.string(), expiryDate: z.string().nullish() }).nullable(),
   quantity: z.number(),
   pickedQuantity: z.number(),
   salesOrder: z.object({ id: z.string(), soNumber: z.string(), status: z.string() }),

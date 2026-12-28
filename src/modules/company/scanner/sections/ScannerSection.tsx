@@ -1,10 +1,19 @@
 "use client";
 
+import { ArrowRight, Check, PackageSearch, ScanBarcode, Smartphone } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Link } from "@/components/navigation/Link";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { BaseButton as Button } from "@/components/reusable-components/buttons/BaseButton";
+import { Panel } from "@/components/Panel";
+import { ProductTile } from "@/components/art/ProductTile";
+import { PackArt } from "@/components/art/PackArt";
+import { TruckMark } from "@/components/art/TruckMark";
+import { Skeleton } from "@/components/ui/skeleton";
+import { packKindOf, toneOf } from "@/lib/packArt";
+import { cn } from "@/lib/cn";
+import { CameraView } from "@/modules/company/receiving/putaway/sections/CameraView";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
@@ -15,7 +24,6 @@ import { useStockCounts } from "@/modules/company/stock-adjustments/services/sto
 import { readScanQueue, useScanQueue, writeScanQueue } from "../scan-queue";
 import { acceptedScanResults, type TScanContextType, type TScanLookup } from "../scanner.types";
 import { useLookupCode, useSendScans } from "../services/scanner.service.hooks";
-import { CameraScanner } from "./CameraScanner";
 
 type TScannerSectionProps = {
   companyId: string;
@@ -137,75 +145,145 @@ export function ScannerSection(props: TScannerSectionProps) {
   const rejected = queue.scans.filter((scan) => scan.problem);
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[2fr_1fr]">
-      <div className="flex flex-col gap-6">
-        <section
-          aria-labelledby="scan-heading"
-          className="flex flex-col gap-4 rounded-md border border-hairline bg-canvas p-6"
+    <div className="grid gap-4 lg:grid-cols-5">
+      <Panel className="flex flex-col gap-5 p-5 lg:col-span-2">
+        <CameraView onCode={search} startOn={false} fullWidth />
+        <form
+          className="flex flex-col gap-3"
+          onSubmit={(event) => {
+            event.preventDefault();
+            search(code);
+          }}
         >
-          <h2 id="scan-heading" className="text-title-md">
-            Find a product by its code
-          </h2>
-          <form
-            className="flex flex-col gap-3 sm:flex-row sm:items-end"
-            onSubmit={(event) => {
-              event.preventDefault();
-              search(code);
-            }}
-          >
-            <div className="flex flex-1 flex-col gap-2">
-              <Label htmlFor="scan-code">Barcode or product code</Label>
+          <div className="flex flex-1 flex-col gap-2">
+            <Label htmlFor="scan-code">Barcode or product code</Label>
+            <div className="relative flex items-center">
+              <ScanBarcode className="absolute left-4 size-5 text-muted" />
               <Input
+                className="w-full rounded-full pr-24 pl-12"
                 id="scan-code"
                 value={code}
                 autoComplete="off"
                 inputMode="text"
-                placeholder="2000000010007"
+                placeholder="Scan or type the code"
                 onChange={(event) => setCode(event.target.value)}
               />
+              <Button
+                type="submit"
+                size="sm"
+                variant="soft"
+                className="absolute right-2 bg-primary-soft text-primary-text"
+                disabled={lookup.isPending || code.trim() === ""}
+              >
+                Find
+              </Button>
             </div>
-            <Button type="submit" disabled={lookup.isPending || code.trim() === ""}>
-              {lookup.isPending ? "Looking…" : "Find"}
-            </Button>
-          </form>
-          <CameraScanner onCode={search} />
-
+          </div>
+        </form>
+        <p className="mt-auto border-t border-hairline-soft pt-4 text-body-sm text-muted">
+          Picking needs the internet, because a reservation may have changed. Scan while picking on
+          the{" "}
+          <Link href={`${base}/picking`} className="font-semibold text-primary-text">
+            picking page
+          </Link>
+          .
+        </p>
+      </Panel>
+      <div className="flex min-w-0 flex-col gap-4 lg:col-span-3">
+        <Panel className="flex min-h-96 flex-1 flex-col gap-4 p-6">
+          {lookup.isPending ? <Skeleton className="min-h-80 flex-1 rounded-md" /> : null}
+          {!lookup.isPending && !found && !unknown ? (
+            <div className="flex flex-1 flex-col items-center justify-center gap-5 text-center">
+              <div className="flex gap-6">
+                <Pallet name="Rice" count={7} />
+                <Pallet name="Flour" count={7} />
+              </div>
+              <h2 className="text-title-md">Nothing scanned yet</h2>
+              <p className="text-body-sm text-muted">
+                Scan a pack or type its code. The product shows here.
+              </p>
+            </div>
+          ) : null}
           {unknown && (
-            <p className="rounded-sm border border-hairline p-4 text-body-sm" role="alert">
-              The code {unknown} is not connected to any product. Check the digits, or search the
-              product by name
-              {canOpenProducts ? (
-                <>
-                  {" "}
-                  on the{" "}
-                  <Link href={`${base}/products`} className="underline">
-                    products page
-                  </Link>
-                  , where a manager can connect the code.
-                </>
-              ) : (
-                "; a manager can connect the code to it."
-              )}
-            </p>
+            <div
+              className="flex flex-1 flex-col items-center justify-center gap-4 text-center"
+              role="alert"
+            >
+              <PackageSearch className="size-28 text-muted-soft" />
+              <h2 className="text-title-md">No product has this code</h2>
+              <p className="text-title-md text-primary-text">{unknown}</p>
+              <p className="text-body-sm text-muted">
+                The code {unknown} is not connected to any product. Check the digits, or search the
+                product by name
+                {canOpenProducts ? (
+                  <>
+                    {" "}
+                    on the{" "}
+                    <Link href={`${base}/products`} className="underline">
+                      products page
+                    </Link>
+                    , where a manager can connect the code.
+                  </>
+                ) : (
+                  "; a manager can connect the code to it."
+                )}
+              </p>
+            </div>
           )}
 
+          {found && !found.result.product ? (
+            <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
+              <h2 className="text-title-md">
+                {found.result.shelf ? `Shelf ${found.result.shelf.code}` : "No product connected"}
+              </h2>
+              <p className="text-muted">{found.code}</p>
+              {found.result.batch ? <p>Batch {found.result.batch.batchNumber}</p> : null}
+            </div>
+          ) : null}
           {found?.result.product && (
-            <div className="flex flex-col gap-4 rounded-sm border border-hairline p-4">
-              <div className="flex flex-col gap-1">
-                <span className="text-title-sm">{found.result.product.name}</span>
-                <span className="text-body-sm text-muted">
-                  {found.result.product.sku}
-                  {found.result.product.tracksBatch && " · tracked by batch"}
-                  {found.result.shelf && ` · shelf ${found.result.shelf.code}`}
-                </span>
-                {canOpenProducts && (
-                  <Link
-                    href={`${base}/products/${found.result.product.id}`}
-                    className="w-fit text-body-sm underline"
-                  >
-                    Open the product page
-                  </Link>
-                )}
+            <div className="flex flex-1 flex-col gap-4">
+              <div className="flex flex-wrap items-center gap-4">
+                <ProductTile name={found.result.product.name} className="size-24" />
+                <div className="flex flex-col gap-1">
+                  <span className="text-caption-sm font-semibold text-success">Found</span>
+                  <span className="text-display-sm">{found.result.product.name}</span>
+                  <span className="text-body-sm text-muted">
+                    {found.result.product.sku}
+                    {found.result.product.tracksBatch && " · tracked by batch"}
+                    {found.result.shelf && ` · shelf ${found.result.shelf.code}`}
+                  </span>
+                  {canOpenProducts && (
+                    <Link
+                      href={`${base}/products/${found.result.product.id}`}
+                      className="w-fit text-body-sm underline"
+                    >
+                      Open the product page
+                    </Link>
+                  )}
+                </div>
+                <div className="ml-auto flex flex-col items-center gap-1">
+                  <ScanBarcode className="h-12 w-24" />
+                  <span className="text-caption-sm">{found.code}</span>
+                </div>
+              </div>
+              <div className="flex min-h-52 flex-1 items-center justify-evenly gap-4 rounded-md bg-surface-soft p-4">
+                <Pallet
+                  name={found.result.product.name}
+                  count={Math.min(Math.max(1, Math.floor(quantityValue) || 1), 12)}
+                />
+                <ArrowRight className="size-8 shrink-0 text-muted-soft" />
+                <div className="flex flex-col items-center gap-2 text-center">
+                  <TruckMark
+                    first="fill-primary"
+                    second="fill-ink"
+                    wheel="stroke-ink"
+                    className="w-32"
+                  />
+                  <span className="text-body-sm font-semibold">
+                    {contextOptions.find((option) => option.id === contextId)?.label ??
+                      "Choose work below"}
+                  </span>
+                </div>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-3">
@@ -249,6 +327,7 @@ export function ScannerSection(props: TScannerSectionProps) {
                     <div className="flex flex-col gap-2">
                       <Label htmlFor="scan-quantity">Pieces</Label>
                       <Input
+                        placeholder="0"
                         id="scan-quantity"
                         type="number"
                         min={1}
@@ -268,89 +347,109 @@ export function ScannerSection(props: TScannerSectionProps) {
                 </p>
               )}
               {contextType !== "" && (
-                <Button type="button" className="w-fit" disabled={!canScan} onClick={addScan}>
+                <Button
+                  type="button"
+                  className="ml-auto w-fit"
+                  disabled={!canScan}
+                  onClick={addScan}
+                >
                   Save this scan
                 </Button>
               )}
             </div>
           )}
-        </section>
-        <p className="text-body-sm text-muted">
-          Picking needs the internet, because a reservation may have changed. Scan while picking on
-          the{" "}
-          <Link href={`${base}/picking`} className="underline">
-            picking page
-          </Link>
-          .
-        </p>
-      </div>
-
-      <section
-        aria-labelledby="queue-heading"
-        className="flex h-fit flex-col gap-4 rounded-md border border-hairline bg-canvas p-6"
-      >
-        <div className="flex items-center justify-between gap-3">
-          <h2 id="queue-heading" className="text-title-md">
-            Scans on this phone
-          </h2>
-          <Badge variant={waiting.length > 0 ? "primary" : "neutral"}>
-            {waiting.length} waiting
-          </Badge>
-        </div>
-        <p className="text-body-sm text-muted" role="status">
-          {waiting.length === 0
-            ? "Everything is sent."
-            : `${waiting.length} ${waiting.length === 1 ? "scan is" : "scans are"} waiting to be sent. They go out when the internet is back.`}
-        </p>
-        {waiting.length > 0 && (
-          <>
-            <ul className="flex flex-col gap-2">
-              {waiting.map((scan) => (
-                <li key={scan.clientScanId} className="flex flex-col text-body-sm">
-                  <span className="text-title-sm">
-                    {scan.label} × {scan.quantity}
-                  </span>
-                  <span className="text-muted">
-                    {contextLabels[scan.contextType]} · {formatDate(scan.scannedAt)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <Button
-              type="button"
-              variant="secondary"
-              className="w-fit"
-              disabled={sendingNow}
-              onClick={() => void flush()}
-            >
-              Send now
-            </Button>
-          </>
-        )}
-        {rejected.length > 0 && (
-          <div className="flex flex-col gap-2">
-            <h3 className="text-title-sm">Not accepted</h3>
-            <ul className="flex flex-col gap-2">
-              {rejected.map((scan) => (
-                <li key={scan.clientScanId} className="flex items-start justify-between gap-2">
-                  <span className="text-body-sm">
-                    {scan.label} × {scan.quantity}
-                    <span className="block text-muted">{scan.problem}</span>
-                  </span>
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    size="sm"
-                    onClick={() => queue.remove(scan.clientScanId)}
-                  >
-                    Remove
-                  </Button>
-                </li>
-              ))}
-            </ul>
+        </Panel>
+        <Panel aria-labelledby="queue-heading" className="flex min-h-36 flex-col gap-4 p-6">
+          <div className="flex items-center justify-between gap-3">
+            <h2 id="queue-heading" className="flex items-center gap-2 text-title-md">
+              <Smartphone className="size-5" /> Scans on this phone
+            </h2>
+            <Badge variant={waiting.length > 0 ? "primary" : "neutral"}>
+              {waiting.length} waiting
+            </Badge>
           </div>
-        )}
-      </section>
+          <p
+            className={cn(
+              "flex items-center gap-2 text-body-sm",
+              waiting.length === 0 ? "text-success" : "text-muted",
+            )}
+            role="status"
+          >
+            {waiting.length === 0 ? <Check className="size-5" /> : null}
+            {waiting.length === 0
+              ? "Everything is sent."
+              : `${waiting.length} ${waiting.length === 1 ? "scan is" : "scans are"} waiting to be sent. They go out when the internet is back.`}
+          </p>
+          {waiting.length > 0 && (
+            <>
+              <ul className="flex flex-col gap-2">
+                {waiting.map((scan) => (
+                  <li key={scan.clientScanId} className="flex flex-col text-body-sm">
+                    <span className="text-title-sm">
+                      {scan.label} × {scan.quantity}
+                    </span>
+                    <span className="text-muted">
+                      {contextLabels[scan.contextType]} · {formatDate(scan.scannedAt)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <Button
+                type="button"
+                variant="secondary"
+                className="w-fit"
+                disabled={sendingNow}
+                onClick={() => void flush()}
+              >
+                Send now
+              </Button>
+            </>
+          )}
+          {rejected.length > 0 && (
+            <div className="flex flex-col gap-2">
+              <h3 className="text-title-sm">Not accepted</h3>
+              <ul className="flex flex-col gap-2">
+                {rejected.map((scan) => (
+                  <li key={scan.clientScanId} className="flex items-start justify-between gap-2">
+                    <span className="text-body-sm">
+                      {scan.label} × {scan.quantity}
+                      <span className="block text-muted">{scan.problem}</span>
+                    </span>
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => queue.remove(scan.clientScanId)}
+                    >
+                      Remove
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </Panel>
+      </div>
+    </div>
+  );
+}
+
+function Pallet(props: { name: string; count: number }) {
+  const { name, count } = props;
+  const tone = toneOf(name);
+  return (
+    <div aria-hidden="true" className="flex w-36 max-w-full flex-col items-center">
+      <div className="flex flex-wrap justify-center">
+        {Array.from({ length: count }, (_, index) => (
+          <PackArt key={index} kind={packKindOf(name)} className={cn("size-9", tone.art)} />
+        ))}
+      </div>
+      <div className="h-2 w-full rounded-xs bg-pack-brown" />
+      <div className="flex w-full justify-between px-2">
+        {[0, 1, 2].map((i) => (
+          <span key={i} className="h-2 w-7 rounded-b-xs bg-pack-brown" />
+        ))}
+      </div>
     </div>
   );
 }

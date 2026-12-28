@@ -1,6 +1,8 @@
 "use client";
 
-import { Suspense, use } from "react";
+import { Suspense, use, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { PortalAnswerModal, type TPortalAnswerChoice } from "./sections/PortalAnswerModal";
 import { AccessDenied } from "@/components/AccessDenied";
 import { ErrorState } from "@/components/ErrorState";
 import { NotFoundState } from "@/components/NotFoundState";
@@ -11,7 +13,6 @@ import { isApiError } from "@/lib/apiError";
 import { usePortalCompany } from "../portal-company";
 import { useAnswerPortalOrder, usePortalOrder } from "../services/portal.service.hooks";
 import { AnswerOrder } from "./sections/AnswerOrder";
-import { AnsweredOrder } from "./sections/AnsweredOrder";
 import { OrderReceipt } from "./sections/OrderReceipt";
 
 type TPortalOrderDetailsHomeLayoutProps = {
@@ -34,6 +35,10 @@ export function PortalOrderDetailsHomeLayout(props: TPortalOrderDetailsHomeLayou
 function DetailsContent(props: TPortalOrderDetailsHomeLayoutProps) {
   const { params } = props;
   const { purchaseOrderId } = use(params);
+  const asked = useSearchParams().get("answer");
+  const [choice, setChoice] = useState<TPortalAnswerChoice | null>(
+    asked === "yes" || asked === "no" ? asked : null,
+  );
   const { me, company } = usePortalCompany();
   const orderQuery = usePortalOrder(purchaseOrderId);
   // Held here, so that a refused answer is still known after the order has changed below it.
@@ -72,8 +77,16 @@ function DetailsContent(props: TPortalOrderDetailsHomeLayoutProps) {
             : "This order changed before your answer arrived. Your answer was not saved."}
         </p>
       </ShowIf>
+      {choice ? (
+        <PortalAnswerModal
+          order={order}
+          companyName={company.name}
+          choice={choice}
+          onClose={() => setChoice(null)}
+        />
+      ) : null}
       {status === "APPROVED" ? (
-        <AnswerOrder key={order.id} order={order} companyName={company.name} answer={answer} />
+        <AnswerOrder key={order.id} order={order} companyName={company.name} onAnswer={setChoice} />
       ) : hasReceipt ? (
         <OrderReceipt
           key={order.id}
@@ -82,7 +95,7 @@ function DetailsContent(props: TPortalOrderDetailsHomeLayoutProps) {
           supplierName={me.user.name}
         />
       ) : (
-        <AnsweredOrder order={order} companyName={company.name} />
+        <AnswerOrder order={order} companyName={company.name} />
       )}
     </>
   );

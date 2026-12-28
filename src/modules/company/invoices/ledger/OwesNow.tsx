@@ -36,15 +36,12 @@ export function OwesNow(props: TOwesNowProps) {
 
   return (
     <Panel className={cn("flex flex-col gap-4 p-5 sm:p-6", className)}>
-      <div>
-        <p className="text-body-sm text-muted">Owes now</p>
-        <p className="text-display-xl tabular-nums">{formatMoney(account.due)}</p>
-      </div>
+      <h2 className="text-title-md">Money with this shop</h2>
       <ShowIf condition={hasLimit}>
         <div className="flex flex-col gap-2">
           <span className="h-2 overflow-hidden rounded-full bg-surface-strong" aria-hidden="true">
             <span
-              className={cn("block h-full rounded-full", isOverLimit ? "bg-error" : "bg-ink")}
+              className={cn("block h-full rounded-full", isOverLimit ? "bg-error" : "bg-primary")}
               style={{ width: `${share * 100}%` }}
             />
           </span>

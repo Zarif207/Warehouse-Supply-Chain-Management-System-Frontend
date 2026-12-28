@@ -1,6 +1,6 @@
-import type { RefObject } from "react";
+import { Printer } from "lucide-react";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { PackArt } from "@/components/art/PackArt";
-import { TextField } from "@/components/form/FormField";
 import { Panel } from "@/components/Panel";
 import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { cn } from "@/lib/cn";
@@ -31,25 +31,22 @@ type TInvoicePaperProps = {
   companyName: string;
   today: string;
   method: TPaymentMethod;
-  amount: string;
-  amountError: string;
-  amountRef: RefObject<HTMLDivElement | null>;
-  onAmount: (value: string) => void;
+  paid: string;
   stillOwed: string;
   payUntil: string;
 };
 
 export function InvoicePaper(props: TInvoicePaperProps) {
-  const { order, companyName, today, method, amount, amountError, amountRef } = props;
-  const { onAmount, stillOwed, payUntil } = props;
+  const { order, companyName, today, method, paid } = props;
+  const { stillOwed, payUntil } = props;
   const invoice = order.invoices.find((item) => item.isCurrent);
   const address = order.deliveryAddress ?? order.shop.address ?? order.shop.area;
   const owes = compareMoney(stillOwed, "0") > 0;
 
   return (
-    <Panel data-print="sheet" className="flex flex-col p-5 shadow-float sm:p-10">
+    <Panel data-print="sheet" className="flex min-h-120 flex-col p-5 sm:p-8">
       <style>{printCss}</style>
-      <div className="flex flex-wrap justify-between gap-3 border-b-2 border-ink pb-4">
+      <div className="flex flex-wrap justify-between gap-3 border-b border-hairline-soft pb-4">
         <div>
           <p className="text-display-lg font-semibold">
             {invoice?.invoiceNumber ?? order.soNumber}
@@ -89,7 +86,26 @@ export function InvoicePaper(props: TInvoicePaperProps) {
           );
         })}
       </ul>
-      <dl className="flex flex-col gap-1 border-t border-hairline-soft py-3 text-body-sm">
+      <div
+        className="flex min-h-44 flex-1 flex-wrap content-center justify-center gap-1 py-8"
+        aria-hidden="true"
+      >
+        {order.items.map((item) => (
+          <div key={item.id} className="flex flex-wrap justify-center gap-1">
+            {Array.from({ length: Math.min(item.quantityOrdered, 96) }, (_, index) => (
+              <PackArt
+                key={index}
+                kind={packKindOf(item.product.name)}
+                className={cn("size-7", toneOf(item.product.name).art)}
+              />
+            ))}
+            {item.quantityOrdered > 96 ? (
+              <span className="text-caption-sm text-muted">+{item.quantityOrdered - 96}</span>
+            ) : null}
+          </div>
+        ))}
+      </div>
+      <dl className="flex flex-col gap-3 border-t border-hairline-soft py-3 text-body-sm">
         <ShowIf condition={compareMoney(order.discountAmount, "0") > 0}>
           <div className="flex justify-between">
             <dt>Discount</dt>
@@ -107,24 +123,24 @@ export function InvoicePaper(props: TInvoicePaperProps) {
           </div>
         </ShowIf>
       </dl>
-      <div ref={amountRef} className="print:hidden">
-        <TextField
-          label={paidLabels[method]}
-          unit="BDT"
-          inputMode="decimal"
-          autoComplete="off"
-          value={amount}
-          onChange={onAmount}
-          error={amountError}
-        />
+      <div className="flex justify-between text-body-sm">
+        <span className="text-muted">{paidLabels[method]}</span>
+        <strong>{formatMoney(paid)}</strong>
       </div>
-      <div className="mt-4 flex items-end justify-between gap-3 border-t-2 border-ink pt-4">
+      <div className="mt-4 flex items-end justify-between gap-3 border-t border-hairline-soft pt-4">
         <span className="text-title-md font-semibold">Still owed</span>
-        <span className="text-display-xl font-bold tabular-nums">{formatMoney(stillOwed)}</span>
+        <span className="text-title-md font-semibold tabular-nums">{formatMoney(stillOwed)}</span>
       </div>
       <ShowIf condition={owes}>
         <p className="pt-3 text-body-sm text-muted">To pay until {formatDate(payUntil)}</p>
       </ShowIf>
+      {!owes ? <p className="pt-3 text-body-sm text-muted">Nothing is owed</p> : null}
+      <div className="mt-5 flex justify-end print:hidden">
+        <BaseButton variant="secondary" onClick={() => window.print()}>
+          <Printer />
+          Print
+        </BaseButton>
+      </div>
     </Panel>
   );
 }

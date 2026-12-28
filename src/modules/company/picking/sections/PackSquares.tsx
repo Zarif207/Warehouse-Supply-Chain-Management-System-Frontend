@@ -36,12 +36,14 @@ export function PackSquares(props: TPackSquaresProps) {
                 <span
                   key={index}
                   className={cn(
-                    "relative flex aspect-square items-center justify-center rounded-md transition-opacity",
+                    "relative flex h-16 items-center justify-center rounded-md transition-opacity",
                     tone.ground,
-                    index >= done && "opacity-50",
                   )}
                 >
-                  <PackArt kind={kind} className={cn("size-3/5", tone.art)} />
+                  <PackArt
+                    kind={kind}
+                    className={cn("size-3/5", tone.art, index >= done && "opacity-40")}
+                  />
                   <ShowIf condition={index < done}>
                     <span className="absolute top-1 right-1 flex size-5 items-center justify-center rounded-full bg-success text-canvas">
                       <Check className="size-3.5" />

@@ -85,12 +85,22 @@ function NewOrderContent(props: TNewPurchaseOrderHomeLayoutProps) {
   }
 
   const productId = searchParams.get("productId");
+  const suggested = searchParams.getAll("line").flatMap((raw) => {
+    const [id, quantity] = raw.split(":");
+    return id &&
+      /^[0-9]+$/.test(quantity ?? "") &&
+      Number(quantity) > 0 &&
+      Number(quantity) <= 1000000000
+      ? [{ ...newLine(id), quantity }]
+      : [];
+  });
   const initial: TBasket = source.data
     ? basketOf(source.data, !orderId)
     : {
         ...emptyBasket,
         supplierId: searchParams.get("supplierId") ?? "",
-        lines: productId ? [newLine(productId)] : [],
+        warehouseId: searchParams.get("warehouseId") ?? "",
+        lines: suggested.length ? suggested : productId ? [newLine(productId)] : [],
       };
 
   return (

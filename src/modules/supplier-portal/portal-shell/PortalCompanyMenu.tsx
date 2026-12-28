@@ -57,7 +57,10 @@ export function PortalCompanyMenu(props: { isCompact?: boolean }) {
                 type="button"
                 aria-current={item.id === company.id ? "true" : undefined}
                 onClick={() => choose(item.id)}
-                className="flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-sm px-3 text-left hover:bg-surface-soft"
+                className={cn(
+                  "flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-sm px-3 text-left hover:bg-surface-soft",
+                  item.id === company.id && "bg-primary-soft text-primary-text",
+                )}
               >
                 <CompanyMark name={item.name} />
                 <span className="min-w-0 flex-1 truncate text-body-sm">{item.name}</span>

@@ -1,43 +1,86 @@
-import { Button } from "@/components/ui/button";
+import { ProductTile } from "@/components/art/ProductTile";
+import { TruckMark } from "@/components/art/TruckMark";
+import { Panel } from "@/components/Panel";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
+import { formatDate } from "@/lib/formatDate";
+import { ShelfArt } from "@/modules/company/inventory/sections/StockOverview";
+import type { TTransferSuggestion } from "../transfers.types";
 
-type TTransferSuggestionProps = {
-  title: string;
-  reason: string;
-  // Pieces that would be saved from expiry.
-  saved: number;
-  canManage: boolean;
-  saving: boolean;
+export function TransferSuggestion({
+  suggestion,
+  onCreate,
+  onDismiss,
+}: {
+  suggestion: TTransferSuggestion;
   onCreate: () => void;
   onDismiss: () => void;
-};
-
-export function TransferSuggestion(props: TTransferSuggestionProps) {
-  const { title, reason, saved, canManage, saving, onCreate, onDismiss } = props;
-
+}) {
   return (
-    <aside
-      className="flex flex-col gap-3 rounded-md border border-hairline bg-canvas p-6"
-      aria-label="Transfer suggestion"
-    >
-      <span className="text-caption text-muted">Transfer suggestion</span>
-      <h2 className="text-title-md">{title}</h2>
-      <p className="text-body-sm text-muted">{reason}</p>
-      <p className="flex items-center justify-between text-body-sm">
-        <span className="text-muted">Pieces saved from expiry</span>
-        <strong>about {saved}</strong>
-      </p>
-      {canManage ? (
-        <div className="flex flex-wrap gap-3">
-          <Button disabled={saving} onClick={onCreate}>
-            Create draft transfer
-          </Button>
-          <Button variant="secondary" onClick={onDismiss}>
-            Dismiss
-          </Button>
+    <Panel className="overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-3 p-5">
+        <div>
+          <h2 className="text-display-sm">A better place for these goods</h2>
+          <p className="text-body-sm text-muted">
+            {suggestion.product.name}, batch {suggestion.batch.batchNumber}
+            {suggestion.batch.expiryDate
+              ? `, expires ${formatDate(suggestion.batch.expiryDate)}`
+              : ""}
+          </p>
         </div>
-      ) : (
-        <p className="text-body-sm text-muted">A manager decides whether to use this suggestion.</p>
-      )}
-    </aside>
+        <div className="flex flex-wrap gap-2">
+          <BaseButton variant="secondary" onClick={onDismiss}>
+            Not now
+          </BaseButton>
+          <BaseButton onClick={onCreate}>Make this transfer</BaseButton>
+        </div>
+      </div>
+      <div className="bg-primary text-on-primary">
+        <div className="flex flex-wrap items-end justify-between gap-4 px-5 pt-5 pb-3">
+          <div>
+            <p className="font-semibold">Move to {suggestion.toWarehouse.name}</p>
+            <p className="text-display-xl">
+              {suggestion.suggestedQuantity}{" "}
+              <span className="text-body-sm">
+                of {suggestion.available} in {suggestion.fromWarehouse.name}
+              </span>
+            </p>
+          </div>
+          <div className="flex max-w-full min-w-0 flex-wrap items-end gap-3">
+            <TruckMark first="fill-canvas" second="fill-ink" wheel="stroke-ink" className="w-32" />
+            <ShelfArt
+              name={suggestion.product.name}
+              count={suggestion.suggestedQuantity}
+              label="To move"
+            />
+          </div>
+        </div>
+        <div className="road h-4" />
+      </div>
+      <div className="grid gap-3 p-5 sm:grid-cols-2">
+        {[
+          {
+            warehouse: suggestion.fromWarehouse.name,
+            sales: suggestion.dailySalesFrom,
+            note: "Sells slowly here",
+          },
+          {
+            warehouse: suggestion.toWarehouse.name,
+            sales: suggestion.dailySalesTo,
+            note: "Sells faster here",
+          },
+        ].map((item) => (
+          <div key={item.warehouse} className="flex items-center gap-3 rounded-md p-3 shadow-card">
+            <ProductTile name={suggestion.product.name} className="size-11" />
+            <div className="flex-1">
+              <p className="font-semibold">{item.warehouse}</p>
+              <p className="text-caption-sm text-muted">{item.note}</p>
+            </div>
+            <p className="text-title-md">
+              {item.sales} <span className="text-caption-sm text-muted">a day</span>
+            </p>
+          </div>
+        ))}
+      </div>
+    </Panel>
   );
 }

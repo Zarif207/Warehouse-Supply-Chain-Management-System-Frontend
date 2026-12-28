@@ -79,7 +79,7 @@ export function ArrivalDetail(props: TArrivalDetailProps) {
       </ul>
 
       {/* On a phone the main button stays in reach at the bottom. */}
-      <div className="sticky bottom-3 z-10 flex justify-end gap-3 rounded-md bg-canvas p-3 max-md:border max-md:border-hairline-soft sm:px-6 md:static md:pt-0 md:pb-4">
+      <div className="sticky bottom-3 z-10 flex justify-end gap-3 rounded-md border-t border-hairline-soft bg-canvas p-3 sm:px-6 md:static md:py-4">
         <BaseButton
           variant="secondary"
           className="hidden sm:inline-flex"
@@ -138,7 +138,7 @@ function CallSupplier(props: { supplierId: string }) {
     <BaseButton variant="secondary" size="sm" asChild className="w-full sm:w-auto">
       <a href={`tel:${phone}`}>
         <Phone aria-hidden="true" />
-        {supplier.data?.contactPerson ?? "Call"}
+        Call {supplier.data?.contactPerson ?? "the supplier"}
       </a>
     </BaseButton>
   );
@@ -166,7 +166,7 @@ function ArrivalFacts(props: { arrival: TArrival }) {
   const promised = arrival.promisedDeliveryDate?.slice(0, 10);
 
   return (
-    <div className="hidden flex-wrap gap-x-4 gap-y-3 px-4 pt-4 sm:px-6 md:flex">
+    <div className="hidden flex-wrap gap-x-4 gap-y-3 border-b border-hairline-soft px-4 py-4 sm:px-6 md:flex">
       <Fact
         icon={Package}
         title={cartons > 0 ? countWord(cartons, "carton") : loosePieces}
@@ -204,7 +204,7 @@ function Fact(props: { icon: LucideIcon; title: string; text: string }) {
 // One product on the truck: the packs, then how many and where they go.
 function ProductCard(props: { line: TReceivingLine }) {
   const { line } = props;
-  const { name, barcode, sku, cartonSize } = line.product;
+  const { name, sku, cartonSize } = line.product;
   const pieces = line.quantityOutstanding;
   const { cartons, loose } = getCartons(pieces, cartonSize);
   const tone = toneOf(name);
@@ -227,7 +227,7 @@ function ProductCard(props: { line: TReceivingLine }) {
         <ProductMark name={name} className="size-11" artClassName="size-7" />
         <div className="min-w-0">
           <h3 className="text-title-sm break-words">{name}</h3>
-          <p className="text-caption-sm text-muted">{barcode ?? sku}</p>
+          <p className="text-caption-sm text-muted">{sku}</p>
         </div>
       </div>
       <div

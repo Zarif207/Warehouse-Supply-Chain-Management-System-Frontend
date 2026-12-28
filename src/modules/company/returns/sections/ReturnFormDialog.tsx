@@ -1,13 +1,13 @@
 import { type FormEvent, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { MultipageModal } from "@/components/reusable-components/modal/multipage-modal/MultipageModal";
+import { useMultipageModalSelector } from "@/components/reusable-components/modal/multipage-modal/provider/MultipageModalContext";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+  MODAL_KEYS,
+  successErrorModalPages,
+} from "@/components/reusable-components/modal/multipage-modal/variations/successError";
+import { useCreateReturn } from "../services/returns.service.hooks";
+import { toFieldErrors } from "@/lib/apiError";
 import { FieldError } from "@/components/ui/field-error";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -24,37 +24,64 @@ import {
   returnReasons,
 } from "../returns.types";
 
-type TReturnFormDialogProps = {
-  open: boolean;
+// A return after delivery: the order must be one that left the warehouse.
+const returnableStatuses = ["OUT_FOR_DELIVERY", "DELIVERED", "PARTLY_DELIVERED"];
+
+export function ReturnFormDialog({ onClose }: { onClose: () => void }) {
+  return (
+    <MultipageModal open onOpenChange={(next) => !next && onClose()} initialPageId="record">
+      <MultipageModal.Page
+        id="record"
+        size="lg"
+        title="Record a return"
+        description="The pieces go to quarantine"
+      >
+        <RecordContainer />
+      </MultipageModal.Page>
+      {successErrorModalPages()}
+    </MultipageModal>
+  );
+}
+
+function RecordContainer() {
+  const create = useCreateReturn();
+  const { goTo, requestClose } = useMultipageModalSelector();
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  return (
+    <ReturnForm
+      saving={create.isPending}
+      serverErrors={errors}
+      onClose={requestClose}
+      onSave={(values) => {
+        setErrors({});
+        create.mutate(values, {
+          onSuccess: () =>
+            goTo(MODAL_KEYS.success, {
+              title: "Return recorded",
+              message: "The pieces are in quarantine. A manager decides what happens to them.",
+              artwork: (
+                <div className="rounded-md p-4 text-left shadow-card">
+                  Pieces returned:{" "}
+                  <strong>{values.lines.reduce((n, l) => n + l.quantity, 0)}</strong>
+                </div>
+              ),
+            }),
+          onError: (error) => {
+            const fields = toFieldErrors(error);
+            setErrors(Object.keys(fields).length ? fields : { form: error.message });
+          },
+        });
+      }}
+    />
+  );
+}
+
+type TReturnFormProps = {
   saving: boolean;
   serverErrors: Record<string, string>;
   onSave: (values: TReturnFormValues) => void;
   onClose: () => void;
 };
-
-// A return after delivery: the order must be one that left the warehouse.
-const returnableStatuses = ["OUT_FOR_DELIVERY", "DELIVERED", "PARTLY_DELIVERED"];
-
-export function ReturnFormDialog(props: TReturnFormDialogProps) {
-  const { open, onClose, ...formProps } = props;
-
-  return (
-    <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Record a return</DialogTitle>
-          <DialogDescription>
-            Use this when a shop sends goods back days after delivery. The pieces go to quarantine
-            first, and the shop is credited for them.
-          </DialogDescription>
-        </DialogHeader>
-        <ReturnForm {...formProps} onClose={onClose} />
-      </DialogContent>
-    </Dialog>
-  );
-}
-
-type TReturnFormProps = Omit<TReturnFormDialogProps, "open">;
 
 function ReturnForm(props: TReturnFormProps) {
   const { saving, serverErrors, onSave, onClose } = props;
@@ -123,74 +150,81 @@ function ReturnForm(props: TReturnFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-      <div className="flex flex-col gap-1">
-        <Label htmlFor="return-order">Order number</Label>
-        <Input
-          id="return-order"
-          placeholder="SO-5531"
-          value={orderNumber}
-          aria-invalid={allErrors.order ? true : undefined}
-          onChange={(event) => {
-            setOrderNumber(event.target.value);
-            setChoice("");
-          }}
-        />
-        <FieldError>{allErrors.order}</FieldError>
-        {order && <p className="text-body-sm text-muted">{order.shop.name}</p>}
-      </div>
-      <div className="flex flex-col gap-1">
-        <Label htmlFor="return-product">Product and batch</Label>
-        <Select
-          id="return-product"
-          value={choice}
-          aria-invalid={allErrors.product ? true : undefined}
-          onChange={(event) => setChoice(event.target.value)}
-        >
-          <option value="">Choose a product</option>
-          {options.map((item) => (
-            <option key={item.key} value={item.key}>
-              {item.label}
-            </option>
-          ))}
-        </Select>
-        <FieldError>{allErrors.product}</FieldError>
-      </div>
-      <div className="grid gap-4 sm:grid-cols-2">
+    <form onSubmit={handleSubmit} noValidate>
+      <MultipageModal.Body>
         <div className="flex flex-col gap-1">
-          <Label htmlFor="return-quantity">Pieces returned</Label>
+          <Label htmlFor="return-order">Order number</Label>
           <Input
-            id="return-quantity"
-            inputMode="numeric"
-            value={quantity}
-            aria-invalid={allErrors.quantity ? true : undefined}
-            onChange={(event) => setQuantity(event.target.value)}
+            id="return-order"
+            placeholder="SO-5531"
+            value={orderNumber}
+            aria-invalid={allErrors.order ? true : undefined}
+            onChange={(event) => {
+              setOrderNumber(event.target.value);
+              setChoice("");
+            }}
           />
-          <FieldError>{allErrors.quantity}</FieldError>
+          <FieldError>{allErrors.order}</FieldError>
+          {order && <p className="text-body-sm text-muted">{order.shop.name}</p>}
         </div>
         <div className="flex flex-col gap-1">
-          <Label htmlFor="return-reason">Reason</Label>
+          <Label htmlFor="return-product">Product and batch</Label>
           <Select
-            id="return-reason"
-            value={reason}
-            onChange={(event) => setReason(event.target.value as TReturnReason)}
+            id="return-product"
+            value={choice}
+            aria-invalid={allErrors.product ? true : undefined}
+            onChange={(event) => setChoice(event.target.value)}
           >
-            {returnReasons.map((item) => (
-              <option key={item} value={item}>
-                {returnReasonLabels[item]}
+            <option value="">Choose a product</option>
+            {options.map((item) => (
+              <option key={item.key} value={item.key}>
+                {item.label}
               </option>
             ))}
           </Select>
+          <FieldError>{allErrors.product}</FieldError>
         </div>
-      </div>
-      <DialogFooter>
+        <div className="grid gap-4">
+          <div className="flex flex-col gap-1">
+            <Label htmlFor="return-quantity">Pieces returned</Label>
+            <Input
+              placeholder="0"
+              id="return-quantity"
+              inputMode="numeric"
+              value={quantity}
+              aria-invalid={allErrors.quantity ? true : undefined}
+              onChange={(event) => setQuantity(event.target.value)}
+            />
+            <FieldError>{allErrors.quantity}</FieldError>
+          </div>
+          <div className="flex flex-col gap-1">
+            <Label>Reason</Label>
+            <div role="group" aria-label="Reason" className="flex flex-wrap gap-2">
+              {returnReasons.map((item) => (
+                <Button
+                  key={item}
+                  type="button"
+                  size="sm"
+                  variant={reason === item ? "primary" : "secondary"}
+                  aria-pressed={reason === item}
+                  onClick={() => setReason(item)}
+                >
+                  {returnReasonLabels[item]}
+                </Button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <FieldError>{allErrors.form}</FieldError>
+      </MultipageModal.Body>
+      <MultipageModal.Footer>
         <Button variant="secondary" onClick={onClose}>
           Cancel
         </Button>
         <Button type="submit" disabled={saving}>
-          Save return
+          Record return
         </Button>
-      </DialogFooter>
+      </MultipageModal.Footer>
     </form>
   );
 }

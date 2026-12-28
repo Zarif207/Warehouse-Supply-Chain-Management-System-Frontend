@@ -79,73 +79,80 @@ function Root(props: TMultipageModalProps) {
             <DialogPrimitive.Portal key="modal" forceMount>
               <DialogPrimitive.Overlay forceMount asChild>
                 <m.div
-                  className="fixed inset-0 z-50 bg-scrim/50"
-                  variants={backdropVariants}
-                  initial="hidden"
-                  animate="visible"
-                  exit="exit"
-                />
-              </DialogPrimitive.Overlay>
-              <DialogPrimitive.Content
-                forceMount
-                asChild
-                {...returnFocus}
-                {...(activePage.props.description ? {} : { "aria-describedby": undefined })}
-                onEscapeKeyDown={(event) => {
-                  event.preventDefault();
-                  if (isAskingToDiscard) keepEditing();
-                  else if (canStepBack) goBack();
-                  else requestClose();
-                }}
-                onInteractOutside={(event) => {
-                  if (!closesOnOverlay) event.preventDefault();
-                }}
-              >
-                <m.div
-                  className={cn(
-                    "fixed inset-x-4 inset-y-0 z-50 m-auto flex h-fit max-h-11/12 flex-col outline-none",
-                    pageSizes[activePage.props.size ?? "md"],
-                    fullScreenOnPhone &&
-                      "max-sm:inset-0 max-sm:h-dvh max-sm:max-h-none max-sm:max-w-none",
-                  )}
+                  className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-scrim/50"
                   variants={backdropVariants}
                   initial="hidden"
                   animate="visible"
                   exit="exit"
                 >
-                  <MultipageModalContext value={shown}>
-                    <AnimatePresence mode="wait" custom={direction}>
+                  <div
+                    className={cn(
+                      "grid min-h-full place-items-center p-4",
+                      fullScreenOnPhone && "max-sm:p-0",
+                    )}
+                  >
+                    <DialogPrimitive.Content
+                      forceMount
+                      asChild
+                      {...returnFocus}
+                      {...(activePage.props.description ? {} : { "aria-describedby": undefined })}
+                      onEscapeKeyDown={(event) => {
+                        event.preventDefault();
+                        if (isAskingToDiscard) keepEditing();
+                        else if (canStepBack) goBack();
+                        else requestClose();
+                      }}
+                      onInteractOutside={(event) => {
+                        if (!closesOnOverlay) event.preventDefault();
+                      }}
+                    >
                       <m.div
-                        key={currentPageId}
-                        custom={direction}
-                        variants={modalPageVariants}
-                        initial="enter"
-                        animate="center"
-                        exit="exit"
                         className={cn(
-                          "relative flex min-h-0 flex-col overflow-hidden rounded-lg bg-canvas text-ink shadow-float",
-                          fullScreenOnPhone && "max-sm:flex-1 max-sm:rounded-none",
+                          "relative flex w-full flex-col outline-none",
+                          pageSizes[activePage.props.size ?? "md"],
+                          fullScreenOnPhone && "max-sm:min-h-dvh max-sm:max-w-none",
                         )}
+                        variants={backdropVariants}
+                        initial="hidden"
+                        animate="visible"
+                        exit="exit"
                       >
-                        <OverlayHeader
-                          title={activePage.props.title}
-                          description={activePage.props.description}
-                          isHidden={activePage.props.hideHeader}
-                          onBack={canStepBack ? goBack : undefined}
-                          focusTitle={direction !== "idle"}
-                        />
-                        <div className="min-h-0 overflow-y-auto overscroll-contain">
-                          <SmoothResizeWrapper>{activePage.props.children}</SmoothResizeWrapper>
-                        </div>
-                        {activePage.props.hideHeader ? null : <OverlayClose />}
-                        {isAskingToDiscard ? (
-                          <DiscardQuestion onKeep={keepEditing} onDiscard={close} />
-                        ) : null}
+                        <MultipageModalContext value={shown}>
+                          <AnimatePresence mode="wait" custom={direction}>
+                            <m.div
+                              key={currentPageId}
+                              custom={direction}
+                              variants={modalPageVariants}
+                              initial="enter"
+                              animate="center"
+                              exit="exit"
+                              className={cn(
+                                "relative flex min-h-0 flex-col overflow-hidden rounded-lg bg-canvas text-ink shadow-float",
+                                fullScreenOnPhone && "max-sm:flex-1 max-sm:rounded-none",
+                              )}
+                            >
+                              <OverlayHeader
+                                title={activePage.props.title}
+                                description={activePage.props.description}
+                                isHidden={activePage.props.hideHeader}
+                                onBack={
+                                  canStepBack && !activePage.props.hidesBack ? goBack : undefined
+                                }
+                                focusTitle={direction !== "idle"}
+                              />
+                              <SmoothResizeWrapper>{activePage.props.children}</SmoothResizeWrapper>
+                              {activePage.props.hideHeader ? null : <OverlayClose />}
+                              {isAskingToDiscard ? (
+                                <DiscardQuestion onKeep={keepEditing} onDiscard={close} />
+                              ) : null}
+                            </m.div>
+                          </AnimatePresence>
+                        </MultipageModalContext>
                       </m.div>
-                    </AnimatePresence>
-                  </MultipageModalContext>
+                    </DialogPrimitive.Content>
+                  </div>
                 </m.div>
-              </DialogPrimitive.Content>
+              </DialogPrimitive.Overlay>
             </DialogPrimitive.Portal>
           ) : null}
         </OverlayPresence>
@@ -165,13 +172,13 @@ function Body(props: ComponentProps<"div">) {
   return <div className={cn("flex flex-col gap-6 px-6 py-6 sm:px-8", className)} {...rest} />;
 }
 
-// Stays at the bottom while a long page scrolls. Put it inside the page's <form> to submit from it.
+// The actions follow the form, aligned to the right on wide screens.
 function Footer(props: ComponentProps<"div">) {
   const { className, ...rest } = props;
   return (
     <div
       className={cn(
-        "sticky bottom-0 z-10 flex flex-col-reverse gap-3 border-t border-hairline-soft bg-canvas px-6 py-5 sm:flex-row sm:px-8 sm:*:flex-1",
+        "flex flex-col-reverse gap-3 border-t border-hairline-soft bg-canvas px-6 py-5 sm:flex-row sm:justify-end sm:px-8",
         className,
       )}
       {...rest}

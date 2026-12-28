@@ -1,24 +1,26 @@
-import { PackageCheck } from "lucide-react";
+import { Check, Printer } from "lucide-react";
+import { PackArt } from "@/components/art/PackArt";
 import { Link } from "@/components/navigation/Link";
 import { MultipageModal } from "@/components/reusable-components/modal/multipage-modal/MultipageModal";
-import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
-import { Button } from "@/components/ui/button";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { formatMoney } from "@/lib/money";
-import type { TPickOrder } from "../picking.types";
+import { cn } from "@/lib/cn";
+import { packKindOf, toneOf } from "@/lib/packArt";
+import type { TPackingLine, TPickOrder } from "../picking.types";
 
 type TPackedModalProps = {
   order: TPickOrder | null;
   companySlug: string;
   canAssign: boolean;
+  pieces: number;
+  lines: TPackingLine[];
   onClose: () => void;
 };
 
-// The invoice is made by packing, so the result says its number.
 export function PackedModal(props: TPackedModalProps) {
-  const { order, companySlug, canAssign, onClose } = props;
+  const { order, companySlug, canAssign, pieces, lines, onClose } = props;
   const base = `/workspace/${companySlug}`;
   const invoice = order?.invoices.find((item) => item.isCurrent);
-
   return (
     <MultipageModal
       open={order !== null}
@@ -27,34 +29,73 @@ export function PackedModal(props: TPackedModalProps) {
       }}
       initialPageId="packed"
     >
-      <MultipageModal.Page id="packed" title="Packed" hideHeader isFinal>
-        <div className="flex flex-col items-center gap-6 px-6 py-10 text-center">
-          <span className="flex size-20 items-center justify-center rounded-full bg-success-soft text-success">
-            <PackageCheck className="size-10" aria-hidden="true" />
-          </span>
-          <div role="status" className="flex flex-col gap-1">
-            <p className="text-display-xl text-balance">Packed</p>
-            <p className="text-body-md text-muted">
-              {invoice ? `Invoice ${invoice.invoiceNumber} is made` : "The invoice is made"}:{" "}
-              {order?.shop.name}, {formatMoney(order?.totalAmount ?? "0")}.
-            </p>
+      <MultipageModal.Page
+        id="packed"
+        title="Packed"
+        description={order ? `${order.soNumber} for ${order.shop.name}` : undefined}
+        isFinal
+      >
+        <div className="bg-primary text-on-primary">
+          <div className="flex items-end justify-between gap-4 px-8 pt-8">
+            <div className="pb-5">
+              <p className="font-semibold">In the box</p>
+              <p className="text-display-xl">
+                {pieces} <span className="text-title-sm">pieces</span>
+              </p>
+            </div>
+            <div className="hidden w-48 flex-col items-center sm:flex">
+              <div className="grid w-full grid-cols-6 gap-1 rounded-t-sm bg-canvas p-3">
+                {lines
+                  .flatMap((line) =>
+                    Array.from({ length: Math.min(line.quantity, 6) }, (_, index) => (
+                      <PackArt
+                        key={`${line.salesOrderItemId}-${index}`}
+                        kind={packKindOf(line.product.name)}
+                        className={cn("size-6", toneOf(line.product.name).art)}
+                      />
+                    )),
+                  )
+                  .slice(0, 12)}
+              </div>
+              <div className="flex h-12 w-full items-stretch justify-center rounded-b-sm bg-pack-brown">
+                <span className="w-10 bg-pack-brown-soft" />
+              </div>
+            </div>
           </div>
-          <div className="flex w-full flex-col gap-3">
-            <ShowIf condition={canAssign}>
-              <Button asChild size="lg">
-                <Link href={`${base}/dispatch?assign=${order?.id}`}>Give it to somebody</Link>
-              </Button>
-            </ShowIf>
-            <ShowIf condition={invoice !== undefined}>
-              <Button asChild size="lg" variant="secondary">
-                <Link href={`${base}/invoices/${invoice?.id}`}>Print the invoice</Link>
-              </Button>
-            </ShowIf>
-            <Button asChild size="lg" variant="ghost">
-              <Link href={`${base}/picking`}>Back to orders to pick</Link>
-            </Button>
-          </div>
+          <div className="road h-4" />
         </div>
+        <MultipageModal.Body>
+          <div className="flex items-center gap-4" role="status">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-success-soft text-success">
+              <Check className="size-6" />
+            </span>
+            <div>
+              <h2 className="text-title-md">The invoice is made</h2>
+              <p className="text-body-sm text-muted">
+                {order?.shop.name}, {formatMoney(order?.totalAmount ?? "0")}
+                {invoice ? `, ${invoice.invoiceNumber}` : ""}
+              </p>
+            </div>
+          </div>
+        </MultipageModal.Body>
+        <MultipageModal.Footer>
+          <BaseButton asChild variant="secondary">
+            <Link href={`${base}/picking`}>Back to orders to pick</Link>
+          </BaseButton>
+          {invoice ? (
+            <BaseButton asChild>
+              <Link href={`${base}/invoices/${invoice.id}`}>
+                <Printer />
+                Print the invoice
+              </Link>
+            </BaseButton>
+          ) : null}
+          {canAssign ? (
+            <BaseButton asChild>
+              <Link href={`${base}/dispatch?assign=${order?.id}`}>Give it to somebody</Link>
+            </BaseButton>
+          ) : null}
+        </MultipageModal.Footer>
       </MultipageModal.Page>
     </MultipageModal>
   );

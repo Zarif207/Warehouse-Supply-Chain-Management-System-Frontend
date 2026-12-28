@@ -1,151 +1,183 @@
 "use client";
-
-import { Search, SearchX } from "lucide-react";
+import { Package, SearchX } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { useDeferredValue } from "react";
+import { useDeferredValue, useState } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
 import { InfiniteScrollFooter } from "@/components/InfiniteScrollFooter";
 import { PageHeader } from "@/components/PageHeader";
-import { StatCard } from "@/components/StatCard";
+import { Panel } from "@/components/Panel";
+import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
+import { Drawer } from "@/components/reusable-components/overlays/drawer/Drawer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { isApiError } from "@/lib/apiError";
-import { formatCount } from "@/lib/formatNumber";
+import { cn } from "@/lib/cn";
 import { clearUrlParams, setUrlParam } from "@/lib/urlFilters";
 import { useWarehouses } from "@/modules/company/warehouses/services/warehouses.service.hooks";
+import type { TInventoryRow } from "../inventory.types";
 import { useInventory } from "../services/inventory.service.hooks";
-import { InventoryTable } from "./InventoryTable";
+import { InventoryTable, inventoryRowKey } from "./InventoryTable";
+import { StockOverview } from "./StockOverview";
 
-type TInventorySectionProps = {
-  companySlug: string;
-};
+const isLow = (row: TInventoryRow) => row.isLow || row.available <= 0;
 
-export function InventorySection(props: TInventorySectionProps) {
-  const { companySlug } = props;
-  const searchParams = useSearchParams();
-  const warehousesQuery = useWarehouses();
-
-  const query = searchParams.get("q") ?? "";
-  const warehouseId = searchParams.get("warehouse") ?? "all";
-  const attention = searchParams.get("attention") === "1";
-  const inventoryQuery = useInventory({ query: useDeferredValue(query), warehouseId, attention });
-
-  const rows = inventoryQuery.data?.pages.flatMap((page) => page.data) ?? [];
-  const total = inventoryQuery.data?.pages[0]?.meta?.total ?? 0;
-  const warehouses = warehousesQuery.data ?? [];
-
-  // Totals of the rows loaded so far: the backend sends no totals for the whole list.
-  const onHand = rows.reduce((sum, row) => sum + row.onHand, 0);
-  const reserved = rows.reduce((sum, row) => sum + row.reserved, 0);
-  const available = rows.reduce((sum, row) => sum + row.available, 0);
-  const quarantined = rows.reduce((sum, row) => sum + row.quarantined, 0);
-
+export function InventorySection({ companySlug }: { companySlug: string }) {
+  const params = useSearchParams();
+  const warehouses = useWarehouses();
+  const query = params.get("q") ?? "";
+  const warehouseId = params.get("warehouse") ?? "all";
+  const attention = params.get("attention") === "1";
+  const filter = params.get("show") ?? "all";
+  const isFiltered = query !== "" || warehouseId !== "all" || filter !== "all" || attention;
+  const search = useDeferredValue(query);
+  const everything = useInventory({ query: search, warehouseId, attention: false });
+  // Low, expiring and empty lines, also what the chips count.
+  const flagged = useInventory({ query: search, warehouseId, attention: true });
+  const inventory = attention || filter !== "all" ? flagged : everything;
+  const allRows = inventory.data?.pages.flatMap((p) => p.data) ?? [];
+  const rows = allRows.filter((row) =>
+    filter === "low" ? isLow(row) : filter === "expiry" ? row.isExpiringSoon : true,
+  );
+  // A count is shown only when every flagged line is loaded.
+  const flaggedRows =
+    flagged.data && !flagged.hasNextPage ? flagged.data.pages.flatMap((p) => p.data) : undefined;
+  const total = inventory.data?.pages[0]?.meta?.total ?? 0;
+  const [selected, setSelected] = useState<string>();
+  const [drawer, setDrawer] = useState<TInventoryRow>();
+  const wide = useMediaQuery("(min-width: 1024px)");
+  const chosen = rows.find((row) => inventoryRowKey(row) === selected) ?? rows[0];
+  const base = `/workspace/${companySlug}`;
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-5">
       <PageHeader
         title="Inventory"
-        description={`${total} product and warehouse lines across ${warehouses.length} warehouses`}
+        description={inventory.isSuccess ? `${total} stock lines` : undefined}
+        actions={
+          <Select
+            aria-label="Warehouse"
+            value={warehouseId}
+            onChange={(e) => setUrlParam("warehouse", e.target.value, "all")}
+          >
+            <option value="all">All warehouses</option>
+            {warehouses.data?.map((w) => (
+              <option key={w.id} value={w.id}>
+                {w.name}
+              </option>
+            ))}
+          </Select>
+        }
       />
-
-      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <li>
-          <StatCard label="On hand" value={formatCount(onHand)} hint="In the building" />
-        </li>
-        <li>
-          <StatCard label="Reserved" value={formatCount(reserved)} hint="Promised to customers" />
-        </li>
-        <li>
-          <StatCard label="Available" value={formatCount(available)} hint="Can still be sold" />
-        </li>
-        <li>
-          <StatCard
-            label="Quarantine"
-            value={formatCount(quarantined)}
-            hint="Damaged or returned, not sellable"
-          />
-        </li>
-      </ul>
-
-      <div className="flex flex-col gap-3 xl:flex-row">
-        <div className="relative flex-1">
-          <Search
-            className="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-muted"
-            aria-hidden="true"
-          />
+      <div className="grid items-stretch gap-4 lg:grid-cols-3">
+        <Panel className="flex min-w-0 flex-col gap-3 p-3">
           <Input
             type="search"
             aria-label="Search stock"
             placeholder="Search by name or SKU"
             defaultValue={query}
-            className="pl-10"
-            onChange={(event) => setUrlParam("q", event.target.value)}
+            onChange={(e) => setUrlParam("q", e.target.value)}
           />
-        </div>
-        <div className="xl:w-56">
-          <Select
-            aria-label="Filter by warehouse"
-            value={warehouseId}
-            onChange={(event) => setUrlParam("warehouse", event.target.value, "all")}
-          >
-            <option value="all">All warehouses</option>
-            {warehouses.map((warehouse) => (
-              <option key={warehouse.id} value={warehouse.id}>
-                {warehouse.name}
-              </option>
+          <div className="flex flex-wrap gap-2">
+            {[
+              { value: "all", label: "All", count: everything.data?.pages[0]?.meta?.total },
+              { value: "low", label: "Low", count: flaggedRows?.filter(isLow).length },
+              {
+                value: "expiry",
+                label: "Expires soon",
+                count: flaggedRows?.filter((row) => row.isExpiringSoon).length,
+              },
+            ].map((item) => (
+              <button
+                type="button"
+                key={item.value}
+                aria-pressed={filter === item.value}
+                className={cn(
+                  "rounded-full px-3 py-2 text-caption-sm font-semibold",
+                  filter === item.value ? "bg-primary-soft text-primary-text" : "bg-surface-soft",
+                )}
+                onClick={() => setUrlParam("show", item.value, "all")}
+              >
+                {item.label}
+                <ShowIf condition={item.count !== undefined}>
+                  <span className="ml-1 font-normal">{item.count}</span>
+                </ShowIf>
+              </button>
             ))}
-          </Select>
-        </div>
-        <Button
-          variant={attention ? "primary" : "secondary"}
-          aria-pressed={attention}
-          onClick={() => setUrlParam("attention", attention ? "" : "1")}
-        >
-          Needs attention
-        </Button>
-      </div>
-
-      <div className="rounded-md border border-hairline bg-canvas">
-        {inventoryQuery.isPending && <Skeleton className="h-96 w-full" aria-busy="true" />}
-        {inventoryQuery.isError &&
-          (isApiError(inventoryQuery.error) && inventoryQuery.error.kind === "forbidden" ? (
-            <AccessDenied backHref={`/workspace/${companySlug}/dashboard`} />
-          ) : (
-            <ErrorState
-              message={inventoryQuery.error.message}
-              onRetry={() => inventoryQuery.refetch()}
+          </div>
+          {inventory.isPending ? (
+            <Skeleton className="h-96 w-full" />
+          ) : inventory.isError ? (
+            isApiError(inventory.error) && inventory.error.kind === "forbidden" ? (
+              <AccessDenied backHref={`${base}/dashboard`} />
+            ) : (
+              <ErrorState error={inventory.error} onRetry={() => inventory.refetch()} />
+            )
+          ) : rows.length ? (
+            <InventoryTable
+              rows={rows}
+              selectedKey={wide && chosen ? inventoryRowKey(chosen) : undefined}
+              multipleWarehouses={warehouseId === "all"}
+              onChoose={(row) => {
+                setSelected(inventoryRowKey(row));
+                if (!wide) setDrawer(row);
+              }}
             />
-          ))}
-        {inventoryQuery.isSuccess &&
-          (rows.length === 0 ? (
+          ) : !isFiltered ? (
+            // A product shows here with 0 pieces, so an empty list means there are no products.
+            <EmptyState
+              icon={Package}
+              title="No products yet"
+              description="Add your first product to see its stock here."
+            />
+          ) : (
             <EmptyState
               icon={SearchX}
               title="No stock matches your filters"
-              description="Try a different search or clear the filters."
               action={
-                <Button variant="secondary" size="sm" onClick={clearUrlParams}>
+                <Button variant="secondary" onClick={clearUrlParams}>
                   Clear filters
                 </Button>
               }
             />
+          )}
+          {inventory.isSuccess ? (
+            <InfiniteScrollFooter
+              shown={allRows.length}
+              total={total}
+              onLoadMore={() => {
+                if (inventory.hasNextPage && !inventory.isFetchingNextPage)
+                  void inventory.fetchNextPage();
+              }}
+            />
+          ) : null}
+        </Panel>
+        <Panel className="hidden overflow-hidden lg:col-span-2 lg:block">
+          {chosen ? (
+            <StockOverview key={inventoryRowKey(chosen)} row={chosen} base={base} />
           ) : (
-            <InventoryTable rows={rows} companySlug={companySlug} />
-          ))}
-        {inventoryQuery.isSuccess && (
-          <InfiniteScrollFooter
-            shown={rows.length}
-            total={total}
-            onLoadMore={() => {
-              if (inventoryQuery.hasNextPage && !inventoryQuery.isFetchingNextPage) {
-                void inventoryQuery.fetchNextPage();
-              }
-            }}
-          />
-        )}
+            <EmptyState title="Choose a product" />
+          )}
+        </Panel>
       </div>
+      <Drawer
+        open={Boolean(drawer) && !wide}
+        onOpenChange={(open) => !open && setDrawer(undefined)}
+        initialPageId="stock"
+      >
+        <Drawer.Page
+          id="stock"
+          title={drawer?.product.name ?? "Stock"}
+          description={drawer?.product.sku}
+        >
+          {drawer ? (
+            <StockOverview key={inventoryRowKey(drawer)} compact row={drawer} base={base} />
+          ) : null}
+        </Drawer.Page>
+      </Drawer>
     </div>
   );
 }

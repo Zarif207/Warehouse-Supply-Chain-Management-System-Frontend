@@ -23,7 +23,13 @@ export function ShelfChoices(props: TShelfChoicesProps) {
 
   return (
     <Drawer.Body>
-      <TextField label="Shelf code" value={search} autoComplete="off" onChange={setSearch} />
+      <TextField
+        placeholder="A-04"
+        label="Shelf code"
+        value={search}
+        autoComplete="off"
+        onChange={setSearch}
+      />
       <ul className="flex flex-col gap-2">
         {shown.map((place) => (
           <li key={place.id}>

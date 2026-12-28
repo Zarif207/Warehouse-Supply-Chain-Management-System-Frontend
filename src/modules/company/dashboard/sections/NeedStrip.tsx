@@ -68,7 +68,7 @@ export function NeedStrip(props: TNeedStripProps) {
               : ""
         }
         calmNote="Nothing expires soon"
-        href={`${base}/products`}
+        href={`${base}/inventory?show=expiry`}
       />
     </div>
   );
@@ -108,7 +108,7 @@ function Need(props: TNeedProps) {
       <span className="flex min-w-0 flex-col text-caption-sm text-muted">
         <span className="underline-offset-4 group-hover:underline">{label}</span>
         <span className="truncate text-fact text-ink">{isCalm ? "None" : value}</span>
-        <span className="truncate">{isCalm ? calmNote : note}</span>
+        <span className="line-clamp-2">{isCalm ? calmNote : note}</span>
       </span>
     </Link>
   );

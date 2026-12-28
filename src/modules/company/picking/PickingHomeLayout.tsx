@@ -1,11 +1,10 @@
 "use client";
 
 import { PackageCheck } from "lucide-react";
-import { Suspense, use } from "react";
+import { Suspense, use, useState } from "react";
 import { EmptyState } from "@/components/EmptyState";
 import { PageHeader } from "@/components/PageHeader";
 import { PageBody, Panel } from "@/components/Panel";
-import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { CustomSuspense } from "@/components/reusable-components/layouts/wrapper/CustomSuspense";
 import { NoResultFoundWrapper } from "@/components/reusable-components/placeholder/NoResultFoundWrapper";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -51,7 +50,7 @@ function PickingContent(props: TPickingHomeLayoutProps) {
   return (
     <>
       <PageHeader
-        title="What do you pick next?"
+        title="Pick and pack"
         description={
           isLoading ? (
             <Skeleton className="h-5 w-40" />
@@ -96,22 +95,28 @@ function PickingContent(props: TPickingHomeLayoutProps) {
 function Choices(props: { choices: TPickChoice[]; lines: TPickLine[]; companySlug: string }) {
   const { choices, lines, companySlug } = props;
   const opener = useOpenPick(companySlug);
-  const [suggested, ...others] = choices;
-  if (!suggested) return null;
-
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const selected = choices.find((choice) => choice.task.id === selectedId) ?? choices[0];
+  if (!selected) return null;
   return (
-    <>
-      <NextPickCard
-        choice={suggested}
-        isStarting={opener.startingId === suggested.task.id}
-        intent={opener.intent(suggested.task)}
-        onOpen={() => opener.open(suggested.task)}
+    <div className="grid gap-4 lg:grid-cols-4">
+      <OtherPicks
+        choices={choices}
+        lines={lines}
+        selectedId={selected.task.id}
+        onChoose={setSelectedId}
       />
-      <ShowIf condition={others.length > 0}>
-        <OtherPicks choices={others} opener={opener} />
-      </ShowIf>
-      <PickListPrint choice={suggested} lines={lines} />
-    </>
+      <div className="flex min-w-0 flex-col lg:col-span-3">
+        <NextPickCard
+          choice={selected}
+          lines={lines.filter((line) => line.salesOrder.id === selected.task.id)}
+          isStarting={opener.startingId === selected.task.id}
+          intent={opener.intent(selected.task)}
+          onOpen={() => opener.open(selected.task)}
+        />
+      </div>
+      <PickListPrint choice={selected} lines={lines} />
+    </div>
   );
 }
 

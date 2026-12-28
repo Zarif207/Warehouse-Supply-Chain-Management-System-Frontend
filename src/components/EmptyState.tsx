@@ -59,7 +59,7 @@ export function StateFrame(props: TStateFrameProps) {
     <div
       role={role}
       className={cn(
-        "flex min-h-80 flex-col items-center justify-center gap-4 px-4 py-10 text-center",
+        "flex min-h-80 flex-col items-center justify-center gap-4 rounded-md bg-canvas px-4 py-10 text-center",
         className,
       )}
     >
@@ -78,7 +78,7 @@ export function StateFrame(props: TStateFrameProps) {
 export function StateIcon(props: { icon: LucideIcon }) {
   const { icon: Icon } = props;
   return (
-    <span className="flex size-14 items-center justify-center rounded-md bg-surface-strong text-ink">
+    <span className="flex size-14 items-center justify-center rounded-md bg-primary-soft text-primary-text">
       <Icon className="size-6" aria-hidden="true" />
     </span>
   );

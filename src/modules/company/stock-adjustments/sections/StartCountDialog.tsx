@@ -1,13 +1,13 @@
 import { type FormEvent, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { MultipageModal } from "@/components/reusable-components/modal/multipage-modal/MultipageModal";
+import { useMultipageModalSelector } from "@/components/reusable-components/modal/multipage-modal/provider/MultipageModalContext";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+  MODAL_KEYS,
+  successErrorModalPages,
+} from "@/components/reusable-components/modal/multipage-modal/variations/successError";
+import { ChoiceCard } from "@/components/form/ChoiceCard";
+import { useStartStockCount } from "../services/stock-counts.service.hooks";
 import { FieldError } from "@/components/ui/field-error";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
@@ -23,41 +23,48 @@ import {
   type TStartCountValues,
 } from "../stock-counts.types";
 
-type TStartCountDialogProps = {
-  open: boolean;
+export function StartCountDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+  return (
+    <MultipageModal open={open} onOpenChange={(next) => !next && onClose()} initialPageId="start">
+      <MultipageModal.Page
+        id="start"
+        title="Start a count"
+        description="The counter will not see the expected number"
+      >
+        <StartQuestion />
+      </MultipageModal.Page>
+      {successErrorModalPages()}
+    </MultipageModal>
+  );
+}
+function StartQuestion() {
+  const mutation = useStartStockCount();
+  const { goTo, requestClose } = useMultipageModalSelector();
+  const [error, setError] = useState("");
+  return (
+    <StartCountForm
+      saving={mutation.isPending}
+      serverError={error}
+      onCancel={requestClose}
+      onSave={(values) =>
+        mutation.mutate(values, {
+          onSuccess: () =>
+            goTo(MODAL_KEYS.success, {
+              title: "Count started",
+              message: "The counter sees it in their list.",
+            }),
+          onError: (e) => setError(e.message),
+        })
+      }
+    />
+  );
+}
+type TErrors = { warehouse?: string; scopeRef?: string; counter?: string };
+
+type TStartCountFormProps = {
   saving: boolean;
   serverError: string;
   onSave: (values: TStartCountValues) => void;
-  onClose: () => void;
-};
-
-export function StartCountDialog(props: TStartCountDialogProps) {
-  const { open, saving, serverError, onSave, onClose } = props;
-
-  return (
-    <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
-      <DialogContent className="max-w-lg">
-        <DialogHeader>
-          <DialogTitle>Start a count</DialogTitle>
-          <DialogDescription>
-            Choose what to count and who counts it. The counter will not see the system&apos;s
-            figure.
-          </DialogDescription>
-        </DialogHeader>
-        <StartCountForm
-          saving={saving}
-          serverError={serverError}
-          onSave={onSave}
-          onCancel={onClose}
-        />
-      </DialogContent>
-    </Dialog>
-  );
-}
-
-type TErrors = { warehouse?: string; scopeRef?: string; counter?: string };
-
-type TStartCountFormProps = Pick<TStartCountDialogProps, "saving" | "serverError" | "onSave"> & {
   onCancel: () => void;
 };
 
@@ -91,81 +98,84 @@ function StartCountForm(props: TStartCountFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-      <div className="flex flex-col gap-1">
-        <Label htmlFor="count-warehouse">Warehouse</Label>
-        <Select
-          id="count-warehouse"
-          value={warehouseId}
-          aria-invalid={errors.warehouse ? true : undefined}
-          onChange={(event) => {
-            setWarehouseId(event.target.value);
-            setScopeRefId("");
-          }}
-        >
-          <option value="">Choose a warehouse</option>
-          {(warehousesQuery.data ?? []).map((warehouse) => (
-            <option key={warehouse.id} value={warehouse.id}>
-              {warehouse.name}
-            </option>
-          ))}
-        </Select>
-        <FieldError>{errors.warehouse}</FieldError>
-      </div>
-      <div className="flex flex-col gap-1">
-        <Label htmlFor="count-scope">What to count</Label>
-        <Select
-          id="count-scope"
-          value={scopeType}
-          onChange={(event) => {
-            setScopeType(event.target.value as TCountScopeType);
-            setScopeRefId("");
-          }}
-        >
-          {countScopeTypes.map((type) => (
-            <option key={type} value={type}>
-              {scopeLabels[type]}
-            </option>
-          ))}
-        </Select>
-      </div>
-      {scopeType !== "WAREHOUSE" && warehouseId && (
-        <ScopePicker
-          // A new warehouse has its own map, so the picker starts again.
-          key={warehouseId}
-          warehouseId={warehouseId}
-          scopeType={scopeType}
-          value={scopeRefId}
-          error={errors.scopeRef}
-          onChange={setScopeRefId}
-        />
-      )}
-      <div className="flex flex-col gap-1">
-        <Label htmlFor="count-counter">Counter</Label>
-        <Select
-          id="count-counter"
-          value={counterId}
-          aria-invalid={errors.counter ? true : undefined}
-          onChange={(event) => setCounterId(event.target.value)}
-        >
-          <option value="">Choose a staff member</option>
-          {(staffQuery.data ?? []).map((member) => (
-            <option key={member.id} value={member.id}>
-              {member.name}
-            </option>
-          ))}
-        </Select>
-        <FieldError>{errors.counter}</FieldError>
-      </div>
-      <FieldError>{serverError}</FieldError>
-      <DialogFooter>
+    <form onSubmit={handleSubmit} noValidate>
+      <MultipageModal.Body>
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="count-warehouse">Warehouse</Label>
+          <Select
+            id="count-warehouse"
+            value={warehouseId}
+            aria-invalid={errors.warehouse ? true : undefined}
+            onChange={(event) => {
+              setWarehouseId(event.target.value);
+              setScopeRefId("");
+            }}
+          >
+            <option value="">Choose a warehouse</option>
+            {(warehousesQuery.data ?? []).map((warehouse) => (
+              <option key={warehouse.id} value={warehouse.id}>
+                {warehouse.name}
+              </option>
+            ))}
+          </Select>
+          <FieldError>{errors.warehouse}</FieldError>
+        </div>
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="count-scope">What to count</Label>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" id="count-scope">
+            {countScopeTypes.map((type) => (
+              <ChoiceCard
+                key={type}
+                type="radio"
+                name="scope"
+                title={scopeLabels[type]}
+                isChosen={scopeType === type}
+                onChoose={() => {
+                  setScopeType(type);
+                  setScopeRefId("");
+                }}
+              />
+            ))}
+          </div>
+        </div>
+        {scopeType !== "WAREHOUSE" && warehouseId && (
+          <ScopePicker
+            // A new warehouse has its own map, so the picker starts again.
+            key={warehouseId}
+            warehouseId={warehouseId}
+            scopeType={scopeType}
+            value={scopeRefId}
+            error={errors.scopeRef}
+            onChange={setScopeRefId}
+          />
+        )}
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="count-counter">Counter</Label>
+          <Select
+            id="count-counter"
+            value={counterId}
+            aria-invalid={errors.counter ? true : undefined}
+            onChange={(event) => setCounterId(event.target.value)}
+          >
+            <option value="">Choose a staff member</option>
+            {(staffQuery.data ?? []).map((member) => (
+              <option key={member.id} value={member.id}>
+                {member.name}
+              </option>
+            ))}
+          </Select>
+          <FieldError>{errors.counter}</FieldError>
+        </div>
+        <FieldError>{serverError}</FieldError>
+      </MultipageModal.Body>
+      <MultipageModal.Footer>
         <Button variant="secondary" onClick={onCancel}>
           Cancel
         </Button>
         <Button type="submit" disabled={saving}>
           Start count
         </Button>
-      </DialogFooter>
+      </MultipageModal.Footer>
     </form>
   );
 }

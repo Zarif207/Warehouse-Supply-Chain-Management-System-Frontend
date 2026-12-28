@@ -1,12 +1,6 @@
 import { z } from "zod";
-import { env } from "@/configs/env_config";
 import { apiClient } from "@/lib/apiClient";
-import { loadMock } from "@/lib/mockAdapter";
 import type { TApiResult, TOffsetMeta } from "@/types/api/envelope";
-import {
-  supplierPayablesSchema,
-  type TSupplierPayables,
-} from "../../company/suppliers/suppliers.types";
 import {
   portalDashboardSchema,
   portalOrderSchema,
@@ -51,17 +45,6 @@ export async function getPortalDashboard(signal?: AbortSignal): Promise<TPortalD
     await apiClient<TPortalDashboard>("/portal/dashboard", {
       signal,
       schema: portalDashboardSchema,
-    })
-  ).data;
-}
-
-// Screen 18.6 comes later: the backend has no endpoint for it yet.
-export async function getPortalPayables(signal?: AbortSignal): Promise<TSupplierPayables> {
-  if (env.apiMocks) return (await loadMock<TSupplierPayables>("portal.payables")).data;
-  return (
-    await apiClient<TSupplierPayables>("/portal/payables", {
-      signal,
-      schema: supplierPayablesSchema,
     })
   ).data;
 }

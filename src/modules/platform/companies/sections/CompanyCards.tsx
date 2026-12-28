@@ -1,6 +1,7 @@
 import { Avatar } from "@/components/Avatar";
 import { Panel } from "@/components/Panel";
-import { ProgressBar } from "@/components/ProgressBar";
+import { UserRound, Warehouse } from "lucide-react";
+import { cn } from "@/lib/cn";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -22,12 +23,12 @@ type TCompanyCardsProps = {
   companies: TCompany[];
   // Undefined while the plans are not known: the prices are left out.
   plans?: TPlatformPlan[];
-  // Suspend or activate was pressed; the section asks first.
-  onChangeStatus: (company: TCompany) => void;
+  // Open the company facts.
+  onOpen: (company: TCompany) => void;
 };
 
 export function CompanyCards(props: TCompanyCardsProps) {
-  const { companies, plans, onChangeStatus } = props;
+  const { companies, plans, onOpen } = props;
 
   return (
     <ul className={grid} aria-label="Companies">
@@ -36,7 +37,7 @@ export function CompanyCards(props: TCompanyCardsProps) {
           <CompanyCard
             company={company}
             price={plans?.find((plan) => plan.code === company.plan?.code)?.monthlyPrice}
-            onChangeStatus={onChangeStatus}
+            onOpen={onOpen}
           />
         </li>
       ))}
@@ -48,16 +49,15 @@ type TCompanyCardProps = {
   company: TCompany;
   // Monthly price of the plan. Undefined on a trial, or while the plans are not known.
   price?: string;
-  onChangeStatus: (company: TCompany) => void;
+  onOpen: (company: TCompany) => void;
 };
 
 function CompanyCard(props: TCompanyCardProps) {
-  const { company, price, onChangeStatus } = props;
-  const isSuspended = company.status === "SUSPENDED";
+  const { company, price, onOpen } = props;
   const note = describeSubscription(company);
 
   return (
-    <Panel className="flex h-full flex-col gap-5 p-5">
+    <Panel className="flex h-full flex-col gap-5 p-5 shadow-card">
       <div className="flex items-start gap-3">
         <Avatar name={company.name} className="size-11" />
         <div className="flex min-w-0 flex-1 flex-col">
@@ -87,7 +87,7 @@ function CompanyCard(props: TCompanyCardProps) {
           companyName={company.name}
         />
         <Usage
-          label="Users"
+          label="People"
           used={company.usersUsed}
           limit={company.usersLimit}
           companyName={company.name}
@@ -100,11 +100,11 @@ function CompanyCard(props: TCompanyCardProps) {
         </span>
         <BaseButton
           size="sm"
-          variant={isSuspended ? "primary" : "secondary"}
-          aria-label={`${isSuspended ? "Activate" : "Suspend"} ${company.name}`}
-          onClick={() => onChangeStatus(company)}
+          variant="secondary"
+          aria-label={`Open ${company.name}`}
+          onClick={() => onOpen(company)}
         >
-          {isSuspended ? "Activate" : "Suspend"}
+          Open company
         </BaseButton>
       </div>
     </Panel>
@@ -124,7 +124,27 @@ function Usage(props: TUsageProps) {
           {used} / {limit}
         </span>
       </p>
-      <ProgressBar value={used} max={limit} label={`${label} used by ${companyName}`} />
+      <div
+        className="flex flex-wrap gap-1"
+        aria-label={`${label} used by ${companyName}: ${used} of ${limit}`}
+      >
+        {Array.from({ length: Math.min(limit, 30) }, (_, index) => {
+          const Icon = label === "Warehouses" ? Warehouse : UserRound;
+          return (
+            <Icon
+              key={index}
+              className={cn(
+                "size-4",
+                index < used ? "fill-primary-soft text-primary-text" : "text-hairline",
+              )}
+              aria-hidden="true"
+            />
+          );
+        })}
+        <ShowIf condition={limit > 30}>
+          <span className="text-caption-sm text-muted">+{limit - 30}</span>
+        </ShowIf>
+      </div>
     </div>
   );
 }
@@ -132,7 +152,7 @@ function Usage(props: TUsageProps) {
 export function CompanyCardsSkeleton() {
   return (
     <div className={grid} aria-busy="true" aria-label="Loading companies">
-      {[0, 1, 2, 3].map((key) => (
+      {[0, 1, 2, 3, 4, 5].map((key) => (
         <Panel key={key} className="flex flex-col gap-5 p-5">
           <div className="flex items-center gap-3">
             <Skeleton className="size-11 rounded-full" />

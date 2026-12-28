@@ -1,7 +1,12 @@
 "use client";
 
-import { ClipboardList, PackageCheck } from "lucide-react";
+import { Check, ClipboardList } from "lucide-react";
 import { Suspense, use } from "react";
+import { PackArt } from "@/components/art/PackArt";
+import { ProductTile } from "@/components/art/ProductTile";
+import { cn } from "@/lib/cn";
+import { packKindOf, toneOf } from "@/lib/packArt";
+import { StopList } from "./sections/StopList";
 import { EmptyState } from "@/components/EmptyState";
 import { Link } from "@/components/navigation/Link";
 import { PageHeader } from "@/components/PageHeader";
@@ -144,19 +149,74 @@ function PickOrderBody(props: TPickOrderBodyProps) {
   }
 
   if (stops.every((stop) => stop.remaining === 0)) {
+    const total = stops.reduce((sum, stop) => sum + stop.quantity, 0);
     return (
-      <Panel>
-        <EmptyState
-          icon={PackageCheck}
-          title="Everything is picked."
-          description="Put the goods into the box and count them once more."
-          action={
-            <Button asChild size="lg" className="w-full sm:w-auto">
+      <div className="grid gap-4 lg:grid-cols-4">
+        <StopList title="The walk" stops={stops} currentKey="" onChoose={() => {}} />
+        <Panel className="flex min-h-96 flex-col overflow-hidden lg:col-span-3">
+          <div className="bg-primary text-on-primary">
+            <div className="flex items-end justify-between p-6">
+              <div>
+                <p className="font-semibold">Everything is picked</p>
+                <p className="text-display-xl">
+                  {total} <span className="text-body-md">of {total} pieces</span>
+                </p>
+              </div>
+              <div className="hidden rounded-md bg-pack-brown p-3 sm:flex">
+                {stops.slice(0, 3).map((stop) => (
+                  <PackArt
+                    key={stop.key}
+                    kind={packKindOf(stop.product.name)}
+                    className="size-12 text-canvas"
+                  />
+                ))}
+              </div>
+            </div>
+            <div className="road h-4" />
+          </div>
+          <div className="flex-1 p-5">
+            <h2 className="text-title-md">Put the goods into the box and count them once more</h2>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              {stops.map((stop) => (
+                <div key={stop.key} className="rounded-md bg-surface-soft p-4">
+                  <div className="flex items-center gap-3">
+                    <ProductTile name={stop.product.name} className="size-12" />
+                    <div className="flex-1">
+                      <p className="font-semibold">{stop.product.name}</p>
+                      <p className="text-caption-sm text-muted">
+                        From shelf {stop.shelf.code}
+                        {stop.batchNumber ? `, batch ${stop.batchNumber}` : ""}
+                      </p>
+                    </div>
+                    <strong className="text-display-md">{stop.quantity}</strong>
+                  </div>
+                  <div className="my-3 flex flex-wrap">
+                    {Array.from({ length: Math.min(stop.quantity, 32) }, (_, index) => (
+                      <PackArt
+                        key={index}
+                        kind={packKindOf(stop.product.name)}
+                        className={cn("size-6", toneOf(stop.product.name).art)}
+                      />
+                    ))}
+                    {stop.quantity > 32 ? (
+                      <span className="text-muted">+{stop.quantity - 32}</span>
+                    ) : null}
+                  </div>
+                  <p className="flex items-center gap-2 text-body-sm text-success">
+                    <Check className="size-4" />
+                    All {stop.quantity} taken
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="flex justify-end p-5">
+            <BaseButton asChild size="lg">
               <Link href={`${base}/${salesOrderId}/pack`}>Pack the order</Link>
-            </Button>
-          }
-        />
-      </Panel>
+            </BaseButton>
+          </div>
+        </Panel>
+      </div>
     );
   }
 

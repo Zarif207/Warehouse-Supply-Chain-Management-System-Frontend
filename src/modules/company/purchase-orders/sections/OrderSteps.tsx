@@ -61,7 +61,7 @@ export function OrderSteps(props: { order: TPurchaseOrderDetail }) {
             <span
               className={cn(
                 "flex size-7 shrink-0 items-center justify-center rounded-full text-caption-sm font-semibold",
-                step.state === "done" && "bg-ink text-canvas",
+                step.state === "done" && "bg-primary-soft text-primary-text",
                 step.state === "current" && "bg-primary text-on-primary",
                 step.state === "stopped" && "bg-error-strong text-canvas",
                 step.state === "open" && "border border-border-strong text-muted",
@@ -89,7 +89,7 @@ export function OrderSteps(props: { order: TPurchaseOrderDetail }) {
                 aria-hidden="true"
                 className={cn(
                   "h-0.5 min-w-4 flex-1 rounded-full",
-                  step.state === "done" ? "bg-ink" : "bg-hairline",
+                  step.state === "done" ? "bg-primary/40" : "bg-hairline",
                 )}
               />
             ) : null}

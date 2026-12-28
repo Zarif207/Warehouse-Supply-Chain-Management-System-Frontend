@@ -97,7 +97,7 @@ function NewProductForm(props: { onAddAnother: () => void }) {
     <form onSubmit={submit} noValidate className="flex flex-1 flex-col">
       <Drawer.Body>
         <FormError message={form.formError} />
-        <div className="flex items-start gap-4">
+        <div className="flex items-start gap-4 rounded-md bg-surface-soft p-3">
           <span
             className={cn(
               "flex size-24 shrink-0 items-center justify-center rounded-md",
@@ -108,6 +108,7 @@ function NewProductForm(props: { onAddAnother: () => void }) {
             <PackArt kind={packKindOf(values.name, categoryName)} className="size-16" />
           </span>
           <TextField
+            placeholder="Mango juice 250 ml"
             label="Name"
             className="flex-1"
             value={values.name}
@@ -127,6 +128,7 @@ function NewProductForm(props: { onAddAnother: () => void }) {
             autoComplete="off"
           />
           <TextField
+            placeholder="24"
             label="Pieces in a carton"
             inputMode="numeric"
             value={values.cartonSize}
@@ -136,6 +138,7 @@ function NewProductForm(props: { onAddAnother: () => void }) {
         </FieldRow>
         <FieldRow className="grid-cols-2">
           <TextField
+            placeholder="18"
             label="Buying price"
             unit="BDT"
             inputMode="decimal"
@@ -144,6 +147,7 @@ function NewProductForm(props: { onAddAnother: () => void }) {
             onChange={(value) => form.set("buyingPrice", value)}
           />
           <TextField
+            placeholder="25"
             label="Selling price"
             unit="BDT"
             inputMode="decimal"
@@ -188,6 +192,7 @@ function NewProductForm(props: { onAddAnother: () => void }) {
         </ShowIf>
         <FieldRow>
           <TextField
+            placeholder="8901234567890"
             label="Barcode"
             isOptional
             icon={Barcode}
@@ -197,6 +202,7 @@ function NewProductForm(props: { onAddAnother: () => void }) {
             autoComplete="off"
           />
           <TextField
+            placeholder="100"
             label="Order again at"
             unitAfter="pieces"
             inputMode="numeric"
@@ -289,6 +295,7 @@ function CategoryField(props: TCategoryFieldProps) {
         ) : (
           <div className="flex flex-col gap-2 p-1">
             <TextField
+              placeholder="Drinks"
               label="New category"
               value={name}
               error={create.isError ? create.error.message : undefined}

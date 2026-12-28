@@ -3,7 +3,7 @@ import { getBatchLabel, getBatchVariant } from "./batch-status";
 import type { TBatch } from "./batches.types";
 
 type TBatchStatusBadgeProps = {
-  batch: Pick<TBatch, "status" | "isExpired" | "isExpiringSoon">;
+  batch: Pick<TBatch, "status" | "isExpired" | "isExpiringSoon" | "expiryDate">;
 };
 
 export function BatchStatusBadge(props: TBatchStatusBadgeProps) {

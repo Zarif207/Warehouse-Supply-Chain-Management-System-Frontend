@@ -9,6 +9,8 @@ type TShopArtProps = {
   awning: string;
   // Up to three products in the window.
   goods?: TArtProduct[];
+  // The shutter is down over the window and the door.
+  isClosed?: boolean;
   className?: string;
 };
 
@@ -17,7 +19,7 @@ const sideRoom = [0, 24, 12, 0];
 
 // A small shop with an awning and goods in its window. The name stands beside it, not on it.
 export function ShopArt(props: TShopArtProps) {
-  const { awning, goods = [], className } = props;
+  const { awning, goods = [], isClosed = false, className } = props;
   const shown = goods.slice(0, 3);
 
   return (
@@ -39,6 +41,14 @@ export function ShopArt(props: TShopArtProps) {
           />
         </svg>
       ))}
+      {isClosed ? (
+        <g>
+          <rect x="18" y="50" width="114" height="54" className="fill-surface-strong" />
+          {[58, 68, 78, 88, 98].map((y) => (
+            <rect key={y} x="18" y={y} width="114" height="3" className="fill-muted-soft" />
+          ))}
+        </g>
+      ) : null}
       <g fill="currentColor" className={awning}>
         {stripes.map((index) => {
           const left = index * 30;

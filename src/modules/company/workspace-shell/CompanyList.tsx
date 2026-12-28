@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, LoaderCircle, LogOut, Plus, Search } from "lucide-react";
+import { Check, ClipboardList, LoaderCircle, LogOut, Plus, Search, Settings } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Link } from "@/components/navigation/Link";
@@ -17,7 +17,7 @@ const SEARCH_FROM = 8;
 
 // The company menu (2.6): every membership, the companies a supplier serves, and the two actions.
 export function CompanyList() {
-  const { me, activeCompany } = useWorkspaceSession();
+  const { me, activeCompany, role } = useWorkspaceSession();
   const switcher = useCompanySwitch();
   const signOut = useSignOut();
   const [word, setWord] = useState("");
@@ -69,7 +69,7 @@ export function CompanyList() {
                 onClick={() => choose(membership)}
                 className={cn(
                   "flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-sm px-3 py-2 text-left hover:bg-surface-soft disabled:cursor-not-allowed disabled:opacity-60",
-                  isCurrent && "bg-surface-strong",
+                  isCurrent && "bg-primary-soft text-primary-text",
                 )}
               >
                 <Letters name={name} />
@@ -84,7 +84,9 @@ export function CompanyList() {
                 {isBusy ? (
                   <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
                 ) : null}
-                {isCurrent ? <Check className="size-4 shrink-0" aria-hidden="true" /> : null}
+                {isCurrent ? (
+                  <Check className="size-4 shrink-0 text-primary-text" aria-hidden="true" />
+                ) : null}
               </button>
             </li>
           );
@@ -112,6 +114,18 @@ export function CompanyList() {
       ) : null}
 
       <div className="mt-2 flex flex-col gap-1 border-t border-hairline-soft pt-2">
+        {role === "owner" && (
+          <Link href={`/workspace/${activeCompany.slug}/settings`} className={actionRow}>
+            <Settings className="size-4" aria-hidden="true" />
+            Company settings
+          </Link>
+        )}
+        {role !== "staff" && (
+          <Link href={`/workspace/${activeCompany.slug}/opening-balances`} className={actionRow}>
+            <ClipboardList className="size-4" aria-hidden="true" />
+            Opening stock and dues
+          </Link>
+        )}
         <Link href="/register-company?new=1" prefetch={false} className={actionRow}>
           <Plus className="size-4" aria-hidden="true" />
           Start your own company

@@ -65,7 +65,7 @@ function DetailsContent(props: TWarehouseDetailsHomeLayoutProps) {
           <ErrorState error={warehouseQuery.error} onRetry={() => warehouseQuery.refetch()} />
         </Panel>
       ) : warehouse ? (
-        <WarehouseBanner warehouse={warehouse} base={base} />
+        <WarehouseBanner warehouse={warehouse} base={base} map={mapQuery.data} />
       ) : (
         <WarehouseBannerSkeleton />
       )}

@@ -32,12 +32,14 @@ type TProductShelfProps = TLineActions & {
   sold: TShelfProduct[];
   isStockPending: boolean;
   warehouseId: string;
+  warehouseName: string;
   lines: TReadLine[];
   onAdd: (product: TShelfProduct) => void;
 };
 
 export function ProductShelf(props: TProductShelfProps) {
-  const { supplier, sold, isStockPending, warehouseId, lines, onAdd, onLine, onRemove } = props;
+  const { supplier, sold, isStockPending, warehouseId, warehouseName, lines } = props;
+  const { onAdd, onLine, onRemove } = props;
   const [term, setTerm] = useState("");
   const sellsNothing = supplier.data !== undefined && sold.length === 0;
   // A supplier without products: any product of the company can be ordered from them.
@@ -66,8 +68,8 @@ export function ProductShelf(props: TProductShelfProps) {
   const name = supplier.data?.name ?? "the supplier";
 
   return (
-    <section aria-label="Products" className="flex flex-col gap-4">
-      <Panel className="flex flex-col gap-3 px-4 py-4 sm:px-6 md:flex-row md:items-center md:justify-between">
+    <Panel className="flex flex-col gap-4 p-4" aria-label="Products">
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div className="min-w-0">
           <h2 className="text-title-md">What {name} sells to you</h2>
           <ShowIf condition={sellsNothing}>
@@ -77,7 +79,7 @@ export function ProductShelf(props: TProductShelfProps) {
           </ShowIf>
         </div>
         <SearchField value={term} onSearch={setTerm} placeholder="Search" className="md:w-64" />
-      </Panel>
+      </div>
       <CustomSuspense isLoading={isLoading} fallback={<ShelfSkeleton />}>
         <NoResultFoundWrapper
           data={found}
@@ -90,11 +92,12 @@ export function ProductShelf(props: TProductShelfProps) {
             </Panel>
           }
         >
-          <ul className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {found.map((product) => (
               <li key={product.id}>
                 <ProductCard
                   product={product}
+                  warehouseName={warehouseName}
                   line={lines.find((line) => line.productId === product.id)}
                   onAdd={onAdd}
                   onLine={onLine}
@@ -105,37 +108,54 @@ export function ProductShelf(props: TProductShelfProps) {
           </ul>
         </NoResultFoundWrapper>
       </CustomSuspense>
-    </section>
+    </Panel>
   );
 }
 
 type TProductCardProps = TLineActions & {
   product: TShelfProduct;
+  warehouseName: string;
   line?: TReadLine;
   onAdd: (product: TShelfProduct) => void;
 };
 
 function ProductCard(props: TProductCardProps) {
-  const { product, line, onAdd, onLine, onRemove } = props;
+  const { product, warehouseName, line, onAdd, onLine, onRemove } = props;
   const { available, buyingPrice } = product;
   const tone = toneOf(product.name);
   const isOut = available !== undefined && available <= 0;
-  const stock =
-    available === undefined ? "" : isOut ? "None left" : `${formatCount(available)} free`;
+  const isCounted = available !== undefined && !isOut;
+  const stock = isCounted ? formatCount(available) : isOut ? "None left" : "Stock unknown";
   const price = buyingPrice ? formatMoney(buyingPrice) : "";
 
   return (
     <article
       aria-label={product.name}
       className={cn(
-        "flex h-full flex-col overflow-hidden rounded-md border bg-canvas",
-        line ? "border-ink ring-1 ring-ink" : "border-hairline",
+        "flex h-full flex-col overflow-hidden rounded-md shadow-card",
+        line ? "bg-primary-soft" : "bg-canvas",
       )}
     >
-      <div className={cn("flex h-28 items-center justify-center sm:h-32", tone.ground)}>
-        <PackArt kind={packKindOf(product.name)} className={cn("size-16", tone.art)} />
+      <div
+        className={cn("flex h-52 flex-col justify-end gap-5 px-4 pb-5 xl:h-80", tone.ground)}
+        aria-hidden="true"
+      >
+        {[4, 3].map((count) => (
+          <div
+            key={count}
+            className="flex items-end justify-around pb-2 relative after:absolute after:inset-x-0 after:bottom-0 after:h-1.5 after:rounded-full after:bg-white pb-1"
+          >
+            {Array.from({ length: count }, (_, index) => (
+              <PackArt
+                key={index}
+                kind={packKindOf(product.name)}
+                className={cn(count === 3 && index === 1 ? "size-16" : "size-10", tone.art)}
+              />
+            ))}
+          </div>
+        ))}
       </div>
-      <div className="flex flex-1 flex-col justify-between gap-3 p-3 sm:p-4">
+      <div className="flex min-h-52 flex-1 flex-col justify-between gap-3 p-3 sm:p-4">
         <div>
           <h3 className="text-title-sm font-semibold break-words">{product.name}</h3>
           <p
@@ -144,7 +164,13 @@ function ProductCard(props: TProductCardProps) {
               isOut ? "font-semibold text-error-strong" : "text-muted",
             )}
           >
-            {[stock, price].filter(Boolean).join(", ")}
+            {price ? `${price} each` : "Price not set"}
+          </p>
+          <p className="flex flex-wrap items-baseline gap-x-2 py-5">
+            <span className="text-display-md">{stock}</span>
+            <ShowIf condition={isCounted}>
+              <span className="text-body-sm text-muted">free in {warehouseName}</span>
+            </ShowIf>
           </p>
         </div>
         {line ? (
@@ -200,6 +226,7 @@ function Quantity(props: TLineActions & { line: TReadLine }) {
           <Minus className="size-4" aria-hidden="true" />
         </button>
         <input
+          placeholder="0"
           inputMode="numeric"
           aria-label={`${isCartons ? "Cartons" : "Pieces"} of ${name}`}
           value={quantity}
@@ -237,7 +264,7 @@ function Quantity(props: TLineActions & { line: TReadLine }) {
 function ShelfSkeleton() {
   return (
     <div
-      className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3"
+      className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3"
       aria-busy="true"
       aria-label="Loading products"
     >

@@ -1,3 +1,4 @@
+import { CameraOff, ScanBarcode } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { cn } from "@/lib/cn";
@@ -18,9 +19,13 @@ const corners = [
 ];
 
 // The camera of "Scan a product": it starts with the panel and stops after one code.
-export function CameraView(props: { onCode: (code: string) => void }) {
-  const { onCode } = props;
-  const [isOn, setOn] = useState(true);
+export function CameraView(props: {
+  onCode: (code: string) => void;
+  startOn?: boolean;
+  fullWidth?: boolean;
+}) {
+  const { onCode, startOn = true, fullWidth = false } = props;
+  const [isOn, setOn] = useState(startOn);
   const [message, setMessage] = useState("");
   const videoRef = useRef<HTMLVideoElement>(null);
   // The camera must not restart when the caller's function changes.
@@ -79,7 +84,12 @@ export function CameraView(props: { onCode: (code: string) => void }) {
 
   return (
     <div className="flex flex-col items-start gap-3">
-      <div className="relative flex h-80 w-full items-center justify-center overflow-hidden rounded-md bg-primary-soft">
+      <div
+        className={cn(
+          "relative flex h-80 w-full items-center justify-center overflow-hidden rounded-md bg-primary-soft",
+          fullWidth && "sm:h-92",
+        )}
+      >
         {isRunning ? (
           <video
             ref={videoRef}
@@ -88,6 +98,12 @@ export function CameraView(props: { onCode: (code: string) => void }) {
             aria-label="Camera view"
             className="absolute inset-0 size-full object-cover"
           />
+        ) : fullWidth && message ? (
+          <div className="flex flex-col items-center gap-3 p-6 text-center">
+            <CameraOff className="size-20 text-muted" />
+            <p className="text-title-md">The camera did not start</p>
+            <p className="text-body-sm text-muted">Type the code instead.</p>
+          </div>
         ) : (
           <div className="rounded-md bg-canvas px-6 pt-5 pb-3">
             <ScannerArt className="w-64 max-w-full" />
@@ -104,11 +120,13 @@ export function CameraView(props: { onCode: (code: string) => void }) {
       {isSupported ? (
         <BaseButton
           variant="secondary"
+          className={cn(fullWidth && "w-full")}
           onClick={() => {
             setMessage("");
             setOn((current) => !current);
           }}
         >
+          {fullWidth ? <ScanBarcode /> : null}
           {isOn ? "Stop the camera" : "Scan with the camera"}
         </BaseButton>
       ) : (
@@ -116,7 +134,7 @@ export function CameraView(props: { onCode: (code: string) => void }) {
           This browser cannot read barcodes with the camera. Type the code instead.
         </p>
       )}
-      {message ? (
+      {message && !fullWidth ? (
         <p role="alert" className="text-body-sm text-error-strong">
           {message}
         </p>

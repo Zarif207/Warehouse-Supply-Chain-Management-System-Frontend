@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { toast } from "sonner";
+import {
+  MODAL_KEYS,
+  successErrorModalPages,
+} from "@/components/reusable-components/modal/multipage-modal/variations/successError";
 import { FormError } from "@/components/form/FormField";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { MultipageModal } from "@/components/reusable-components/modal/multipage-modal/MultipageModal";
@@ -27,13 +30,14 @@ export function CancelOrderModal(props: TCancelOrderModalProps) {
       <MultipageModal.Page id="ask" title={`Cancel ${order.soNumber}?`} size="sm">
         <AskPage order={order} />
       </MultipageModal.Page>
+      {successErrorModalPages()}
     </MultipageModal>
   );
 }
 
 function AskPage(props: { order: TSalesOrderDetail }) {
   const { order } = props;
-  const { close } = useMultipageModalSelector();
+  const { close, goTo } = useMultipageModalSelector();
   const command = useSalesOrderCommand(order.id);
   const [reason, setReason] = useState("");
   const [isMissing, setMissing] = useState(false);
@@ -44,8 +48,10 @@ function AskPage(props: { order: TSalesOrderDetail }) {
     if (!reason.trim()) return setMissing(true);
     try {
       await command.mutateAsync({ command: "cancel", reason: reason.trim() });
-      toast.success(`${order.soNumber} is cancelled.`);
-      close();
+      goTo(MODAL_KEYS.success, {
+        title: `${order.soNumber} is cancelled`,
+        message: "The cancelled order cannot be opened again.",
+      });
     } catch (failure) {
       setError(isApiError(failure) ? failure.message : "Nothing changed. Please try again.");
     }
@@ -63,6 +69,7 @@ function AskPage(props: { order: TSalesOrderDetail }) {
             Why is it cancelled?
           </Label>
           <Textarea
+            placeholder="The shop no longer wants it"
             id="cancel-reason"
             value={reason}
             maxLength={500}

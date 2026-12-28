@@ -1,14 +1,15 @@
 "use client";
 
-import { Check, TriangleAlert, X } from "lucide-react";
+import { Check, TriangleAlert } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
-import { Avatar } from "@/components/Avatar";
-import { EmptyState } from "@/components/EmptyState";
+import { ShopArt } from "@/components/art/ShopArt";
+import { TruckMark } from "@/components/art/TruckMark";
+import { PageHeader } from "@/components/PageHeader";
+import { formatCount } from "@/lib/formatNumber";
 import { ErrorState } from "@/components/ErrorState";
 import { FormError } from "@/components/form/FormField";
-import { Link } from "@/components/navigation/Link";
 import { Panel } from "@/components/Panel";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
@@ -28,7 +29,6 @@ import {
   readLine,
   type TDiscount,
   type TPadLine,
-  type TPadRow,
 } from "../order-pad";
 import type { TOrderShop, TProductLookup, TSalesOrderFormValues } from "../sales-orders.types";
 import {
@@ -40,9 +40,8 @@ import {
 import { DeliveryDrawer } from "./DeliveryDrawer";
 import { NumberPad } from "./NumberPad";
 import { OrderLines } from "./OrderLines";
-import { PadProduct } from "./PadProduct";
 import { ProductGrid } from "./ProductGrid";
-import { ShopDrawer } from "./ShopDrawer";
+import { ShopDrawer, ShopList } from "./ShopDrawer";
 
 type TOrderPadProps = {
   base: string;
@@ -50,7 +49,7 @@ type TOrderPadProps = {
   initialProductId: string;
 };
 
-type TPanel = "shop" | "delivery" | "lines" | null;
+type TPanel = "shop" | "delivery" | "number" | null;
 
 export function OrderPad(props: TOrderPadProps) {
   const { base, initialShopId, initialProductId } = props;
@@ -66,8 +65,7 @@ export function OrderPad(props: TOrderPadProps) {
   const [activeId, setActiveId] = useState(initialProductId);
   // Products found by searching, which the first page of the list may not hold.
   const [picked, setPicked] = useState<Record<string, TProductLookup>>({});
-  const [isGrid, setGrid] = useState(false);
-  const [panel, setPanel] = useState<TPanel>(initialShopId ? null : "shop");
+  const [panel, setPanel] = useState<TPanel>(null);
   const [chosenWarehouse, setChosenWarehouse] = useState("");
   const [wanted, setWanted] = useState(() => addDays(todayInDhaka(), 1));
   const [discount, setDiscount] = useState<TDiscount>({ type: "AMOUNT", value: "" });
@@ -109,8 +107,7 @@ export function OrderPad(props: TOrderPadProps) {
     changeLines((current) => current.filter((line) => line.productId !== productId));
   const select = (productId: string) => {
     setActiveId(productId);
-    setGrid(false);
-    setPanel(null);
+    setPanel("number");
   };
   const setPieces = (product: TProductLookup, pieces: number) => {
     if (pieces < 1) return remove(product.id);
@@ -177,13 +174,6 @@ export function OrderPad(props: TOrderPadProps) {
     );
   };
 
-  const delivery = [
-    wanted ? `Bring it on ${formatWeekday(wanted)}` : "No day asked",
-    isManager && discount.value && !reduced.error ? `${formatMoney(reduced.amount)} off` : "",
-  ]
-    .filter(Boolean)
-    .join(". ");
-
   const saveArea = (
     <>
       <p className="mt-auto text-center text-body-sm text-muted">
@@ -194,12 +184,7 @@ export function OrderPad(props: TOrderPadProps) {
           {discount.value ? "Change the discount" : "Add a discount"}
         </BaseButton>
       </ShowIf>
-      <ShowIf condition={rows.length > 1 || (!!discount.value && !reduced.error)}>
-        <p className="flex items-center justify-between text-title-md">
-          <span>Total</span>
-          <span className="tabular-nums">{formatMoney(reduced.total)}</span>
-        </p>
-      </ShowIf>
+
       <CreditLine shop={shop} total={reduced.total} />
       <FormError message={formError} />
       {/* The button stays in reach on a phone while the keypad scrolls. */}
@@ -218,15 +203,12 @@ export function OrderPad(props: TOrderPadProps) {
   const failed = shopQuery.error ?? lookup.error;
 
   return (
-    <div className="flex flex-col gap-4 max-md:fixed max-md:inset-0 max-md:z-45 max-md:overflow-y-auto max-md:bg-surface-soft max-md:p-4">
-      <h1 className="sr-only">New order</h1>
-      <Link
-        href={`${base}/sales-orders`}
-        className="flex h-10 w-fit shrink-0 items-center gap-2 text-title-sm font-semibold md:hidden"
-      >
-        <X className="size-5" aria-hidden="true" />
-        Close the order
-      </Link>
+    // On a phone this is a full screen that scrolls: its cards must keep their height, not shrink.
+    <div className="flex flex-col gap-4 max-md:fixed max-md:inset-0 max-md:z-45 max-md:overflow-y-auto max-md:bg-surface-soft max-md:p-4 max-md:*:shrink-0">
+      <PageHeader
+        title="New sales order"
+        crumbs={[{ label: "Sales orders", href: `${base}/sales-orders` }]}
+      />
 
       {failed ? (
         <Panel>
@@ -249,71 +231,86 @@ export function OrderPad(props: TOrderPadProps) {
           <Skeleton className="h-96 rounded-md" />
         </div>
       ) : !shopId ? (
-        <Panel>
-          <EmptyState
-            title="Who is the order for?"
-            description="Choose the shop first."
-            action={<BaseButton onClick={() => setPanel("shop")}>Choose a shop</BaseButton>}
-          />
-        </Panel>
-      ) : isGrid ? (
-        <div className="grid items-start gap-5 lg:grid-cols-3">
-          <ProductGrid
-            warehouseId={warehouseId}
-            rows={rows}
-            onSet={setPieces}
-            onOpen={select}
-            onDone={() => setGrid(false)}
-          />
-          <Panel className="sticky bottom-0 z-10 flex flex-col gap-4 p-4 max-lg:shadow-float sm:p-6 lg:top-24 lg:bottom-auto">
-            <div className="max-lg:hidden">
-              <ShopSummary
-                shop={shop}
-                warehouseName={warehouseName}
-                wanted={wanted}
-                onShop={() => setPanel("shop")}
-                onDelivery={() => setPanel("delivery")}
+        <Panel className="overflow-hidden">
+          <div className="bg-primary text-on-primary">
+            <div className="flex items-center justify-between gap-3 p-8">
+              <div>
+                <p>New order</p>
+                <h2 className="text-3xl font-semibold">Who is it for?</h2>
+                <p className="text-body-sm">Press the shop you are standing in.</p>
+              </div>
+              <TruckMark
+                first="fill-canvas"
+                second="fill-ink"
+                wheel="stroke-ink"
+                className="w-40 sm:w-52"
               />
             </div>
-            <div className="max-lg:hidden">
-              <OrderLines rows={rows} onSelect={select} onRemove={remove} />
-            </div>
-            <p className="flex items-center justify-between gap-3 border-t border-hairline-soft pt-4">
-              <span className="text-title-md">Total</span>
-              <span className="text-display-sm tabular-nums">{formatMoney(reduced.total)}</span>
-            </p>
-            <CreditLine shop={shop} total={reduced.total} />
-            <FormError message={formError} />
-            <BaseButton size="lg" onClick={save} isLoading={create.isPending}>
-              Save order
-            </BaseButton>
-          </Panel>
-        </div>
+            <div className="road h-4" />
+          </div>
+          <div className="p-6">
+            <ShopList
+              isGrid
+              chosenId={shopId}
+              onChoose={(id) => {
+                setShopId(id);
+                setFormError("");
+              }}
+            />
+          </div>
+        </Panel>
       ) : (
-        <div className="grid gap-5 lg:grid-cols-3">
-          <PadProduct
-            shop={shop}
-            delivery={delivery}
-            warehouseName={warehouseName}
-            rows={rows}
-            active={active}
-            onShop={() => setPanel("shop")}
-            onDelivery={() => setPanel("delivery")}
-            onFind={() => setGrid(true)}
-            onSelect={select}
-            onRemove={remove}
-            onLines={() => setPanel("lines")}
-          />
-          <NumberPad
-            key={active?.productId ?? "none"}
-            row={active}
-            isManager={isManager}
-            buyingPrice={buyingPrice.data}
-            onLine={(next) => active && patchLine(active.productId, next)}
-          >
-            {saveArea}
-          </NumberPad>
-        </div>
+        <>
+          <Panel className="p-4">
+            <ShopSummary
+              shop={shop}
+              warehouseName={warehouseName}
+              wanted={wanted}
+              onShop={() => setPanel("shop")}
+              onDelivery={() => setPanel("delivery")}
+            />
+          </Panel>
+          <div className="grid items-stretch gap-4 lg:grid-cols-3">
+            <ProductGrid
+              warehouseId={warehouseId}
+              warehouseName={warehouseName}
+              rows={rows}
+              onSet={setPieces}
+              onOpen={select}
+              onLine={patchLine}
+            />
+            <Panel className="flex flex-col overflow-hidden">
+              <div className="bg-primary text-on-primary">
+                <div className="flex items-center justify-between gap-2 p-5">
+                  <div>
+                    <p>Your order</p>
+                    <p className="text-3xl font-semibold">{formatMoney(reduced.total)}</p>
+                    <p className="text-body-sm">
+                      {rows.length} products,{" "}
+                      {formatCount(rows.reduce((sum, row) => sum + row.pieces, 0))} pieces
+                    </p>
+                  </div>
+                  <TruckMark
+                    first="fill-canvas"
+                    second="fill-ink"
+                    wheel="stroke-ink"
+                    className="w-28"
+                  />
+                </div>
+                <div className="road h-4" />
+              </div>
+              <div className="flex flex-1 flex-col gap-4 p-4">
+                <OrderLines
+                  rows={rows}
+                  onSelect={select}
+                  onRemove={remove}
+                  onPrice={isManager ? (id, price) => patchLine(id, { price }) : undefined}
+                />
+                {saveArea}
+              </div>
+            </Panel>
+          </div>
+        </>
       )}
 
       <ShopDrawer
@@ -341,17 +338,25 @@ export function OrderPad(props: TOrderPadProps) {
         }}
         onClose={() => setPanel(null)}
       />
-      <LinesDrawer
-        isOpen={panel === "lines"}
-        rows={rows}
-        onClose={() => setPanel(null)}
-        onSelect={select}
-        onRemove={remove}
-        onFind={() => {
-          setPanel(null);
-          setGrid(true);
-        }}
-      />
+      <Drawer
+        open={panel === "number"}
+        onOpenChange={(open) => !open && setPanel(null)}
+        initialPageId="number"
+      >
+        <Drawer.Page id="number" title={active?.product.name ?? "Quantity"}>
+          <Drawer.Body>
+            <NumberPad
+              key={active?.productId ?? "none"}
+              row={active}
+              isManager={isManager}
+              buyingPrice={buyingPrice.data}
+              onLine={(next) => active && patchLine(active.productId, next)}
+            >
+              <BaseButton onClick={() => setPanel(null)}>Done</BaseButton>
+            </NumberPad>
+          </Drawer.Body>
+        </Drawer.Page>
+      </Drawer>
     </div>
   );
 }
@@ -390,64 +395,30 @@ function ShopSummary(props: TShopSummaryProps) {
   const name = shop?.name ?? "";
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center gap-3">
-        <Avatar name={name} className={cn("size-12", toneOf(name).ground, toneOf(name).art)} />
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-title-md">{name}</p>
-          <p className="truncate text-body-sm text-muted">{shop?.address ?? shop?.area}</p>
+    <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex min-w-0 flex-1 items-center gap-3">
+        <ShopArt awning={toneOf(name).art} className="w-20" />
+        <div>
+          <p className="text-display-md">{name}</p>
+          <p className="text-body-sm text-muted">{shop?.address ?? shop?.area}</p>
         </div>
-        <BaseButton variant="tertiary" size="sm" onClick={onShop}>
-          Change
+      </div>
+      <div className="flex flex-wrap items-center gap-4">
+        <div>
+          <p className="text-caption-sm text-muted">From</p>
+          <p className="font-semibold">{warehouseName}</p>
+        </div>
+        <div>
+          <p className="text-caption-sm text-muted">Bring it on</p>
+          <p className="font-semibold">{wanted ? formatWeekday(wanted) : "Choose a day"}</p>
+        </div>
+        <BaseButton variant="secondary" onClick={onDelivery}>
+          Change delivery
+        </BaseButton>
+        <BaseButton variant="secondary" onClick={onShop}>
+          Change shop
         </BaseButton>
       </div>
-      <dl className="flex flex-col gap-1 border-t border-hairline-soft pt-3 text-body-sm">
-        <div className="flex justify-between gap-3">
-          <dt className="text-muted">From</dt>
-          <dd className="font-semibold">{warehouseName}</dd>
-        </div>
-        <div className="flex justify-between gap-3">
-          <dt className="text-muted">Wanted on</dt>
-          <dd>
-            <button
-              type="button"
-              onClick={onDelivery}
-              className="cursor-pointer font-semibold underline underline-offset-4"
-            >
-              {wanted ? formatWeekday(wanted) : "Choose a day"}
-            </button>
-          </dd>
-        </div>
-      </dl>
     </div>
-  );
-}
-
-type TLinesDrawerProps = {
-  isOpen: boolean;
-  rows: TPadRow[];
-  onClose: () => void;
-  onSelect: (productId: string) => void;
-  onRemove: (productId: string) => void;
-  onFind: () => void;
-};
-
-function LinesDrawer(props: TLinesDrawerProps) {
-  const { isOpen, rows, onClose, onSelect, onRemove, onFind } = props;
-
-  return (
-    <Drawer open={isOpen} onOpenChange={(open) => !open && onClose()} initialPageId="lines">
-      <Drawer.Page id="lines" title="In this order">
-        <Drawer.Body>
-          <OrderLines rows={rows} onSelect={onSelect} onRemove={onRemove} />
-        </Drawer.Body>
-        <Drawer.Footer>
-          <BaseButton variant="secondary" onClick={onFind}>
-            Add another product
-          </BaseButton>
-          <BaseButton onClick={onClose}>Done</BaseButton>
-        </Drawer.Footer>
-      </Drawer.Page>
-    </Drawer>
   );
 }

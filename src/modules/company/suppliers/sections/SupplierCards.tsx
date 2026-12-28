@@ -1,6 +1,5 @@
 import { Phone } from "lucide-react";
-import { PackArt } from "@/components/art/PackArt";
-import { Avatar } from "@/components/Avatar";
+import { WarehouseArt } from "@/modules/company/dashboard/art/WarehouseArt";
 import { Link } from "@/components/navigation/Link";
 import { Panel } from "@/components/Panel";
 import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
@@ -13,28 +12,20 @@ import { callHref, portalPills } from "../supplier-labels";
 import type { TSupplier } from "../suppliers.types";
 
 const PACKS_SHOWN = 4;
-const grid = "grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
+// Three across at most: four leave no room for the portal label beside the drawing.
+const grid = "grid gap-4 sm:grid-cols-2 xl:grid-cols-3";
 
 export function SupplierCards(props: { suppliers: TSupplier[]; base: string }) {
   const { suppliers, base } = props;
-  const used = suppliers.filter((supplier) => supplier.isActive);
-  const unused = suppliers.filter((supplier) => !supplier.isActive);
-
   return (
     <div className="flex flex-col gap-4">
       <ul className={grid}>
-        {used.map((supplier) => (
+        {suppliers.map((supplier) => (
           <li key={supplier.id}>
             <SupplierCard supplier={supplier} base={base} />
           </li>
         ))}
       </ul>
-      <ShowIf condition={unused.length > 0}>
-        <p className="px-1 text-body-sm text-muted">
-          {unused.length === 1 ? "1 supplier is" : `${unused.length} suppliers are`} not used now:{" "}
-          {unused.map((supplier) => supplier.name).join(", ")}
-        </p>
-      </ShowIf>
     </div>
   );
 }
@@ -49,9 +40,14 @@ function SupplierCard(props: { supplier: TSupplier; base: string }) {
 
   return (
     <Panel className="relative flex h-full flex-col gap-4 p-5 transition-shadow hover:shadow-float motion-reduce:transition-none">
-      <div className="flex items-start justify-between gap-3">
-        <Avatar name={name} className={cn("size-14 text-title-md", tone.ground, tone.art)} />
-        <StatusPill tone={pill.tone}>{pill.label}</StatusPill>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className={cn("rounded-md px-2 pt-2", tone.ground)}>
+          <WarehouseArt name={name} goods={[]} className="w-32" />
+        </div>
+        <div className="flex flex-col items-end gap-1">
+          <StatusPill tone={pill.tone}>{pill.label}</StatusPill>
+          {!supplier.isActive && <StatusPill tone="neutral">Not used now</StatusPill>}
+        </div>
       </div>
       <div className="flex flex-col">
         {/* The whole card opens the supplier; the call button stays above it. */}
@@ -73,9 +69,9 @@ function SupplierCard(props: { supplier: TSupplier; base: string }) {
         {Array.from({ length: packs }, (_, index) => (
           <span
             key={index}
-            className="flex size-9 items-center justify-center rounded-sm bg-surface-strong text-muted-soft"
+            className="flex size-9 items-center justify-center rounded-sm bg-surface-soft"
           >
-            <PackArt kind="box" className="size-7" />
+            <PlainCarton />
           </span>
         ))}
         <ShowIf condition={productCount > PACKS_SHOWN}>
@@ -96,13 +92,24 @@ function SupplierCard(props: { supplier: TSupplier; base: string }) {
           <a
             href={callHref(phone)}
             aria-label={`Call ${contactPerson ?? name}`}
-            className="relative flex size-12 shrink-0 items-center justify-center rounded-full border border-hairline hover:border-ink"
+            className="relative flex size-12 shrink-0 items-center justify-center rounded-full border border-hairline hover:border-primary"
           >
             <Phone className="size-5" aria-hidden="true" />
           </a>
         ) : null}
       </div>
     </Panel>
+  );
+}
+
+// The list says only how many products there are, so each one is a plain closed carton.
+function PlainCarton() {
+  return (
+    <svg viewBox="0 0 48 48" aria-hidden="true" className="size-7">
+      <rect x="8" y="14" width="32" height="28" rx="3" className="fill-pack-brown" opacity=".35" />
+      <rect x="6" y="9" width="36" height="8" rx="2" className="fill-pack-brown" opacity=".55" />
+      <rect x="21" y="9" width="6" height="17" className="fill-canvas" opacity=".85" />
+    </svg>
   );
 }
 

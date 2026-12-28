@@ -1,316 +1,237 @@
 "use client";
-
 import { useState } from "react";
-import { toast } from "sonner";
+import { ProductTile } from "@/components/art/ProductTile";
+import { ShopArt } from "@/components/art/ShopArt";
+import { TruckMark } from "@/components/art/TruckMark";
 import { Link } from "@/components/navigation/Link";
-import { ReasonDialog } from "@/components/ReasonDialog";
-import { StatCard } from "@/components/StatCard";
-import { Button } from "@/components/ui/button";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { formatDate } from "@/lib/formatDate";
+import { PageHeader } from "@/components/PageHeader";
+import { Panel } from "@/components/Panel";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
+import { cn } from "@/lib/cn";
+import { formatDate, formatMoment } from "@/lib/formatDate";
 import { formatCount } from "@/lib/formatNumber";
+import { joinMoves, movementLabels, shelfPlace } from "@/modules/company/inventory/inventory-calc";
+import { ShelfArt } from "@/modules/company/inventory/sections/StockOverview";
+import { PrintSheetStyle } from "@/modules/company/invoices/sections/PrintSheetStyle";
 import { BatchStatusBadge } from "../BatchStatusBadge";
-import type { TBatchBlockResult, TBatchJourney } from "../batches.types";
-import { useBlockBatch } from "../services/batches.service.hooks";
+import type { TBatchJourney, TBatch } from "../batches.types";
+import { BatchBlockModal } from "./BatchBlockModal";
 import { RecallCard } from "./RecallCard";
 
-type TBatchDetailsSectionProps = {
-  journey: TBatchJourney;
-  base: string;
-};
+const countOf = (count: number, word: string) =>
+  `${formatCount(count)} ${count === 1 ? word : `${word}s`}`;
 
-export function BatchDetailsSection(props: TBatchDetailsSectionProps) {
-  const { journey, base } = props;
+export function BatchDetailsSection({ journey, base }: { journey: TBatchJourney; base: string }) {
   const { batch, locations, recipients, movements, statusHistory } = journey;
-  const blockBatch = useBlockBatch(batch.id);
-  const [dialog, setDialog] = useState<"block" | "unblock" | null>(null);
-  const [shortOrders, setShortOrders] = useState<TBatchBlockResult["shortOrders"]>([]);
-
+  const [block, setBlock] = useState<TBatch>();
+  const [recall, setRecall] = useState(false);
   const isBlocked = batch.status === "BLOCKED";
-  const receipt = movements.find((movement) => movement.movementType === "RECEIVE");
-  const receiptNumber = batch.firstGoodsReceipt?.grnNumber ?? receipt?.referenceNumber ?? null;
-  const shelves = [...new Set(locations.map((location) => location.shelf.code))];
-  const shopCount = recipients.length;
-  const keptByShops = recipients.reduce((sum, item) => sum + item.quantityKept, 0);
-
-  const handleConfirm = (reason: string) => {
-    const blocked = dialog === "block";
-    blockBatch.mutate(
-      { blocked, reason },
-      {
-        onSuccess: (result) => {
-          setDialog(null);
-          setShortOrders(blocked ? (result?.shortOrders ?? []) : []);
-          toast.success(blocked ? "Batch blocked" : "Batch unblocked", {
-            description: batch.batchNumber,
-          });
-        },
-        // A 409 means someone changed the batch first; the message says so.
-        onError: (error) => toast.error(error.message),
-      },
-    );
-  };
-
+  const receipt = movements.find((m) => m.movementType === "RECEIVE");
+  const receiptNumber = batch.firstGoodsReceipt?.grnNumber ?? receipt?.referenceNumber;
+  const received = movements
+    .filter((m) => m.movementType === "RECEIVE" && m.quantityDelta > 0)
+    .reduce((sum, m) => sum + m.quantityDelta, 0);
+  const returned = movements
+    .filter((m) => m.movementType === "RETURN_TO_SUPPLIER" && m.quantityDelta < 0)
+    .reduce((sum, m) => sum - m.quantityDelta, 0);
+  const byWarehouse = new Map<string, typeof locations>();
+  for (const l of locations)
+    byWarehouse.set(l.warehouse.name, [...(byWarehouse.get(l.warehouse.name) ?? []), l]);
+  const history = [
+    // A move between shelves is written twice; one line tells it.
+    ...joinMoves(movements).map(({ movement: m }) => ({
+      id: m.id,
+      date: m.createdAt,
+      text: `${m.createdBy?.name ?? ""} ${movementLabels[m.movementType].toLowerCase()} ${countOf(Math.abs(m.quantityDelta), "piece")} ${m.referenceNumber ?? `${m.quantityDelta > 0 ? "into" : "out of"} ${shelfPlace(m.shelf)}`}`.trim(),
+    })),
+    ...statusHistory.map((c) => ({
+      id: c.id,
+      date: c.createdAt,
+      text: `${c.changedBy?.name ?? ""} changed status to ${c.toStatus.toLowerCase()}${c.reason ? `: ${c.reason}` : ""}${c.releasedReservationCount ? `, ${countOf(c.releasedReservationCount, "reservation")} moved` : ""}`.trim(),
+    })),
+  ].sort((a, b) => a.date.localeCompare(b.date));
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-        <div className="flex flex-col gap-2">
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-display-lg">{batch.batchNumber}</h1>
-            <BatchStatusBadge batch={batch} />
-          </div>
-          <p className="text-body-sm text-muted">
-            <Link
-              href={`${base}/products/${batch.product.id}`}
-              className="text-ink hover:underline"
+    <div className="flex flex-col gap-4">
+      <PrintSheetStyle />
+      <PageHeader
+        title={`Batch ${batch.batchNumber}`}
+        badge={<BatchStatusBadge batch={batch} />}
+        description={`${batch.product.name}, from ${batch.supplier?.name ?? "opening stock"}${batch.expiryDate ? `, expires ${formatDate(batch.expiryDate)}` : ""}`}
+        crumbs={[{ label: "Batches", href: `${base}/batches` }]}
+        actions={
+          <>
+            <BaseButton variant="secondary" onClick={() => window.print()}>
+              Print the list
+            </BaseButton>
+            <BaseButton
+              variant={isBlocked ? "secondary" : "primary"}
+              onClick={() => setBlock(batch)}
             >
-              {batch.product.name}
-            </Link>{" "}
-            · {batch.supplier?.name ?? "Opening stock"}
-            {receiptNumber && ` · received on ${receiptNumber}`}
-            {batch.expiryDate && ` · expires ${formatDate(batch.expiryDate)}`}
+              {isBlocked ? "Allow it again" : "Block this batch"}
+            </BaseButton>
+            {isBlocked && recipients.length ? (
+              <BaseButton onClick={() => setRecall(true)}>Send the recall</BaseButton>
+            ) : null}
+          </>
+        }
+      />
+      <Panel
+        className={cn(
+          "flex flex-wrap items-center gap-4 p-5",
+          isBlocked && "bg-primary text-on-primary",
+        )}
+      >
+        <ProductTile name={batch.product.name} className="size-12" />
+        <div className="min-w-0 flex-1">
+          <h2 className="text-title-md">
+            {isBlocked
+              ? `Blocked in every warehouse${batch.blockedBy ? ` by ${batch.blockedBy.name}` : ""}${batch.blockedAt ? ` on ${formatDate(batch.blockedAt)}` : ""}`
+              : `${formatCount(batch.stock.onHand)} pieces on hand`}
+          </h2>
+          <p className={cn("text-body-sm", !isBlocked && "text-muted")}>
+            {isBlocked
+              ? `${batch.blockReason ?? "Blocked"}. The pieces stay on their shelves.`
+              : `${receiptNumber ? `Received on ${receiptNumber}. ` : ""}${batch.isExpired ? "Expired, cannot be sold." : `${formatCount(batch.stock.available)} available, ${formatCount(batch.stock.reserved)} reserved, ${formatCount(batch.stock.quarantined)} in quarantine.`}`}
           </p>
         </div>
-        <Button
-          variant={isBlocked ? "secondary" : "primary"}
-          onClick={() => setDialog(isBlocked ? "unblock" : "block")}
-        >
-          {isBlocked ? "Unblock (needs a reason)" : "Block batch"}
-        </Button>
-      </div>
-
-      {isBlocked && (
-        <p className="rounded-md border border-hairline bg-surface-soft p-4 text-body-sm">
-          Blocked in every warehouse
-          {batch.blockedBy && ` by ${batch.blockedBy.name}`}
-          {batch.blockedAt && ` on ${formatDate(batch.blockedAt)}`}
-          {batch.blockReason && ` · reason: ${batch.blockReason}`}. The pieces stay on their
-          shelves, but nobody can pick or sell them.
+        <p className="text-display-lg">
+          {formatCount(batch.stock.onHand)}{" "}
+          <span className="text-body-sm">{isBlocked ? "held" : "in stock"}</span>
         </p>
-      )}
-      {shortOrders.length > 0 && (
-        <div
-          role="status"
-          className="flex flex-col gap-2 rounded-md border border-hairline bg-error-soft p-4 text-body-sm"
-        >
-          <span className="text-title-sm">Not enough stock in another batch for:</span>
-          <ul className="flex flex-col gap-1">
-            {shortOrders.map((order) => (
-              <li key={order.id}>
-                <Link
-                  href={`${base}/sales-orders/${order.id}`}
-                  className="text-title-sm hover:underline"
-                >
-                  {order.soNumber}
-                </Link>{" "}
-                · {order.shop.name} ·{" "}
-                {order.lines
-                  .map((line) => `${line.quantityShort} short of ${line.product.name}`)
-                  .join(", ")}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <li>
-          <StatCard
-            label="On hand"
-            value={formatCount(batch.stock.onHand)}
-            hint="In the building"
-          />
-        </li>
-        <li>
-          <StatCard
-            label="Available"
-            value={formatCount(batch.stock.available)}
-            hint={`${formatCount(batch.stock.reserved)} reserved`}
-          />
-        </li>
-        <li>
-          <StatCard
-            label="Quarantine"
-            value={formatCount(batch.stock.quarantined)}
-            hint="Damaged or returned"
-          />
-        </li>
-        <li>
-          <StatCard
-            label="Kept by shops"
-            value={formatCount(keptByShops)}
-            hint={`${shopCount} ${shopCount === 1 ? "shop" : "shops"}`}
-          />
-        </li>
-      </ul>
-
-      <section aria-labelledby="journey-heading" className="flex flex-col gap-3">
-        <h2 id="journey-heading" className="text-title-md">
-          Journey of this batch
+      </Panel>
+      <Panel className="p-5">
+        <h2 className="text-title-md">
+          Where it went{received ? `, ${formatCount(received)} pieces received` : ""}
         </h2>
-        <ol className="grid gap-3 md:grid-cols-4">
-          <JourneyStep label="Supplier" value={batch.supplier?.name ?? "Opening stock"} />
-          <JourneyStep
-            label="Receiving"
-            value={receiptNumber ?? "No receipt"}
-            hint={receipt ? formatDate(receipt.createdAt) : undefined}
-          />
-          <JourneyStep
-            label="Shelves"
-            value={shelves.length > 0 ? shelves.join(" · ") : "None"}
-            hint={locations[0]?.warehouse.name}
-          />
-          <JourneyStep
-            label="Shops"
-            value={`${shopCount} ${shopCount === 1 ? "shop" : "shops"}`}
-            hint={`${formatCount(keptByShops)} pieces kept`}
-          />
-        </ol>
-      </section>
-
-      <section aria-labelledby="where-heading" className="flex flex-col gap-3">
-        <h2 id="where-heading" className="text-title-md">
-          Where it is now
-        </h2>
-        <div className="rounded-md border border-hairline bg-canvas">
-          {locations.length === 0 ? (
-            <p className="p-6 text-body-sm text-muted">No pieces of this batch are in stock.</p>
-          ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Place</TableHead>
-                  <TableHead className="text-right">On hand</TableHead>
-                  <TableHead className="text-right">Reserved</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {locations.map((location) => (
-                  <TableRow key={location.stockBalanceId}>
-                    <TableCell>
-                      {location.warehouse.name} · {location.shelf.type.toLowerCase()}{" "}
-                      {location.shelf.code}
-                    </TableCell>
-                    <TableCell className="text-right tabular-nums">
-                      {formatCount(location.onHand)}
-                    </TableCell>
-                    <TableCell className="text-right tabular-nums">
-                      {formatCount(location.reserved)}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          )}
-        </div>
-      </section>
-
-      <div className="grid gap-6 xl:grid-cols-[2fr_1fr]">
-        <section aria-labelledby="shops-heading" className="flex min-w-0 flex-col gap-3">
-          <h2 id="shops-heading" className="text-title-md">
-            Shops that received it
-          </h2>
-          <div className="rounded-md border border-hairline bg-canvas">
-            {recipients.length === 0 ? (
-              <p className="p-6 text-body-sm text-muted">No shop received this batch yet.</p>
-            ) : (
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Shop</TableHead>
-                    <TableHead>Order</TableHead>
-                    <TableHead className="text-right">Kept</TableHead>
-                    <TableHead>Recall contact</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {recipients.map((item) => (
-                    <TableRow key={`${item.shop.id}-${item.salesOrder.id}`}>
-                      <TableCell>{item.shop.name}</TableCell>
-                      <TableCell>
-                        <Link
-                          href={`${base}/sales-orders/${item.salesOrder.id}`}
-                          className="hover:underline"
-                        >
-                          {item.salesOrder.soNumber}
-                        </Link>
-                      </TableCell>
-                      <TableCell className="text-right tabular-nums">
-                        {formatCount(item.quantityKept)}
-                        {item.quantityReturned > 0 && (
-                          <span className="text-body-sm text-muted">
-                            {" "}
-                            of {formatCount(item.quantitySent)}
-                          </span>
-                        )}
-                      </TableCell>
-                      <TableCell>
-                        {item.shop.email ?? `No email · call ${item.shop.phone ?? "(no phone)"}`}
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            )}
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="flex flex-col items-center justify-center gap-3 rounded-md p-4 text-center shadow-card">
+            <TruckMark first="fill-primary" second="fill-ink" wheel="stroke-ink" className="w-24" />
+            <p className="font-semibold">{batch.supplier?.name ?? "Opening stock"}</p>
+            <p className="text-display-sm">
+              {returned}{" "}
+              <span className="text-caption-sm text-muted">
+                {returned === 1 ? "piece" : "pieces"} returned
+              </span>
+            </p>
           </div>
-        </section>
-        <RecallCard batch={batch} recipients={recipients} />
-      </div>
-
-      {statusHistory.length > 0 && (
-        <section aria-labelledby="history-heading" className="flex flex-col gap-3">
-          <h2 id="history-heading" className="text-title-md">
-            Block history
+          {[...byWarehouse].map(([warehouse, rows]) => (
+            <div
+              key={warehouse}
+              className="flex flex-col justify-center gap-2 rounded-md p-3 shadow-card"
+            >
+              {rows.map((l) => (
+                <ShelfArt
+                  key={l.stockBalanceId}
+                  name={batch.product.name}
+                  label={l.shelf.code}
+                  count={l.onHand}
+                  receiving={l.shelf.type === "RECEIVING"}
+                />
+              ))}
+              <div className="text-center">
+                <p className="font-semibold">{warehouse}</p>
+                <p className="text-display-sm">
+                  {formatCount(rows.reduce((sum, l) => sum + l.onHand, 0))}{" "}
+                  <span className="text-caption-sm text-muted">
+                    {rows.reduce((sum, l) => sum + l.onHand, 0) === 1 ? "piece" : "pieces"}
+                  </span>
+                </p>
+              </div>
+            </div>
+          ))}
+          {recipients.map((item) => (
+            <div
+              key={`${item.shop.id}-${item.salesOrder.id}`}
+              className={cn(
+                "flex flex-col items-center justify-center gap-2 rounded-md p-4 text-center shadow-card",
+                isBlocked && "bg-primary-soft",
+              )}
+            >
+              <ShopArt awning="text-primary" className="w-24" />
+              <p className="font-semibold">{item.shop.name}</p>
+              <p className="text-display-sm">
+                {item.quantityKept}{" "}
+                <span className="text-caption-sm text-muted">
+                  {item.quantityKept === 1 ? "piece" : "pieces"}
+                </span>
+              </p>
+              <p className="text-caption-sm text-muted">
+                Kept of {item.quantitySent} on {item.salesOrder.soNumber}
+              </p>
+            </div>
+          ))}
+        </div>
+        <div className="road mt-2 h-4 rounded-full" />
+        {!locations.length && batch.stock.onHand > 0 ? (
+          <p className="mt-2 text-caption-sm text-muted">
+            Shelf details unavailable for this batch.
+          </p>
+        ) : null}
+      </Panel>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Panel data-print="sheet" className="p-5">
+          <h2 className="text-title-md">
+            Shops that got it <span className="hidden print:inline"> · {batch.batchNumber}</span>
           </h2>
-          <ul className="flex flex-col gap-2 text-body-sm">
-            {statusHistory.map((change) => (
-              <li key={change.id}>
-                {formatDate(change.createdAt)} · {change.fromStatus.toLowerCase()} to{" "}
-                {change.toStatus.toLowerCase()}
-                {change.changedBy && ` by ${change.changedBy.name}`}
-                {change.reason && ` · ${change.reason}`}
-                {change.releasedReservationCount > 0 &&
-                  ` · ${change.releasedReservationCount} reservation moved to another batch`}
+          {recipients.length ? (
+            recipients.map((item) => (
+              <div
+                key={`${item.shop.id}-${item.salesOrder.id}`}
+                className="flex flex-col gap-3 border-b border-hairline-soft py-4"
+              >
+                <div className="flex justify-between gap-2">
+                  <div>
+                    <p className="font-semibold">{item.shop.name}</p>
+                    <p className="text-caption-sm text-muted">{item.shop.email ?? "No email"}</p>
+                  </div>
+                  <p className="font-semibold">{item.quantityKept} kept</p>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <Link
+                    className="text-body-sm text-muted hover:underline"
+                    href={`${base}/sales-orders/${item.salesOrder.id}`}
+                  >
+                    Order {item.salesOrder.soNumber}
+                  </Link>
+                  {item.shop.phone ? (
+                    <BaseButton data-print="skip" variant="secondary" size="sm" asChild>
+                      <a href={`tel:${item.shop.phone}`}>Call {item.shop.phone}</a>
+                    </BaseButton>
+                  ) : null}
+                </div>
+              </div>
+            ))
+          ) : (
+            <p className="py-4 text-body-sm text-muted">No recipient records available.</p>
+          )}
+        </Panel>
+        <Panel className="p-5">
+          <h2 className="text-title-md">History</h2>
+          <ul className="mt-3 flex flex-col gap-3">
+            {history.map((event) => (
+              <li key={event.id} className="flex gap-2 text-body-sm">
+                <span className="mt-1 size-2.5 shrink-0 rounded-full bg-primary-soft" />
+                <div>
+                  <p className="font-semibold">{event.text}</p>
+                  <p className="text-caption-sm text-muted">{formatMoment(event.date)}</p>
+                </div>
               </li>
             ))}
           </ul>
-        </section>
-      )}
-
-      <ReasonDialog
-        open={dialog !== null}
-        title={`${dialog === "unblock" ? "Unblock" : "Block"} batch ${batch.batchNumber}?`}
-        description={
-          dialog === "unblock"
-            ? "The batch can be picked and sold again. Write why it is safe."
-            : "Nobody can pick or sell this batch in any warehouse. Reserved pieces move to another batch when there is one."
-        }
-        confirmLabel={dialog === "unblock" ? "Unblock batch" : "Block batch"}
-        saving={blockBatch.isPending}
-        onConfirm={handleConfirm}
-        onClose={() => setDialog(null)}
-      />
+          {!history.length ? <p className="text-muted">No history available.</p> : null}
+        </Panel>
+      </div>
+      {block ? (
+        <BatchBlockModal
+          batch={block}
+          locations={locations}
+          base={base}
+          onClose={() => setBlock(undefined)}
+        />
+      ) : null}
+      {recall ? (
+        <RecallCard batch={batch} recipients={recipients} onClose={() => setRecall(false)} />
+      ) : null}
     </div>
-  );
-}
-
-type TJourneyStepProps = { label: string; value: string; hint?: string };
-
-function JourneyStep(props: TJourneyStepProps) {
-  const { label, value, hint } = props;
-
-  return (
-    <li className="flex flex-col gap-1 rounded-md border border-hairline bg-canvas p-4">
-      <span className="text-caption text-muted">{label}</span>
-      <span className="text-title-sm">{value}</span>
-      {hint && <span className="text-body-sm text-muted">{hint}</span>}
-    </li>
   );
 }

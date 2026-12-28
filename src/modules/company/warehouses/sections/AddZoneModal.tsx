@@ -53,6 +53,7 @@ function AddZoneForm(props: Omit<TAddZoneModalProps, "isOpen">) {
     <form onSubmit={submit} noValidate>
       <MultipageModal.Body>
         <TextField
+          placeholder="Dry goods"
           label="Zone name"
           value={name}
           error={error}

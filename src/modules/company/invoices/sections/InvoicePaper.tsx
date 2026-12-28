@@ -1,3 +1,6 @@
+import { ProductTile } from "@/components/art/ProductTile";
+import { PackArt } from "@/components/art/PackArt";
+import { packKindOf, toneOf } from "@/lib/packArt";
 import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { formatDate, formatDayMonth } from "@/lib/formatDate";
 import { formatMoney } from "@/lib/money";
@@ -36,12 +39,12 @@ export function InvoicePaper(props: TInvoicePaperProps) {
     .join(", ");
 
   return (
-    <article className="flex flex-col gap-5 bg-canvas p-5 text-caption-sm">
-      <header className="flex flex-wrap items-start justify-between gap-3 border-b-2 border-ink pb-4">
+    <article className="flex flex-col h-full gap-5 bg-canvas p-5 text-body-sm sm:p-7">
+      <header className="flex flex-wrap items-start justify-between gap-3 border-b border-hairline-soft pb-4">
         <div className="flex min-w-0 gap-3">
           <span
             aria-hidden="true"
-            className="flex size-9 shrink-0 items-center justify-center rounded-sm bg-ink text-micro font-semibold text-canvas"
+            className="flex size-9 shrink-0 items-center justify-center rounded-sm bg-primary-soft text-micro font-semibold text-primary-text"
           >
             {getInitials(invoice.companyName)}
           </span>
@@ -102,14 +105,31 @@ export function InvoicePaper(props: TInvoicePaperProps) {
           {invoice.items.map((item) => (
             <tr key={item.id} className="border-b border-hairline-soft align-top">
               <td className="py-2 break-words">
-                <span className="block font-semibold">{item.productName}</span>
-                <span className="block text-muted">{item.sku}</span>
-                <ShowIf condition={Boolean(item.batchNumbers)}>
-                  <span className="block text-muted">Batch {item.batchNumbers}</span>
-                </ShowIf>
-                <ShowIf condition={Boolean(item.returnNote)}>
-                  <span className="block text-warning">{item.returnNote}</span>
-                </ShowIf>
+                <div className="flex items-center gap-2">
+                  <ProductTile name={item.productName} className="hidden size-10 sm:flex" />
+                  <div className="min-w-0">
+                    <span className="block font-semibold">{item.productName}</span>
+                    <span className="block text-muted">{item.sku}</span>
+                    <ShowIf condition={Boolean(item.batchNumbers)}>
+                      <span className="block text-muted">Batch {item.batchNumbers}</span>
+                    </ShowIf>
+                    <ShowIf condition={Boolean(item.returnNote)}>
+                      <span className="block text-warning">{item.returnNote}</span>
+                    </ShowIf>
+                    <div className="flex flex-wrap items-center">
+                      {Array.from({ length: Math.min(10, item.quantity) }, (_, i) => (
+                        <PackArt
+                          key={i}
+                          kind={packKindOf(item.productName)}
+                          className={`size-4 ${toneOf(item.productName).art}`}
+                        />
+                      ))}
+                      {item.quantity > 10 ? (
+                        <span className="text-caption-sm text-muted">+{item.quantity - 10}</span>
+                      ) : null}
+                    </div>
+                  </div>
+                </div>
               </td>
               <td className="py-2 pl-2 text-right">{item.quantity}</td>
               <td className="py-2 pl-2 text-right">{plain(item.unitPrice)}</td>
@@ -139,7 +159,7 @@ export function InvoicePaper(props: TInvoicePaperProps) {
         <ShowIf condition={isPositive(invoice.previousDueAmount)}>
           <Row label="Earlier due" value={formatMoney(invoice.previousDueAmount)} />
         </ShowIf>
-        <div className="flex justify-between gap-3 border-t-2 border-ink pt-2 text-title-sm">
+        <div className="flex justify-between gap-3 border-t border-hairline-soft pt-2 text-title-sm">
           <dt>{live ? "Still to pay" : "Total due"}</dt>
           <dd>
             {formatMoney(live ? openAmount(live.totalAmount, live.amountPaid) : invoice.dueAmount)}
@@ -150,7 +170,9 @@ export function InvoicePaper(props: TInvoicePaperProps) {
         </ShowIf>
       </dl>
 
-      <p className="pt-4 text-caption-sm text-muted">Prices include VAT.{signed ? ` ${signed}.` : ""}</p>
+      <p className="mt-auto pt-10 text-caption-sm text-muted">
+        Prices include VAT.{signed ? ` ${signed}.` : ""}
+      </p>
     </article>
   );
 }

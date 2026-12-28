@@ -1,12 +1,12 @@
 "use client";
 
-import { Warehouse } from "lucide-react";
+import { TruckMark } from "@/components/art/TruckMark";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { AccessDenied } from "@/components/AccessDenied";
 import { Avatar } from "@/components/Avatar";
-import { EmptyState } from "@/components/EmptyState";
+import { StateFrame } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
 import { FormError } from "@/components/form/FormField";
 import { PageHeader } from "@/components/PageHeader";
@@ -225,7 +225,7 @@ export function OrderForm(props: TOrderFormProps) {
       <PageHeader
         title={title}
         crumbs={[{ label: "Purchase orders", href: `${base}/purchase-orders` }]}
-        actions={saveButtons}
+        actions={basket.supplierId ? saveButtons : undefined}
       />
       <FormError message={formError} />
 
@@ -253,8 +253,11 @@ export function OrderForm(props: TOrderFormProps) {
           )}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="sm:w-56">
+              <label htmlFor="order-warehouse" className="mb-1 block text-caption-sm font-semibold">
+                Deliver to
+              </label>
               <Select
-                aria-label="Deliver to"
+                id="order-warehouse"
                 value={warehouseId}
                 onChange={(event) => change({ warehouseId: event.target.value })}
               >
@@ -266,9 +269,12 @@ export function OrderForm(props: TOrderFormProps) {
               </Select>
             </div>
             <div className="sm:w-52">
+              <label htmlFor="order-wanted" className="mb-1 block text-caption-sm font-semibold">
+                Wanted by
+              </label>
               <Input
                 type="date"
-                aria-label="Wanted by"
+                id="order-wanted"
                 value={wanted}
                 min={today}
                 onChange={(event) => change({ wanted: event.target.value })}
@@ -280,9 +286,22 @@ export function OrderForm(props: TOrderFormProps) {
           </div>
         </Panel>
       ) : (
-        <Panel>
-          <EmptyState
-            icon={Warehouse}
+        <Panel className="overflow-hidden">
+          <div className="bg-primary">
+            <div className="flex h-48 items-end justify-center gap-8 p-5 pb-0">
+              <TruckMark
+                first="fill-canvas"
+                second="fill-ink"
+                wheel="stroke-ink"
+                className="w-52"
+              />
+              <EmptyRack />
+            </div>
+            <div className="road h-4" />
+          </div>
+          <StateFrame
+            mark={null}
+            className="min-h-0"
             title="Who do you order from?"
             description="Choose a supplier to see what they sell to you."
             action={<BaseButton onClick={() => setChoosing(true)}>Choose a supplier</BaseButton>}
@@ -298,6 +317,10 @@ export function OrderForm(props: TOrderFormProps) {
               sold={sold}
               isStockPending={lookup.isPending}
               warehouseId={warehouseId}
+              warehouseName={
+                openWarehouses.find((warehouse) => warehouse.id === warehouseId)?.name ??
+                "this warehouse"
+              }
               lines={lines}
               onAdd={(product) =>
                 change({ lines: [...basket.lines, newLine(product.id, product)] })
@@ -352,5 +375,19 @@ export function OrderForm(props: TOrderFormProps) {
         }}
       />
     </>
+  );
+}
+
+// The rack that waits for the goods, beside the truck.
+function EmptyRack() {
+  return (
+    <div
+      aria-hidden="true"
+      className="grid grid-cols-4 gap-2 rounded-t-sm bg-canvas p-3 pb-2 max-sm:hidden"
+    >
+      {Array.from({ length: 8 }, (_, slot) => (
+        <span key={slot} className="size-7 rounded-xs border border-dashed border-border-strong" />
+      ))}
+    </div>
   );
 }

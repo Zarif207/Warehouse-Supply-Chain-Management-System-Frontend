@@ -15,8 +15,8 @@ type TSupplierPromisesProps = {
 const barColors: Record<TOrderPromise["kind"], string> = {
   arrived: "bg-success",
   promised: "bg-info",
-  silent: "bg-border-strong",
-  declined: "bg-error-strong",
+  silent: "bg-hairline",
+  declined: "bg-error",
 };
 
 // One line per order, from the day it was sent to the day it came. A phone gets the dates in words.
@@ -123,7 +123,7 @@ function Chart(props: { promises: TOrderPromise[]; today: number }) {
                 />
                 <ShowIf condition={promise.wantedDay !== null}>
                   <span
-                    className="absolute top-7 size-4 -translate-x-1/2 rounded-full border-3 border-ink bg-canvas"
+                    className="absolute top-7 size-4 -translate-x-1/2 rounded-full border border-muted-soft bg-canvas"
                     style={{ left: `${at(promise.wantedDay ?? 0)}%` }}
                     role="img"
                     aria-label={`Wanted on ${formatDayMonth(dateOfDay(promise.wantedDay ?? 0))}`}
@@ -173,7 +173,7 @@ function Legend() {
         Promised
       </li>
       <li className="flex items-center gap-2">
-        <span className="size-3 rounded-full border-3 border-ink" aria-hidden="true" />
+        <span className="size-3 rounded-full border border-muted-soft" aria-hidden="true" />
         We wanted it
       </li>
     </ul>

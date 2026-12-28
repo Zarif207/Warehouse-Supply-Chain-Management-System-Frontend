@@ -109,7 +109,7 @@ function ProductsContent(props: TProductsHomeLayoutProps) {
           />
         }
       >
-        <ProductCards products={rows} />
+        <ProductCards products={rows} base={`/workspace/${companySlug}`} />
         <AutoLoadMore
           hasMore={query.hasNextPage}
           isLoading={query.isFetchingNextPage}

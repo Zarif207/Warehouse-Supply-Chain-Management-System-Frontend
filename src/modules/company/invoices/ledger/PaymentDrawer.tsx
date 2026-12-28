@@ -1,3 +1,4 @@
+import { ShopArt } from "@/components/art/ShopArt";
 import type { ReactNode } from "react";
 import { Link } from "@/components/navigation/Link";
 import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
@@ -9,6 +10,7 @@ import { methodLabels } from "../money";
 
 type TPaymentDrawerProps = {
   base: string;
+  shopName: string;
   // Kept after closing, so the panel does not go blank while it slides away.
   payment: TShopPayment | undefined;
   isOpen: boolean;
@@ -16,7 +18,7 @@ type TPaymentDrawerProps = {
 };
 
 export function PaymentDrawer(props: TPaymentDrawerProps) {
-  const { base, payment, isOpen, onClose } = props;
+  const { base, shopName, payment, isOpen, onClose } = props;
 
   return (
     <Drawer open={isOpen} onOpenChange={(open) => !open && onClose()} initialPageId="payment">
@@ -24,6 +26,20 @@ export function PaymentDrawer(props: TPaymentDrawerProps) {
         id="payment"
         title={payment ? `Payment of ${formatMoney(payment.amount)}` : "Payment"}
       >
+        {payment ? (
+          <div className="bg-primary text-on-primary">
+            <div className="flex items-end justify-between gap-3 px-5 pt-5">
+              <div>
+                <p className="font-semibold">
+                  {methodLabels[payment.method]} from {shopName}
+                </p>
+                <p className="text-display-lg">{formatMoney(payment.amount)}</p>
+              </div>
+              <ShopArt awning="text-primary-soft" className="w-24" />
+            </div>
+            <div className="road h-4" />
+          </div>
+        ) : null}
         <Drawer.Body>{payment ? <Facts base={base} payment={payment} /> : null}</Drawer.Body>
       </Drawer.Page>
     </Drawer>

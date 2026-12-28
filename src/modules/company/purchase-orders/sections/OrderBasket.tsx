@@ -1,4 +1,5 @@
 import { Trash2, TriangleAlert } from "lucide-react";
+import { TruckMark } from "@/components/art/TruckMark";
 import { PackArt } from "@/components/art/PackArt";
 import { TextField } from "@/components/form/FormField";
 import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
@@ -35,13 +36,26 @@ export function OrderBasket(props: TOrderBasketProps) {
 
   return (
     <div className="flex flex-col">
-      <header className="border-b border-hairline-soft px-5 py-4">
-        {/* The drawer on a small screen carries this title itself. */}
-        <h2 className="text-title-md max-lg:hidden">Your order</h2>
-        <p className="text-body-sm text-muted">
-          {lines.length === 1 ? "1 product" : `${lines.length} products`}, {formatCount(pieces)}{" "}
-          pieces
-        </p>
+      <header className="bg-primary text-on-primary">
+        <div className="flex items-end justify-between gap-2 p-5">
+          <div>
+            <h2 className="text-title-md">Your order</h2>
+            <p className="text-3xl font-semibold tabular-nums" aria-live="polite">
+              {formatMoney(total)}
+            </p>
+            <p className="text-body-sm">
+              {lines.length === 1 ? "1 product" : `${lines.length} products`}, {formatCount(pieces)}{" "}
+              pieces
+            </p>
+          </div>
+          <TruckMark
+            first="fill-canvas"
+            second="fill-ink"
+            wheel="stroke-ink"
+            className="w-24 shrink-0"
+          />
+        </div>
+        <div className="road h-4" />
       </header>
       <SmoothResizeWrapper>
         <NoResultFoundWrapper
@@ -71,6 +85,7 @@ export function OrderBasket(props: TOrderBasketProps) {
             Note to the supplier <span className="font-normal text-muted">(optional)</span>
           </Label>
           <Textarea
+            placeholder="Deliver before noon, at gate 2"
             id="order-note"
             value={notes}
             maxLength={2000}
@@ -78,12 +93,6 @@ export function OrderBasket(props: TOrderBasketProps) {
             onChange={(event) => onNotes(event.target.value)}
             className="min-h-20"
           />
-        </div>
-        <div className="flex items-baseline justify-between gap-3">
-          <span className="text-body-sm text-muted">Total</span>
-          <span className="text-display-xl tabular-nums" aria-live="polite">
-            {formatMoney(total)}
-          </span>
         </div>
         <ShowIf condition={needsOwner}>
           <p className="flex gap-3 rounded-sm bg-warning-soft px-4 py-3 text-body-sm text-warning">
@@ -128,6 +137,7 @@ function BasketLine(props: {
       </div>
       <div className="grid grid-cols-2 gap-3">
         <TextField
+          placeholder="0"
           label={isCartons ? "Cartons" : "Pieces"}
           inputMode="numeric"
           value={line.quantity}
@@ -137,6 +147,7 @@ function BasketLine(props: {
           }
         />
         <TextField
+          placeholder="0"
           label="Price each"
           unit="BDT"
           inputMode="decimal"

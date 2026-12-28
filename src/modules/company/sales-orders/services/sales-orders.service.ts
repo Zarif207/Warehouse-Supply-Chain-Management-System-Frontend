@@ -216,7 +216,8 @@ export async function getStaffMembers(signal?: AbortSignal): Promise<TStaffMembe
   }
   return (
     await apiClient<TStaffMember[]>("/members", {
-      query: { role: "STAFF", status: "ACTIVE", limit: 200 },
+      // A list answers at most 100 rows; more than that is a validation error.
+      query: { role: "STAFF", status: "ACTIVE", limit: 100 },
       signal,
       schema: z.array(z.object({ id: z.string(), name: z.string() })),
     })

@@ -166,6 +166,7 @@ export function CountFlow(props: TCountFlowProps) {
               parts.length > 1 ? `, ${index + 1} of ${parts.length}` : ""
             }`}
             size="xl"
+            hidesBack
           >
             <QualityStep
               line={line}

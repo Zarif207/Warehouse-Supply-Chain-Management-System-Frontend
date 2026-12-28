@@ -1,6 +1,6 @@
 import { type FormEvent, useState } from "react";
 import { TextField } from "@/components/TextField";
-import { Button } from "@/components/ui/button";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import {
   Dialog,
   DialogContent,
@@ -9,7 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { checkDue } from "../opening-balances-form";
+import { checkDue, toMoney } from "../opening-balances-form";
 import type { TDueDraft, TFormErrors, TOpeningDue, TOpeningParty } from "../opening-balances.types";
 import { SelectField } from "./SelectField";
 
@@ -66,7 +66,7 @@ function DueForm(props: TDueFormProps) {
       state: "draft",
       partyId: party.id,
       partyName: party.name,
-      amount: Number(draft.amount),
+      amount: toMoney(draft.amount),
     });
   };
 
@@ -92,10 +92,10 @@ function DueForm(props: TDueFormProps) {
         onChange={setField}
       />
       <DialogFooter>
-        <Button variant="secondary" onClick={onCancel}>
+        <BaseButton variant="secondary" onClick={onCancel}>
           Cancel
-        </Button>
-        <Button type="submit">Add to the list</Button>
+        </BaseButton>
+        <BaseButton type="submit">Add to the list</BaseButton>
       </DialogFooter>
     </form>
   );

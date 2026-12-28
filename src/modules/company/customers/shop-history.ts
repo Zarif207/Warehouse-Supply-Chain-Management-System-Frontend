@@ -4,7 +4,7 @@ import type { TShop, TShopBill, TShopLedger, TShopPayment } from "./customers.ty
 
 export type TShopEvent = {
   id: string;
-  kind: "open" | "late" | "payment" | "taken-back" | "delivery" | "old-due" | "added";
+  kind: "open" | "late" | "payment" | "taken-back" | "return" | "delivery" | "old-due" | "added";
   title: string;
   detail: string;
   // Money moved or billed, as a decimal string.
@@ -92,6 +92,19 @@ export function shopEvents(ledger: TShopLedger): TShopEvent[] {
       at: `${payment.paidOn} ${payment.createdAt}`,
       event: toPaymentEvent(payment),
     })),
+    ...ledger.returns.map((giveBack) => {
+      const day = dayInDhaka(giveBack.createdAt);
+      const event: TShopEvent = {
+        id: giveBack.id,
+        kind: "return",
+        title: `Goods taken back, ${giveBack.returnNumber}`,
+        detail: `Credit for ${giveBack.salesOrder.soNumber}`,
+        amount: giveBack.creditAmount,
+        day,
+        orderId: giveBack.salesOrder.id,
+      };
+      return { at: `${day} ${giveBack.createdAt}`, event };
+    }),
     ...ledger.bills.flatMap((bill) => {
       if (!bill.deliveredAt) return [];
       const day = dayInDhaka(bill.deliveredAt);

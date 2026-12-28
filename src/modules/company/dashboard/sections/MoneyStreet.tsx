@@ -27,7 +27,7 @@ export function MoneyStreet(props: TMoneyStreetProps) {
     <div className="grid grid-cols-2 bg-primary text-on-primary @3xl:grid-cols-4">
       <Stop
         part={0}
-        label="Stock you own"
+        label={figures.supplierDue === null ? `Stock in ${sign}` : "Stock you own"}
         value={<Amount value={figures.stockValue} />}
         href={`${base}/products`}
       >

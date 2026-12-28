@@ -12,6 +12,7 @@ import { isApiError } from "@/lib/apiError";
 import { readCity } from "@/modules/public/auth/register-company/new-company-city";
 import { useWarehouseSetup } from "../useWarehouseSetup";
 import { countShelves, warehouseSizes, type TSizeKey } from "../warehouse-sizes";
+import { WarehouseArt } from "@/modules/company/dashboard/art/WarehouseArt";
 import { SizeCards } from "./SizeCards";
 
 const CODE = /^[A-Za-z0-9]{2,10}$/;
@@ -59,6 +60,18 @@ export function FirstWarehouseSection(props: { base: string }) {
   return (
     <form onSubmit={submit} noValidate className="flex flex-1 flex-col">
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-5 px-4 py-6 sm:px-8">
+        <Panel className="overflow-hidden bg-primary text-on-primary">
+          <div className="flex items-end justify-between gap-3 px-5 pt-5">
+            <div className="pb-3">
+              <h2 className="text-title-md">{size?.title ?? "Choose a size"}</h2>
+              <p className="text-display-xl">
+                {shelves} <span className="text-body-sm">shelves to start</span>
+              </p>
+            </div>
+            <WarehouseArt name={name || "Warehouse"} goods={[]} className="w-32 sm:w-40" />
+          </div>
+          <div className="road h-4" />
+        </Panel>
         <Panel className="flex flex-col gap-6 p-4 sm:p-7">
           <div className="flex flex-col gap-1.5">
             <h1 className="text-display-xl text-balance">How big is your warehouse?</h1>
@@ -73,6 +86,7 @@ export function FirstWarehouseSection(props: { base: string }) {
           <h2 className="text-title-md">Where is it?</h2>
           <FieldRow>
             <TextField
+              placeholder="Dhaka Main"
               label="Warehouse name"
               autoFocus
               maxLength={120}
@@ -82,6 +96,7 @@ export function FirstWarehouseSection(props: { base: string }) {
               onChange={(value) => draft.set("name", value)}
             />
             <TextField
+              placeholder="DHK"
               label="Short code"
               hint="Shown on shelf labels, such as DHK."
               maxLength={10}
@@ -94,6 +109,7 @@ export function FirstWarehouseSection(props: { base: string }) {
           </FieldRow>
           <FieldRow>
             <TextField
+              placeholder="Dhaka"
               label="City"
               maxLength={80}
               disabled={hasWarehouse}
@@ -102,6 +118,7 @@ export function FirstWarehouseSection(props: { base: string }) {
               onChange={(value) => draft.set("city", value)}
             />
             <TextField
+              placeholder="Plot 4, Tongi Industrial Area"
               label="Address"
               icon={MapPin}
               maxLength={500}
@@ -113,7 +130,10 @@ export function FirstWarehouseSection(props: { base: string }) {
           </FieldRow>
           <SmoothResizeWrapper>
             {finished.length > 0 ? (
-              <ul className="grid gap-1.5 rounded-md bg-surface-soft p-4 text-body-sm sm:grid-cols-2" aria-live="polite">
+              <ul
+                className="grid gap-1.5 rounded-md bg-surface-soft p-4 text-body-sm sm:grid-cols-2"
+                aria-live="polite"
+              >
                 {finished.map((label) => (
                   <li key={label} className="flex items-center gap-2">
                     <Check className="size-4 shrink-0 text-success" aria-hidden="true" />

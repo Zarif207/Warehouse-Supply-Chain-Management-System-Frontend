@@ -9,6 +9,7 @@ import { isApiError } from "@/lib/apiError";
 import { useMembers } from "@/modules/company/employees/services/employees.service.hooks";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { ApprovalLimitsSection } from "./sections/ApprovalLimitsSection";
+import { ChatBubbleSection } from "./sections/ChatBubbleSection";
 import { CompanyDetailsSection } from "./sections/CompanyDetailsSection";
 import { CurrentPlanSection } from "./sections/CurrentPlanSection";
 import { ExpiryAlertsSection } from "./sections/ExpiryAlertsSection";
@@ -76,6 +77,7 @@ function SettingsContent(props: TSettingsHomeLayoutProps) {
           key={`days-${settings.expiringSoonDays}`}
           savedDays={settings.expiringSoonDays}
         />
+        <ChatBubbleSection />
         <CurrentPlanSection
           subscription={subscription}
           subscriptionHref={`${base}/settings/subscription`}

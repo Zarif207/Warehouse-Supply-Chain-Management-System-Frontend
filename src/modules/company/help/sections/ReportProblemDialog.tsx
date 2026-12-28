@@ -1,5 +1,6 @@
-import { type ChangeEvent, type FormEvent, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { type FormEvent, useState } from "react";
+import { FormError, FormField, TextField } from "@/components/form/FormField";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import {
   Dialog,
   DialogContent,
@@ -8,15 +9,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { FieldError } from "@/components/ui/field-error";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  checkDescription,
-  checkScreenshot,
-  maxScreenshotMb,
-  screenshotAccept,
-} from "../help-report";
+import { isApiError } from "@/lib/apiError";
+import { checkDescription, checkSubject } from "../help-report";
 import type { TReportFormValues } from "../help.types";
 
 type TReportProblemDialogProps = {
@@ -24,24 +19,27 @@ type TReportProblemDialogProps = {
   page: string;
   companyName: string;
   userName: string;
-  onSave: (values: TReportFormValues) => void;
+  isSending: boolean;
+  // The error of the last try, shown in the form; null before the first try.
+  error: unknown;
+  onSave: (values: TReportFormValues, key: string) => void;
   onClose: () => void;
 };
 
 export function ReportProblemDialog(props: TReportProblemDialogProps) {
-  const { open, page, companyName, userName, onSave, onClose } = props;
+  const { open, page, companyName, userName, isSending, error, onSave, onClose } = props;
 
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Report a problem</DialogTitle>
-          <DialogDescription>
-            We answer here and by email. Support sees only this report, not your stock or orders.
-          </DialogDescription>
+          <DialogDescription>Support at StockFlow reads it and answers you here.</DialogDescription>
         </DialogHeader>
         <ReportForm
           sentWith={`${companyName}, ${userName}, page ${page} and the time`}
+          isSending={isSending}
+          error={error}
           onSave={onSave}
           onCancel={onClose}
         />
@@ -52,68 +50,64 @@ export function ReportProblemDialog(props: TReportProblemDialogProps) {
 
 type TReportFormProps = {
   sentWith: string;
-  onSave: (values: TReportFormValues) => void;
+  isSending: boolean;
+  error: unknown;
+  onSave: (values: TReportFormValues, key: string) => void;
   onCancel: () => void;
 };
 
 // The form lives inside the dialog content, so it starts fresh every time the dialog opens.
 function ReportForm(props: TReportFormProps) {
-  const { sentWith, onSave, onCancel } = props;
+  const { sentWith, isSending, error, onSave, onCancel } = props;
+  const [subject, setSubject] = useState("");
   const [description, setDescription] = useState("");
-  const [screenshotName, setScreenshotName] = useState("");
-  const [errors, setErrors] = useState({ description: "", screenshot: "" });
-
-  const handleFile = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    const message = file ? checkScreenshot(file) : "";
-    // A rejected picture is taken out again, so it can never be sent by mistake.
-    if (message) event.target.value = "";
-    setScreenshotName(file && !message ? file.name : "");
-    setErrors((current) => ({ ...current, screenshot: message }));
-  };
+  const [errors, setErrors] = useState({ subject: "", description: "" });
+  // One key for this form: a second press while the first is still sending sends one report.
+  const [key] = useState(() => crypto.randomUUID());
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const message = checkDescription(description);
-    setErrors({ description: message, screenshot: "" });
-    if (!message) onSave({ description: description.trim(), screenshotName });
+    const next = { subject: checkSubject(subject), description: checkDescription(description) };
+    setErrors(next);
+    if (next.subject || next.description) return;
+    onSave({ subject: subject.trim(), description: description.trim() }, key);
   };
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-      <div className="flex flex-col gap-1">
-        <Label htmlFor="report-description">What went wrong?</Label>
-        <Textarea
-          id="report-description"
-          value={description}
-          maxLength={2000}
-          placeholder="What did you do, and what happened?"
-          aria-invalid={errors.description ? true : undefined}
-          aria-describedby={errors.description ? "report-description-error" : undefined}
-          onChange={(event) => setDescription(event.target.value)}
-        />
-        <FieldError id="report-description-error">{errors.description}</FieldError>
-      </div>
-      <div className="flex flex-col gap-1">
-        <Label htmlFor="report-screenshot">Screenshot (optional, up to {maxScreenshotMb} MB)</Label>
-        <input
-          id="report-screenshot"
-          type="file"
-          accept={screenshotAccept}
-          className="w-full text-body-sm file:mr-3 file:h-10 file:rounded-sm file:border file:border-ink file:bg-canvas file:px-4 file:text-caption"
-          aria-invalid={errors.screenshot ? true : undefined}
-          aria-describedby={errors.screenshot ? "report-screenshot-error" : undefined}
-          onChange={handleFile}
-        />
-        <FieldError id="report-screenshot-error">{errors.screenshot}</FieldError>
-      </div>
-      <p className="text-caption-sm text-muted">Sent with the report: {sentWith}.</p>
+      <TextField
+        label="What is it about?"
+        value={subject}
+        maxLength={200}
+        placeholder="For example: the pick list stays empty"
+        error={errors.subject}
+        onChange={setSubject}
+      />
+      <FormField label="What went wrong?" error={errors.description}>
+        {(field) => (
+          <Textarea
+            {...field}
+            value={description}
+            maxLength={4000}
+            placeholder="What did you do, and what happened?"
+            onChange={(event) => setDescription(event.target.value)}
+          />
+        )}
+      </FormField>
+      <p className="text-caption-sm text-muted">Sent with: {sentWith}.</p>
+      <FormError message={error ? toMessage(error) : ""} />
       <DialogFooter>
-        <Button variant="secondary" onClick={onCancel}>
+        <BaseButton variant="secondary" onClick={onCancel}>
           Cancel
-        </Button>
-        <Button type="submit">Send report</Button>
+        </BaseButton>
+        <BaseButton type="submit" isLoading={isSending}>
+          Send report
+        </BaseButton>
       </DialogFooter>
     </form>
   );
+}
+
+function toMessage(error: unknown) {
+  return isApiError(error) ? error.message : "The report was not sent. Try again.";
 }

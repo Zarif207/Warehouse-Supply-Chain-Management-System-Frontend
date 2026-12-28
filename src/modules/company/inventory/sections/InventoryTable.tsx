@@ -1,80 +1,58 @@
-import { Badge } from "@/components/ui/badge";
-import { Link } from "@/components/navigation/Link";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { ProductTile } from "@/components/art/ProductTile";
+import { StatusPill } from "@/components/status/StatusPill";
+import { cn } from "@/lib/cn";
+import { formatDayMonth } from "@/lib/formatDate";
 import { formatCount } from "@/lib/formatNumber";
-import { formatDate } from "@/lib/formatDate";
 import type { TInventoryRow } from "../inventory.types";
 
-type TInventoryTableProps = {
-  rows: TInventoryRow[];
-  companySlug: string;
-};
-
-// The one status the row shows, worst first. Every status also has a text label.
-function getStatus(row: TInventoryRow) {
-  if (row.onHand === 0) return "Out of stock";
-  if (row.isLow) return "Low stock";
-  if (row.isExpiringSoon) return "Expiring soon";
-  return "In stock";
+export function inventoryRowKey(row: TInventoryRow) {
+  return `${row.product.id}-${row.warehouse.id}`;
 }
-
-export function InventoryTable(props: TInventoryTableProps) {
-  const { rows, companySlug } = props;
-
+export function InventoryTable(props: {
+  rows: TInventoryRow[];
+  selectedKey?: string;
+  onChoose: (row: TInventoryRow) => void;
+  multipleWarehouses: boolean;
+}) {
+  const { rows, selectedKey, onChoose, multipleWarehouses } = props;
   return (
-    <Table>
-      <TableHeader>
-        <TableRow>
-          <TableHead>Product</TableHead>
-          <TableHead>Warehouse</TableHead>
-          <TableHead className="text-right">On hand</TableHead>
-          <TableHead className="text-right">Reserved</TableHead>
-          <TableHead className="text-right">Available</TableHead>
-          <TableHead className="text-right">Quarantine</TableHead>
-          <TableHead>Next expiry</TableHead>
-          <TableHead>Status</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {rows.map((row) => {
-          const status = getStatus(row);
-          return (
-            <TableRow key={`${row.product.id}-${row.warehouse.id}`}>
-              <TableCell>
-                <div className="flex flex-col">
-                  <Link
-                    href={`/workspace/${companySlug}/products/${row.product.id}`}
-                    className="text-title-sm hover:underline"
-                  >
-                    {row.product.name}
-                  </Link>
-                  <span className="text-body-sm text-muted">{row.product.sku}</span>
-                </div>
-              </TableCell>
-              <TableCell>{row.warehouse.name}</TableCell>
-              <TableCell className="text-right tabular-nums">{formatCount(row.onHand)}</TableCell>
-              <TableCell className="text-right tabular-nums">{formatCount(row.reserved)}</TableCell>
-              <TableCell className="text-right tabular-nums">
-                {formatCount(row.available)}
-              </TableCell>
-              <TableCell className="text-right tabular-nums">
-                {formatCount(row.quarantined)}
-              </TableCell>
-              <TableCell>{row.nextExpiryDate ? formatDate(row.nextExpiryDate) : "—"}</TableCell>
-              <TableCell>
-                <Badge variant={status === "In stock" ? "neutral" : "error"}>{status}</Badge>
-              </TableCell>
-            </TableRow>
-          );
-        })}
-      </TableBody>
-    </Table>
+    <ul className="flex flex-col gap-1">
+      {rows.map((row) => (
+        <li key={inventoryRowKey(row)}>
+          <button
+            type="button"
+            aria-pressed={inventoryRowKey(row) === selectedKey}
+            onClick={() => onChoose(row)}
+            className={cn(
+              "flex w-full items-center gap-3 rounded-md p-3 text-left hover:bg-surface-soft",
+              inventoryRowKey(row) === selectedKey && "bg-primary-soft",
+            )}
+          >
+            <ProductTile name={row.product.name} className="size-11" />
+            <div className="min-w-0 flex-1">
+              <p className="text-body-sm font-semibold">{row.product.name}</p>
+              <div className="flex flex-wrap items-center gap-1.5 text-caption-sm text-muted">
+                {row.product.sku}
+                {multipleWarehouses ? ` · ${row.warehouse.name}` : ""}
+                {row.available <= 0 ? (
+                  <StatusPill tone="waiting">None left</StatusPill>
+                ) : row.isLow ? (
+                  <StatusPill tone="waiting">Low</StatusPill>
+                ) : null}
+                {row.isExpiringSoon && row.nextExpiryDate ? (
+                  <StatusPill tone="waiting">
+                    Expires {formatDayMonth(row.nextExpiryDate)}
+                  </StatusPill>
+                ) : null}
+              </div>
+            </div>
+            <div className="text-right">
+              <p className="font-semibold tabular-nums">{formatCount(row.available)}</p>
+              <p className="text-caption-sm text-muted">free</p>
+            </div>
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }

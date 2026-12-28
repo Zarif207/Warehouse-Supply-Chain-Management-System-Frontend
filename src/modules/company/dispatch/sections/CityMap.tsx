@@ -20,6 +20,7 @@ type TCityMapProps = {
   selectedKey?: string | null;
   onSelect?: (key: string) => void;
   className?: string;
+  warehouseName?: string;
 };
 
 // Pins of one area stand beside each other instead of on top of each other.
@@ -47,8 +48,12 @@ const lanes = [
   "M140 620 C280 640 380 690 470 680 S600 700 660 760",
 ];
 
+function radiusOf(pin: TPin) {
+  return pin.isBig ? 40 : 26;
+}
+
 export function CityMap(props: TCityMapProps) {
-  const { pins, selectedKey, onSelect, className } = props;
+  const { pins, selectedKey, onSelect, className, warehouseName } = props;
   const used = new Map<string, number>();
   const placed = pins.flatMap((pin) => {
     const place = placeOf(pin.area);
@@ -59,17 +64,26 @@ export function CityMap(props: TCityMapProps) {
     return [{ ...pin, place: place.name, x: place.x + dx, y: place.y + dy }];
   });
   const outside = pins.filter((pin) => !placeOf(pin.area));
-  const labels = areaPoints.filter(
-    (area) =>
-      ["Shyamoli", "Azimpur", "Farmgate"].includes(area.name) ||
-      placed.some((pin) => pin.place === area.name),
-  );
+  // An area's name stands under the pins that sit on it, never behind them.
+  const labels = areaPoints
+    .filter(
+      (area) =>
+        ["Shyamoli", "Azimpur"].includes(area.name) ||
+        placed.some((pin) => pin.place === area.name),
+    )
+    .map((area) => {
+      const above = placed.filter(
+        (pin) => pin.place === area.name && Math.abs(pin.x - area.x) < 40,
+      );
+      const y = Math.max(area.y + 52, ...above.map((pin) => pin.y + radiusOf(pin) + 36));
+      return { name: area.name, x: area.x, y };
+    });
 
   return (
     <div className={cn("flex min-w-0 flex-col gap-2", className)}>
       <svg
         viewBox="0 0 800 800"
-        className="aspect-square max-h-128 w-full rounded-sm bg-surface-strong"
+        className="aspect-square w-full flex-1 rounded-sm bg-surface-strong"
         aria-label="Drawn map of the delivery areas"
       >
         <path
@@ -106,18 +120,6 @@ export function CityMap(props: TCityMapProps) {
             className="stroke-canvas"
           />
         ))}
-        {labels.map((area) => (
-          <text
-            key={area.name}
-            x={area.x}
-            y={area.y + 52}
-            textAnchor="middle"
-            fontSize="22"
-            className="fill-muted"
-          >
-            {area.name}
-          </text>
-        ))}
         <g>
           <title>Warehouse</title>
           <rect
@@ -131,9 +133,16 @@ export function CityMap(props: TCityMapProps) {
           />
           <Warehouse x="378" y="408" width="32" height="32" className="text-canvas" />
         </g>
+        <ShowIf condition={warehouseName !== undefined}>
+          <text x="394" y="486" textAnchor="middle" fontSize="22" className="fill-muted">
+            {warehouseName}
+          </text>
+        </ShowIf>
         {placed.map((pin) => {
-          const radius = pin.isBig ? 40 : 26;
+          const radius = radiusOf(pin);
           const isSelected = pin.key === selectedKey;
+          // The caption goes below the area's name.
+          const nameAt = labels.find((area) => area.name === pin.place)?.y ?? 0;
           return (
             <g
               key={pin.key}
@@ -154,7 +163,7 @@ export function CityMap(props: TCityMapProps) {
                 cy={pin.y}
                 r={radius}
                 strokeWidth={isSelected ? 8 : 5}
-                className={cn(pin.fill, isSelected ? "stroke-ink" : "stroke-canvas")}
+                className={cn(pin.fill, isSelected ? "stroke-primary-soft" : "stroke-canvas")}
               />
               <text
                 x={pin.x}
@@ -162,14 +171,14 @@ export function CityMap(props: TCityMapProps) {
                 textAnchor="middle"
                 dominantBaseline="central"
                 fontSize={pin.isBig ? 34 : 24}
-                className="fill-canvas font-bold"
+                className="fill-canvas font-semibold"
               >
                 {pin.text}
               </text>
               <ShowIf condition={pin.caption !== undefined}>
                 <text
                   x={pin.x}
-                  y={pin.y + radius + 46}
+                  y={Math.max(pin.y + radius + 46, nameAt + 32)}
                   textAnchor="middle"
                   fontSize="26"
                   strokeWidth="8"
@@ -182,6 +191,20 @@ export function CityMap(props: TCityMapProps) {
             </g>
           );
         })}
+        {labels.map((area) => (
+          <text
+            key={area.name}
+            x={area.x}
+            y={area.y}
+            textAnchor="middle"
+            fontSize="22"
+            strokeWidth="6"
+            paintOrder="stroke"
+            className="pointer-events-none fill-muted stroke-surface-strong"
+          >
+            {area.name}
+          </text>
+        ))}
       </svg>
       <ShowIf condition={outside.length > 0}>
         <p className="text-caption-sm text-muted">

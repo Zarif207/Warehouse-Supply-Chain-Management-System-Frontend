@@ -1,3 +1,5 @@
+import { Check } from "lucide-react";
+import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { cn } from "@/lib/cn";
 
 export type TTimeLineStep = {
@@ -11,7 +13,7 @@ export type TTimeLineStep = {
 type TTimeLineProps = { steps: TTimeLineStep[]; label: string };
 
 const dots = {
-  done: "border-ink bg-ink",
+  done: "border-primary-soft bg-primary-soft text-primary-text",
   current: "border-primary bg-canvas ring-4 ring-primary-ring",
   open: "border-border-strong bg-canvas",
 };
@@ -28,7 +30,16 @@ export function TimeLine(props: TTimeLineProps) {
           className="group flex gap-4"
         >
           <span className="flex flex-col items-center">
-            <span className={cn("mt-1 size-3 shrink-0 rounded-full border-2", dots[step.state])} />
+            <span
+              className={cn(
+                "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border",
+                dots[step.state],
+              )}
+            >
+              <ShowIf condition={step.state === "done"}>
+                <Check className="size-3" strokeWidth={3} aria-hidden="true" />
+              </ShowIf>
+            </span>
             <span className="w-0.5 flex-1 bg-hairline-soft group-last:hidden" />
           </span>
           <span className="flex flex-col pb-5 group-last:pb-0">

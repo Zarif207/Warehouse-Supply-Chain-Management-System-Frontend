@@ -85,10 +85,10 @@ function MemberRow(props: TMemberRowProps) {
       aria-current={isSelected ? "true" : undefined}
       onClick={() => onSelect(member.id)}
       className={cn(
-        "flex w-full cursor-pointer items-center gap-3 border-l-3 px-4 py-3 text-left",
+        "flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left",
         isSelected
-          ? "border-transparent hover:bg-surface-soft lg:border-primary lg:bg-primary-soft"
-          : "border-transparent hover:bg-surface-soft",
+          ? "bg-primary-soft text-primary-text hover:bg-primary-soft"
+          : "hover:bg-surface-soft",
       )}
     >
       <Avatar name={member.name} className="size-10" />

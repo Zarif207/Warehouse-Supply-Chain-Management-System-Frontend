@@ -72,7 +72,7 @@ export function NumberPad(props: TNumberPadProps) {
         </ShowIf>
       </div>
 
-      <div className="flex items-center gap-3 rounded-lg border-2 border-ink px-5 py-4 focus-within:ring-4 focus-within:ring-primary-ring">
+      <div className="flex items-center gap-3 rounded-lg border border-hairline px-5 py-4 focus-within:ring-4 focus-within:ring-primary-ring">
         <input
           inputMode="none"
           aria-label={row ? `${unit} of ${row.product.name}` : unit}
@@ -105,7 +105,7 @@ export function NumberPad(props: TNumberPadProps) {
             aria-label={key === "C" ? "Clear" : key === "back" ? "Delete the last digit" : key}
             onClick={() => press(key)}
             className={cn(
-              "flex h-14 cursor-pointer items-center justify-center rounded-md border border-hairline text-display-sm tabular-nums transition-colors enabled:hover:border-ink enabled:active:bg-surface-strong disabled:cursor-not-allowed disabled:text-muted-soft md:h-16",
+              "flex h-14 cursor-pointer items-center justify-center rounded-md border border-hairline text-display-sm tabular-nums transition-colors enabled:hover:bg-surface-soft enabled:active:bg-surface-strong disabled:cursor-not-allowed disabled:text-muted-soft md:h-16",
               (key === "C" || key === "back") && "bg-surface-strong",
             )}
           >
@@ -124,7 +124,7 @@ export function NumberPad(props: TNumberPadProps) {
               setFresh(true);
               onLine({ isCartons: false, typed: String(count) });
             }}
-            className="h-10 cursor-pointer rounded-full border border-hairline px-4 text-caption enabled:hover:border-ink disabled:cursor-not-allowed disabled:text-muted-soft"
+            className="h-10 cursor-pointer rounded-full border border-hairline px-4 text-caption enabled:hover:bg-surface-soft disabled:cursor-not-allowed disabled:text-muted-soft"
           >
             {count} pieces
           </button>
@@ -133,6 +133,7 @@ export function NumberPad(props: TNumberPadProps) {
 
       {isManager && row ? (
         <TextField
+          placeholder="0"
           label="Price of one piece"
           unit="BDT"
           inputMode="decimal"

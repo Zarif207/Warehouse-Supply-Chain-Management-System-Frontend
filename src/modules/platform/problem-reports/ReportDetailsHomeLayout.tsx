@@ -1,14 +1,16 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Suspense, use } from "react";
 import { ErrorState } from "@/components/ErrorState";
 import { Link } from "@/components/navigation/Link";
 import { PageHeader } from "@/components/PageHeader";
+import { Panel } from "@/components/Panel";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError } from "@/lib/apiError";
 import { ReportConversation } from "./sections/ReportConversation";
+import { ReportFacts } from "./sections/ReportFacts";
 import { useReport } from "./services/problem-reports.service.hooks";
 
 type TReportDetailsHomeLayoutProps = {
@@ -29,40 +31,54 @@ function DetailsContent(props: TReportDetailsHomeLayoutProps) {
   const { params } = props;
   const { reportId } = use(params);
   const reportQuery = useReport(reportId);
-
-  if (reportQuery.isError) {
-    const error = reportQuery.error;
-    if (isApiError(error) && error.kind === "not-found") notFound();
-    return <ErrorState message={error.message} onRetry={() => reportQuery.refetch()} />;
-  }
-  if (!reportQuery.data) return <DetailsSkeleton />;
   const report = reportQuery.data;
 
+  if (!report) {
+    const error = reportQuery.error;
+    if (!error) return <DetailsSkeleton />;
+    if (isApiError(error) && error.kind === "not-found") notFound();
+    return (
+      <Panel className="border-0 shadow-card">
+        <ErrorState error={error} onRetry={() => reportQuery.refetch()} />
+      </Panel>
+    );
+  }
+
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3">
-        <Link
-          href="/platform/problem-reports"
-          className="flex w-fit items-center gap-1 text-body-sm text-muted hover:text-ink"
-        >
-          <ArrowLeft className="size-4" aria-hidden="true" />
-          All problem reports
-        </Link>
-        <PageHeader
-          title={report.subject}
-          description={`${report.company.name} · reported by ${report.reportedBy.name} on the page ${report.pagePath}`}
-        />
+    <div className="flex flex-col gap-4">
+      <PageHeader
+        title={report.subject}
+        description={`${report.company.name}, reported by ${report.reportedBy.name}`}
+        actions={
+          <BaseButton asChild size="sm" variant="secondary" className="border-hairline">
+            <Link href="/platform/problem-reports">All reports</Link>
+          </BaseButton>
+        }
+      />
+      <div className="grid gap-4 lg:grid-cols-9">
+        <ReportConversation report={report} />
+        <ReportFacts report={report} />
       </div>
-      <ReportConversation report={report} />
     </div>
   );
 }
 
 function DetailsSkeleton() {
   return (
-    <div className="flex flex-col gap-6" aria-hidden="true">
-      <Skeleton className="h-16 w-full" />
-      <Skeleton className="h-72 w-full" />
+    <div className="flex flex-col gap-4" aria-hidden="true">
+      <Skeleton className="h-28 w-full rounded-md" />
+      <div className="grid gap-4 lg:grid-cols-9">
+        <Panel className="flex flex-col gap-3.5 border-0 p-5 shadow-card lg:col-span-5">
+          <Skeleton className="h-6 w-40" />
+          <Skeleton className="h-16 w-4/5 rounded-md" />
+          <Skeleton className="mt-auto h-23 rounded-md" />
+          <Skeleton className="h-10 w-56 self-end rounded-full" />
+        </Panel>
+        <div className="flex flex-col gap-4 lg:col-span-4">
+          <Skeleton className="h-72 rounded-md" />
+          <Skeleton className="h-72 rounded-md" />
+        </div>
+      </div>
     </div>
   );
 }

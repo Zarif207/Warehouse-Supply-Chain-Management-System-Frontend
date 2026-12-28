@@ -1,7 +1,11 @@
 "use client";
 
-import { UserRoundX } from "lucide-react";
+import { Check, UserRoundX } from "lucide-react";
 import { useState } from "react";
+import { TruckMark } from "@/components/art/TruckMark";
+import { ShopArt } from "@/components/art/ShopArt";
+import { formatMoney } from "@/lib/money";
+import { VanDrawing } from "./VanDrawing";
 import { Avatar } from "@/components/Avatar";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
@@ -20,6 +24,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/cn";
 import { formatWeekday } from "@/lib/formatDate";
+import { toneOf } from "@/lib/packArt";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { loadOf } from "../dispatch-stops";
 import type { TDelivery, TDeliveryOrder, TDeliveryPerson } from "../dispatch.types";
@@ -64,7 +69,7 @@ export function AssignModal(props: TAssignModalProps) {
     >
       <MultipageModal.Page
         id="assign"
-        size="lg"
+        size="xl"
         title={data ? `Who delivers to ${data.shop.name}?` : "Who delivers?"}
         description={
           data
@@ -82,7 +87,7 @@ export function AssignModal(props: TAssignModalProps) {
           />
         ) : null}
       </MultipageModal.Page>
-      {successErrorModalPages()}
+      {successErrorModalPages({ size: "lg" })}
     </MultipageModal>
   );
 }
@@ -144,6 +149,7 @@ function AssignStep(props: TAssignStepProps) {
       goTo(MODAL_KEYS.success, {
         title: `${chosen.person.name} has it.`,
         message: `${order.soNumber} for ${order.shop.name} waits to be loaded.`,
+        artwork: <VanDrawing boxes={1} labels={[order.area ?? order.shop.name]} />,
       });
     } catch {
       // The message is shown above the buttons.
@@ -152,7 +158,7 @@ function AssignStep(props: TAssignStepProps) {
 
   return (
     <CustomSuspense
-      isLoading={!order || people.isPending}
+      isLoading={!order || people.isPending || deliveries.isPending}
       fallback={
         <MultipageModal.Body>
           <Skeleton className="h-18 w-full" />
@@ -160,6 +166,33 @@ function AssignStep(props: TAssignStepProps) {
         </MultipageModal.Body>
       }
     >
+      {order ? (
+        <div className="bg-primary text-on-primary">
+          <div className="flex items-end justify-between gap-4 px-8 pt-6">
+            <div className="pb-5">
+              <p className="font-semibold">{order.soNumber}, packed and waiting</p>
+              <p className="text-display-xl">
+                {order.pieces}{" "}
+                <span className="text-title-sm">pieces, {formatMoney(order.totalAmount)}</span>
+              </p>
+            </div>
+            <div className="hidden items-end gap-4 sm:flex">
+              <TruckMark
+                first="fill-canvas"
+                second="fill-ink"
+                wheel="stroke-ink"
+                className="w-32"
+              />
+              <ShopArt
+                awning={toneOf(order.shop.name).art}
+                goods={order.items.map((item) => ({ name: item.product.name, category: null }))}
+                className="w-28"
+              />
+            </div>
+          </div>
+          <div className="road h-4" />
+        </div>
+      ) : null}
       <MultipageModal.Body>
         <div className="grid gap-5 md:grid-cols-2">
           <NoResultFoundWrapper
@@ -192,13 +225,17 @@ function AssignStep(props: TAssignStepProps) {
                 </li>
               ))}
             </ul>
-            <CityMap className="hidden md:flex" pins={pinsFor(order, rows)} />
+            <CityMap
+              className="hidden md:flex"
+              warehouseName={order?.warehouse.name}
+              pins={pinsFor(order, rows)}
+            />
           </NoResultFoundWrapper>
         </div>
         <FormError message={(assign.error ?? retry.error)?.message ?? ""} />
       </MultipageModal.Body>
       <MultipageModal.Footer>
-        <BaseButton variant="soft" onClick={close}>
+        <BaseButton variant="secondary" onClick={close}>
           Later
         </BaseButton>
         <BaseButton isLoading={isSending} disabled={!chosen} onClick={() => void give()}>
@@ -251,8 +288,8 @@ function PersonRow(props: TPersonRowProps) {
       aria-pressed={isChosen}
       onClick={onChoose}
       className={cn(
-        "flex w-full cursor-pointer items-center gap-3 rounded-md border p-4 text-left",
-        isChosen ? "border-ink ring-1 ring-ink" : "border-hairline hover:border-border-strong",
+        "flex w-full cursor-pointer items-center gap-3 rounded-md p-4 text-left shadow-card",
+        isChosen ? "bg-primary-soft" : "bg-canvas hover:bg-surface-soft",
       )}
     >
       <Avatar name={person.name} className="size-11" />
@@ -261,6 +298,14 @@ function PersonRow(props: TPersonRowProps) {
         <span className="text-body-sm text-muted">{fact}</span>
       </span>
       <span className="text-body-sm font-semibold">{count === 0 ? "Free" : count}</span>
+      <span
+        className={cn(
+          "flex size-6 shrink-0 items-center justify-center rounded-full",
+          isChosen ? "bg-primary text-on-primary" : "border border-hairline",
+        )}
+      >
+        {isChosen ? <Check className="size-4" /> : null}
+      </span>
     </button>
   );
 }

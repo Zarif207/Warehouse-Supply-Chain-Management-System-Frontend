@@ -52,7 +52,8 @@ export function ReceiptStep(props: TReceiptStepProps) {
   const putawayHref = `${base}/receiving/putaway${productId ? `?product=${productId}` : ""}`;
 
   const crate = receipt.items.flatMap((item) => {
-    const bad = Math.min(item.quantityDamaged, 5);
+    // With good pieces in the delivery, at least one of them stays in the crate.
+    const bad = Math.min(item.quantityDamaged, item.quantityGood > 0 ? 4 : 5);
     return Array.from({ length: 5 }, (_, position) => ({
       name: item.product.name,
       isDamaged: position >= 5 - bad,

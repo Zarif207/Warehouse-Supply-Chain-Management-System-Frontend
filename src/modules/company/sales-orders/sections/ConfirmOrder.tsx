@@ -1,16 +1,20 @@
 "use client";
 
 import { Check } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import { toast } from "sonner";
 import { PackArt } from "@/components/art/PackArt";
-import { Avatar } from "@/components/Avatar";
+import { ShopArt } from "@/components/art/ShopArt";
+import { MultipageModal } from "@/components/reusable-components/modal/multipage-modal/MultipageModal";
+import { useMultipageModalSelector } from "@/components/reusable-components/modal/multipage-modal/provider/MultipageModalContext";
+import {
+  MODAL_KEYS,
+  successErrorModalPages,
+} from "@/components/reusable-components/modal/multipage-modal/variations/successError";
 import { UnderlineTabs } from "@/components/data-table/UnderlineTabs";
 import { ErrorState } from "@/components/ErrorState";
 import { FormError } from "@/components/form/FormField";
-import { Link } from "@/components/navigation/Link";
 import { Panel } from "@/components/Panel";
+import { ProgressBar } from "@/components/ProgressBar";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { SmoothResizeWrapper } from "@/components/reusable-components/layouts/wrapper/smooth-resize/SmoothResizeWrapper";
@@ -24,7 +28,7 @@ import { formatDate } from "@/lib/formatDate";
 import { formatCount } from "@/lib/formatNumber";
 import { addMoney, compareMoney, formatMoney } from "@/lib/money";
 import { packKindOf, toneOf } from "@/lib/packArt";
-import { shelvesToHold, type TFreeShelf } from "../held-stock";
+import { holdAsPlanned, shelvesToHold, type TFreeShelf } from "../held-stock";
 import type { TSalesOrderDetail, TSalesOrderItem } from "../sales-orders.types";
 import { useProductStocks, useSalesOrderCommand } from "../services/sales-orders.service.hooks";
 import { Warning } from "./NumberPad";
@@ -37,12 +41,30 @@ type TConfirmOrderProps = {
   order: TSalesOrderDetail;
   base: string;
   confirmation: ReturnType<typeof useSalesOrderCommand>;
-  onCancel?: () => void;
+  isOpen: boolean;
+  onClose: () => void;
 };
 
 export function ConfirmOrder(props: TConfirmOrderProps) {
-  const { order, base, confirmation, onCancel } = props;
-  const router = useRouter();
+  const { order, isOpen, onClose } = props;
+  return (
+    <MultipageModal open={isOpen} onOpenChange={(open) => !open && onClose()} initialPageId="ask">
+      <MultipageModal.Page
+        id="ask"
+        size="xl"
+        title={`Confirm ${order.soNumber}`}
+        description={`${order.shop.name}, entered by ${order.enteredBy.name}`}
+      >
+        <ConfirmQuestion {...props} />
+      </MultipageModal.Page>
+      {successErrorModalPages()}
+    </MultipageModal>
+  );
+}
+
+function ConfirmQuestion(props: TConfirmOrderProps) {
+  const { order, confirmation } = props;
+  const { close, goTo } = useMultipageModalSelector();
   const [shownId, setShownId] = useState(order.items[0]?.id ?? "");
   const [reason, setReason] = useState("");
   const [isReasonMissing, setReasonMissing] = useState(false);
@@ -55,9 +77,10 @@ export function ConfirmOrder(props: TConfirmOrderProps) {
   const { shop } = order;
   const shown = order.items.find((item) => item.id === shownId) ?? order.items[0];
   const shownStock = stocks[order.items.indexOf(shown)];
-  const shelves = shownStock?.data
+  const free = shownStock?.data
     ? shelvesToHold(shownStock.data, order.warehouse.id, shown.quantityOrdered)
     : [];
+  const shelves = shown?.planned ? holdAsPlanned(free, shown.planned) : free;
   const exposure = addMoney(shop.due, order.totalAmount);
   const isOverLimit = compareMoney(exposure, shop.creditLimit) > 0;
   const needsReason = isOverLimit || isReasonAsked;
@@ -73,9 +96,19 @@ export function ConfirmOrder(props: TConfirmOrderProps) {
     confirmation.mutate(
       { command: "confirm", creditOverrideReason: needsReason ? reason.trim() : undefined },
       {
-        onSuccess: () => {
-          toast.success(`${order.soNumber} is confirmed. The stock is held.`);
-          router.replace(`${base}/sales-orders/${order.id}`);
+        onSuccess: (result) => {
+          const held = result.items.flatMap((item) =>
+            item.reservations.map(
+              (reservation) =>
+                `${formatCount(reservation.quantity)} ${item.product.name} · shelf ${reservation.shelf.code}${reservation.batch ? `, batch ${reservation.batch.batchNumber}` : ""}${reservation.batch?.expiryDate ? `, best before ${formatDate(reservation.batch.expiryDate)}` : ""}`,
+            ),
+          );
+          goTo(MODAL_KEYS.success, {
+            title: `${order.soNumber} is confirmed`,
+            message: held.length
+              ? held.join("; ")
+              : "The order is confirmed. Reservation details are not available.",
+          });
         },
         onError: (failure) => {
           if (!isApiError(failure)) return setError("Nothing changed. Please try again.");
@@ -90,139 +123,132 @@ export function ConfirmOrder(props: TConfirmOrderProps) {
     );
   };
 
+  const failedRead = stocks.some((stock) => stock.error);
   return (
     <>
-      <Panel className="flex flex-col gap-3 px-4 py-6 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
-        <div className="min-w-0">
-          <p className="text-caption-sm text-muted">
-            <Link
-              href={`${base}/sales-orders/${order.id}`}
-              className="underline underline-offset-4"
-            >
-              {order.soNumber}
-            </Link>{" "}
-            / Confirm
-          </p>
-          <h1 className="text-display-xl text-balance break-words">{titleOf(shown)}</h1>
-          <p className="text-body-sm text-muted">{shelfFacts(shelves)}</p>
-        </div>
-        <ul className="flex flex-wrap gap-x-6 gap-y-2 text-body-sm">
-          <li className="flex items-center gap-2">
-            <span className="size-4 rounded-xs bg-primary" aria-hidden="true" />
-            For {shop.name}
-            <strong>{formatCount(Math.min(shown.quantityOrdered, shown.available))}</strong>
-          </li>
-          <li className="flex items-center gap-2">
-            <span
-              className={cn("size-4 rounded-xs", toneOf(shown.product.name).ground)}
-              aria-hidden="true"
-            />
-            Free after that
-            <strong>{formatCount(Math.max(0, shown.available - shown.quantityOrdered))}</strong>
-          </li>
-        </ul>
-      </Panel>
-
-      <ShowIf condition={order.items.length > 1}>
-        <Panel className="px-4 sm:px-6">
-          <UnderlineTabs
-            label="Products of the order"
-            value={shown.id}
-            onChange={setShownId}
-            tabs={order.items.map((item) => ({
-              value: item.id,
-              label: `${item.product.name}: ${item.available < item.quantityOrdered ? "short" : "enough"}`,
-            }))}
-          />
-        </Panel>
-      </ShowIf>
-
-      <Panel className="overflow-hidden">
-        {shownStock?.error ? (
-          <ErrorState error={shownStock.error} onRetry={() => shownStock.refetch()} />
-        ) : (
-          <SmoothResizeWrapper>
-            {shownStock?.data ? (
-              <Packs name={shown.product.name} shelves={shelves} />
-            ) : (
-              <div className="p-4" aria-busy="true" aria-label="Loading the shelves">
-                <Skeleton className="h-72 w-full rounded-md" />
-              </div>
-            )}
-          </SmoothResizeWrapper>
-        )}
-      </Panel>
-
-      <ShowIf condition={needsReason || short.length > 0}>
-        <Panel className="flex flex-col gap-4 px-4 py-4 sm:px-6">
-          {short.map((item) => (
-            <Warning key={item.id}>
-              Only {formatCount(item.available)} {item.product.name} are free. This order needs{" "}
-              {formatCount(item.quantityOrdered)}. To send less, cancel this order and enter a new
-              one.
-            </Warning>
-          ))}
-          <ShowIf condition={needsReason}>
-            <Warning>
-              This order takes {shop.name} to {formatMoney(exposure)}, above the limit of{" "}
-              {formatMoney(shop.creditLimit)}. Give a reason to confirm it.
-            </Warning>
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="override-reason" className="font-semibold text-ink">
-                Why do you confirm it?
-              </Label>
-              <Textarea
-                id="override-reason"
-                ref={reasonField}
-                className="min-h-16"
-                value={reason}
-                maxLength={500}
-                aria-invalid={isReasonMissing || undefined}
-                onChange={(event) => {
-                  setReason(event.target.value);
-                  setReasonMissing(false);
-                }}
+      <MultipageModal.Body className="gap-4">
+        <div className="grid gap-4 lg:grid-cols-3">
+          <Panel className="min-w-0 p-4 lg:col-span-2">
+            <ShowIf condition={order.items.length > 1}>
+              <UnderlineTabs
+                label="Products of the order"
+                value={shown?.id ?? ""}
+                onChange={setShownId}
+                tabs={order.items.map((item) => ({ value: item.id, label: item.product.name }))}
               />
-              <FieldError>{isReasonMissing ? "Write a short reason." : ""}</FieldError>
-            </div>
-          </ShowIf>
-        </Panel>
-      </ShowIf>
-
-      <Panel className="sticky bottom-16 z-10 flex flex-col gap-3 px-4 py-4 shadow-float sm:px-6 lg:bottom-0">
-        <FormError message={error} />
-        <div className="flex flex-col gap-3 md:flex-row md:items-center">
-          <div className="flex min-w-0 flex-1 items-center gap-3">
-            <Avatar
-              name={shop.name}
-              className={cn("size-12", toneOf(shop.name).ground, toneOf(shop.name).art)}
-            />
-            <div className="min-w-0">
-              <p className="truncate text-title-md">
-                {shop.name}, {formatMoney(order.totalAmount)}
-              </p>
-              <p className="text-body-sm text-muted">
-                {order.soNumber}, {creditUse(exposure, shop.creditLimit)}
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-col-reverse gap-3 sm:flex-row sm:*:flex-1 md:*:flex-none">
-            <ShowIf condition={!!onCancel}>
-              <BaseButton variant="secondary" onClick={onCancel}>
-                Cancel order
-              </BaseButton>
             </ShowIf>
-            <BaseButton
-              onClick={confirm}
-              disabled={isStockPending}
-              isLoading={confirmation.isPending}
-            >
-              <Check aria-hidden="true" />
-              Confirm and hold {formatCount(order.pieces)}
-            </BaseButton>
-          </div>
+            {shown ? (
+              <>
+                <h2 className="text-display-sm">{titleOf(shown)}</h2>
+                <p className="text-caption-sm text-muted">
+                  {shelfFacts(shelves) || "Shelf details not available."}
+                </p>
+                <ShowIf condition={!shown.planned}>
+                  <p className="text-caption-sm text-muted">
+                    Estimated from current free stock; final shelf and batch are assigned by the
+                    server.
+                  </p>
+                </ShowIf>
+                {shownStock?.error ? (
+                  <ErrorState error={shownStock.error} onRetry={() => shownStock.refetch()} />
+                ) : (
+                  <SmoothResizeWrapper>
+                    {shownStock?.data ? (
+                      <Packs name={shown.product.name} shelves={shelves} />
+                    ) : (
+                      <Skeleton className="h-36 w-full" />
+                    )}
+                  </SmoothResizeWrapper>
+                )}
+                <div className="flex flex-wrap gap-4 text-body-sm">
+                  <p>
+                    <span className="mr-2 inline-block size-3 rounded-sm bg-primary" />
+                    {formatCount(Math.min(shown.quantityOrdered, shown.available))} for {shop.name}
+                  </p>
+                  <p className="text-muted">
+                    {formatCount(Math.max(0, shown.available - shown.quantityOrdered))} free after
+                    that
+                  </p>
+                </div>
+              </>
+            ) : (
+              <p>No products on this order.</p>
+            )}
+          </Panel>
+          <Panel className="flex flex-col gap-3 p-4">
+            <ShopArt
+              awning="text-primary"
+              goods={order.items.map((item) => ({ name: item.product.name, category: null }))}
+              className="mx-auto w-40"
+            />
+            <div>
+              <h3 className="font-semibold">{shop.name}</h3>
+              <p className="text-body-sm text-muted">
+                {[shop.contactPerson, shop.phone].filter(Boolean).join(", ")}
+              </p>
+            </div>
+            <p className="flex justify-between gap-3 border-t border-hairline-soft pt-3">
+              <span className="text-muted">Order total</span>
+              <strong>{formatMoney(order.totalAmount)}</strong>
+            </p>
+            <ProgressBar
+              label="Share of the credit limit in use"
+              tone={isOverLimit ? "primary" : "success"}
+              className="h-2"
+              value={Number(exposure)}
+              max={Number(shop.creditLimit)}
+            />
+            <p className="text-caption-sm text-muted">
+              With this order: {creditUse(exposure, shop.creditLimit)}
+            </p>
+          </Panel>
         </div>
-      </Panel>
+        {short.map((item) => (
+          <Warning key={item.id}>
+            Only {formatCount(item.available)} {item.product.name} are free. This order needs{" "}
+            {formatCount(item.quantityOrdered)}. To send less, cancel this order and enter a new
+            one.
+          </Warning>
+        ))}
+        <ShowIf condition={needsReason}>
+          <Warning>
+            This order takes {shop.name} to {formatMoney(exposure)}, above the limit of{" "}
+            {formatMoney(shop.creditLimit)}. Give a reason to confirm it.
+          </Warning>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="override-reason">Why do you confirm it?</Label>
+            <Textarea
+              placeholder="The shop pays on Thursday"
+              id="override-reason"
+              ref={reasonField}
+              value={reason}
+              maxLength={500}
+              aria-invalid={isReasonMissing || undefined}
+              onChange={(event) => {
+                setReason(event.target.value);
+                setReasonMissing(false);
+              }}
+            />
+            <FieldError>{isReasonMissing ? "Write a short reason." : ""}</FieldError>
+          </div>
+        </ShowIf>
+        <FormError message={error} />
+      </MultipageModal.Body>
+      <MultipageModal.Footer>
+        <BaseButton variant="secondary" onClick={close}>
+          Cancel
+        </BaseButton>
+        <BaseButton
+          disabled={
+            !shown || isStockPending || failedRead || short.length > 0 || order.status !== "PENDING"
+          }
+          isLoading={confirmation.isPending}
+          onClick={confirm}
+        >
+          <Check />
+          Confirm and hold {formatCount(order.pieces)}
+        </BaseButton>
+      </MultipageModal.Footer>
     </>
   );
 }
@@ -255,7 +281,7 @@ function creditUse(exposure: string, limit: string) {
   const cap = Number(limit);
   if (cap <= 0) return "the shop has no credit limit";
   // A rounded share for reading only; no money is computed from it.
-  return `uses ${Math.round((Number(exposure) / cap) * 100)} percent of the credit limit`;
+  return `${Math.round((Number(exposure) / cap) * 100)} percent of the ${formatMoney(limit)} limit`;
 }
 
 // Every free piece of the shelves as a pack, the held ones in primary.
@@ -287,7 +313,7 @@ function Packs(props: { name: string; shelves: TFreeShelf[] }) {
             key={pack.key}
             className={cn(
               "flex aspect-square items-center justify-center rounded-sm",
-              pack.isHeld ? "border-2 border-primary bg-primary-soft" : tone.ground,
+              pack.isHeld ? "border border-primary bg-primary-soft" : tone.ground,
               index >= MOST_PACKS_ON_PHONE && "max-sm:hidden",
             )}
           >
@@ -305,7 +331,7 @@ function Packs(props: { name: string; shelves: TFreeShelf[] }) {
           </span>
         </ShowIf>
       </div>
-      <p className="flex flex-wrap items-center justify-between gap-2 bg-ink px-4 py-4 text-body-sm text-canvas sm:px-6">
+      <p className="flex flex-wrap items-center justify-between gap-2 border-t border-hairline-soft px-4 py-4 text-body-sm text-muted sm:px-6">
         <span className="font-semibold">{shelves.map((shelf) => shelf.code).join(", ")}</span>
         <span>Goods that expire first are held first</span>
       </p>

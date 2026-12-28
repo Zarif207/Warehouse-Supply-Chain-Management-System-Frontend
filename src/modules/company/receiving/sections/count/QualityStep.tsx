@@ -94,6 +94,7 @@ export function QualityStep(props: TQualityStepProps) {
 
         {isTyped ? (
           <TextField
+            placeholder="0"
             label="How many pieces are damaged?"
             className="sm:max-w-sm"
             inputMode="numeric"
