@@ -6,6 +6,7 @@ import { useWorkspaceSession } from "@/modules/company/workspace-shell/Workspace
 import type { TReceiveInput, TTransferFormValues } from "../transfers.types";
 import {
   createTransfer,
+  getTransferDestinations,
   getTransferSuggestions,
   getTransfers,
   receiveTransfer,
@@ -25,6 +26,14 @@ export function useTransfers() {
     initialPageParam: 1,
     getNextPageParam: (last) =>
       last.meta && last.meta.page < last.meta.totalPages ? last.meta.page + 1 : undefined,
+  });
+}
+
+export function useTransferDestinations() {
+  const keys = useTransferKeys();
+  return useQuery({
+    queryKey: keys.custom("transfers", "destinations"),
+    queryFn: ({ signal }) => getTransferDestinations(signal),
   });
 }
 

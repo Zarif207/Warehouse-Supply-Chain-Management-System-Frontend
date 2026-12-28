@@ -7,7 +7,7 @@ import {
   MODAL_KEYS,
   successErrorModalPages,
 } from "@/components/reusable-components/modal/multipage-modal/variations/successError";
-import { useCreateTransfer } from "../services/transfers.service.hooks";
+import { useCreateTransfer, useTransferDestinations } from "../services/transfers.service.hooks";
 import { FieldError } from "@/components/ui/field-error";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -97,6 +97,7 @@ function NewTransferForm(props: TNewTransferFormProps) {
   const { saving, serverError, onSave, onCancel } = props;
   const warehousesQuery = useWarehouses();
   const warehouses = warehousesQuery.data ?? [];
+  const destinations = useTransferDestinations().data ?? [];
   const [fromWarehouse, setFromWarehouse] = useState("");
   const [toWarehouse, setToWarehouse] = useState("");
   const [lines, setLines] = useState<TLineDraft[]>([emptyLine(1)]);
@@ -159,7 +160,7 @@ function NewTransferForm(props: TNewTransferFormProps) {
               onChange={(event) => setToWarehouse(event.target.value)}
             >
               <option value="">Choose a warehouse</option>
-              {warehouses
+              {destinations
                 .filter((warehouse) => warehouse.id !== fromWarehouse)
                 .map((warehouse) => (
                   <option key={warehouse.id} value={warehouse.id}>
