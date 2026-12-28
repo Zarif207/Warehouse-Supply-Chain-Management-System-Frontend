@@ -50,7 +50,7 @@ function RecallReview({ batch, recipients }: TProps) {
       onSuccess: (result) =>
         goTo(MODAL_KEYS.success, {
           title: "Recall sent",
-          message: `${result.emailed.length} shops emailed. Goods that come back go to quarantine first.`,
+          message: `${result.emailed.length} ${result.emailed.length === 1 ? "shop" : "shops"} emailed. Goods that come back go to quarantine first.`,
           artwork: (
             <div className="flex w-full flex-col gap-2 rounded-md bg-surface-soft p-4 text-left">
               {result.emailed.map((shop) => (
@@ -81,7 +81,9 @@ function RecallReview({ batch, recipients }: TProps) {
           <div className="flex flex-col gap-3 rounded-md bg-primary p-4 text-on-primary sm:col-span-2">
             <p className="font-semibold">To bring back</p>
             <p className="text-display-xl">{kept}</p>
-            <p className="text-body-sm">pieces from {shops.length} shops</p>
+            <p className="text-body-sm">
+              pieces from {shops.length} {shops.length === 1 ? "shop" : "shops"}
+            </p>
             <ShopArt
               awning="text-primary-soft"
               goods={[{ name: batch.product.name, category: null }]}
