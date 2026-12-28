@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError } from "@/lib/apiError";
+import { formatSheetTime } from "@/lib/formatDate";
 import { clearUrlParams, setUrlParam } from "@/lib/urlFilters";
 import { useWarehouses } from "@/modules/company/warehouses/services/warehouses.service.hooks";
 import { movementLabels, toCsv } from "../../inventory-calc";
@@ -55,7 +56,7 @@ export function StockMovementsSection(props: TStockMovementsSectionProps) {
       "By",
     ];
     const body = visible.map((m) => [
-      m.createdAt.slice(0, 16).replace("T", " "),
+      formatSheetTime(m.createdAt),
       movementLabels[m.movementType],
       m.product.name,
       m.batch?.batchNumber ?? "",
