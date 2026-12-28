@@ -5,19 +5,23 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import { EmptyState } from "@/components/EmptyState";
+import { ErrorState } from "@/components/ErrorState";
 import { PageHeader } from "@/components/PageHeader";
-import { Button } from "@/components/ui/button";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
+import { CustomSuspense } from "@/components/reusable-components/layouts/wrapper/CustomSuspense";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { formatReportTime, toReportPage } from "../help-report";
-import type { THelpAnswer, TProblemReport, TReportFormValues } from "../help.types";
+import { Skeleton } from "@/components/ui/skeleton";
+import { toReportPage } from "../help-report";
+import type { THelpAnswer, TProblemReport, TReplyHandlers, TReportFormValues } from "../help.types";
+import { useCreateReport, useReplyToReport, useReports } from "../services/help.service.hooks";
 import { ReportList } from "./ReportList";
 import { ReportProblemDialog } from "./ReportProblemDialog";
 
 type THelpSectionProps = {
   answers: THelpAnswer[];
-  initialReports: TProblemReport[];
+  userId: string;
   userName: string;
   companyName: string;
   isOwner: boolean;
@@ -26,60 +30,58 @@ type THelpSectionProps = {
 
 // Short answers come first, then the report form: PRD "Help and support".
 export function HelpSection(props: THelpSectionProps) {
-  const { answers, initialReports, userName, companyName, isOwner } = props;
+  const { answers, userId, userName, companyName, isOwner } = props;
   const from = useSearchParams().get("from");
   const page = toReportPage(props.fromPage ?? from);
   const [search, setSearch] = useState("");
   const [isReporting, setIsReporting] = useState(false);
-  const [reports, setReports] = useState(initialReports);
+  const reports = useReports();
+  const create = useCreateReport();
+  const reply = useReplyToReport();
 
   const term = search.trim().toLowerCase();
   const found = answers.filter((item) =>
     `${item.question} ${item.answer}`.toLowerCase().includes(term),
   );
 
-  const addReport = (values: TReportFormValues) => {
-    const number = getNextNumber(reports);
-    const report: TProblemReport = {
-      id: crypto.randomUUID(),
-      number,
-      status: "open",
-      reporterName: userName,
-      companyName,
-      page,
-      screenshotName: values.screenshotName,
-      messages: [toMessage(userName, values.description)],
-    };
-    setReports((current) => [report, ...current]);
-    setIsReporting(false);
-    toast.success(`${number} saved locally for this demo. No report was sent.`);
+  const addReport = (values: TReportFormValues, key: string) => {
+    create.mutate(
+      { values: { ...values, pagePath: page }, key },
+      {
+        onSuccess: () => {
+          setIsReporting(false);
+          toast.success("Your report is sent. Support will answer here.");
+        },
+      },
+    );
   };
 
-  const addReply = (report: TProblemReport, text: string) => {
-    const isReopened = report.status === "solved";
-    setReports((current) =>
-      current.map((item) =>
-        item.id === report.id
-          ? {
-              ...item,
-              // A reply to a solved report opens it again.
-              status: isReopened ? "open" : item.status,
-              messages: [...item.messages, toMessage(userName, text)],
-            }
-          : item,
-      ),
+  const addReply = (report: TProblemReport, text: string, handlers: TReplyHandlers) => {
+    reply.mutate(
+      { reportId: report.id, body: text },
+      {
+        onSuccess: () => {
+          toast.success(
+            report.status === "CLOSED" ? "The report is open again." : "Your reply is sent.",
+          );
+          handlers.onSuccess();
+        },
+        onError: handlers.onError,
+      },
     );
-    toast.success(
-      isReopened ? `${report.number} is open again in the demo.` : "Reply saved locally.",
-    );
+  };
+
+  const closeDialog = () => {
+    setIsReporting(false);
+    create.reset();
   };
 
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Help"
-        description="Find a short answer first. Reports are a local demo; no message is sent."
-        actions={<Button onClick={() => setIsReporting(true)}>Report a problem</Button>}
+        description="Find a short answer first. If it does not help, send a report to StockFlow support."
+        actions={<BaseButton onClick={() => setIsReporting(true)}>Report a problem</BaseButton>}
       />
 
       <Card>
@@ -128,7 +130,18 @@ export function HelpSection(props: THelpSectionProps) {
           <CardTitle>{isOwner ? "Problem reports of the company" : "My problem reports"}</CardTitle>
         </CardHeader>
         <CardContent>
-          <ReportList reports={reports} userName={userName} onReply={addReply} />
+          {reports.error ? (
+            <ErrorState error={reports.error} onRetry={() => reports.refetch()} />
+          ) : (
+            <CustomSuspense isLoading={reports.isPending} fallback={<ReportsSkeleton />}>
+              <ReportList
+                reports={reports.data ?? []}
+                userId={userId}
+                isReplying={reply.isPending}
+                onReply={addReply}
+              />
+            </CustomSuspense>
+          )}
         </CardContent>
       </Card>
 
@@ -137,19 +150,21 @@ export function HelpSection(props: THelpSectionProps) {
         page={page}
         companyName={companyName}
         userName={userName}
+        isSending={create.isPending}
+        error={create.error}
         onSave={addReport}
-        onClose={() => setIsReporting(false)}
+        onClose={closeDialog}
       />
     </div>
   );
 }
 
-function toMessage(authorName: string, text: string) {
-  return { id: crypto.randomUUID(), authorName, at: formatReportTime(new Date()), text };
-}
-
-// The backend gives the real number. Until then the demo counts on from the highest one.
-function getNextNumber(reports: TProblemReport[]) {
-  const numbers = reports.map((report) => Number(report.number.replace("PR-", "")));
-  return `PR-${Math.max(200, ...numbers) + 1}`;
+function ReportsSkeleton() {
+  return (
+    <div className="flex flex-col gap-3" aria-busy="true" aria-label="Loading problem reports">
+      {Array.from({ length: 3 }, (_, index) => (
+        <Skeleton key={index} className="h-14 w-full" />
+      ))}
+    </div>
+  );
 }

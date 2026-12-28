@@ -6,13 +6,12 @@ import { BaseButton } from "@/components/reusable-components/buttons/BaseButton"
 import { Drawer } from "@/components/reusable-components/overlays/drawer/Drawer";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { getHelpAnswers } from "../help-answers";
-import { getDemoReports } from "../help.demo";
 import { HelpSection } from "./HelpSection";
 
 export function HelpDrawer() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const { role, userName, activeCompany } = useWorkspaceSession();
+  const { me, role, userName, activeCompany } = useWorkspaceSession();
   const fromPage = pathname.replace(`/workspace/${activeCompany.slug}`, "");
   return (
     <>
@@ -30,7 +29,7 @@ export function HelpDrawer() {
             <HelpSection
               fromPage={fromPage}
               answers={getHelpAnswers(role)}
-              initialReports={getDemoReports(role, userName, activeCompany.name)}
+              userId={me.user.id}
               userName={userName}
               companyName={activeCompany.name}
               isOwner={role === "owner"}
