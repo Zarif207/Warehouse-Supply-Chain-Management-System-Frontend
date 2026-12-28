@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 import { packKindOf, toneOf } from "@/lib/packArt";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useDeliveryOrder } from "../services/dispatch.service.hooks";
-import { stopKindLabels } from "../dispatch-stops";
+import { stopLabel } from "../dispatch-stops";
 import { Link } from "@/components/navigation/Link";
 import { Panel } from "@/components/Panel";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
@@ -98,9 +98,7 @@ export function StopCard(props: TStopCardProps) {
         )}
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <p className="mr-auto text-caption-sm font-semibold text-muted">
-          {stopKindLabels[stop.kind]}
-        </p>
+        <p className="mr-auto text-caption-sm font-semibold text-muted">{stopLabel(stop)}</p>
         <ShowIf condition={stop.phone !== null}>
           <Button asChild variant="secondary" size="sm" className="px-5">
             <a href={`tel:${stop.phone}`} aria-label={`Call ${stop.shopName}`}>

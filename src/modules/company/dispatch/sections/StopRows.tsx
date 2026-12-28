@@ -2,7 +2,7 @@ import { ShopArt } from "@/components/art/ShopArt";
 import { cn } from "@/lib/cn";
 import { formatMoney } from "@/lib/money";
 import { toneOf } from "@/lib/packArt";
-import { stopKindLabels, stopKindTones, type TStop } from "../dispatch-stops";
+import { stopKindTones, stopLabel, type TStop } from "../dispatch-stops";
 
 type TStopRowsProps = {
   stops: TStop[];
@@ -35,13 +35,13 @@ export function StopRows(props: TStopRowsProps) {
                 {stop.area ?? "No area"},{" "}
                 {stop.delivery?.assignedTo && stop.kind !== "waiting"
                   ? stop.delivery.assignedTo.name
-                  : stopKindLabels[stop.kind].toLowerCase()}
+                  : stopLabel(stop).toLowerCase()}
               </span>
             </span>
             <span className="shrink-0 text-body-sm font-semibold tabular-nums">
               {formatMoney(stop.totalAmount)}
               <span className="block text-caption-sm font-normal text-muted">
-                {stopKindLabels[stop.kind]}
+                {stopLabel(stop)}
               </span>
             </span>
           </button>
@@ -60,7 +60,7 @@ export function StopNumber(props: { stop: TStop; number: number }) {
         stopKindTones[stop.kind],
       )}
     >
-      <span className="sr-only">{stopKindLabels[stop.kind]} </span>
+      <span className="sr-only">{stopLabel(stop)} </span>
       {number}
     </span>
   );

@@ -19,8 +19,10 @@ import { countOf } from "@/modules/company/picking/picking-progress";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import {
   buildStops,
+  isPickedAgain,
   stopKindLabels,
   stopKindTones,
+  stopLabel,
   type TStop,
   type TStopKind,
 } from "./dispatch-stops";
@@ -102,7 +104,9 @@ function DispatchContent(props: TDispatchHomeLayoutProps) {
     [...own, ...(packed.data ?? []), ...(picking.data ?? [])].map((item) => item.warehouse.name),
   );
   const warehouseName = houses.size === 1 ? [...houses][0] : undefined;
-  const ready = own.filter((delivery) => delivery.status === "ASSIGNED");
+  const ready = own.filter(
+    (delivery) => delivery.status === "ASSIGNED" && !isPickedAgain(delivery),
+  );
   const myReady = ready.filter((delivery) => delivery.assignedTo?.id === membership.id);
   const error = deliveries.error ?? packed.error ?? picking.error;
   const isLoading = deliveries.isPending || (!isStaff && (packed.isPending || picking.isPending));
@@ -228,7 +232,7 @@ function DispatchContent(props: TDispatchHomeLayoutProps) {
                       key: stop.key,
                       area: stop.area,
                       text: String(numbers.get(stop.key)),
-                      name: `${numbers.get(stop.key)}, ${stop.shopName}, ${stopKindLabels[stop.kind]}`,
+                      name: `${numbers.get(stop.key)}, ${stop.shopName}, ${stopLabel(stop)}`,
                       fill: pinFills[stop.kind],
                       isBig: stop.key === selected?.key,
                       caption: stop.key === selected?.key ? stop.shopName : undefined,
