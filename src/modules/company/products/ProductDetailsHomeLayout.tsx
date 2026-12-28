@@ -60,6 +60,7 @@ function DetailsContent(props: TProductDetailsHomeLayoutProps) {
       movements={movementsQuery.data?.pages[0]?.data ?? []}
       companySlug={companySlug}
       canManage={role !== "staff"}
+      canDeactivate={role === "owner"}
     />
   );
 }

@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Link } from "@/components/navigation/Link";
+import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { PageHeader } from "@/components/PageHeader";
 import { Panel } from "@/components/Panel";
 import { ProductTile } from "@/components/art/ProductTile";
@@ -28,9 +29,10 @@ import {
 } from "@/modules/company/inventory/inventory-calc";
 import type { TInventoryProduct, TMovement } from "@/modules/company/inventory/inventory.types";
 import { getDailyOnHand, getStockLevel } from "../product-stock";
-import { useUpdateProduct } from "../services/products.service.hooks";
+import { useSetProductActive, useUpdateProduct } from "../services/products.service.hooks";
 import type { TProductDetail, TProductFormValues } from "../products.types";
 import { BatchBlockDialog } from "./BatchBlockDialog";
+import { ProductActiveDialog } from "./ProductActiveDialog";
 import { ProductFormDialog } from "./ProductFormDialog";
 
 type TProductDetailsSectionProps = {
@@ -41,13 +43,16 @@ type TProductDetailsSectionProps = {
   companySlug: string;
   // The owner and managers can edit the product and block batches.
   canManage: boolean;
+  // Only the owner turns a product off or on.
+  canDeactivate: boolean;
 };
 
 const stockLabels = { ok: "In stock", low: "Low stock", out: "Out of stock" } as const;
 
 export function ProductDetailsSection(props: TProductDetailsSectionProps) {
-  const { product, stock, movements, companySlug, canManage } = props;
+  const { product, stock, movements, companySlug, canManage, canDeactivate } = props;
   const [isEditing, setIsEditing] = useState(false);
+  const [isTogglingActive, setIsTogglingActive] = useState(false);
   const [serverErrors, setServerErrors] = useState<Record<string, string>>({});
   const [blockTarget, setBlockTarget] = useState<{
     batchId: string;
@@ -56,6 +61,7 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
   } | null>(null);
   const [today] = useState(todayInDhaka);
   const update = useUpdateProduct(product.id);
+  const setActive = useSetProductActive(product.id);
   const base = `/workspace/${companySlug}`;
 
   const { onHand, reserved, available, quarantined } = product.stock;
@@ -81,6 +87,19 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
         if (Object.keys(fields).length > 0) setServerErrors(fields);
         else toast.error(error.message);
       },
+    });
+  };
+
+  const handleToggleActive = () => {
+    const next = !product.isActive;
+    setActive.mutate(next, {
+      onSuccess: () => {
+        toast.success(next ? "Product is active again" : "Product is deactivated", {
+          description: product.name,
+        });
+        setIsTogglingActive(false);
+      },
+      onError: (error) => toast.error(error.message),
     });
   };
 
@@ -116,6 +135,11 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
                 Edit
               </Button>
             )}
+            <ShowIf condition={canDeactivate}>
+              <Button variant="secondary" onClick={() => setIsTogglingActive(true)}>
+                {product.isActive ? "Deactivate" : "Reactivate"}
+              </Button>
+            </ShowIf>
             <Button variant="secondary" asChild>
               <Link href={`${base}/stock-adjustments`}>Count shelf</Link>
             </Button>
@@ -369,6 +393,14 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
         }}
       />
       <BatchBlockDialog target={blockTarget} onClose={() => setBlockTarget(null)} />
+      <ProductActiveDialog
+        open={isTogglingActive}
+        productName={product.name}
+        isDeactivating={product.isActive}
+        isSaving={setActive.isPending}
+        onConfirm={handleToggleActive}
+        onClose={() => setIsTogglingActive(false)}
+      />
     </div>
   );
 }
