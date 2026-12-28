@@ -14,6 +14,7 @@ export function SettingsNav(props: TSettingsNavProps) {
     { label: "Company details", href: `${settings}#company` },
     { label: "Purchase order approval", href: `${settings}#approvals` },
     { label: "Expiry alerts", href: `${settings}#expiry` },
+    { label: "Assistant bubble", href: `${settings}#chat` },
     { label: "Subscription plan", href: `${settings}/subscription`, page: "subscription" },
     { label: "Team and permissions", href: `${base}/employees` },
     { label: "Warehouses and shelves", href: `${base}/warehouses` },
